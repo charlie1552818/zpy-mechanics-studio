@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355" role="img">
+  <rect x="0.75" y="0.75" width="758.50" height="353.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <path d="M 62 42.00 Q 80 30.00 105 31.00 L 420 31.00 Q 445 31.00 465 42.00 Z" fill="#EFE8DA" stroke="#6B655B" stroke-width="1.1"/>
+  <g fill="#6B655B" opacity="0.58">
+    <circle cx="89.2" cy="34.0" r="0.8"/>
+    <circle cx="98.2" cy="34.0" r="1.05"/>
+    <circle cx="107.2" cy="34.0" r="0.8"/>
+    <circle cx="116.2" cy="34.0" r="1.05"/>
+    <circle cx="125.2" cy="34.0" r="0.8"/>
+    <circle cx="134.2" cy="34.0" r="1.05"/>
+    <circle cx="143.2" cy="34.0" r="0.8"/>
+    <circle cx="152.2" cy="34.0" r="1.05"/>
+    <circle cx="161.2" cy="34.0" r="0.8"/>
+    <circle cx="170.2" cy="34.0" r="1.05"/>
+    <circle cx="179.2" cy="34.0" r="0.8"/>
+    <circle cx="188.2" cy="34.0" r="1.05"/>
+    <circle cx="197.2" cy="34.0" r="0.8"/>
+    <circle cx="206.2" cy="34.0" r="1.05"/>
+    <circle cx="215.2" cy="34.0" r="0.8"/>
+    <circle cx="224.2" cy="34.0" r="1.05"/>
+    <circle cx="233.2" cy="34.0" r="0.8"/>
+    <circle cx="242.2" cy="34.0" r="1.05"/>
+    <circle cx="251.2" cy="34.0" r="0.8"/>
+    <circle cx="260.2" cy="34.0" r="1.05"/>
+    <circle cx="269.2" cy="34.0" r="0.8"/>
+    <circle cx="278.2" cy="34.0" r="1.05"/>
+    <circle cx="287.2" cy="34.0" r="0.8"/>
+    <circle cx="296.2" cy="34.0" r="1.05"/>
+    <circle cx="305.2" cy="34.0" r="0.8"/>
+    <circle cx="314.2" cy="34.0" r="1.05"/>
+    <circle cx="323.2" cy="34.0" r="0.8"/>
+    <circle cx="332.2" cy="34.0" r="1.05"/>
+    <circle cx="341.2" cy="34.0" r="0.8"/>
+    <circle cx="350.2" cy="34.0" r="1.05"/>
+    <circle cx="359.2" cy="34.0" r="0.8"/>
+    <circle cx="368.2" cy="34.0" r="1.05"/>
+    <circle cx="377.2" cy="34.0" r="0.8"/>
+    <circle cx="386.2" cy="34.0" r="1.05"/>
+    <circle cx="395.2" cy="34.0" r="0.8"/>
+    <circle cx="404.2" cy="34.0" r="1.05"/>
+    <circle cx="413.2" cy="34.0" r="0.8"/>
+    <circle cx="422.2" cy="34.0" r="1.05"/>
+    <circle cx="431.2" cy="34.0" r="0.8"/>
+  </g>
+  <line x1="56" y1="42.00" x2="472" y2="42.00" stroke="#1C1B18" stroke-width="1.8"/>
+  <circle cx="78" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <circle cx="96" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <circle cx="114" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <circle cx="424" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <circle cx="442" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <circle cx="460" cy="52.0" r="7.5" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.3"/>
+  <rect x="135.0" y="46.0" width="260.0" height="26.0" fill="#DDE7EC" stroke="#1C1B18" stroke-width="1.9"/>
+  <rect x="395.00" y="38.00" width="13.00" height="56.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="395.00" y1="45.17" x2="402.17" y2="38.00"/>
+    <line x1="395.00" y1="55.78" x2="408.00" y2="42.78"/>
+    <line x1="395.00" y1="66.39" x2="408.00" y2="53.39"/>
+    <line x1="395.00" y1="76.99" x2="408.00" y2="63.99"/>
+    <line x1="395.00" y1="87.60" x2="408.00" y2="74.60"/>
+    <line x1="399.21" y1="94.00" x2="408.00" y2="85.21"/>
+  </g>
+  <line x1="395.00" y1="38.00" x2="395.00" y2="94.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <line x1="305.0" y1="36.0" x2="305.0" y2="80.0" stroke="#6B655B" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="68.00" y1="34.00" x2="38.84" y2="34.00" stroke="#265C8F" stroke-width="1.8"/>
+  <polygon points="32.00,34.00 41.50,31.10 41.50,36.90" fill="#265C8F"/>
+  <text x="125.00" y="86.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="383.00" y="88.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <text x="315.00" y="87.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">C</text>
+  <line x1="135.00" y1="75.00" x2="135.00" y2="104.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="305.00" y1="75.00" x2="305.00" y2="104.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="140.90" y1="100.00" x2="299.10" y2="100.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="305.00,100.00 296.80,102.30 296.80,97.70" fill="#6B655B"/>
+  <polygon points="135.00,100.00 143.20,97.70 143.20,102.30" fill="#6B655B"/>
+  <text x="220.00" y="96.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <rect x="135.0" y="181.0" width="260.0" height="13" fill="#EFE8DA" stroke="#6B655B" stroke-width="1.0"/>
+  <g fill="#6B655B" opacity="0.58">
+    <circle cx="138.2" cy="184.0" r="1.05"/>
+    <circle cx="146.7" cy="184.0" r="1.05"/>
+    <circle cx="155.2" cy="184.0" r="0.8"/>
+    <circle cx="163.7" cy="184.0" r="0.8"/>
+    <circle cx="172.2" cy="184.0" r="1.05"/>
+    <circle cx="180.7" cy="184.0" r="1.05"/>
+    <circle cx="189.2" cy="184.0" r="0.8"/>
+    <circle cx="197.7" cy="184.0" r="0.8"/>
+    <circle cx="206.2" cy="184.0" r="1.05"/>
+    <circle cx="214.7" cy="184.0" r="1.05"/>
+    <circle cx="223.2" cy="184.0" r="0.8"/>
+    <circle cx="231.7" cy="184.0" r="0.8"/>
+    <circle cx="240.2" cy="184.0" r="1.05"/>
+    <circle cx="248.7" cy="184.0" r="1.05"/>
+    <circle cx="257.2" cy="184.0" r="0.8"/>
+    <circle cx="265.7" cy="184.0" r="0.8"/>
+    <circle cx="274.2" cy="184.0" r="1.05"/>
+    <circle cx="282.7" cy="184.0" r="1.05"/>
+    <circle cx="291.2" cy="184.0" r="0.8"/>
+    <circle cx="299.7" cy="184.0" r="0.8"/>
+    <circle cx="308.2" cy="184.0" r="1.05"/>
+    <circle cx="316.7" cy="184.0" r="1.05"/>
+    <circle cx="325.2" cy="184.0" r="0.8"/>
+    <circle cx="333.7" cy="184.0" r="0.8"/>
+    <circle cx="342.2" cy="184.0" r="1.05"/>
+    <circle cx="350.7" cy="184.0" r="1.05"/>
+    <circle cx="359.2" cy="184.0" r="0.8"/>
+    <circle cx="367.7" cy="184.0" r="0.8"/>
+    <circle cx="376.2" cy="184.0" r="1.05"/>
+    <circle cx="384.7" cy="184.0" r="1.05"/>
+    <circle cx="141.8" cy="190.4" r="1.05"/>
+    <circle cx="150.3" cy="190.4" r="1.05"/>
+    <circle cx="158.8" cy="190.4" r="0.8"/>
+    <circle cx="167.3" cy="190.4" r="0.8"/>
+    <circle cx="175.8" cy="190.4" r="1.05"/>
+    <circle cx="184.3" cy="190.4" r="1.05"/>
+    <circle cx="192.8" cy="190.4" r="0.8"/>
+    <circle cx="201.3" cy="190.4" r="0.8"/>
+    <circle cx="209.8" cy="190.4" r="1.05"/>
+    <circle cx="218.3" cy="190.4" r="1.05"/>
+    <circle cx="226.8" cy="190.4" r="0.8"/>
+    <circle cx="235.3" cy="190.4" r="0.8"/>
+    <circle cx="243.8" cy="190.4" r="1.05"/>
+    <circle cx="252.3" cy="190.4" r="1.05"/>
+    <circle cx="260.8" cy="190.4" r="0.8"/>
+    <circle cx="269.3" cy="190.4" r="0.8"/>
+    <circle cx="277.8" cy="190.4" r="1.05"/>
+    <circle cx="286.3" cy="190.4" r="1.05"/>
+    <circle cx="294.8" cy="190.4" r="0.8"/>
+    <circle cx="303.3" cy="190.4" r="0.8"/>
+    <circle cx="311.8" cy="190.4" r="1.05"/>
+    <circle cx="320.3" cy="190.4" r="1.05"/>
+    <circle cx="328.8" cy="190.4" r="0.8"/>
+    <circle cx="337.3" cy="190.4" r="0.8"/>
+    <circle cx="345.8" cy="190.4" r="1.05"/>
+    <circle cx="354.3" cy="190.4" r="1.05"/>
+    <circle cx="362.8" cy="190.4" r="0.8"/>
+    <circle cx="371.3" cy="190.4" r="0.8"/>
+    <circle cx="379.8" cy="190.4" r="1.05"/>
+    <circle cx="388.3" cy="190.4" r="1.05"/>
+  </g>
+  <rect x="135.0" y="194.0" width="260.0" height="44.0" fill="#DDE7EC" stroke="#1C1B18" stroke-width="2.0"/>
+  <rect x="395.00" y="180.00" width="14.00" height="80.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="395.00" y1="183.06" x2="398.06" y2="180.00"/>
+    <line x1="395.00" y1="193.67" x2="408.67" y2="180.00"/>
+    <line x1="395.00" y1="204.27" x2="409.00" y2="190.27"/>
+    <line x1="395.00" y1="214.88" x2="409.00" y2="200.88"/>
+    <line x1="395.00" y1="225.49" x2="409.00" y2="211.49"/>
+    <line x1="395.00" y1="236.09" x2="409.00" y2="222.09"/>
+    <line x1="395.00" y1="246.70" x2="409.00" y2="232.70"/>
+    <line x1="395.00" y1="257.31" x2="409.00" y2="243.31"/>
+    <line x1="402.91" y1="260.00" x2="409.00" y2="253.91"/>
+  </g>
+  <line x1="395.00" y1="180.00" x2="395.00" y2="260.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <line x1="135.00" y1="216.00" x2="440.16" y2="216.00" stroke="#265C8F" stroke-width="1.7"/>
+  <polygon points="447.00,216.00 437.50,218.90 437.50,213.10" fill="#265C8F"/>
+  <line x1="135.00" y1="216.00" x2="135.00" y2="146.84" stroke="#265C8F" stroke-width="1.7"/>
+  <polygon points="135.00,140.00 137.90,149.50 132.10,149.50" fill="#265C8F"/>
+  <text x="453.00" y="221.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#265C8F">x</text>
+  <text x="123.00" y="148.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#265C8F">y</text>
+  <line x1="155.00" y1="159.00" x2="155.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="155.00,181.00 152.10,171.50 157.90,171.50" fill="#B84A27"/>
+  <line x1="186.00" y1="159.00" x2="186.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="186.00,181.00 183.10,171.50 188.90,171.50" fill="#B84A27"/>
+  <line x1="217.00" y1="159.00" x2="217.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="217.00,181.00 214.10,171.50 219.90,171.50" fill="#B84A27"/>
+  <line x1="248.00" y1="159.00" x2="248.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="248.00,181.00 245.10,171.50 250.90,171.50" fill="#B84A27"/>
+  <line x1="279.00" y1="159.00" x2="279.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="279.00,181.00 276.10,171.50 281.90,171.50" fill="#B84A27"/>
+  <line x1="310.00" y1="159.00" x2="310.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="310.00,181.00 307.10,171.50 312.90,171.50" fill="#B84A27"/>
+  <line x1="341.00" y1="159.00" x2="341.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="341.00,181.00 338.10,171.50 343.90,171.50" fill="#B84A27"/>
+  <line x1="372.00" y1="159.00" x2="372.00" y2="174.16" stroke="#B84A27" stroke-width="1.35"/>
+  <polygon points="372.00,181.00 369.10,171.50 374.90,171.50" fill="#B84A27"/>
+  <line x1="155.0" y1="159.0" x2="372.0" y2="159.0" stroke="#B84A27" stroke-width="1.3"/>
+  <text x="260.00" y="153.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#B84A27">q</text>
+  <line x1="175.00" y1="191.00" x2="105.84" y2="191.00" stroke="#B84A27" stroke-width="2.1"/>
+  <polygon points="99.00,191.00 108.50,188.10 108.50,193.90" fill="#B84A27"/>
+  <text x="111.00" y="183.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#B84A27">t</text>
+  <line x1="305.0" y1="186.0" x2="305.0" y2="246.0" stroke="#1C1B18" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <circle cx="305.0" cy="216.0" r="34" fill="none" stroke="#6B655B" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="123.00" y="256.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="383.00" y="256.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <text x="317.00" y="258.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">C</text>
+  <line x1="135.00" y1="241.00" x2="135.00" y2="276.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="305.00" y1="241.00" x2="305.00" y2="276.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="140.90" y1="272.00" x2="299.10" y2="272.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="305.00,272.00 296.80,274.30 296.80,269.70" fill="#6B655B"/>
+  <polygon points="135.00,272.00 143.20,269.70 143.20,274.30" fill="#6B655B"/>
+  <text x="220.00" y="268.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="329.00" y1="192.00" x2="532.44" y2="130.00" stroke="#6B655B" stroke-width="1.1"/>
+  <line x1="331.00" y1="238.00" x2="536.28" y2="231.76" stroke="#6B655B" stroke-width="1.1"/>
+  <circle cx="615.0" cy="178.0" r="96.0" fill="#F8F6F1" stroke="#1C1B18" stroke-width="1.8"/>
+  <path d="M 529.68 134.00 A 96.0 96.0 0 0 1 700.32 134.00 Z" fill="#EFE8DA" stroke="#1C1B18" stroke-width="1.4"/>
+  <circle cx="580.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="591.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="602.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="613.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="624.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="635.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="646.3" cy="92.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="564.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="575.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="586.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="597.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="608.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="619.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="630.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="641.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="652.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="663.3" cy="102.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="553.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="564.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="575.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="586.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="597.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="608.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="619.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="630.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="641.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="652.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="663.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="674.3" cy="112.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="545.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="556.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="567.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="578.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="589.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="600.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="611.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="622.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="633.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="644.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="655.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="666.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <circle cx="677.0" cy="122.0" r="1.2" fill="#6B655B" opacity="0.6"/>
+  <path d="M 529.68 134.00 L 700.32 134.00 A 96.0 96.0 0 0 1 703.99 142.00 L 526.01 142.00 A 96.0 96.0 0 0 1 529.68 134.00 Z" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.4"/>
+  <path d="M 526.01 142.00 L 703.99 142.00 A 96.0 96.0 0 0 1 703.99 214.00 L 526.01 214.00 A 96.0 96.0 0 0 1 526.01 142.00 Z" fill="#DDE7EC" stroke="#1C1B18" stroke-width="1.9"/>
+  <line x1="521.0" y1="178.0" x2="709.0" y2="178.0" stroke="#265C8F" stroke-width="1.15" stroke-dasharray="5,3"/>
+  <line x1="615.0" y1="130.0" x2="615.0" y2="226.0" stroke="#1C1B18" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="609.5" y="142.0" width="11" height="11" fill="#B84A27" fill-opacity="0.34" stroke="#B84A27" stroke-width="1.7"/>
+  <rect x="609.5" y="203.0" width="11" height="11" fill="#B84A27" fill-opacity="0.34" stroke="#B84A27" stroke-width="1.7"/>
+  <circle cx="615.0" cy="178.0" r="96.0" fill="none" stroke="#1C1B18" stroke-width="1.9"/>
+  <text x="615.00" y="124.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="15" fill="#B84A27">P</text>
+  <text x="601.00" y="174.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">C</text>
+  <text x="615.00" y="236.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="15" fill="#B84A27">Q</text>
+  <line x1="673.00" y1="142.00" x2="665.00" y2="142.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="673.00" y1="214.00" x2="665.00" y2="214.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="669.00" y1="147.90" x2="669.00" y2="208.10" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="669.00,214.00 666.70,205.80 671.30,205.80" fill="#6B655B"/>
+  <polygon points="669.00,142.00 671.30,150.20 666.70,150.20" fill="#6B655B"/>
+  <text x="681.00" y="182.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">h</text>
+  <text x="615.00" y="296.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="13" fill="#6B655B">C 截面放大示意图</text>
+</svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+  <rect x="0.75" y="0.75" width="698.50" height="348.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <circle cx="132.0" cy="192.0" r="68.0" fill="#F8F6F1" stroke="#1C1B18" stroke-width="1.7"/>
+  <path d="M 64.00 192.00 A 68.0 68.0 0 0 1 200.00 192.00 A 34.0 34.0 0 0 1 132.00 192.00 A 34.0 34.0 0 0 0 64.00 192.00 Z" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.8"/>
+  <path d="M 64.00 192.00 A 34.0 34.0 0 0 0 132.00 192.00" fill="none" stroke="#6B655B" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <path d="M 132.00 192.00 A 34.0 34.0 0 0 1 200.00 192.00" fill="none" stroke="#6B655B" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="132.00" y="290.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">均质薄圆板裁切示意</text>
+  <path d="M 304.00 212.00 A 126.00 126.00 0 0 1 556.00 212.00 A 63.00 63.00 0 0 1 430.00 212.00 A 63.00 63.00 0 0 0 304.00 212.00 Z" fill="#E6DFD2" stroke="#1C1B18" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="294.00" y1="212.00" x2="430.00" y2="212.00" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <line x1="430.00" y1="212.00" x2="627.16" y2="212.00" stroke="#265C8F" stroke-width="1.9"/>
+  <polygon points="634.00,212.00 624.50,214.90 624.50,209.10" fill="#265C8F"/>
+  <line x1="430.00" y1="212.00" x2="430.00" y2="36.84" stroke="#265C8F" stroke-width="1.9"/>
+  <polygon points="430.00,30.00 432.90,39.50 427.10,39.50" fill="#265C8F"/>
+  <text x="644.00" y="217.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#265C8F">x</text>
+  <text x="444.00" y="38.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#265C8F">z</text>
+  <circle cx="430.00" cy="212.00" r="3.2" fill="#F8F6F1" stroke="#1C1B18" stroke-width="1.6"/>
+  <text x="414.00" y="228.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#1C1B18">O</text>
+  <line x1="430.00" y1="212.00" x2="609.09" y2="139.64" stroke="#B84A27" stroke-width="1.6" stroke-dasharray="5,3.5"/>
+  <polygon points="615.44,137.08 607.71,143.33 605.54,137.95" fill="#B84A27"/>
+  <line x1="430.00" y1="212.00" x2="365.88" y2="53.30" stroke="#B84A27" stroke-width="1.6" stroke-dasharray="5,3.5"/>
+  <polygon points="363.32,46.96 369.57,54.68 364.19,56.86" fill="#B84A27"/>
+  <text x="626.56" y="136.58" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#B84A27">x'</text>
+  <text x="355.57" y="39.69" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#B84A27">z'</text>
+  <path d="M 570.93 155.06 A 152.00 152.00 0 0 1 582.00 212.00" fill="none" stroke="#B84A27" stroke-width="1.4"/>
+  <text x="594.00" y="188.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#B84A27">α</text>
+  <circle cx="304.00" cy="212.00" r="2.6" fill="#1C1B18"/>
+</svg>

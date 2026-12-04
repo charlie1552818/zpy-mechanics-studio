@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 375" width="540" height="375" role="img">
+  <rect x="0.75" y="0.75" width="538.50" height="373.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <rect x="90.00" y="293.00" width="330.00" height="13.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="90.00" y1="297.14" x2="94.14" y2="293.00"/>
+    <line x1="91.75" y1="306.00" x2="104.75" y2="293.00"/>
+    <line x1="102.35" y1="306.00" x2="115.35" y2="293.00"/>
+    <line x1="112.96" y1="306.00" x2="125.96" y2="293.00"/>
+    <line x1="123.57" y1="306.00" x2="136.57" y2="293.00"/>
+    <line x1="134.17" y1="306.00" x2="147.17" y2="293.00"/>
+    <line x1="144.78" y1="306.00" x2="157.78" y2="293.00"/>
+    <line x1="155.39" y1="306.00" x2="168.39" y2="293.00"/>
+    <line x1="165.99" y1="306.00" x2="178.99" y2="293.00"/>
+    <line x1="176.60" y1="306.00" x2="189.60" y2="293.00"/>
+    <line x1="187.21" y1="306.00" x2="200.21" y2="293.00"/>
+    <line x1="197.81" y1="306.00" x2="210.81" y2="293.00"/>
+    <line x1="208.42" y1="306.00" x2="221.42" y2="293.00"/>
+    <line x1="219.03" y1="306.00" x2="232.03" y2="293.00"/>
+    <line x1="229.63" y1="306.00" x2="242.63" y2="293.00"/>
+    <line x1="240.24" y1="306.00" x2="253.24" y2="293.00"/>
+    <line x1="250.85" y1="306.00" x2="263.85" y2="293.00"/>
+    <line x1="261.45" y1="306.00" x2="274.45" y2="293.00"/>
+    <line x1="272.06" y1="306.00" x2="285.06" y2="293.00"/>
+    <line x1="282.67" y1="306.00" x2="295.67" y2="293.00"/>
+    <line x1="293.27" y1="306.00" x2="306.27" y2="293.00"/>
+    <line x1="303.88" y1="306.00" x2="316.88" y2="293.00"/>
+    <line x1="314.49" y1="306.00" x2="327.49" y2="293.00"/>
+    <line x1="325.09" y1="306.00" x2="338.09" y2="293.00"/>
+    <line x1="335.70" y1="306.00" x2="348.70" y2="293.00"/>
+    <line x1="346.31" y1="306.00" x2="359.31" y2="293.00"/>
+    <line x1="356.91" y1="306.00" x2="369.91" y2="293.00"/>
+    <line x1="367.52" y1="306.00" x2="380.52" y2="293.00"/>
+    <line x1="378.13" y1="306.00" x2="391.13" y2="293.00"/>
+    <line x1="388.73" y1="306.00" x2="401.73" y2="293.00"/>
+    <line x1="399.34" y1="306.00" x2="412.34" y2="293.00"/>
+    <line x1="409.95" y1="306.00" x2="420.00" y2="295.95"/>
+  </g>
+  <line x1="90.00" y1="293.00" x2="420.00" y2="293.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <ellipse cx="250.0" cy="288.0" rx="84.0" ry="16" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.9"/>
+  <path d="M 166.00 288.00 L 166.00 293.00 A 84.0 16 0 0 0 334.00 293.00 L 334.00 288.00" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.6"/>
+  <rect x="244.50" y="173.00" width="11.00" height="116.00" fill="#DDE7EC" stroke="#1C1B18" stroke-width="1.8"/>
+  <path d="M 166.00 92.00 A 84.0 84.0 0 0 0 334.00 92.00 Z" fill="#DDE7EC" fill-opacity="0.72" stroke="#1C1B18" stroke-width="2.1"/>
+  <ellipse cx="250.0" cy="92.0" rx="84.0" ry="15" fill="#F8F6F1" fill-opacity="0.72" stroke="#1C1B18" stroke-width="1.8"/>
+  <line x1="250.0" y1="74.0" x2="250.0" y2="310.0" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="6,3,1.5,3"/>
+  <path d="M 323.59 99.74 A 74.00 74.00 0 0 1 257.74 165.59" fill="none" stroke="#B84A27" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="256.24,165.75 264.42,162.28 264.97,167.45" fill="#B84A27"/>
+  <circle cx="324.50" cy="93.00" r="9.0" fill="#B84A27" stroke="#1C1B18" stroke-width="1.6"/>
+  <circle cx="321.90" cy="90.40" r="2.6" fill="#FFFFFF" opacity="0.58"/>
+  <text x="348.50" y="85.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="14" fill="#B84A27">m<tspan dy="3.5" font-size="10" font-style="normal">2</tspan></text>
+  <line x1="166.00" y1="89.00" x2="166.00" y2="48.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="334.00" y1="89.00" x2="334.00" y2="48.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="171.90" y1="52.00" x2="328.10" y2="52.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="334.00,52.00 325.80,54.30 325.80,49.70" fill="#6B655B"/>
+  <polygon points="166.00,52.00 174.20,49.70 174.20,54.30" fill="#6B655B"/>
+  <text x="250.00" y="47.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">2r</text>
+  <line x1="364.00" y1="176.00" x2="356.00" y2="176.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="364.00" y1="288.00" x2="356.00" y2="288.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="360.00" y1="181.90" x2="360.00" y2="282.10" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="360.00,288.00 357.70,279.80 362.30,279.80" fill="#6B655B"/>
+  <polygon points="360.00,176.00 362.30,184.20 357.70,184.20" fill="#6B655B"/>
+  <text x="374.00" y="237.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">h</text>
+  <line x1="258.0" y1="176.0" x2="366.0" y2="176.0" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="336.0" y1="288.0" x2="366.0" y2="288.0" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="166.00" y1="305.00" x2="166.00" y2="336.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="334.00" y1="305.00" x2="334.00" y2="336.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="171.90" y1="332.00" x2="328.10" y2="332.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="334.00,332.00 325.80,334.30 325.80,329.70" fill="#6B655B"/>
+  <polygon points="166.00,332.00 174.20,329.70 174.20,334.30" fill="#6B655B"/>
+  <text x="250.00" y="328.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">2R</text>
+  <text x="408.00" y="134.00" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">杯质量 m₁ = 0.3 kg</text>
+  <text x="408.00" y="154.00" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#B84A27">球质量 m₂ = 0.1 kg</text>
+  <text x="408.00" y="274.00" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">静摩擦因数 fₛ = 0.5</text>
+</svg>

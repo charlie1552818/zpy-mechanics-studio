@@ -13,7 +13,7 @@
     ],
     "examTraps": "多接触点摩擦切忌同时对所有点取 $F_s=\\mu_s N$！必须先假设哪一处先滑，再逐一验证其余接触点满足 $|F_s| \\le \\mu_s N$ 且 $N\\ge 0$。",
     "pptFile": "lxsj-14th-tm-points.pdf",
-    "textbookDoc": "周培源官方指导与参考书总清单.md"
+    "textbookDoc": "hit-tm-8e-vol1.pdf"
   },
   {
     "chapterId": "ch2",
@@ -29,7 +29,7 @@
     ],
     "examTraps": "纯滚动接触点是速度瞬心，但**绝不是加速度瞬心**；牵连平动无科氏加速度，牵连转动一定检查 $2\\boldsymbol{\\omega}_e\\times\\mathbf{v}_r$ 的方向！",
     "pptFile": "lxsj-15th-exam.pdf",
-    "textbookDoc": "第14届理论力学考核要点全文.md"
+    "textbookDoc": "pku-liu-chuan-tm.pdf"
   },
   {
     "chapterId": "ch3",
@@ -45,7 +45,7 @@
     ],
     "examTraps": "对速度瞬心 $P$ 用 $J_P\\alpha=\\sum M_P$ 必检验 $(\\mathbf{r}_C-\\mathbf{r}_P)\\times\\mathbf{a}_P=\\mathbf{0}$；非定常驱动约束下 $T+V$ 不守恒，应改用雅可比积分！",
     "pptFile": "David_Tong_Classical_Dynamics.pdf",
-    "textbookDoc": "第14届理论力学考核要点全文.md"
+    "textbookDoc": "landau-vol1-mechanics-cn.pdf"
   },
   {
     "chapterId": "ch4",
@@ -61,7 +61,7 @@
     ],
     "examTraps": "分段叠加求折梁/多跨梁位移时，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$；空间折杆切勿漏算扭转角乘悬臂长 $\\varphi a$！",
     "pptFile": "lxsj-14th-mm-points.pdf",
-    "textbookDoc": "周培源2027备赛逐日总计划.pdf"
+    "textbookDoc": "liu-hongwen-mm-6e-notes.pdf"
   },
   {
     "chapterId": "ch5",
@@ -77,7 +77,7 @@
     ],
     "examTraps": "平面应力两主应力同号时，必补第三主应力 $\\sigma_3=0$ 再算最大切应力；压杆两平面约束不同必须分别算柔度取 $\\lambda_{\\max}$！",
     "pptFile": "lxsj-2026-nonlinear-mm.pdf",
-    "textbookDoc": "周培源官方指导与参考书总清单.md"
+    "textbookDoc": "landau-vol7-elasticity-cn.pdf"
   },
   {
     "chapterId": "ch6",
@@ -93,6 +93,6 @@
     ],
     "examTraps": "图乘法中形心纵标 $y_C$ 必须取自**直线**弯矩图；实验电测「0° 测弯、±45° 测扭、相邻臂相减」可一举实现温补与解耦！",
     "pptFile": "lxsj-14th-team-review.pdf",
-    "textbookDoc": "周培源官方指导与参考书总清单.md"
+    "textbookDoc": "structural-mechanics-guide.pdf"
   }
 ]

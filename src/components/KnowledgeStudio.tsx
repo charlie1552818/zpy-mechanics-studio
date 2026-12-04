@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 import type { Chapter, KnowledgeCard, Problem, UserAnnotationState } from '../types';
 import { HighlightedText, LocatorBar } from './VerbatimLocatorBar';
-import { RichInline } from './RichExamContent';
+import { RichExamContent, RichInline } from './RichExamContent';
+import { PPT_PDF_MAP } from './ContextDrawer';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
 
@@ -374,13 +375,35 @@ export function KnowledgeStudio({
                           <div className="role-card__meta">
                             <span className="badge badge--textbook">教材原文</span>
                           </div>
-                          <p className="textbook-quote-body">
-                            <HighlightedText text={anc.fullText} highlight={anc.highlight} />
-                          </p>
+                          {anc.fullText.includes('$') ? (
+                            <div className="textbook-quote-body">
+                              <RichExamContent markdown={anc.fullText} />
+                            </div>
+                          ) : (
+                            <p className="textbook-quote-body">
+                              <HighlightedText text={anc.fullText} highlight={anc.highlight} />
+                            </p>
+                          )}
                           <LocatorBar
                             locator={anc}
                             onOpenContext={(id) => onOpenContext(id, anc.highlight)}
                           />
+                          {PPT_PDF_MAP[anc.docFile] && (
+                            <div style={{ marginTop: '8px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                              <button
+                                type="button"
+                                className="btn btn--secondary btn--xs"
+                                onClick={() => {
+                                  const m = String(anc.page || '').match(/\d+/);
+                                  const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
+                                  onOpenPptRef(anc.docFile, pg);
+                                }}
+                              >
+                                <BookOpen size={13} aria-hidden="true" />
+                                <span>翻阅原书 PDF（{anc.page || '第 1 页'}）</span>
+                              </button>
+                            </div>
+                          )}
                         </div>
 
                         <aside className="folio-pair__note" aria-label="考点速记与个人笔记">

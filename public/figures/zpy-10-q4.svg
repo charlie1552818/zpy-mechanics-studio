@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 315" width="750" height="315" role="img">
+  <rect x="0.75" y="0.75" width="748.50" height="313.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <rect x="48.00" y="48.00" width="14.00" height="106.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="48.00" y1="52.76" x2="52.76" y2="48.00"/>
+    <line x1="48.00" y1="63.37" x2="62.00" y2="49.37"/>
+    <line x1="48.00" y1="73.98" x2="62.00" y2="59.98"/>
+    <line x1="48.00" y1="84.58" x2="62.00" y2="70.58"/>
+    <line x1="48.00" y1="95.19" x2="62.00" y2="81.19"/>
+    <line x1="48.00" y1="105.80" x2="62.00" y2="91.80"/>
+    <line x1="48.00" y1="116.40" x2="62.00" y2="102.40"/>
+    <line x1="48.00" y1="127.01" x2="62.00" y2="113.01"/>
+    <line x1="48.00" y1="137.62" x2="62.00" y2="123.62"/>
+    <line x1="48.00" y1="148.22" x2="62.00" y2="134.22"/>
+    <line x1="52.83" y1="154.00" x2="62.00" y2="144.83"/>
+  </g>
+  <line x1="62.00" y1="48.00" x2="62.00" y2="154.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <rect x="62.0" y="90.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="62.0" y="85.00" width="250.0" height="5.50" fill="#EFE9DC" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="62.0" y="79.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="62.0" y="74.00" width="250.0" height="5.50" fill="#EFE9DC" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="62.0" y="68.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="62.0" y="96.0" width="250.0" height="15.0" fill="#DDE7EC" stroke="#1C1B18" stroke-width="2.0"/>
+  <line x1="58.0" y1="103.5" x2="322.0" y2="103.5" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="6,3,1.5,3"/>
+  <text x="71.00" y="127.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="324.00" y="108.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <line x1="62.00" y1="114.00" x2="62.00" y2="149.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="312.00" y1="114.00" x2="312.00" y2="149.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="67.90" y1="145.00" x2="306.10" y2="145.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="312.00,145.00 303.80,147.30 303.80,142.70" fill="#6B655B"/>
+  <polygon points="62.00,145.00 70.20,142.70 70.20,147.30" fill="#6B655B"/>
+  <text x="187.00" y="140.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="400" font-size="13" fill="#1C1B18">1600</text>
+  <text x="187.00" y="58.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">叠放软金属板（每块重 3.2 kN）</text>
+  <text x="187.00" y="295.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="13" fill="#1C1B18">(A) 无支撑悬臂横梁（单位：mm）</text>
+  <line x1="375.00" y1="20" x2="375.00" y2="295" stroke="#D8D0C2" stroke-width="1.1" stroke-dasharray="4,4"/>
+  <rect x="418.00" y="48.00" width="14.00" height="106.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="418.00" y1="53.99" x2="423.99" y2="48.00"/>
+    <line x1="418.00" y1="64.60" x2="432.00" y2="50.60"/>
+    <line x1="418.00" y1="75.21" x2="432.00" y2="61.21"/>
+    <line x1="418.00" y1="85.81" x2="432.00" y2="71.81"/>
+    <line x1="418.00" y1="96.42" x2="432.00" y2="82.42"/>
+    <line x1="418.00" y1="107.03" x2="432.00" y2="93.03"/>
+    <line x1="418.00" y1="117.63" x2="432.00" y2="103.63"/>
+    <line x1="418.00" y1="128.24" x2="432.00" y2="114.24"/>
+    <line x1="418.00" y1="138.85" x2="432.00" y2="124.85"/>
+    <line x1="418.00" y1="149.45" x2="432.00" y2="135.45"/>
+    <line x1="424.06" y1="154.00" x2="432.00" y2="146.06"/>
+  </g>
+  <line x1="432.00" y1="48.00" x2="432.00" y2="154.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <rect x="432.0" y="90.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="432.0" y="85.00" width="250.0" height="5.50" fill="#EFE9DC" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="432.0" y="79.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="432.0" y="74.00" width="250.0" height="5.50" fill="#EFE9DC" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="432.0" y="68.50" width="250.0" height="5.50" fill="#E6DFD2" stroke="#3A3730" stroke-width="1.05"/>
+  <rect x="432.0" y="96.0" width="250.0" height="15.0" fill="#DDE7EC" stroke="#1C1B18" stroke-width="2.0"/>
+  <line x1="428.0" y1="103.5" x2="692.0" y2="103.5" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="6,3,1.5,3"/>
+  <text x="441.00" y="127.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="694.00" y="108.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <rect x="418.00" y="243.50" width="284.00" height="12.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.1" opacity="0.72" stroke-linecap="butt">
+    <line x1="418.00" y1="244.91" x2="419.41" y2="243.50"/>
+    <line x1="418.02" y1="255.50" x2="430.02" y2="243.50"/>
+    <line x1="428.63" y1="255.50" x2="440.63" y2="243.50"/>
+    <line x1="439.23" y1="255.50" x2="451.23" y2="243.50"/>
+    <line x1="449.84" y1="255.50" x2="461.84" y2="243.50"/>
+    <line x1="460.45" y1="255.50" x2="472.45" y2="243.50"/>
+    <line x1="471.05" y1="255.50" x2="483.05" y2="243.50"/>
+    <line x1="481.66" y1="255.50" x2="493.66" y2="243.50"/>
+    <line x1="492.27" y1="255.50" x2="504.27" y2="243.50"/>
+    <line x1="502.87" y1="255.50" x2="514.87" y2="243.50"/>
+    <line x1="513.48" y1="255.50" x2="525.48" y2="243.50"/>
+    <line x1="524.09" y1="255.50" x2="536.09" y2="243.50"/>
+    <line x1="534.69" y1="255.50" x2="546.69" y2="243.50"/>
+    <line x1="545.30" y1="255.50" x2="557.30" y2="243.50"/>
+    <line x1="555.91" y1="255.50" x2="567.91" y2="243.50"/>
+    <line x1="566.51" y1="255.50" x2="578.51" y2="243.50"/>
+    <line x1="577.12" y1="255.50" x2="589.12" y2="243.50"/>
+    <line x1="587.72" y1="255.50" x2="599.72" y2="243.50"/>
+    <line x1="598.33" y1="255.50" x2="610.33" y2="243.50"/>
+    <line x1="608.94" y1="255.50" x2="620.94" y2="243.50"/>
+    <line x1="619.54" y1="255.50" x2="631.54" y2="243.50"/>
+    <line x1="630.15" y1="255.50" x2="642.15" y2="243.50"/>
+    <line x1="640.76" y1="255.50" x2="652.76" y2="243.50"/>
+    <line x1="651.36" y1="255.50" x2="663.36" y2="243.50"/>
+    <line x1="661.97" y1="255.50" x2="673.97" y2="243.50"/>
+    <line x1="672.58" y1="255.50" x2="684.58" y2="243.50"/>
+    <line x1="683.18" y1="255.50" x2="695.18" y2="243.50"/>
+    <line x1="693.79" y1="255.50" x2="702.00" y2="247.29"/>
+  </g>
+  <line x1="418.00" y1="243.50" x2="702.00" y2="243.50" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <line x1="485.00" y1="103.50" x2="475.00" y2="103.50" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="485.00" y1="243.50" x2="475.00" y2="243.50" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="480.00" y1="109.40" x2="480.00" y2="237.60" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="480.00,243.50 477.70,235.30 482.30,235.30" fill="#6B655B"/>
+  <polygon points="480.00,103.50 482.30,111.70 477.70,111.70" fill="#6B655B"/>
+  <text x="502.00" y="177.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="400" font-size="13" fill="#1C1B18">1000</text>
+  <line x1="660.00" y1="109.50" x2="554.00" y2="239.50" stroke="#1C1B18" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="660.00" y1="109.50" x2="554.00" y2="239.50" stroke="#E6DFD2" stroke-width="4.3" stroke-linecap="round"/>
+  <polygon points="545.00,243.50 563.00,243.50 559.00,237.50 549.00,237.50" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.4"/>
+  <circle cx="660.00" cy="109.50" r="3.80" fill="#F8F6F1" stroke="#1C1B18" stroke-width="1.8"/>
+  <circle cx="554.00" cy="239.50" r="3.80" fill="#F8F6F1" stroke="#1C1B18" stroke-width="1.8"/>
+  <text x="648.00" y="185.50" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#B84A27">球铰圆杆</text>
+  <text x="557.00" y="295.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="13" fill="#1C1B18">(B) 加装可调位置与长度的圆杆支撑</text>
+</svg>

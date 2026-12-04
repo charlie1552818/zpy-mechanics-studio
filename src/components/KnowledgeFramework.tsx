@@ -1,3 +1,4 @@
+import { RichInline } from './RichExamContent';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { useMemo, useState } from 'react';
 import {
@@ -849,7 +850,7 @@ export function KnowledgeFramework({
                     <tr key={rIdx}>
                       {row.map((cell, cIdx) => (
                         <td key={cIdx}>
-                          {cIdx === 0 ? <strong>{cell}</strong> : cell}
+                          {cIdx === 0 ? <strong><RichInline text={cell} /></strong> : <RichInline text={cell} />}
                         </td>
                       ))}
                     </tr>

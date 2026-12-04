@@ -29,7 +29,7 @@ export interface StudyIndex {
 export const STUDY_INDEX: StudyIndex = {
   "meta": {
     "courseTitle": "全国周培源大学生力学竞赛",
-    "textbookVersion": "教育部力学教指委 A 类基本要求 · 哈工大理论力学 + 孙训方/刘鸿文材料力学 + MIT 开源实验讲义",
+    "textbookVersion": "教育部力学教指委 A 类要求 · 已全本上传哈工大/孙训方/刘鸿文/刘川/高显/朗道/Goldstein/结构力学等 18 部专业教材",
     "examFormat": [
       {
         "name": "个人赛笔试",
@@ -49,7 +49,7 @@ export const STUDY_INDEX: StudyIndex = {
       }
     ],
     "verifiedQuotesCount": 18,
-    "wordParagraphsIndexed": 213,
+    "wordParagraphsIndexed": 1144,
     "pptSlidesIndexed": 441
   },
   "chapters": [
@@ -115,7 +115,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "任意力系简化、主矢主矩与力螺旋不变量",
       "syllabusTag": "A类·静力学基础",
       "anchorCount": 1,
-      "searchText": "任意力系简化、主矢主矩与力螺旋不变量 A类·静力学基础 平面任意力系向 O 点简化：主矢不变，主矩随点线性变化 空间力系第二不变量 F_R' · M_O 与简化中心无关 独立平衡方程选型：一矩两投影 / 两矩一投影 / 三不共线点三矩"
+      "searchText": "任意力系简化、主矢主矩与力螺旋不变量 A类·静力学基础 平面任意力系向 $O$ 点简化：主矢 $\\mathbf{F}_R'$ 不变，主矩随点线性变化 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O}\\times\\mathbf{F}_R'$ 空间力系第二不变量 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关 独立平衡方程选型：一矩两投影 / 两矩一投影 / 三不共线点三矩"
     },
     {
       "id": "kc-ch1-2",
@@ -123,7 +123,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "多跨静定组合梁、桁架零杆与物系拆分策略",
       "syllabusTag": "A类·结构平衡",
       "anchorCount": 1,
-      "searchText": "多跨静定组合梁、桁架零杆与物系拆分策略 A类·结构平衡 先拆附属部分、再解基本部分，中间铰只传力不传弯矩 桁架秒判零杆：无载 L 型两杆均为零，T 型三杆非共线杆为零 遇多刚体系统先整体求外支反力，再按二力杆/三力汇交逐件拆解"
+      "searchText": "多跨静定组合梁、桁架零杆与物系拆分策略 A类·结构平衡 先拆附属部分、再解基本部分，中间理想铰只传力不传弯矩（$M_H = 0$） 桁架秒判零杆：无载 L 型节点两杆均为零，T 型三杆节点非共线杆为零 多刚体系统先整体求外支反力，再按二力杆/三力汇交逐件拆解"
     },
     {
       "id": "kc-ch1-3",
@@ -131,7 +131,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "库仑摩擦锥自锁、欧拉皮带公式与刚体临界侧倾",
       "syllabusTag": "A类·摩擦与倾覆",
       "anchorCount": 1,
-      "searchText": "库仑摩擦锥自锁、欧拉皮带公式与刚体临界侧倾 A类·摩擦与倾覆 静摩擦仅给出不等式 |F_s| ≤ μ_s N，临界滑动才取等号 柔索绕粗糙圆柱临界滑动：T_2 = T_1 exp(μα)（α 用弧度！） 侧倾临界条件：支承面法向合力移至边缘点，滚动 vs 滑动比 δ/R 与 μ_s"
+      "searchText": "库仑摩擦锥自锁、欧拉皮带公式与刚体临界侧倾 A类·摩擦与倾覆 静摩擦仅给出不等式 $|F_s| \\le f_s F_N$，仅临界滑动方向取等号 柔索绕粗糙圆柱临界滑动：**欧拉皮带公式** $T_2 = T_1 e^{f_s\\alpha}$（$\\alpha$ 用弧度！） 侧倾临界条件：支承面法向合力移至边缘点；先滚后滑判据 $\\delta/R < f_s$"
     },
     {
       "id": "kc-ch2-1",
@@ -139,7 +139,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "点的速度与加速度合成及科氏加速度精确定向",
       "syllabusTag": "A类·复合运动",
       "anchorCount": 1,
-      "searchText": "点的速度与加速度合成及科氏加速度精确定向 A类·复合运动 动点选在相对轨迹已知的物体上，动系固连在槽/导轨上 v_a = v_e + v_r；牵连转动必出现科氏加速度 a_c = 2 ω_e × v_r 投影选垂直于未知加速度方向，一步解出角加速度 α"
+      "searchText": "点的速度与加速度合成及科氏加速度精确定向 A类·复合运动 动点选在相对轨迹已知的物体上，动系固连在槽/导轨上 速度合成 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$；牵连转动必含科氏加速度 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$ 向垂直于未知加速度方向投影，一步解出未知角加速度 $\\alpha$"
     },
     {
       "id": "kc-ch2-2",
@@ -147,7 +147,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "刚体平面运动瞬心法与纯滚动几何约束",
       "syllabusTag": "A类·平面运动",
       "anchorCount": 1,
-      "searchText": "刚体平面运动瞬心法与纯滚动几何约束 A类·平面运动 速度瞬心位于任意两点速度垂线交点，或纯滚动无滑接触点 瞬心速度为零但加速度不为零：圆轮接触点加速度 a_P = v_C^2/R 指向轮心 弧边三角形/凸轮纯滚动：用接触点曲率中心与瞬心距离直接写速度关系"
+      "searchText": "刚体平面运动瞬心法与纯滚动几何约束 A类·平面运动 速度瞬心位于任意两点速度垂线交点，或纯滚动无滑接触点（$v_P = 0$） 瞬心速度为零但**加速度不为零**：圆轮接触点向心加速度 $a_P = \\omega^2 R$ 指向轮心 弧边等边三角形柱（Reuleaux 三角）纯滚动：圆弧圆心作水平直线运动 $v_C = \\omega L$"
     },
     {
       "id": "kc-ch2-3",
@@ -155,7 +155,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "定点转动角速度合成、欧拉角与轮对蠕滑运动",
       "syllabusTag": "A类·空间刚体",
       "anchorCount": 1,
-      "searchText": "定点转动角速度合成、欧拉角与轮对蠕滑运动 A类·空间刚体 绝对角加速度 α = dω/dt = (dω_r/dt)_动 + ω_e × ω_r 圆锥轮纯滚动：瞬时转动轴即为两接触锥面的公切母线 轮对空间运动（第 14 届第 6 题）：几何滚动半径差引发横向自导向与蠕滑力"
+      "searchText": "定点转动角速度合成、欧拉角与轮对蠕滑运动 A类·空间刚体 矢量旋转系求导法则：$\\left(\\frac{\\mathrm{d}\\mathbf{A}}{\\mathrm{d}t}\\right)_{\\text{固}} = \\left(\\frac{\\mathrm{d}\\mathbf{A}}{\\mathrm{d}t}\\right)_{\\text{动}} + \\boldsymbol{\\omega}_e \\times \\mathbf{A}$ 复合定点转动角加速度：$\\boldsymbol{\\alpha} = \\dot{\\bolds"
     },
     {
       "id": "kc-ch3-1",
@@ -163,7 +163,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "质心运动、动量矩定理与瞬心附加项陷阱",
       "syllabusTag": "A类·普遍定理",
       "anchorCount": 1,
-      "searchText": "质心运动、动量矩定理与瞬心附加项陷阱 A类·普遍定理 质心运动定理 m a_C = ∑F^e 只与外力有关，内力成对抵消 对动点 A 动量矩定理：dL_A/dt + m(r_C - r_A) × a_A = ∑M_A 动能定理微分形式 dT/dt = ∑P_i 是一阶无未知约束反力的提速神器"
+      "searchText": "质心运动、动量矩定理与瞬心附加项陷阱 A类·普遍定理 质心运动定理 $m\\mathbf{a}_C = \\sum \\mathbf{F}^{(e)}$ 只与外力有关，内力成对抵消 对动点 $A$ 动量矩定理：$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A)\\times\\mathbf{a}_A = \\sum \\mathbf{M}_A$ 动能定理微分形式 $\\frac{\\mathrm{d}T}{\\mathrm{d}t} "
     },
     {
       "id": "kc-ch3-2",
@@ -171,7 +171,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "达朗贝尔动静法、刚体碰撞冲量矩与打击中心",
       "syllabusTag": "A类·碰撞动静法",
       "anchorCount": 1,
-      "searchText": "达朗贝尔动静法、刚体碰撞冲量矩与打击中心 A类·碰撞动静法 刚体平面运动惯性力系简化：过质心 -m a_C 与惯性力偶 -J_C α 碰撞瞬时有限力（重力/弹簧力）冲量忽略，恢复系数 e = (v_2'-v_1')/(v_1-v_2) 无撞击支座条件（打击中心）：l_K = J_O / (m x_C)"
+      "searchText": "达朗贝尔动静法、刚体碰撞冲量矩与打击中心 A类·碰撞动静法 刚体平面运动惯性力系简化：过质心 $-m\\mathbf{a}_C$ 与惯性力偶 $-J_C\\alpha$ 碰撞瞬时忽略重力等有限常力冲量，恢复系数 $e = \\frac{v_{2n}'-v_{1n}'}{v_{1n}-v_{2n}}$ 绕定轴 $O$ 刚体无撞击支座条件（**打击中心**）：$l_K = \\frac{J_O}{m x_C}$"
     },
     {
       "id": "kc-ch3-3",
@@ -179,7 +179,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "虚位移原理、拉格朗日方程与平衡位置微振动稳定性",
       "syllabusTag": "A类专题·分析力学",
       "anchorCount": 1,
-      "searchText": "虚位移原理、拉格朗日方程与平衡位置微振动稳定性 A类专题·分析力学 虚位移原理快速求机构静力/约束反力：解除约束代以主动力 第二类拉格朗日方程 d/dt(∂L/∂q̇) - ∂L/∂q = Q_j，自动消去理想约束力 小微振动：泰勒展开 T≈½ M q̇^2、V≈½ K q^2 直接得 ω_n = √(K/M) 与稳定性"
+      "searchText": "虚位移原理、拉格朗日方程与平衡位置微振动稳定性 A类专题·分析力学 虚位移原理 $\\sum \\mathbf{F}_i\\cdot\\delta\\mathbf{r}_i = 0$：解除待求约束代以主动力一步求解 第二类拉格朗日方程 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_j} - \\frac{\\partial L}{\\partial q_j} = Q_j$，自动消去理想约束反力 平衡稳定性与微振动：$V'(q_0)=0,\\; V''"
     },
     {
       "id": "kc-ch4-1",
@@ -187,7 +187,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "轴向拉压、温度/装配应力与节点小变形几何协调",
       "syllabusTag": "A类·拉压超静定",
       "anchorCount": 1,
-      "searchText": "轴向拉压、温度/装配应力与节点小变形几何协调 A类·拉压超静定 超静定三部曲：平衡方程 + 几何变形协调方程 + 物理胡克定律 温度应力 σ = -EαΔT（全约束直杆与长度和截面积无关） 多杆铰接节点位移用「以切代弧」投影：Δl_i = u cosθ_i + v sinθ_i"
+      "searchText": "轴向拉压、温度/装配应力与节点小变形几何协调 A类·拉压超静定 超静定三部曲：静力平衡 + 几何变形协调 + 胡克物理关系 $\\Delta l = \\frac{NL}{EA}$ 全约束等直杆温度应力 $\\sigma_T = -E\\alpha\\Delta T$（与长度和截面积无关） 多杆铰接节点小变形「**以切代弧**」：$\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$"
     },
     {
       "id": "kc-ch4-2",
@@ -195,7 +195,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "圆轴与薄壁闭口/开口扭转及平行移轴定理",
       "syllabusTag": "A类·扭转与截面",
       "anchorCount": 1,
-      "searchText": "圆轴与薄壁闭口/开口扭转及平行移轴定理 A类·扭转与截面 实心/空心圆轴：τ = Tρ/I_p，θ = T/(GI_p)；空心轴大幅提升材料利用率 薄壁闭口截面布雷特公式 τ = T/(2 A_0 t)，剪力流沿环恒定 平行移轴定理 I_z = I_zc + a^2 A 必须以形心轴 z_c 为基准"
+      "searchText": "圆轴与薄壁闭口/开口扭转及平行移轴定理 A类·扭转与截面 实心/空心圆轴扭转：$\\tau = \\frac{T\\rho}{I_p}$，$\\theta = \\frac{T}{G I_p}$；空心截面抗扭效率远高于实心 薄壁闭口截面**布雷特公式**：$\\tau = \\frac{T}{2A_0 t}$，剪力流沿环恒定 平行移轴定理 $I_z = I_{z_c} + a^2 A$ 必须以**形心轴** $z_c$ 为基准"
     },
     {
       "id": "kc-ch4-3",
@@ -203,7 +203,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "梁剪力弯矩图微分规律、弯曲应力与叠加法求挠度",
       "syllabusTag": "A类·弯曲变形",
       "anchorCount": 1,
-      "searchText": "梁剪力弯矩图微分规律、弯曲应力与叠加法求挠度 A类·弯曲变形 突变规律：集中力处 Q 突变、M 折角；集中偶处 M 突变、Q 连续 正应力 σ = My/I_z；矩形最大切应力 3Q/(2bh)，圆形 4Q/(3A) 熟记悬臂/简支梁 6 组基本挠度转角，利用刚体转动+弯曲变形叠加拆解复杂梁"
+      "searchText": "梁剪力弯矩图微分规律、弯曲应力与叠加法求挠度 A类·弯曲变形 微分与突变规律：集中力处 $F_S$ 突变、$M$ 折角；集中偶处 $M$ 突变、$F_S$ 连续 弯曲应力：$\\sigma = \\frac{My}{I_z}$；矩形最大切应力 $\\tau_{\\max}=\\frac{3F_S}{2bh}$，圆形 $\\frac{4F_S}{3A}$ 熟记悬臂/简支梁 6 组基本挠度转角，用叠加法拆解多段梁与空间折杆"
     },
     {
       "id": "kc-ch5-1",
@@ -211,7 +211,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "平面/空间莫尔圆、薄壁容器与广义胡克定律",
       "syllabusTag": "A类·应力状态",
       "anchorCount": 1,
-      "searchText": "平面/空间莫尔圆、薄壁容器与广义胡克定律 A类·应力状态 莫尔圆圆心 (σ_x+σ_y)/2，半径 √[((σ_x-σ_y)/2)^2 + τ_xy^2]，转角 2α 薄壁圆筒内压：环向 pR/t、轴向 pR/(2t)；球壳各向 pR/(2t) 空间最大切应力 τ_max = (σ_1 - σ_3)/2（注意当 σ_1, σ_2 同号时 σ_3=0！）"
+      "searchText": "平面/空间莫尔圆、薄壁容器与广义胡克定律 A类·应力状态 莫尔圆圆心 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R=\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$，圆上转角 $2\\alpha$ 薄壁压力容器：圆筒环向 $\\sigma_\\theta = \\frac{pR}{t}$、轴向 $\\sigma_z = \\frac{pR}{2t}$；球壳各向 $\\frac{pR}{2t}$ 空"
     },
     {
       "id": "kc-ch5-2",
@@ -219,7 +219,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "四大强度理论、圆轴弯扭组合与偏心压杆截面核心",
       "syllabusTag": "A类·组合变形",
       "anchorCount": 1,
-      "searchText": "四大强度理论、圆轴弯扭组合与偏心压杆截面核心 A类·组合变形 脆性材料按第一/二强度理论，塑性材料按第三 Tresca / 第四 von Mises 圆轴弯扭组合：M_r3 = √(M^2+T^2)，M_r4 = √(M^2+0.75T^2) 偏心压缩截面核心：矩形为顶点在 ±b/6, ±h/6 的菱形"
+      "searchText": "四大强度理论、圆轴弯扭组合与偏心压杆截面核心 A类·组合变形 脆性材料按第一/二强度理论，塑性材料按第三（Tresca）/ 第四（von Mises）强度理论 圆轴弯扭组合（$W_p=2W$）：$M_{r3} = \\sqrt{M^2 + T^2}$，$M_{r4} = \\sqrt{M^2 + 0.75 T^2}$ 矩形截面（$b\\times h$）偏心压缩截面核心为顶点在 $\\pm b/6,\\;\\pm h/6$ 的菱形"
     },
     {
       "id": "kc-ch5-3",
@@ -227,7 +227,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "欧拉压杆多平面失稳与材料力学几何/物理非线性",
       "syllabusTag": "A类专题·稳定与非线性",
       "anchorCount": 1,
-      "searchText": "欧拉压杆多平面失稳与材料力学几何/物理非线性 A类专题·稳定与非线性 欧拉公式 F_cr = π^2 E I / (μl)^2，仅适用于柔度 λ ≥ λ_p 细长杆 两主惯性平面约束不同时，分别算 λ_y 与 λ_z，取最大柔度平面校核 2026《力学与实践》非线性专题：大挠度 Elastica 须在变形后位形列平衡并用精确曲率"
+      "searchText": "欧拉压杆多平面失稳与材料力学几何/物理非线性 A类专题·稳定与非线性 细长压杆**欧拉临界力** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$，仅适用于柔度 $\\lambda \\ge \\lambda_p = \\pi\\sqrt{E/\\sigma_p}$ 两主惯性平面约束不同时，分别算 $\\lambda_y = \\mu_y l/i_y$ 与 $\\lambda_z = \\mu_z l/i_z$，取 $\\lambda_{\\max}$ 校核 2026《力学与实践》非线性专题：大挠"
     },
     {
       "id": "kc-ch6-1",
@@ -235,7 +235,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "应变能、卡氏定理、莫尔图乘法与对称性力法",
       "syllabusTag": "A类专题·能量法",
       "anchorCount": 1,
-      "searchText": "应变能、卡氏定理、莫尔图乘法与对称性力法 A类专题·能量法 弯曲应变能 U = ∫ M^2/(2EI) dx；卡氏第二定理 δ_i = ∂U/∂F_i 图乘法 Δ = A · y_C / (EI)：y_C 必须取自直线弯矩图！ 对称结构 + 对称荷载 ⇒ 剪力 Q=0；反对称荷载 ⇒ 轴力 N=0、弯矩 M=0"
+      "searchText": "应变能、卡氏定理、莫尔图乘法与对称性力法 A类专题·能量法 弯曲应变能 $U = \\int \\frac{M^2}{2EI}\\,\\mathrm{d}x$；**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ **莫尔图乘法** $\\Delta = \\sum \\frac{1}{EI} A\\cdot y_C$：$y_C$ 必须取自**直线**弯矩图！ 对称结构降阶：对称荷载 $\\Rightarrow Q=0$；反对称荷载 $\\Rightarrow N=0,\\; M"
     },
     {
       "id": "kc-ch6-2",
@@ -243,7 +243,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "自由落体冲击动荷系数 K_d 与缓冲柔度优化",
       "syllabusTag": "A类专题·动载荷",
       "anchorCount": 1,
-      "searchText": "自由落体冲击动荷系数 K_d 与缓冲柔度优化 A类专题·动载荷 动荷系数 K_d = 1 + √(1 + 2h / Δ_st)，突然加载（h=0）时 K_d = 2 系统串联弹簧总静位移 Δ_st = Δ_beam + Δ_spring，刚度越柔动应力越低 注意斜向冲击或水平匀速冲击（动能 ½ mv^2 = ½ k Δ_d^2）需回归能量守恒推导"
+      "searchText": "自由落体冲击动荷系数 K_d 与缓冲柔度优化 A类专题·动载荷 自由落体冲击动荷系数 $K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$，突然加载（$h=0$）时 $K_d = 2$ 串联缓冲弹簧增大总静位移 $\\Delta_{st} = \\Delta_{\\text{梁}} + \\Delta_{\\text{弹}}$，显著降低最大动应力 水平匀速冲击无重力势能项，回归能量守恒 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2 \\Rightarr"
     },
     {
       "id": "kc-ch6-3",
@@ -251,7 +251,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "基础力学实验应变电测、误差回归与三大团体赛规则",
       "syllabusTag": "官方实验大纲·团体赛",
       "anchorCount": 1,
-      "searchText": "基础力学实验应变电测、误差回归与三大团体赛规则 官方实验大纲·团体赛 电阻应变电桥和差特性：ε_读 = ε_1 - ε_2 + ε_3 - ε_4（相邻相减、相对相加） 纯弯半桥上下对称贴片：自动温补 + 消轴力 + 灵敏度 2 倍；实验加载限比例极限内 团体赛三大赛道：理论设计与操作（4场积分）、基础力学实验（5h 实操）、空间轨道设计（ATK）"
+      "searchText": "基础力学实验应变电测、误差回归与三大团体赛规则 官方实验大纲·团体赛 惠斯通电桥和差特性：$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$（相邻相减、相对相加） 纯弯半桥上下表面 $0^\\circ$ 贴片接相邻臂：自动温补 + 消轴力 + 灵敏度 $2\\times$；测扭必贴 $\\pm 45^\\circ$ 第 15 届第 3 题弓形应变传感器 + 官方实验大纲：考查温补贴片、组桥灵敏度与截"
     }
   ],
   "problemIndex": [

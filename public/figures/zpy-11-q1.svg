@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" role="img">
+  <rect x="0.75" y="0.75" width="418.50" height="338.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <polygon points="180.00,78.00 128.00,128.00 260.00,128.00 312.00,78.00" fill="#EFEAE0" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.75"/>
+  <polygon points="128.00,260.00 260.00,260.00 260.00,128.00 128.00,128.00" fill="#E6DFD2" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.65"/>
+  <polygon points="260.00,260.00 312.00,210.00 312.00,78.00 260.00,128.00" fill="#E9D9BE" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="0.65"/>
+  <line x1="180.00" y1="210.00" x2="128.00" y2="260.00" stroke="#6B655B" stroke-width="1.35" stroke-dasharray="5,3.5" stroke-linecap="round"/>
+  <line x1="180.00" y1="210.00" x2="312.00" y2="210.00" stroke="#6B655B" stroke-width="1.35" stroke-dasharray="5,3.5" stroke-linecap="round"/>
+  <line x1="180.00" y1="210.00" x2="180.00" y2="78.00" stroke="#6B655B" stroke-width="1.35" stroke-dasharray="5,3.5" stroke-linecap="round"/>
+  <line x1="128.00" y1="260.00" x2="260.00" y2="260.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="260.00" y1="260.00" x2="312.00" y2="210.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="180.00" y1="78.00" x2="128.00" y2="128.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="128.00" y1="128.00" x2="260.00" y2="128.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="260.00" y1="128.00" x2="312.00" y2="78.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="312.00" y1="78.00" x2="180.00" y2="78.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="128.00" y1="260.00" x2="128.00" y2="128.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="260.00" y1="260.00" x2="260.00" y2="128.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="312.00" y1="210.00" x2="312.00" y2="78.00" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="180.00" y1="210.00" x2="160.49" y2="228.76" stroke="#265C8F" stroke-width="1.6" stroke-linecap="butt"/>
+  <polygon points="156.60,232.50 160.20,225.43 163.81,229.18" fill="#265C8F"/>
+  <line x1="180.00" y1="210.00" x2="234.00" y2="210.00" stroke="#265C8F" stroke-width="1.6" stroke-linecap="butt"/>
+  <polygon points="239.40,210.00 231.90,212.60 231.90,207.40" fill="#265C8F"/>
+  <line x1="180.00" y1="210.00" x2="180.00" y2="156.00" stroke="#265C8F" stroke-width="1.6" stroke-linecap="butt"/>
+  <polygon points="180.00,150.60 182.60,158.10 177.40,158.10" fill="#265C8F"/>
+  <text x="152.00" y="228.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#265C8F">x</text>
+  <text x="222.00" y="226.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#265C8F">y</text>
+  <text x="192.00" y="166.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#265C8F">z</text>
+  <text x="191.00" y="225.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#1C1B18">O</text>
+  <line x1="180.00" y1="78.00" x2="253.89" y2="124.18" stroke="#B84A27" stroke-width="2.5" stroke-linecap="butt"/>
+  <polygon points="260.00,128.00 249.67,125.67 253.38,119.73" fill="#B84A27"/>
+  <text x="236.00" y="93.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">F<tspan dy="3.5" font-size="9.52" font-style="normal">1</tspan></text>
+  <line x1="260.00" y1="260.00" x2="310.02" y2="84.92" stroke="#B84A27" stroke-width="2.5" stroke-linecap="butt"/>
+  <polygon points="312.00,78.00 312.62,88.58 305.89,86.65" fill="#B84A27"/>
+  <text x="330.00" y="82.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">F<tspan dy="3.5" font-size="9.52" font-style="normal">2</tspan></text>
+  <line x1="128.00" y1="128.00" x2="174.81" y2="82.99" stroke="#B84A27" stroke-width="2.5" stroke-linecap="butt"/>
+  <polygon points="180.00,78.00 175.22,87.45 170.37,82.41" fill="#B84A27"/>
+  <text x="136.00" y="97.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">F<tspan dy="3.5" font-size="9.52" font-style="normal">3</tspan></text>
+  <line x1="312.00" y1="210.00" x2="265.19" y2="255.01" stroke="#B84A27" stroke-width="2.5" stroke-linecap="butt"/>
+  <polygon points="260.00,260.00 264.78,250.55 269.63,255.59" fill="#B84A27"/>
+  <text x="304.00" y="245.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">F<tspan dy="3.5" font-size="9.52" font-style="normal">4</tspan></text>
+  <circle cx="260.00" cy="128.00" r="3.20" fill="#1C1B18" stroke="#1C1B18" stroke-width="1"/>
+  <text x="271.00" y="143.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="210.00" y="320.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="12.5" fill="#1C1B18">图 1 · 边长为 c 的正方体空间力系</text>
+</svg>

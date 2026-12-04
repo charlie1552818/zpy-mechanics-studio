@@ -4737,3 +4737,33 @@
     padding: 0 3px !important;
   }
 }
+
+
+/* Display LaTeX equation block & crisp vector SVG figure styling */
+.katex-block-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 6px;
+  margin: 10px 0;
+  text-align: center;
+  border-radius: 4px;
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.06));
+}
+.katex-block-wrap .katex-display {
+  margin: 0.2em 0;
+}
+.rich-exam__figure {
+  border-radius: 6px;
+  padding: 16px 14px 12px;
+  margin: 14px 0;
+  background: #F8F6F1;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.rich-exam__img {
+  max-width: min(100%, 580px);
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}

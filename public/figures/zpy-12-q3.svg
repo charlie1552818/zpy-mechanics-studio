@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" role="img">
+  <rect x="0.75" y="0.75" width="418.50" height="338.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <circle cx="210.00" cy="165.00" r="96.00" fill="#E6DFD2" stroke="#1C1B18" stroke-width="2.0"/>
+  <path d="M 132.06 128.65 A 86.00 86.00 0 0 1 232.26 81.93" fill="none" stroke="#F8F6F1" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 114.00 165.00 A 96.00 26 0 0 1 306.00 165.00" fill="none" stroke="#6B655B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>
+  <line x1="210.00" y1="165.00" x2="210.00" y2="41.12" stroke="#265C8F" stroke-width="1.8" stroke-linecap="butt"/>
+  <polygon points="210.00,35.00 213.00,43.50 207.00,43.50" fill="#265C8F"/>
+  <text x="222.00" y="45.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#265C8F">z</text>
+  <line x1="210.00" y1="165.00" x2="335.88" y2="165.00" stroke="#265C8F" stroke-width="1.8" stroke-linecap="butt"/>
+  <polygon points="342.00,165.00 333.50,168.00 333.50,162.00" fill="#265C8F"/>
+  <text x="334.00" y="182.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#265C8F">y</text>
+  <line x1="210.00" y1="165.00" x2="132.60" y2="232.96" stroke="#265C8F" stroke-width="1.8" stroke-linecap="butt"/>
+  <polygon points="128.00,237.00 132.41,229.14 136.37,233.65" fill="#265C8F"/>
+  <text x="138.00" y="249.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#265C8F">x</text>
+  <path d="M 114.00 165.00 A 96.00 26 0 0 0 306.00 165.00" fill="none" stroke="#1C1B18" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 116.00 165.00 A 94.00 25 0 0 0 304.00 165.00" fill="none" stroke="#CFC6B6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="222.00" cy="190.50" r="5.50" fill="#B84A27" stroke="#1C1B18" stroke-width="1.6"/>
+  <text x="234.00" y="208.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">A</text>
+  <circle cx="210.00" cy="165.00" r="3.00" fill="#1C1B18" stroke="#1C1B18" stroke-width="1.0"/>
+  <text x="196.00" y="159.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">O</text>
+  <line x1="231.00" y1="189.50" x2="252.63" y2="187.10" stroke="#B84A27" stroke-width="1.8" stroke-linecap="butt"/>
+  <polygon points="258.00,186.50 250.83,189.91 250.26,184.74" fill="#B84A27"/>
+  <text x="258.00" y="179.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="12.5" fill="#B84A27">v<tspan dy="3.5" font-size="8.50" font-style="normal">r</tspan></text>
+  <text x="210.00" y="322.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="12.5" fill="#1C1B18">第 3 题图 · 失重球形刚体与赤道光滑管道内质点 A</text>
+</svg>

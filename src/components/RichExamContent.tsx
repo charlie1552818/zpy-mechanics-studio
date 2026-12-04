@@ -232,6 +232,7 @@ export function RichInline({ text }: { text: string }) {
 type Block =
   | { kind: 'heading'; text: string }
   | { kind: 'mermaid'; code: string }
+  | { kind: 'mathblock'; expr: string }
   | { kind: 'image'; alt: string; src: string }
   | { kind: 'code'; lang: string; code: string }
   | { kind: 'table'; headers: string[]; rows: string[][] }
@@ -279,6 +280,30 @@ function parseBlocks(markdown: string): Block[] {
       } else {
         blocks.push({ kind: 'code', lang, code });
       }
+      continue;
+    }
+
+    // Standalone display LaTeX block (single-line $$...$$ or multi-line $$\n...\n$$)
+    if (trimmed.startsWith('$$')) {
+      if (trimmed.length > 4 && trimmed.endsWith('$$')) {
+        blocks.push({ kind: 'mathblock', expr: trimmed.slice(2, -2).trim() });
+        i += 1;
+        continue;
+      }
+      const mBuf: string[] = [];
+      const firstRest = trimmed.slice(2).trim();
+      if (firstRest) mBuf.push(firstRest);
+      i += 1;
+      while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+        mBuf.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) {
+        const lastRest = lines[i].trim().slice(0, -2).trim();
+        if (lastRest) mBuf.push(lastRest);
+        i += 1;
+      }
+      blocks.push({ kind: 'mathblock', expr: mBuf.join('\n').trim() });
       continue;
     }
 
@@ -342,6 +367,7 @@ function parseBlocks(markdown: string): Block[] {
       i < lines.length &&
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('$$') &&
       !/^!\[(.+)\]\(([^()\s]+)\)$/.test(lines[i].trim()) &&
       !/^#{2,5}\s+/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith('|') &&
@@ -372,6 +398,15 @@ export function RichExamContent({ markdown }: { markdown: string }) {
         }
         if (block.kind === 'mermaid') {
           return <MermaidDiagram key={idx} code={block.code} />;
+        }
+        if (block.kind === 'mathblock') {
+          return (
+            <div
+              key={idx}
+              className="katex-block-wrap"
+              dangerouslySetInnerHTML={{ __html: renderLatexHtml(block.expr, true) }}
+            />
+          );
         }
         if (block.kind === 'image') {
           const resolvedSrc = /^https?:\/\//i.test(block.src)

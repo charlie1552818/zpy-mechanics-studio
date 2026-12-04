@@ -50,18 +50,18 @@ const RAW = {
   "defaultExamDate": "2027-05-16",
   "examSprintTip": "冲刺阶段建议：主攻第 11–15 届提高题（锁定全国前 5% 门槛）、复盘错题本与 A4 公式速查纸，并熟悉卡西欧 FX-999CN CW 计算器操作。",
   "eyebrowBadge": "第十六届（2027）全国周培源大学生力学竞赛备考工作台",
-  "heroLead": "按中国力学学会官方通知与教育部 A 类教学基本要求，一站汇聚第 1–15 届真题与解答、9 篇《力学与实践》官方解析、12 张官方截图及 MIT 开源力学与实验讲义。",
-  "heroDetails": "完整整合本地 120 份公开资料（71.63 MB）：含中国力学学会第 15 届正式通知与基础力学实验竞赛大纲、教育部教指委理论力学/材料力学 A 类基本要求截图、第 1–15 届历届个人赛原卷与 44 页/42 页官方评分标准、9 篇《力学与实践》官方命题解析与 2026 非线性/GT-Mech 专题，以及 MIT 2.001/2.002/2.003SC 开源力学与实验电测讲义和剑桥 David Tong 经典力学（商业版权教材已按章节与本地路径完整建档索引，不违规上传公开库）。",
-  "heroUsageTip": "本页集成 7 张无损矢量思维导图、6 大模块考点蓝图、核心公式速查表与 120 份可在线翻页资料；按 Ctrl/⌘ K 可跨 912 条提取文本全局检索。",
+  "heroLead": "按教育部力学教指委 A 类要求，全本上线 18 部核心力学教材（哈工大/孙训方/刘鸿文/北大刘川/朗道/Goldstein/结构力学）与第 6–15 届全真 LaTeX 精排真题、纯矢量力学图示及《力学与实践》官方解析。",
+  "heroDetails": "完整收录本地 138 份核心资料（338.74 MB）：含 18 部完整专业力学教材（全部支持站内 PDF.js 翻页与正文检索，备赛计划已独立归档不混充教材）、第 1–15 届个人赛真题与官方详答（第 6–15 届已全部重排为规范 LaTeX + 纯矢量 SVG 力学图）、9 篇《力学与实践》官方解析、12 张官方与教指委截图，以及 MIT 2.001/2.002/2.003SC 开源力学实验讲义。",
+  "heroUsageTip": "本页集成 7 张矢量思维导图、6 模块考点蓝图、KaTeX 公式速查表与 138 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜 1,843 条专业教材、讲义与真题正文。",
   "printHeaderTitle": "全国周培源大学生力学竞赛核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "覆盖教育部 A 类理论力学 + 材料力学 + 能量法与实验电测高频公式与避坑要点 · 周培源力学工作台",
-  "kpiQuizVal": "123",
+  "kpiQuizVal": "120",
   "kpiQuizLabel": "题库总题（60 自动判分）",
   "moduleBadges": {
     "knowledge": "18 卡 · 6 模块",
     "problems": "12 道经典精讲",
-    "mockbank": "16 卷 · 123 题",
-    "reader": "912 单元"
+    "mockbank": "16 卷 · 120 题",
+    "reader": "1,843 单元"
   },
   "moduleDescs": {
     "knowledge": "教育部教指委 A 类考纲提炼、官方解析锚点与旁批注打卡",
@@ -70,24 +70,24 @@ const RAW = {
     "reader": "秒搜历届真题与官方详答、《力学与实践》解析与 MIT 开源实验讲义"
   },
   "navTooltips": {
-    "framework": "7 张矢量思维导图、6 模块考纲蓝图与 120 份官方/开源资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 138 份专业教材/真题资料中心",
     "knowledge": "18 张分模块考纲精读卡片与旁批注打卡",
     "problems": "12 道第 7–15 届经典真题分步精讲与考场模板",
-    "mockbank": "16 套卷共 123 题（历届全真 + 自动判分速测）",
-    "reader": "跨 912 条真题、官方解析、备赛计划与 MIT 开源讲义全文智能检索"
+    "mockbank": "16 套卷共 120 题（全真 LaTeX 精排+矢量图 + 60 题自动判分）",
+    "reader": "跨 1,843 条专业教材、开源讲义与历届真题全文智能检索"
   },
   "problemsPageSub": "精选第 7–15 届周培源力学竞赛代表性基础题、提高题与实验大纲题共 12 道，支持实战自测、分步精讲与盲测遮挡。",
-  "readerPageSub": "跨备赛总纲与书库索引、441 页开源讲义/官方解析、258 页历届真题与官方详答 PDF 智能检索。",
+  "readerPageSub": "跨 18 部专业力学教材正文（1144 节）、开源讲义与官方解析（441 页）、历届真题与官方详答 PDF（258 页）智能检索。",
   "readerUsageTip": "支持物理力学同义词与缩写（拉氏→拉格朗日、莫尔→莫尔圆/图乘法、虚功→虚位移、欧拉→压杆稳定、电桥→应变电测）与拼音首字母；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（弧边三角、轮对、拉格朗日、莫尔圆、压杆、电桥）…",
   "readerSearchPlaceholder": "输入力学概念、公式或届次（如 科氏加速度、拉格朗日、欧拉临界力、布雷特、应变电桥、第十五届）…",
-  "paletteCorpusHint": "跨 912 条提取正文（真题详答 · 力学与实践 · MIT 开源讲义 · 官方大纲）",
+  "paletteCorpusHint": "跨 1,843 条提取正文（18 部专业教材 · 力学与实践 · 历届真题 · MIT 开源讲义）",
   "readerTabLabels": {
-    "textbook": "官方指导与计划索引",
+    "textbook": "18 部专业力学教材正文",
     "ppt": "开源讲义与官方解析",
     "notesPdf": "历届真题与官方详答 PDF"
   },
-  "materialsSub": "所有官方截图、红头通知、实验大纲、1–15 届真题解答、9 篇《力学与实践》论文及 MIT 开源力学与实验 PDF 均支持站内高清翻页与下载。",
+  "materialsSub": "全部 18 部专业力学教材、官方通知与实验大纲、第 1–15 届真题与评分标准、9 篇《力学与实践》论文及 MIT 开源实验讲义均支持站内高清翻页与下载。",
   "cheatSheetTitle": "周培源考前 3 分钟核心速查表",
   "cheatSheetSub": "理论力学方法选型矩阵 + 材料力学四大变形/组合/稳定/电测公式总览（支持 A4 打印）。",
   "mindMaps": [
@@ -173,45 +173,45 @@ const RAW = {
   ],
   "quickResources": [
     {
-      "label": "第15届官方正式通知",
-      "pdfUrl": "materials/official/zpy-15th-notice.pdf",
-      "title": "力学函〔2024〕10号 · 第十五届竞赛正式通知",
-      "subtitle": "官方赛制与计算器规定（6页）",
-      "pages": 6,
-      "fileName": "力学函2024-10号_第十五届通知.pdf",
-      "docKey": "off-notice-15th"
+      "label": "哈工大理论力学(上·8e)",
+      "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+      "title": "哈工大《理论力学（I·第8版）》全本",
+      "subtitle": "448 页完整核心教材（含全文索引）",
+      "pages": 448,
+      "fileName": "hit-tm-8e-vol1.pdf",
+      "docKey": "tb-hit-tm1"
     },
     {
-      "label": "官方基础力学实验大纲",
-      "pdfUrl": "materials/official/zpy-15th-team-exp-syllabus.pdf",
-      "title": "基础力学实验团体赛通知（含官方实验大纲）",
-      "subtitle": "5页 · 应变电测与评分权重",
-      "pages": 5,
-      "fileName": "第十五届基础力学实验大纲.pdf",
-      "docKey": "off-team-exp"
+      "label": "孙训方材料力学(上·5e)",
+      "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+      "title": "孙训方《材料力学（I·第5版）》全本",
+      "subtitle": "414 页官方命题组核心参考教材",
+      "pages": 414,
+      "fileName": "sun-xunfang-mm-5e-vol1.pdf",
+      "docKey": "tb-sun-mm1"
+    },
+    {
+      "label": "北大刘川《理论力学》",
+      "pdfUrl": "materials/textbooks/pku-liu-chuan-tm.pdf",
+      "title": "北京大学刘川《理论力学》",
+      "subtitle": "141 页 LaTeX 精排分析力学教材",
+      "pages": 141,
+      "fileName": "pku-liu-chuan-tm.pdf",
+      "docKey": "tb-liu-chuan"
     },
     {
       "label": "第14届官方44页评分标准",
       "pdfUrl": "materials/exams/zpy-14th-2023-sol.pdf",
       "title": "第十四届个人赛参考答案及评分标准",
-      "subtitle": "44页西南交大完整官方解答",
+      "subtitle": "44 页西南交大完整官方解答",
       "pages": 44,
       "fileName": "zpy-14th-2023-sol.pdf",
       "docKey": "sol-14th"
-    },
-    {
-      "label": "2027 备赛逐日总计划",
-      "pdfUrl": "materials/guides/zpy-2027-daily-plan.pdf",
-      "title": "周培源力学 2027 备赛逐日总计划",
-      "subtitle": "个人每日复习任务表",
-      "pages": 25,
-      "fileName": "Zhou_Peiyuan_Mechanics_2027_Prep_Daily_Plan.pdf",
-      "docKey": "zpy-daily-plan"
     }
   ],
   "compareTables": [
     {
-      "title": "理论力学三大方法选型对比",
+      "title": "理论力学四大方法选型对比",
       "headers": [
         "分析方法",
         "适用核心题型",
@@ -223,84 +223,84 @@ const RAW = {
         [
           "牛顿-欧拉 / 普遍定理",
           "求单个支座反力、分离临界、碰撞冲量",
-          "ma_C=∑F, J_C α=∑M_C",
-          "直接得出约束反力 N 与摩擦力 F_s",
-          "动点动量矩易漏 m(r_C-r_A)×a_A"
+          "$m\\mathbf{a}_C=\\sum\\mathbf{F},\\; J_C\\alpha=\\sum M_C$",
+          "直接得出法向反力 $F_N$ 与摩擦力 $F_s$",
+          "动点动量矩易漏 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$"
         ],
         [
           "虚位移原理",
-          "复杂多杆/齿轮机构求平衡力或单一未知反力",
-          "∑ F_i · δr_i = 0",
+          "多杆/齿轮机构求平衡驱动力或单一反力",
+          "$\\sum \\mathbf{F}_i\\cdot\\delta\\mathbf{r}_i = 0$",
           "自动消去全部理想约束内力，一步出结果",
-          "忘记把待求约束解除代以主动力"
+          "忘记解除待求约束并代以主动力"
         ],
         [
           "第二类拉格朗日方程",
-          "多自由度动力学方程、微振动频率、平衡稳定性",
-          "d/dt(∂L/∂q̇) - ∂L/∂q = Q_j",
-          "标量求导无矢量分解烦恼，直接线性化判稳",
-          "非定常约束下 T+V 不守恒，须看雅可比积分"
+          "多自由度动力学、微振动频率、稳定性",
+          "$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial\\dot q_j}-\\frac{\\partial L}{\\partial q_j}=Q_j$",
+          "纯标量求导无矢量分解，直接 $V''(q_0)>0$ 判稳",
+          "非定常驱动约束下 $T+V$ 不守恒"
         ],
         [
           "达朗贝尔动静法",
-          "高速转子/连杆动约束反力、冲击惯性力",
-          "∑(F + F_I) = 0, ∑M = 0",
-          "将动力学转化为静力学平衡图形分析",
-          "惯性力 -ma_C 与惯性力偶 -J_C α 符号写反"
+          "高速转子/连杆动反力、冲击惯性力",
+          "$\\sum(\\mathbf{F}+\\mathbf{F}_I)=\\mathbf{0},\\;\\sum M=0$",
+          "将动力学直接化为静力平衡图形求解",
+          "惯性力 $-m\\mathbf{a}_C$ 与力偶 $-J_C\\alpha$ 符号写反"
         ]
       ]
     },
     {
-      "title": "材料力学基本变形、组合、稳定与实验电测速查",
+      "title": "材料力学基本变形、组合、压杆稳定与电测公式速查",
       "headers": [
         "变形/专题",
-        "核心应力/临界公式",
-        "变形/刚度公式",
+        "核心应力 / 临界公式",
+        "变形 / 刚度公式",
         "关键参数与条件",
-        "本地首选参考书"
+        "站内已上传核心教材"
       ],
       "rows": [
         [
           "轴向拉压 / 温度",
-          "σ = N/A · σ_T = -EαΔT",
-          "Δl = NL/(EA)",
-          "节点小变形「以切代弧」几何协调",
-          "孙训方第6版 / 刘鸿文第6版"
+          "$\\sigma = \\frac{N}{A},\\; \\sigma_T = -E\\alpha\\Delta T$",
+          "$\\Delta l = \\frac{NL}{EA}$",
+          "小变形「以切代弧」$\\Delta l_i=u\\cos\\theta_i+v\\sin\\theta_i$",
+          "孙训方 5e + 刘鸿文 6e 笔记"
         ],
         [
           "圆轴 & 闭口扭转",
-          "τ = Tρ/I_p · τ_闭 = T/(2A_0 t)",
-          "θ = T/(GI_p)",
-          "空心圆轴更省料；闭口切缝刚度骤降",
-          "孙训方第6版 + MIT 2.001"
+          "$\\tau=\\frac{T\\rho}{I_p},\\; \\tau_{\\text{闭}}=\\frac{T}{2A_0 t}$",
+          "$\\theta = \\frac{T}{GI_p}$",
+          "闭口切缝刚度骤降 $(t/R)^2$ 数量级",
+          "孙训方 5e + MIT 2.001"
         ],
         [
           "平面弯曲 & 叠加",
-          "σ = My/I_z · τ_矩 = 3Q/(2bh)",
-          "EIw'' = M(x)",
-          "叠加别漏前段转角刚体位移 θ_A L_2",
-          "孙训方第6版 + 第14届考核要点"
+          "$\\sigma=\\frac{My}{I_z},\\; \\tau_{\\text{矩}}=\\frac{3F_S}{2bh}$",
+          "$EI w'' = M(x)$",
+          "分段叠加别漏前段转角刚体位移 $\\theta_A L_2$",
+          "孙训方 5e + 刘鸿文 6e 笔记"
         ],
         [
           "弯扭组合 & 莫尔圆",
-          "M_r3=√(M²+T²), M_r4=√(M²+0.75T²)",
-          "θ_体 = (1-2ν)(∑σ)/E",
-          "两主应力同号必补 σ_3=0 算空间 τ_max",
-          "孙训方第6版 + 2026非线性专题"
+          "$M_{r3}=\\sqrt{M^2+T^2},\\; M_{r4}=\\sqrt{M^2+0.75T^2}$",
+          "$\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$",
+          "面内两主应力同号必补 $\\sigma_3=0$ 画三圆",
+          "孙训方 5e + 朗道弹性理论"
         ],
         [
           "压杆稳定 & 冲击",
-          "F_cr = π²EI/(μl)² · λ≥λ_p",
-          "K_d = 1+√(1+2h/Δ_st)",
-          "分平面算柔度取 λ_max；突加 h=0 得 K_d=2",
-          "孙训方第6版 + MIT 2.002"
+          "$F_{\\text{cr}}=\\frac{\\pi^2 EI}{(\\mu l)^2}\\;(\\lambda\\ge\\lambda_p)$",
+          "$K_d = 1+\\sqrt{1+\\frac{2h}{\\Delta_{st}}}$",
+          "分平面算柔度取 $\\lambda_{\\max}$；突加 $h=0\\Rightarrow K_d=2$",
+          "孙训方 5e + 朗道弹性理论"
         ],
         [
           "应变电测实验",
-          "ε_读 = ε_1 - ε_2 + ε_3 - ε_4",
-          "0° 测弯 · ±45° 测扭",
-          "相邻臂相减自动温补并消耦，放大 2/4 倍",
-          "官方实验大纲 + MIT 2.002 Labs"
+          "$\\varepsilon_{\\text{读}}=\\varepsilon_1-\\varepsilon_2+\\varepsilon_3-\\varepsilon_4$",
+          "$0^\\circ$ 测弯 · $\\pm 45^\\circ$ 测扭",
+          "相邻臂相减自动温补消耦，灵敏度 $2\\times / 4\\times$",
+          "官方实验大纲 + MIT 2.002"
         ]
       ]
     }
@@ -767,6 +767,96 @@ const RAW = {
       "pdfUrl": "materials/mit-ocw/mit2002-lec-16-lec8.pdf",
       "totalSlides": 44,
       "displayName": "MIT 2.002 材料力学 II 讲义 · lec"
+    },
+    "hit-tm-8e-vol1.pdf": {
+      "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+      "totalSlides": 448,
+      "displayName": "哈工大《理论力学（I·第8版）》"
+    },
+    "hit-tm-8e-vol2.pdf": {
+      "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+      "totalSlides": 210,
+      "displayName": "哈工大《理论力学（II·第8版）》"
+    },
+    "pku-liu-chuan-tm.pdf": {
+      "pdfUrl": "materials/textbooks/pku-liu-chuan-tm.pdf",
+      "totalSlides": 141,
+      "displayName": "北京大学刘川《理论力学》"
+    },
+    "hit-tm-notes-sols.pdf": {
+      "pdfUrl": "materials/textbooks/hit-tm-notes-sols.pdf",
+      "totalSlides": 564,
+      "displayName": "哈工大《理论力学》学习笔记与题解"
+    },
+    "sun-xunfang-mm-5e-vol1.pdf": {
+      "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+      "totalSlides": 414,
+      "displayName": "孙训方《材料力学（I·第5版）》"
+    },
+    "sun-xunfang-mm-5e-vol2.pdf": {
+      "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+      "totalSlides": 222,
+      "displayName": "孙训方《材料力学（II·第5版）》"
+    },
+    "liu-hongwen-mm-6e-notes.pdf": {
+      "pdfUrl": "materials/textbooks/liu-hongwen-mm-6e-notes.pdf",
+      "totalSlides": 914,
+      "displayName": "刘鸿文《材料力学（第6版）》笔记与考研题解"
+    },
+    "landau-vol1-mechanics-cn.pdf": {
+      "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+      "totalSlides": 192,
+      "displayName": "朗道《理论物理学教程·第1卷 力学》（中文第5版）"
+    },
+    "sysu-gao-xian-cm.pdf": {
+      "pdfUrl": "materials/textbooks/sysu-gao-xian-cm.pdf",
+      "totalSlides": 373,
+      "displayName": "中山大学高显《经典力学》"
+    },
+    "chen-tong-cm-lectures.pdf": {
+      "pdfUrl": "materials/textbooks/chen-tong-cm-lectures.pdf",
+      "totalSlides": 150,
+      "displayName": "陈童《经典力学新讲》"
+    },
+    "intro-mechanics-latex.pdf": {
+      "pdfUrl": "materials/textbooks/intro-mechanics-latex.pdf",
+      "totalSlides": 402,
+      "displayName": "《力学导论》（LaTeX 精排全本）"
+    },
+    "goldstein-classical-mechanics.pdf": {
+      "pdfUrl": "materials/textbooks/goldstein-classical-mechanics.pdf",
+      "totalSlides": 665,
+      "displayName": "H. Goldstein《Classical Mecha"
+    },
+    "morin-classical-mechanics.pdf": {
+      "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
+      "totalSlides": 623,
+      "displayName": "David Morin《Classical Mechan"
+    },
+    "landau-vol7-elasticity-cn.pdf": {
+      "pdfUrl": "materials/textbooks/landau-vol7-elasticity-cn.pdf",
+      "totalSlides": 231,
+      "displayName": "朗道《第7卷 弹性理论》（中文第5版）"
+    },
+    "timoshenko-elasticity.pdf": {
+      "pdfUrl": "materials/textbooks/timoshenko-elasticity.pdf",
+      "totalSlides": 678,
+      "displayName": "Timoshenko《Theory of Elastic"
+    },
+    "structural-mechanics-guide.pdf": {
+      "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
+      "totalSlides": 85,
+      "displayName": "《结构力学核心知识点与考研精讲》"
+    },
+    "structural-mechanics-crash.pdf": {
+      "pdfUrl": "materials/textbooks/structural-mechanics-crash.pdf",
+      "totalSlides": 111,
+      "displayName": "《结构力学速成与超静定专题》"
+    },
+    "structural-statics-formulas.pdf": {
+      "pdfUrl": "materials/textbooks/structural-statics-formulas.pdf",
+      "totalSlides": 43,
+      "displayName": "《结构静力学与图乘法核心公式手册》"
     }
   },
   "chapterToDeck": {

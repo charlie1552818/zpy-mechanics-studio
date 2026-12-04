@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img">
+  <rect x="0.75" y="0.75" width="398.50" height="298.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <rect x="106.50" y="156.00" width="9.50" height="48.00" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.05" opacity="0.72" stroke-linecap="butt">
+    <line x1="106.50" y1="159.25" x2="109.75" y2="156.00"/>
+    <line x1="106.50" y1="165.75" x2="116.00" y2="156.25"/>
+    <line x1="106.50" y1="172.25" x2="116.00" y2="162.75"/>
+    <line x1="106.50" y1="178.75" x2="116.00" y2="169.25"/>
+    <line x1="106.50" y1="185.25" x2="116.00" y2="175.75"/>
+    <line x1="106.50" y1="191.75" x2="116.00" y2="182.25"/>
+    <line x1="106.50" y1="198.25" x2="116.00" y2="188.75"/>
+    <line x1="107.25" y1="204.00" x2="116.00" y2="195.25"/>
+  </g>
+  <line x1="116.00" y1="156.00" x2="116.00" y2="204.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <rect x="220.00" y="42.50" width="48.00" height="9.50" fill="#EFEAE0"/>
+  <g stroke="#3A3730" stroke-width="1.05" opacity="0.72" stroke-linecap="butt">
+    <line x1="220.00" y1="45.75" x2="223.25" y2="42.50"/>
+    <line x1="220.25" y1="52.00" x2="229.75" y2="42.50"/>
+    <line x1="226.75" y1="52.00" x2="236.25" y2="42.50"/>
+    <line x1="233.25" y1="52.00" x2="242.75" y2="42.50"/>
+    <line x1="239.75" y1="52.00" x2="249.25" y2="42.50"/>
+    <line x1="246.25" y1="52.00" x2="255.75" y2="42.50"/>
+    <line x1="252.75" y1="52.00" x2="262.25" y2="42.50"/>
+    <line x1="259.25" y1="52.00" x2="268.00" y2="43.25"/>
+  </g>
+  <line x1="220.00" y1="52.00" x2="268.00" y2="52.00" stroke="#1C1B18" stroke-width="2.0" stroke-linecap="square"/>
+  <polyline points="116.00,180.00 244.00,180.00 244.00,52.00" fill="none" stroke="#1C1B18" stroke-width="4.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <line x1="244.00" y1="180.00" x2="208.64" y2="215.36" stroke="#B84A27" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="204.40,219.60 208.72,210.48 213.52,215.28" fill="#B84A27"/>
+  <polygon points="211.47,212.53 215.79,203.41 220.59,208.21" fill="#B84A27"/>
+  <text x="226.40" y="211.60" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14" fill="#B84A27">m</text>
+  <path d="M 221.37 202.63 A 32.00 32.00 0 0 1 212.00 180.00" fill="none" stroke="#6B655B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200.00" y="197.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="400" font-size="12" fill="#1C1B18">45°</text>
+  <line x1="116.00" y1="186.00" x2="116.00" y2="241.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="244.00" y1="186.00" x2="244.00" y2="241.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="120.55" y1="236.00" x2="239.45" y2="236.00" stroke="#6B655B" stroke-width="1.15" stroke-linecap="butt"/>
+  <polygon points="244.00,236.00 237.50,238.30 237.50,233.70" fill="#6B655B"/>
+  <polygon points="116.00,236.00 122.50,233.70 122.50,238.30" fill="#6B655B"/>
+  <text x="180.00" y="232.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13" fill="#1C1B18">a</text>
+  <line x1="250.00" y1="52.00" x2="291.00" y2="52.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="250.00" y1="180.00" x2="291.00" y2="180.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="286.00" y1="56.55" x2="286.00" y2="175.45" stroke="#6B655B" stroke-width="1.15" stroke-linecap="butt"/>
+  <polygon points="286.00,180.00 283.70,173.50 288.30,173.50" fill="#6B655B"/>
+  <polygon points="286.00,52.00 288.30,58.50 283.70,58.50" fill="#6B655B"/>
+  <text x="298.00" y="120.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13" fill="#1C1B18">a</text>
+  <text x="98.00" y="202.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="212.00" y="58.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <text x="228.00" y="168.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">C</text>
+  <text x="200.00" y="282.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="12.5" fill="#1C1B18">图 9 · 圆截面等直直角刚架 ACB 受平面内力偶 m</text>
+</svg>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 325" width="600" height="325" role="img">
+  <rect x="0.75" y="0.75" width="598.50" height="323.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <polygon points="214.00,65.00 230.00,65.00 162.00,117.00 146.00,117.00" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="146.00,117.00 162.00,117.00 162.00,285.00 146.00,285.00" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="230.00,65.00 162.00,117.00 162.00,285.00 230.00,233.00" fill="#EFEAE0" stroke="#1C1B18" stroke-width="1.9" stroke-linejoin="round"/>
+  <g stroke="#6B655B" stroke-width="0.95" opacity="0.45" stroke-linecap="butt">
+    <line x1="162.00" y1="127.56" x2="206.88" y2="82.68"/>
+    <line x1="162.00" y1="142.41" x2="230.00" y2="74.41"/>
+    <line x1="162.00" y1="157.26" x2="230.00" y2="89.26"/>
+    <line x1="162.00" y1="172.11" x2="230.00" y2="104.11"/>
+    <line x1="162.00" y1="186.96" x2="230.00" y2="118.96"/>
+    <line x1="162.00" y1="201.81" x2="230.00" y2="133.81"/>
+    <line x1="162.00" y1="216.66" x2="230.00" y2="148.66"/>
+    <line x1="162.00" y1="231.50" x2="230.00" y2="163.50"/>
+    <line x1="162.00" y1="246.35" x2="230.00" y2="178.35"/>
+    <line x1="162.00" y1="261.20" x2="230.00" y2="193.20"/>
+    <line x1="162.00" y1="276.05" x2="230.00" y2="208.05"/>
+    <line x1="187.08" y1="265.82" x2="230.00" y2="222.90"/>
+  </g>
+  <path d="M 196.00 139.00 L 411.00 139.00 A 14.0 36.0 0 0 1 411.00 211.00 L 196.00 211.00 A 14.0 36.0 0 0 1 196.00 139.00 Z" fill="#DDE7EC" stroke="#1C1B18" stroke-width="2.0"/>
+  <path d="M 196.00 139.00 A 14.0 36.0 0 0 1 196.00 211.00" fill="none" stroke="#3A3730" stroke-width="1.2" stroke-dasharray="3.5,3"/>
+  <ellipse cx="411.00" cy="175.00" rx="14.0" ry="36.0" fill="#E6DFD2" stroke="#1C1B18" stroke-width="2.0"/>
+  <line x1="196.00" y1="175.00" x2="411.00" y2="175.00" stroke="#265C8F" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <line x1="411.00" y1="175.00" x2="458.16" y2="175.00" stroke="#265C8F" stroke-width="1.8"/>
+  <polygon points="465.00,175.00 455.50,177.90 455.50,172.10" fill="#265C8F"/>
+  <line x1="196.00" y1="175.00" x2="196.00" y2="47.84" stroke="#265C8F" stroke-width="1.8"/>
+  <polygon points="196.00,41.00 198.90,50.50 193.10,50.50" fill="#265C8F"/>
+  <line x1="196.00" y1="175.00" x2="115.43" y2="236.84" stroke="#265C8F" stroke-width="1.8"/>
+  <polygon points="110.00,241.00 115.77,232.92 119.30,237.52" fill="#265C8F"/>
+  <circle cx="196.00" cy="175.00" r="2.8" fill="#265C8F"/>
+  <text x="186.00" y="190.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">O</text>
+  <text x="463.00" y="193.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="600" font-size="15" fill="#265C8F">1</text>
+  <text x="210.00" y="53.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="600" font-size="15" fill="#265C8F">2</text>
+  <text x="100.00" y="251.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="normal" font-weight="600" font-size="15" fill="#265C8F">3</text>
+  <text x="182.00" y="229.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">A</text>
+  <text x="425.00" y="227.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <path d="M 412.77 153.48 A 8.50 22.00 0 0 1 412.77 196.52" fill="none" stroke="#B84A27" stroke-width="2.1"/>
+  <polygon points="411.45,197.24 417.65,190.87 420.15,195.42" fill="#B84A27"/>
+  <text x="435.00" y="131.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="15" fill="#B84A27">M<tspan dy="3.5" font-size="11" font-style="normal">T</tspan></text>
+  <line x1="196.00" y1="214.00" x2="196.00" y2="249.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="411.00" y1="214.00" x2="411.00" y2="249.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="201.90" y1="245.00" x2="405.10" y2="245.00" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="411.00,245.00 402.80,247.30 402.80,242.70" fill="#6B655B"/>
+  <polygon points="196.00,245.00 204.20,242.70 204.20,247.30" fill="#6B655B"/>
+  <text x="303.50" y="241.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="497.00" y1="139.00" x2="489.00" y2="139.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="497.00" y1="211.00" x2="489.00" y2="211.00" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="493.00" y1="144.90" x2="493.00" y2="205.10" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="493.00,211.00 490.70,202.80 495.30,202.80" fill="#6B655B"/>
+  <polygon points="493.00,139.00 495.30,147.20 490.70,147.20" fill="#6B655B"/>
+  <text x="507.00" y="180.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">D</text>
+  <line x1="415.00" y1="139.00" x2="499.00" y2="139.00" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="415.00" y1="211.00" x2="499.00" y2="211.00" stroke="#6B655B" stroke-width="1.0" stroke-dasharray="3,2"/>
+</svg>

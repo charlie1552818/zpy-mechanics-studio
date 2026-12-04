@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" width="480" height="290" role="img">
+  <rect x="0.75" y="0.75" width="478.50" height="288.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <polygon points="58.00,232.00 346.00,232.00 422.00,46.00 134.00,46.00" fill="#EFEAE0" stroke="#1C1B18" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="152.00" y1="46.00" x2="147.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="164.00" y1="46.00" x2="159.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="176.00" y1="46.00" x2="171.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="188.00" y1="46.00" x2="183.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="200.00" y1="46.00" x2="195.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="212.00" y1="46.00" x2="207.00" y2="39.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="258.00" y1="232.00" x2="253.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="270.00" y1="232.00" x2="265.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="282.00" y1="232.00" x2="277.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="294.00" y1="232.00" x2="289.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="306.00" y1="232.00" x2="301.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="318.00" y1="232.00" x2="313.00" y2="239.00" stroke="#3A3730" stroke-width="1.0" stroke-linecap="round"/>
+  <polygon points="146.00,178.00 286.00,178.00 286.00,187.00 146.00,187.00" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="286.00,178.00 336.00,82.00 336.00,91.00 286.00,187.00" fill="#E9D9BE" stroke="#1C1B18" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="146.00,178.00 196.00,82.00 336.00,82.00 286.00,178.00" fill="#E6DFD2" stroke="#1C1B18" stroke-width="2.0" stroke-linejoin="round"/>
+  <polygon points="154.00,173.00 202.00,87.00 328.00,87.00 280.00,173.00" fill="none" stroke="#6B655B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3,3"/>
+  <rect x="141.50" y="184.00" width="9.00" height="8.00" fill="#1C1B18" stroke="#1C1B18" stroke-width="1"/>
+  <rect x="191.50" y="88.00" width="9.00" height="8.00" fill="#1C1B18" stroke="#1C1B18" stroke-width="1"/>
+  <rect x="306.50" y="136.00" width="9.00" height="8.00" fill="#1C1B18" stroke="#1C1B18" stroke-width="1"/>
+  <circle cx="183.37" cy="218.93" r="6.20" fill="#B84A27" stroke="#1C1B18" stroke-width="1.6"/>
+  <line x1="186.60" y1="212.72" x2="196.25" y2="194.20" stroke="#B84A27" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="199.08,188.77 197.81,197.70 192.49,194.93" fill="#B84A27"/>
+  <text x="209.37" y="208.93" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#B84A27">v<tspan dy="3.5" font-size="9.18" font-style="normal">b</tspan></text>
+  <line x1="146.00" y1="180.00" x2="146.00" y2="161.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="200.00" y1="180.00" x2="200.00" y2="161.00" stroke="#6B655B" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="150.55" y1="166.00" x2="195.45" y2="166.00" stroke="#6B655B" stroke-width="1.15" stroke-linecap="butt"/>
+  <polygon points="200.00,166.00 193.50,168.30 193.50,163.70" fill="#6B655B"/>
+  <polygon points="146.00,166.00 152.50,163.70 152.50,168.30" fill="#6B655B"/>
+  <text x="173.00" y="162.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13" fill="#1C1B18">b</text>
+  <text x="131.00" y="180.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#1C1B18">A</text>
+  <text x="202.00" y="73.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#1C1B18">C</text>
+  <text x="329.00" y="140.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13.5" fill="#1C1B18">B</text>
+  <text x="306.00" y="218.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="12" fill="#6B655B">水平面</text>
+  <text x="240.00" y="274.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="600" font-size="12.5" fill="#1C1B18">图 11 · 三点支承正方形刚性平板受水平小球碰撞</text>
+</svg>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+  <rect x="0.75" y="0.75" width="698.50" height="348.50" rx="6" fill="#F8F6F1" stroke="#D8D0C2" stroke-width="1.2"/>
+  <polygon points="84.00,121.20 132.00,110.80 132.00,166.80 84.00,177.20" fill="#EFEAE0" stroke="#1C1B18" stroke-width="1.6" stroke-linejoin="round"/>
+  <g stroke="#3A3730" stroke-width="1.05" opacity="0.68" stroke-linecap="butt">
+    <line x1="84.00" y1="122.83" x2="86.08" y2="120.75"/>
+    <line x1="84.00" y1="133.44" x2="99.62" y2="117.82"/>
+    <line x1="84.00" y1="144.04" x2="113.16" y2="114.88"/>
+    <line x1="84.00" y1="154.65" x2="126.70" y2="111.95"/>
+    <line x1="84.00" y1="165.26" x2="132.00" y2="117.26"/>
+    <line x1="84.00" y1="175.86" x2="132.00" y2="127.86"/>
+    <line x1="95.83" y1="174.64" x2="132.00" y2="138.47"/>
+    <line x1="109.37" y1="171.70" x2="132.00" y2="149.07"/>
+    <line x1="122.91" y1="168.77" x2="132.00" y2="159.68"/>
+  </g>
+  <ellipse cx="108.00" cy="144.00" rx="5" ry="7.5" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.4"/>
+  <polygon points="380.00,57.20 428.00,46.80 428.00,102.80 380.00,113.20" fill="#EFEAE0" stroke="#1C1B18" stroke-width="1.6" stroke-linejoin="round"/>
+  <g stroke="#3A3730" stroke-width="1.05" opacity="0.68" stroke-linecap="butt">
+    <line x1="380.00" y1="60.17" x2="383.80" y2="56.38"/>
+    <line x1="380.00" y1="70.78" x2="397.34" y2="53.44"/>
+    <line x1="380.00" y1="81.39" x2="410.88" y2="50.51"/>
+    <line x1="380.00" y1="91.99" x2="424.42" y2="47.58"/>
+    <line x1="380.00" y1="102.60" x2="428.00" y2="54.60"/>
+    <line x1="380.01" y1="113.20" x2="428.00" y2="65.21"/>
+    <line x1="393.55" y1="110.26" x2="428.00" y2="75.81"/>
+    <line x1="407.09" y1="107.33" x2="428.00" y2="86.42"/>
+    <line x1="420.63" y1="104.40" x2="428.00" y2="97.03"/>
+  </g>
+  <ellipse cx="404.00" cy="80.00" rx="5" ry="7.5" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.4"/>
+  <line x1="404.00" y1="80.00" x2="488.00" y2="138.00" stroke="#1C1B18" stroke-width="11.0" stroke-linecap="round"/>
+  <line x1="404.00" y1="80.00" x2="488.00" y2="138.00" stroke="#DDE7EC" stroke-width="7.6" stroke-linecap="round"/>
+  <line x1="404.00" y1="78.40" x2="488.00" y2="136.40" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+  <line x1="108.00" y1="144.00" x2="192.00" y2="202.00" stroke="#1C1B18" stroke-width="11.0" stroke-linecap="round"/>
+  <line x1="108.00" y1="144.00" x2="192.00" y2="202.00" stroke="#DDE7EC" stroke-width="7.6" stroke-linecap="round"/>
+  <line x1="108.00" y1="142.40" x2="192.00" y2="200.40" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+  <line x1="192.00" y1="202.00" x2="562.00" y2="122.00" stroke="#1C1B18" stroke-width="11.0" stroke-linecap="round"/>
+  <line x1="192.00" y1="202.00" x2="562.00" y2="122.00" stroke="#DDE7EC" stroke-width="7.6" stroke-linecap="round"/>
+  <line x1="192.00" y1="200.40" x2="562.00" y2="120.40" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="150.00" cy="173.00" rx="4.5" ry="6.5" fill="none" stroke="#B84A27" stroke-width="1.8" stroke-dasharray="2.5,2"/>
+  <text x="72.00" y="152.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#1C1B18">A</text>
+  <text x="133.00" y="190.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="14" fill="#B84A27">J</text>
+  <text x="186.00" y="226.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">B</text>
+  <text x="324.00" y="192.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">C</text>
+  <text x="498.00" y="160.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">D</text>
+  <text x="368.00" y="78.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="15" fill="#1C1B18">G</text>
+  <text x="577.00" y="127.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">H</text>
+  <ellipse cx="364.00" cy="164.81" rx="4" ry="7.2" fill="none" stroke="#1C1B18" stroke-width="2.2"/>
+  <path d="M 364.00 171.81 L 364.00 186.81 C 373.00 188.81, 373.00 202.81, 364.00 202.81 C 358.00 202.81, 358.00 196.81, 362.00 194.81" fill="none" stroke="#1C1B18" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M 347.00 210.81 L 347.00 244.81 A 17 6 0 0 0 381.00 244.81 L 381.00 210.81 Z" fill="#E6DFD2" stroke="#1C1B18" stroke-width="1.8"/>
+  <ellipse cx="364.00" cy="210.81" rx="17" ry="6" fill="#CFC6B6" stroke="#1C1B18" stroke-width="1.6"/>
+  <path d="M 358.00 210.81 A 6 7 0 0 1 370.00 210.81" fill="none" stroke="#1C1B18" stroke-width="1.8"/>
+  <line x1="364.00" y1="250.81" x2="364.00" y2="273.97" stroke="#B84A27" stroke-width="2.1"/>
+  <polygon points="364.00,280.81 361.10,271.31 366.90,271.31" fill="#B84A27"/>
+  <text x="380.00" y="270.81" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="15" fill="#B84A27">F</text>
+  <line x1="109.70" y1="141.53" x2="123.91" y2="120.96" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="193.70" y1="199.53" x2="207.91" y2="178.96" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="126.49" y1="127.61" x2="200.78" y2="178.90" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="205.64,182.25 197.58,179.48 200.20,175.70" fill="#6B655B"/>
+  <polygon points="121.64,124.25 129.69,127.02 127.08,130.80" fill="#6B655B"/>
+  <text x="171.64" y="145.25" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="405.70" y1="77.53" x2="419.91" y2="56.96" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="489.70" y1="135.53" x2="503.91" y2="114.96" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="422.49" y1="63.61" x2="496.78" y2="114.90" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="501.64,118.25 493.58,115.48 496.20,111.70" fill="#6B655B"/>
+  <polygon points="417.64,60.25 425.69,63.02 423.08,66.80" fill="#6B655B"/>
+  <text x="467.64" y="81.25" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="191.37" y1="199.07" x2="186.51" y2="176.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="339.37" y1="167.07" x2="334.51" y2="144.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="193.12" y1="179.25" x2="329.58" y2="149.74" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="335.35,148.50 327.82,152.48 326.85,147.98" fill="#6B655B"/>
+  <polygon points="187.35,180.50 194.88,176.52 195.85,181.01" fill="#6B655B"/>
+  <text x="259.35" y="156.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="339.37" y1="167.07" x2="334.51" y2="144.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="487.37" y1="135.07" x2="482.51" y2="112.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="341.12" y1="147.25" x2="477.58" y2="117.74" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="483.35,116.50 475.82,120.48 474.85,115.98" fill="#6B655B"/>
+  <polygon points="335.35,148.50 342.88,144.52 343.85,149.01" fill="#6B655B"/>
+  <text x="423.35" y="124.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="14" fill="#1C1B18">L</text>
+  <line x1="487.37" y1="135.07" x2="482.51" y2="112.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="561.37" y1="119.07" x2="556.51" y2="96.59" stroke="#6B655B" stroke-width="1.05"/>
+  <line x1="489.12" y1="115.25" x2="551.58" y2="101.74" stroke="#6B655B" stroke-width="1.2"/>
+  <polygon points="557.35,100.50 549.82,104.48 548.85,99.98" fill="#6B655B"/>
+  <polygon points="483.35,116.50 490.88,112.52 491.85,117.01" fill="#6B655B"/>
+  <text x="520.35" y="100.50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="13" fill="#1C1B18">L/2</text>
+  <text x="138.00" y="316.00" text-anchor="start" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">实心圆杆刚架（直径 d，A、G 端固支于竖直刚性壁）</text>
+</svg>

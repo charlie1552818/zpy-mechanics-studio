@@ -475,14 +475,28 @@ export function TextbookReader({
                           <span>{copiedId === r.id ? '已复制段首' : '复制段首文本'}</span>
                         </button>
                         {PPT_PDF_MAP[r.docFile] && (
-                          <a
-                            className="btn btn--ghost btn--sm"
-                            href={`${baseUrl}${PPT_PDF_MAP[r.docFile].pdfUrl}`}
-                            download={r.docFile}
-                          >
-                            <Download size={14} aria-hidden="true" />
-                            <span>下载原版 PDF</span>
-                          </a>
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn--primary btn--sm"
+                              onClick={() => {
+                                const m = String(r.page || '').match(/\d+/);
+                                const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
+                                onOpenPptRef(r.docFile, pg, query.trim() || undefined);
+                              }}
+                            >
+                              <FileText size={14} aria-hidden="true" />
+                              <span>站内看原书 PDF</span>
+                            </button>
+                            <a
+                              className="btn btn--ghost btn--sm"
+                              href={`${baseUrl}${PPT_PDF_MAP[r.docFile].pdfUrl}`}
+                              download={r.docFile}
+                            >
+                              <Download size={14} aria-hidden="true" />
+                              <span>下载原版 PDF</span>
+                            </a>
+                          </>
                         )}
                       </div>
                     </article>
