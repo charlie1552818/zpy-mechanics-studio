@@ -1,0 +1,98 @@
+[
+  {
+    "chapterId": "ch1",
+    "layerTag": "理论力学根基 · 静力与摩擦",
+    "sections": [
+      "平面与空间任意力系简化：主矢 $\\mathbf{F}_R'$、主矩 $\\mathbf{M}_O$ 与力螺旋不变量 $\\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+      "多跨静定组合梁「先附属、后基本」拆解与静定桁架零杆秒判法（第 14 届第 1 题）",
+      "库仑摩擦锥自锁（$\\theta \\le \\varphi_m$）、柔索欧拉公式与刚体滚动/翻倾临界判据（第 7 届第 1 题）"
+    ],
+    "formulas": [
+      "欧拉皮带摩擦：$T_2 = T_1 e^{\\mu\\alpha}$（$\\alpha$ 为弧度）；临界滚动推力 $F_{\\text{roll}} = W\\delta/R$",
+      "先滚后滑判据：$\\delta/R < \\mu_s$；三矩平衡方程要求三矩心不共线"
+    ],
+    "examTraps": "多接触点摩擦切忌同时对所有点取 $F_s=\\mu_s N$！必须先假设哪一处先滑，再逐一验证其余接触点满足 $|F_s| \\le \\mu_s N$ 且 $N\\ge 0$。",
+    "pptFile": "lxsj-14th-tm-points.pdf",
+    "textbookDoc": "周培源官方指导与参考书总清单.md"
+  },
+  {
+    "chapterId": "ch2",
+    "layerTag": "理论力学拉分点 · 复合与平面运动",
+    "sections": [
+      "点的合成运动：$v_a = v_e + v_r$ 与 $a_a = a_e + a_r + a_c$（牵连转动必含科氏加速度）",
+      "刚体平面运动基点法、速度投影定理、瞬时速度中心与纯滚动接触点向心加速度",
+      "空间刚体定点转动角加速度合成与锥形轮对纯滚/蠕滑几何（第 14 届第 6 题、第 15 届第 1 题）"
+    ],
+    "formulas": [
+      "科氏加速度：$\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$；纯滚动圆轮接触点 $v_P=0,\\; a_P = \\omega^2 R$（指向轮心）",
+      "定点合成角加速度：$\\boldsymbol{\\alpha} = \\dot{\\boldsymbol{\\omega}}_1 + \\dot{\\boldsymbol{\\omega}}_2' + \\boldsymbol{\\omega}_1 \\times \\boldsymbol{\\omega}_2$"
+    ],
+    "examTraps": "纯滚动接触点是速度瞬心，但**绝不是加速度瞬心**；牵连平动无科氏加速度，牵连转动一定检查 $2\\boldsymbol{\\omega}_e\\times\\mathbf{v}_r$ 的方向！",
+    "pptFile": "lxsj-15th-exam.pdf",
+    "textbookDoc": "第14届理论力学考核要点全文.md"
+  },
+  {
+    "chapterId": "ch3",
+    "layerTag": "提高题主战场 · 动力学与分析力学",
+    "sections": [
+      "三大普遍定理（动量/动量矩/动能）与动点动量矩定理附加项 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$",
+      "达朗贝尔动静法、刚体碰撞冲量矩、恢复系数 $e$ 与打击中心 $l_K = J_O/(m x_C)$",
+      "虚位移原理求反力、第二类拉格朗日方程、微振动固有频率与 $V''(q_0)>0$ 稳定性判据"
+    ],
+    "formulas": [
+      "拉格朗日方程：$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_j} - \\frac{\\partial L}{\\partial q_j} = Q_j$；微振动 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$",
+      "对心碰撞动能损失：$\\Delta T = \\frac{1}{2}\\frac{m_1 m_2}{m_1+m_2}(1-e^2)(v_{10}-v_{20})^2$"
+    ],
+    "examTraps": "对速度瞬心 $P$ 用 $J_P\\alpha=\\sum M_P$ 必检验 $(\\mathbf{r}_C-\\mathbf{r}_P)\\times\\mathbf{a}_P=\\mathbf{0}$；非定常驱动约束下 $T+V$ 不守恒，应改用雅可比积分！",
+    "pptFile": "David_Tong_Classical_Dynamics.pdf",
+    "textbookDoc": "第14届理论力学考核要点全文.md"
+  },
+  {
+    "chapterId": "ch4",
+    "layerTag": "材料力学根基 · 基本变形与内力图",
+    "sections": [
+      "轴向拉压、温度应力 $\\sigma=-E\\alpha\\Delta T$、装配误差与多杆节点「以切代弧」变形协调",
+      "圆轴扭转 $\\tau=T\\rho/I_p$、薄壁闭口布雷特公式 $\\tau=T/(2A_0 t)$ 与平行移轴定理",
+      "梁剪力/弯矩图微分规律、弯曲正/切应力分布与经典挠度转角叠加法"
+    ],
+    "formulas": [
+      "矩形梁最大切应力 $\\tau_{\\max}=\\frac{3Q}{2bh}$；圆截面 $\\tau_{\\max}=\\frac{4Q}{3A}$；平行移轴 $I_z = I_{zc}+a^2 A$",
+      "悬臂端集中力：$w=\\frac{FL^3}{3EI},\\;\\theta=\\frac{FL^2}{2EI}$；均布荷载：$w=\\frac{qL^4}{8EI},\\;\\theta=\\frac{qL^3}{6EI}$"
+    ],
+    "examTraps": "分段叠加求折梁/多跨梁位移时，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$；空间折杆切勿漏算扭转角乘悬臂长 $\\varphi a$！",
+    "pptFile": "lxsj-14th-mm-points.pdf",
+    "textbookDoc": "周培源2027备赛逐日总计划.pdf"
+  },
+  {
+    "chapterId": "ch5",
+    "layerTag": "综合与拔高 · 强度理论与压杆稳定",
+    "sections": [
+      "平面应力莫尔圆、空间应力三圆、薄壁压力容器（圆筒 $pR/t, pR/(2t)$）与广义胡克定律",
+      "四大强度理论、圆轴弯扭组合当量弯矩与矩形偏心压杆菱形截面核心（$\\pm b/6, \\pm h/6$）",
+      "细长压杆欧拉临界力、多约束平面柔度比较与几何大挠度 / 物理非线性专题（2026 新考情）"
+    ],
+    "formulas": [
+      "弯扭组合：$M_{r3}=\\sqrt{M^2+T^2}$，$M_{r4}=\\sqrt{M^2+0.75T^2}$；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$",
+      "欧拉临界力：$F_{\\text{cr}}=\\frac{\\pi^2 E I}{(\\mu l)^2}$（$\\lambda\\ge\\lambda_p$，两端固 $0.5$、固铰 $0.7$、两铰 $1$、悬臂 $2$）"
+    ],
+    "examTraps": "平面应力两主应力同号时，必补第三主应力 $\\sigma_3=0$ 再算最大切应力；压杆两平面约束不同必须分别算柔度取 $\\lambda_{\\max}$！",
+    "pptFile": "lxsj-2026-nonlinear-mm.pdf",
+    "textbookDoc": "周培源官方指导与参考书总清单.md"
+  },
+  {
+    "chapterId": "ch6",
+    "layerTag": "超静定提速与实操 · 能量法、实验与团赛",
+    "sections": [
+      "弯曲/拉压/扭转应变能、卡氏第二定理 $\\delta_i=\\partial U/\\partial F_i$、莫尔图乘法与对称性力法降阶",
+      "自由落体/水平冲击动荷系数 $K_d$、缓冲弹簧柔度设计与交变应力疲劳安全系数",
+      "官方基础力学实验大纲：电阻应变电桥温补接法、$E/\\nu/G$ 实测回归与三大团体赛规则"
+    ],
+    "formulas": [
+      "冲击动荷系数：$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$（突加 $h=0\\Rightarrow K_d=2$）；电桥 $\\varepsilon_{\\text{读}}=\\varepsilon_1-\\varepsilon_2+\\varepsilon_3-\\varepsilon_4$",
+      "对称结构：对称荷载 $\\Rightarrow Q=0$；反对称荷载 $\\Rightarrow N=0,\\; M=0$"
+    ],
+    "examTraps": "图乘法中形心纵标 $y_C$ 必须取自**直线**弯矩图；实验电测「0° 测弯、±45° 测扭、相邻臂相减」可一举实现温补与解耦！",
+    "pptFile": "lxsj-14th-team-review.pdf",
+    "textbookDoc": "周培源官方指导与参考书总清单.md"
+  }
+]

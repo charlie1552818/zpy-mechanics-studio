@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1069 620" width="1069" height="620">
+<rect width="1069" height="620" fill="#FAF7F0"/>
+<rect x="16" y="16" width="1037" height="588" rx="12" fill="#FFFDF9" stroke="#E2D9C8" stroke-width="1.2"/>
+<text x="44" y="50" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#1B365D">模块 1 · 静力学与平衡系统</text>
+<text x="44" y="72" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#64748B">基础题高稳分模块：画准隔离体受力图（FBD）+ 选准矩心与投影轴</text>
+<line x1="44" y1="80" x2="1025" y2="80" stroke="#E7DFCE" stroke-width="1"/>
+<path d="M 314.8 301.0 C 358.6 301.0, 362.2 159.0, 406.0 159.0" fill="none" stroke="#1E40AF" stroke-width="2.2" stroke-opacity="0.72"/>
+<path d="M 536.0 159.0 C 582.8 159.0, 593.2 117.0, 640.0 117.0" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 536.0 159.0 C 582.8 159.0, 593.2 159.0, 640.0 159.0" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 536.0 159.0 C 582.8 159.0, 593.2 201.0, 640.0 201.0" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 314.8 301.0 C 358.6 301.0, 362.2 301.0, 406.0 301.0" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-opacity="0.72"/>
+<path d="M 536.0 301.0 C 582.8 301.0, 593.2 259.0, 640.0 259.0" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 536.0 301.0 C 582.8 301.0, 593.2 301.0, 640.0 301.0" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 536.0 301.0 C 582.8 301.0, 593.2 343.0, 640.0 343.0" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 314.8 301.0 C 358.6 301.0, 362.2 443.0, 406.0 443.0" fill="none" stroke="#B45309" stroke-width="2.2" stroke-opacity="0.72"/>
+<path d="M 550.2 443.0 C 590.6 443.0, 599.6 401.0, 640.0 401.0" fill="none" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 550.2 443.0 C 590.6 443.0, 599.6 443.0, 640.0 443.0" fill="none" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+<path d="M 550.2 443.0 C 590.6 443.0, 599.6 485.0, 640.0 485.0" fill="none" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+<rect x="46" y="270.0" width="268.8" height="62" rx="12" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
+<text x="180.4" y="307.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFFDF9">模块 1 · 静力学与平衡系统</text>
+<rect x="406" y="139.0" width="130.0" height="40" rx="9" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.7"/>
+<text x="421" y="164.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">力系等效与简化</text>
+<rect x="640" y="100.0" width="251.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="117.0" r="3.2" fill="#1E40AF"/>
+<text x="661" y="121.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">主矢与对简化中心主矩、力螺旋不变量</text>
+<rect x="640" y="142.0" width="305.8" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="159.0" r="3.2" fill="#1E40AF"/>
+<text x="661" y="163.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">分布载荷（均布/三角形/静水压）合力与作用线</text>
+<rect x="640" y="184.0" width="277.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="201.0" r="3.2" fill="#1E40AF"/>
+<text x="661" y="205.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">重心与形心（组合法、负面积法与积分法）</text>
+<rect x="406" y="281.0" width="130.0" height="40" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7"/>
+<text x="421" y="306.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0F766E">物系与结构平衡</text>
+<rect x="640" y="242.0" width="224.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="259.0" r="3.2" fill="#0F766E"/>
+<text x="661" y="263.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">静定判别：自由度与约束个数匹配</text>
+<rect x="640" y="284.0" width="238.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="301.0" r="3.2" fill="#0F766E"/>
+<text x="661" y="305.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">拆整体→拆二力杆→拆三力汇交成员</text>
+<rect x="640" y="326.0" width="251.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="343.0" r="3.2" fill="#0F766E"/>
+<text x="661" y="347.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">组合梁主副梁传力顺序与零杆快速识别</text>
+<rect x="406" y="423.0" width="144.2" height="40" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+<text x="421" y="448.0" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#B45309">摩擦、自锁与翻倾</text>
+<rect x="640" y="384.0" width="260.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="401.0" r="3.2" fill="#B45309"/>
+<text x="661" y="405.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">库仑静滑动摩擦不等式 F_s ≤ μ_s N</text>
+<rect x="640" y="426.0" width="361.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="443.0" r="3.2" fill="#B45309"/>
+<text x="661" y="447.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">摩擦角 φ 与自锁条件、皮带欧拉公式 T2=T1 e^(μα)</text>
+<rect x="640" y="468.0" width="367.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<circle cx="651" cy="485.0" r="3.2" fill="#B45309"/>
+<text x="661" y="489.5" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">滚动摩阻偶与高脚杯/刚体临界侧倾判据（第7/15届高频）</text>
+</svg>
