@@ -29,13 +29,13 @@ async function loadPdfDoc(url: string, forceFullFetch = false): Promise<PdfDocPr
   if (cached) return cached;
   const p = (async () => {
     const pdfjs = await getPdfJs();
-    const baseUrl = import.meta.env.BASE_URL;
+    const baseHref = new URL(import.meta.env.BASE_URL, document.baseURI).href;
     const baseOpts = {
-      url,
-      cMapUrl: `${baseUrl}pdfjs-cmaps/`,
+      url: new URL(url, document.baseURI).href,
+      cMapUrl: `${baseHref}pdfjs-cmaps/`,
       cMapPacked: true,
-      standardFontDataUrl: `${baseUrl}pdfjs-standard-fonts/`,
-      wasmUrl: `${baseUrl}pdfjs-wasm/`,
+      standardFontDataUrl: `${baseHref}pdfjs-standard-fonts/`,
+      wasmUrl: `${baseHref}pdfjs-wasm/`,
     };
     const loadingTask = pdfjs.getDocument(
       useFull
