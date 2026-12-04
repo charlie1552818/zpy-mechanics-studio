@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'zpy-mechanics-studio-shell-v5';
-const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v5';
+const SHELL_CACHE = 'zpy-mechanics-studio-shell-v6';
+const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v6';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;
@@ -52,6 +52,7 @@ async function trimCache(cacheName, maxItems) {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
@@ -69,9 +70,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static JS/CSS/fonts/SVGs/JSON/PDFs: stale-while-revalidate
+  // Static JS/CSS/fonts/SVGs/JSON: stale-while-revalidate (skip PDFs so 206 Range streaming stays native)
   const isCacheableAsset =
-    /\.(?:js|css|woff2?|svg|png|json|pdf|webmanifest)$/i.test(url.pathname);
+    /\.(?:js|css|woff2?|svg|png|json|webmanifest)$/i.test(url.pathname);
   if (!isCacheableAsset) return;
 
   event.respondWith(

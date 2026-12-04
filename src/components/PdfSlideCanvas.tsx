@@ -17,21 +17,40 @@ async function getPdfJs(): Promise<PdfJsModule> {
   return pdfjsPromise;
 }
 
-async function loadPdfDoc(url: string): Promise<PdfDocProxy> {
+const fullFetchUrls = new Set<string>();
+
+async function loadPdfDoc(url: string, forceFullFetch = false): Promise<PdfDocProxy> {
+  if (forceFullFetch) {
+    fullFetchUrls.add(url);
+    docCache.delete(url);
+  }
+  const useFull = forceFullFetch || fullFetchUrls.has(url);
   const cached = docCache.get(url);
   if (cached) return cached;
   const p = (async () => {
     const pdfjs = await getPdfJs();
     const baseUrl = import.meta.env.BASE_URL;
-    const loadingTask = pdfjs.getDocument({
+    const baseOpts = {
       url,
       cMapUrl: `${baseUrl}pdfjs-cmaps/`,
       cMapPacked: true,
       standardFontDataUrl: `${baseUrl}pdfjs-standard-fonts/`,
-      disableAutoFetch: true,
-      disableStream: false,
-    });
-    return loadingTask.promise;
+    };
+    const loadingTask = pdfjs.getDocument(
+      useFull
+        ? {
+            ...baseOpts,
+            disableRange: true,
+            disableStream: true,
+            disableAutoFetch: false,
+          }
+        : {
+            ...baseOpts,
+            disableAutoFetch: true,
+            disableStream: false,
+          },
+    );
+    return await loadingTask.promise;
   })();
   docCache.set(url, p);
   p.catch(() => {
@@ -108,6 +127,12 @@ export function PdfSlideCanvas({
         if (cancelled) return;
         const msg = err instanceof Error ? err.message : '页面渲染失败';
         if (msg.toLowerCase().includes('cancel')) return;
+        if (/Bad (?:begin|end) offset/i.test(msg) && !fullFetchUrls.has(pdfUrl)) {
+          fullFetchUrls.add(pdfUrl);
+          docCache.delete(pdfUrl);
+          setReloadNonce((n) => n + 1);
+          return;
+        }
         setErrorMsg(msg);
         setStatus('error');
       }
