@@ -192,7 +192,7 @@ export function LocatorBar({
           type="button"
           className="btn btn--ghost btn--xs"
           onClick={handleCopy}
-          title={`复制段首「${locator.searchPrefix}」用于 Word Ctrl+F`}
+          title={`复制段首「${locator.searchPrefix}」用于 Ctrl+F 检索`}
         >
           {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
           <span>{copied ? '已复制段首' : '复制搜索段首'}</span>

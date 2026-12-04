@@ -265,10 +265,10 @@ export function ContextDrawer({
       aria-modal="true"
       aria-label={
         isPpt
-          ? 'PPT 原版幻灯片预览'
+          ? '原版讲义 / 解析 PDF 预览'
           : isPdf
             ? `${target.title} 预览`
-            : '教材 Word 原文上下文'
+            : '参考教材与索引原文上下文'
       }
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -287,7 +287,7 @@ export function ContextDrawer({
             <div className="viewer-modal__title-block">
               <strong className="viewer-modal__title">
                 {isPpt
-                  ? pptPdfInfo?.displayName ?? 'PPT 原版幻灯片'
+                  ? pptPdfInfo?.displayName ?? '原版讲义 PDF'
                   : isPdf
                     ? target.title
                     : '教材原文上下文'}

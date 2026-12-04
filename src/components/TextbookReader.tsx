@@ -130,6 +130,17 @@ export function TextbookReader({
     return Array.from(seen);
   }, [pptCorpus]);
 
+  const notesDocs = useMemo(() => {
+    if (!notesCorpus) return [];
+    const map = new Map<string, { label: string; count: number }>();
+    for (const r of notesCorpus) {
+      const prev = map.get(r.docKey);
+      if (prev) prev.count += 1;
+      else map.set(r.docKey, { label: (r.docLabel || r.docFile).slice(0, 22), count: 1 });
+    }
+    return Array.from(map.entries());
+  }, [notesCorpus]);
+
   const expandedQuery = useMemo(() => expandSearchQuery(query, { exactOnly }), [query, exactOnly]);
 
   const tbResultsAll = useMemo(() => {
@@ -419,21 +430,21 @@ export function TextbookReader({
             <>
               <div className="results-summary-bar">
                 <span className="badge badge--accent num">
-                  教材 Word · 命中 {tbResultsAll.length.toLocaleString()} 段
+                  {SITE_CONFIG.readerTabLabels.textbook} · 命中 {tbResultsAll.length.toLocaleString()} 段
                   {tbResultsAll.length > 80 ? '（显示前 80 条）' : ''}
                 </span>
               </div>
 
               {tbResults.length === 0 ? (
-                renderSuggestedEmpty('教材 Word')
+                renderSuggestedEmpty(SITE_CONFIG.readerTabLabels.textbook)
               ) : (
                 <div className="result-stack">
                   {tbResults.map((r) => (
                     <article key={r.id} className="result-card">
                       <div className="badge-row">
-                        <span className="ft-badge ft-badge--docx">DOCX</span>
+                        <span className="ft-badge ft-badge--pdf">文本</span>
                         <span className="badge badge--accent">
-                          {r.docFile.replace('Data_Structures_Textbook_', '')}
+                          {r.docFile}
                         </span>
                         <span className="badge">{r.chapter}</span>
                         <span className="badge num">{r.page}</span>
@@ -461,16 +472,18 @@ export function TextbookReader({
                           onClick={() => handleCopy(r.id, r.searchPrefix)}
                         >
                           {copiedId === r.id ? <Check size={14} /> : <Copy size={14} />}
-                          <span>{copiedId === r.id ? '已复制段首' : '复制 Word 搜索段首'}</span>
+                          <span>{copiedId === r.id ? '已复制段首' : '复制段首文本'}</span>
                         </button>
-                        <a
-                          className="btn btn--ghost btn--sm"
-                          href={`${baseUrl}materials/textbook/${r.docFile}`}
-                          download={r.docFile}
-                        >
-                          <Download size={14} aria-hidden="true" />
-                          <span>下载 Word</span>
-                        </a>
+                        {PPT_PDF_MAP[r.docFile] && (
+                          <a
+                            className="btn btn--ghost btn--sm"
+                            href={`${baseUrl}${PPT_PDF_MAP[r.docFile].pdfUrl}`}
+                            download={r.docFile}
+                          >
+                            <Download size={14} aria-hidden="true" />
+                            <span>下载原版 PDF</span>
+                          </a>
+                        )}
                       </div>
                     </article>
                   ))}
@@ -491,7 +504,7 @@ export function TextbookReader({
               aria-pressed={pptDocFilter === 'all'}
               onClick={() => setPptDocFilter('all')}
             >
-              全部 9 套课件（980 页）
+              全部 {pptDocs.length} 套资料（{pptCorpus?.length ?? 0} 页）
             </button>
             {pptDocs.map((d) => (
               <button
@@ -506,7 +519,7 @@ export function TextbookReader({
             ))}
           </ScrollStrip>
 
-          {pptLoading && <SkeletonCards count={5} label="正在加载原版 PPT 索引" />}
+          {pptLoading && <SkeletonCards count={5} label={`正在加载${SITE_CONFIG.readerTabLabels.ppt}索引…`} />}
           {pptError && (
             <div className="callout callout--error">
               <AlertTriangle size={16} className="callout__icon" aria-hidden="true" />
@@ -528,19 +541,19 @@ export function TextbookReader({
             <>
               <div className="results-summary-bar">
                 <span className="badge badge--accent num">
-                  原版 PPT · 命中 {pptResultsAll.length} 页
+                  {SITE_CONFIG.readerTabLabels.ppt} · 命中 {pptResultsAll.length} 页
                   {pptResultsAll.length > 80 ? '（显示前 80 页）' : ''}
                 </span>
               </div>
 
               {pptResults.length === 0 ? (
-                renderSuggestedEmpty('原版 PPT')
+                renderSuggestedEmpty(SITE_CONFIG.readerTabLabels.ppt)
               ) : (
                 <div className="result-stack">
                   {pptResults.map((r) => (
                     <article key={r.id} className="result-card">
                       <div className="badge-row">
-                        <span className="ft-badge ft-badge--ppt">PPT</span>
+                        <span className="ft-badge ft-badge--pdf">PDF</span>
                         <span className="badge badge--accent">
                           {PPT_PDF_MAP[r.docFile]?.displayName ?? r.docFile}
                         </span>
@@ -564,7 +577,7 @@ export function TextbookReader({
                           onClick={() => onOpenPptRef(r.docFile, r.slideNum, query.trim() || undefined)}
                         >
                           <Presentation size={14} aria-hidden="true" />
-                          <span>打开第 {r.slideNum} 页幻灯片</span>
+                          <span>站内查看第 {r.slideNum} 页</span>
                         </button>
                         <a
                           className="btn btn--secondary btn--sm"
@@ -572,7 +585,7 @@ export function TextbookReader({
                           download={r.docFile}
                         >
                           <Download size={14} aria-hidden="true" />
-                          <span>下载原版 PPT</span>
+                          <span>下载 PDF</span>
                         </a>
                       </div>
                     </article>
@@ -588,23 +601,15 @@ export function TextbookReader({
       {subTab === 'notesPdf' && (
         <div className="reader-pane">
           <ScrollStrip role="group" ariaLabel="按 PDF 文档筛选" className="book-filter-strip">
-            {[
-              ['all', `全部 PDF（${notesCorpus?.length ?? 0} 页）`],
-              ['exam654', 'A卷闭卷 654'],
-              ['exam592', 'A卷开卷 592'],
-              ['hw1', '第一次作业'],
-              ['hw2', '第二次作业'],
-              ['mooc_all', '全部 MOOC 讲义（322页）'],
-              ['mooc-ch01', 'MOOC Ch1'],
-              ['mooc-ch02', 'MOOC Ch2'],
-              ['mooc-ch03', 'MOOC Ch3'],
-              ['mooc-ch04', 'MOOC Ch4'],
-              ['mooc-ch05', 'MOOC Ch5'],
-              ['mooc-ch06', 'MOOC Ch6'],
-              ['mooc-ch07', 'MOOC Ch7'],
-              ['mooc-ch08', 'MOOC Ch8'],
-              ['mooc-ch09', 'MOOC Ch9'],
-            ].map(([k, lb]) => (
+            <button
+              type="button"
+              className={pdfDocFilter === 'all' ? 'chip chip--active' : 'chip'}
+              aria-pressed={pdfDocFilter === 'all'}
+              onClick={() => setPdfDocFilter('all')}
+            >
+              全部 PDF（{notesCorpus?.length ?? 0} 页）
+            </button>
+            {notesDocs.map(([k, info]) => (
               <button
                 key={k}
                 type="button"
@@ -612,12 +617,12 @@ export function TextbookReader({
                 aria-pressed={pdfDocFilter === k}
                 onClick={() => setPdfDocFilter(k)}
               >
-                {lb}
+                {info.label}（{info.count}p）
               </button>
             ))}
           </ScrollStrip>
 
-          {notesLoading && <SkeletonCards count={5} label="正在加载真题与 MOOC 讲义 PDF 索引" />}
+          {notesLoading && <SkeletonCards count={5} label={`正在加载${SITE_CONFIG.readerTabLabels.notesPdf}索引…`} />}
           {notesError && (
             <div className="callout callout--error">
               <AlertTriangle size={16} className="callout__icon" aria-hidden="true" />

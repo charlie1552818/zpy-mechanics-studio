@@ -1094,7 +1094,7 @@ export function KnowledgeFramework({
         )}
       </section>
 
-      {/* Lightbox Modal for Exam 592 original scans */}
+      {/* Lightbox Modal for Official Screenshots */}
       {previewImgUrl && (
         <div
           className="modal-backdrop"

@@ -315,7 +315,7 @@ export function PaperCombobox({
       </button>
 
       {open && (
-        <div className="combobox__panel" role="listbox" aria-label="全部 22 套刷题套卷">
+        <div className="combobox__panel" role="listbox" aria-label="全部刷题套卷">
           <div className="combobox__search">
             <Search size={14} aria-hidden="true" />
             <input

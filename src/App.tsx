@@ -1499,7 +1499,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>考点精读</h1>
                 <p className="page-header__sub">
-                  24 张分章高频考纲卡片，提炼要点与教材逐字原文左右对照。
+                  {STUDY_INDEX.cardIndex.length} 张分模块高频考纲卡片，提炼核心要点与权威原文锚点左右对照。
                 </p>
               </div>
               <div className="page-header__meta">
