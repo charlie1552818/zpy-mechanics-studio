@@ -35,6 +35,7 @@ async function loadPdfDoc(url: string, forceFullFetch = false): Promise<PdfDocPr
       cMapUrl: `${baseUrl}pdfjs-cmaps/`,
       cMapPacked: true,
       standardFontDataUrl: `${baseUrl}pdfjs-standard-fonts/`,
+      wasmUrl: `${baseUrl}pdfjs-wasm/`,
     };
     const loadingTask = pdfjs.getDocument(
       useFull
