@@ -2849,6 +2849,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  max-height: calc(100vh - var(--banner-height) - var(--space-6));
+  overflow-y: auto;
+  padding-bottom: 4px;
 }
 .sheet-card {
   padding: var(--space-4);
