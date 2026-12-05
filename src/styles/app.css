@@ -5906,3 +5906,31 @@
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
+
+/* 2-column desktop workbench + wrapped book shelf for TextbookExerciseBank */
+.tb-ex-books-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tb-ex-bank .mock-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 18px;
+  align-items: start;
+}
+.tb-ex-bank .mock-main {
+  min-width: 0;
+}
+.tb-ex-bank .mock-aside {
+  position: sticky;
+  top: 76px;
+}
+@media (max-width: 1024px) {
+  .tb-ex-bank .mock-layout {
+    grid-template-columns: 1fr;
+  }
+  .tb-ex-bank .mock-aside {
+    position: static;
+  }
+}

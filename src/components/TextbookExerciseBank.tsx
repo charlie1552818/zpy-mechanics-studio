@@ -29,7 +29,7 @@ import type {
 } from '../types';
 import { fetchJsonCached } from '../utils/corpusCache';
 import { PdfRegionClip, prefetchPdfPage } from './PdfRegionClip';
-import { EmptyState, ScrollStrip, SkeletonCards } from './UiPrimitives';
+import { EmptyState, SkeletonCards } from './UiPrimitives';
 
 const SymbolicMathInput = lazy(() =>
   import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
@@ -344,12 +344,12 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
         </button>
       </div>
 
-      {/* Book Shelf Selector */}
-      <div className="tb-ex-books">
-        <ScrollStrip ariaLabel="按教材筛选课后习题">
+      {/* Book Shelf Selector (wrapped so all books are immediately visible) */}
+      <div className="tb-ex-books" role="group" aria-label="按教材筛选课后习题">
+        <div className="tb-ex-books-wrap">
           <button
             type="button"
-            className={selectedBookId === 'all' ? 'chip chip--active' : 'chip'}
+            className={selectedBookId === 'all' ? 'chip chip--active chip--sm' : 'chip chip--sm'}
             onClick={() => {
               setSelectedBookId('all');
               setSelectedChapterId('all');
@@ -363,7 +363,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
             <button
               key={b.id}
               type="button"
-              className={selectedBookId === b.id ? 'chip chip--active' : 'chip'}
+              className={selectedBookId === b.id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
               title={`${b.title}（${b.exerciseCount} 题，${b.solutionCount} 题含解答）`}
               onClick={() => {
                 setSelectedBookId(b.id);
@@ -375,7 +375,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
               <span className="chip__count num">{b.exerciseCount}</span>
             </button>
           ))}
-        </ScrollStrip>
+        </div>
       </div>
 
       {/* Chapter + Filter + Search Toolbar */}
