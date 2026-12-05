@@ -820,7 +820,7 @@ export function KnowledgeFramework({
                   if (first) setActiveLabId(first.id);
                 }}
               >
-                模块 {ch.num} · {ch.title.slice(0, 6)} <span className="chip__count num">{cnt}</span>
+                模块 {ch.num} · {ch.title.split('（')[0]} <span className="chip__count num">{cnt}</span>
               </button>
             );
           })}

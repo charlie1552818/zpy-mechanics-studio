@@ -1942,7 +1942,7 @@ export function MockExamBank({
                                 setMethodPickMap((m) => ({ ...m, [currentQ.dedupeKey]: ch.id }))
                               }
                             >
-                              模块 {ch.num} · {ch.title.slice(0, 6)}
+                              模块 {ch.num} · {ch.title.split('（')[0]}
                               {pickedCh && isActual ? ' ✓' : ''}
                               {pickedCh && isChosen && !isActual ? ' ✕' : ''}
                             </button>

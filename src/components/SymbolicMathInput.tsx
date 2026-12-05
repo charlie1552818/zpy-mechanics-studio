@@ -204,6 +204,8 @@ export function SymbolicMathInput({
     })();
     return () => {
       cancelled = true;
+      if (hostRef.current) hostRef.current.innerHTML = '';
+      mfRef.current = null;
     };
   }, []);
 
@@ -259,8 +261,9 @@ export function SymbolicMathInput({
         ))}
       </div>
 
-      <div ref={hostRef} className="symbolic-box__field-host">
+      <div className="symbolic-box__field-host">
         {!ready && <div className="symbolic-box__loading">正在加载本地公式键盘…</div>}
+        <div ref={hostRef} />
       </div>
 
       <div className="symbolic-box__footer">

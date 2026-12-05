@@ -5597,3 +5597,5 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+
+.countdown-popover .btn, .plan-popover .btn { white-space: normal; height: auto; text-align: left; line-height: 1.4; }
