@@ -36,6 +36,8 @@ import { ExamCountdownPopover } from './components/ExamCountdownWidget';
 import { fetchJsonCached } from './utils/corpusCache';
 import { applySrsOutcome, isSrsDue, loadSrsState, saveSrsState } from './utils/srsStore';
 import type { SrsStateMap } from './utils/srsStore';
+import { applyConfidenceSrsOutcome } from './utils/learningScience';
+import type { ConfidenceLevel } from './utils/learningScience';
 import { clearResumeState, loadResumeState, saveResumeState } from './utils/resumeStore';
 import type { ResumeState } from './utils/resumeStore';
 import {
@@ -728,6 +730,7 @@ export default function App() {
       instantGrade: boolean,
       answerKeys: string[] | undefined,
       round: number,
+      confidence?: ConfidenceLevel,
     ) => {
       // Lock graded questions in the current round so clicking the right option cannot overwrite a wrong grade
       if (mockPractice.submittedKeys[dedupeKey]) {
@@ -768,6 +771,7 @@ export default function App() {
             round,
             selected: next,
             isCorrect: ok,
+            confidence,
           };
           const prevHist = prev.attemptHistory[dedupeKey] ?? [];
           return {
@@ -790,7 +794,9 @@ export default function App() {
       });
 
       if (srsGrade !== undefined) {
-        setSrsState((prev) => applySrsOutcome(prev, dedupeKey, srsGrade));
+        setSrsState((prev) =>
+          applyConfidenceSrsOutcome(prev, dedupeKey, srsGrade, confidence ?? 'unsure'),
+        );
       }
       bumpBackupCounter();
     },
@@ -798,7 +804,12 @@ export default function App() {
   );
 
   const handleSubmitMultiOption = useCallback(
-    (dedupeKey: string, answerKeys: string[] | undefined, round: number) => {
+    (
+      dedupeKey: string,
+      answerKeys: string[] | undefined,
+      round: number,
+      confidence?: ConfidenceLevel,
+    ) => {
       if (mockPractice.submittedKeys[dedupeKey]) return;
       const selNow = mockPractice.selectedOptions[dedupeKey] ?? [];
       if (selNow.length === 0) return;
@@ -822,6 +833,7 @@ export default function App() {
           round,
           selected: sel,
           isCorrect: ok,
+          confidence,
         };
         const prevHist = prev.attemptHistory[dedupeKey] ?? [];
         return {
@@ -836,7 +848,9 @@ export default function App() {
       });
 
       if (srsGrade !== undefined) {
-        setSrsState((prev) => applySrsOutcome(prev, dedupeKey, srsGrade));
+        setSrsState((prev) =>
+          applyConfidenceSrsOutcome(prev, dedupeKey, srsGrade, confidence ?? 'unsure'),
+        );
       }
       bumpBackupCounter();
     },
@@ -849,6 +863,7 @@ export default function App() {
       rating: 'mastered' | 'fuzzy' | 'missed',
       mode: 'exam' | 'instant',
       round: number,
+      confidence?: ConfidenceLevel,
     ) => {
       setMockPractice((prev) => {
         const noteText = prev.selfNotes[dedupeKey]?.trim();
@@ -857,6 +872,7 @@ export default function App() {
           mode,
           round,
           selfRating: rating,
+          confidence,
           note: noteText ? noteText.slice(0, 80) : undefined,
         };
         const prevHist = prev.attemptHistory[dedupeKey] ?? [];
@@ -871,9 +887,13 @@ export default function App() {
         };
       });
       if (rating === 'missed') {
-        setSrsState((prev) => applySrsOutcome(prev, dedupeKey, false));
+        setSrsState((prev) =>
+          applyConfidenceSrsOutcome(prev, dedupeKey, false, confidence ?? 'unsure'),
+        );
       } else if (rating === 'mastered') {
-        setSrsState((prev) => applySrsOutcome(prev, dedupeKey, true));
+        setSrsState((prev) =>
+          applyConfidenceSrsOutcome(prev, dedupeKey, true, confidence ?? 'unsure'),
+        );
       }
     },
     [],

@@ -1,17 +1,20 @@
 import { SITE_CONFIG } from '../data/siteConfig';
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Calculator,
   Check,
   CheckCircle2,
   ClipboardCheck,
   Copy,
   Eye,
   EyeOff,
+  HelpCircle,
   History,
   ListFilter,
+  Mic,
   Presentation,
   RotateCcw,
   Search,
@@ -28,6 +31,80 @@ import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamConte
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
+import {
+  FADING_LABELS,
+  loadFadingState,
+  recordFadingSuccess,
+  recordPredictionOutcome,
+  saveFadingState,
+} from '../utils/learningScience';
+import type { FadingLevel, FadingStateMap } from '../utils/learningScience';
+
+const SymbolicMathInput = lazy(() =>
+  import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
+);
+
+interface PrincipleChoice {
+  id: string;
+  label: string;
+  keywords: string[];
+  chapters: string[];
+}
+
+const ZPY_PRINCIPLES: PrincipleChoice[] = [
+  { id: 'stat', label: '静力平衡 / 摩擦自锁', keywords: ['平衡', '反力', '力偶', '摩擦', '自锁', '桁架', '零杆', '侧倾'], chapters: ['ch1'] },
+  { id: 'kin', label: '复合运动 / 科氏 / 瞬心', keywords: ['瞬心', '纯滚动', '科氏', '牵连', '角速度', '欧拉角', '轮对', '速度合成', '加速度'], chapters: ['ch2'] },
+  { id: 'dyn', label: '动量矩 / 动能 / 达朗贝尔 / 碰撞', keywords: ['动量矩', '动能', '达朗贝尔', '碰撞', '恢复系数', '冲量', '打击中心', '脱离', '质心'], chapters: ['ch3'] },
+  { id: 'ana', label: '虚位移 / 拉格朗日 / 微振动稳定性', keywords: ['虚位移', '虚功', '拉格朗日', '固有频率', '模态', '稳定性', '势能', '广义坐标'], chapters: ['ch3'] },
+  { id: 'mm1', label: '基本变形 / 内力图 / 扭转弯曲', keywords: ['剪力', '弯矩', '扭转', '挠度', '变形协调', '超静定', '拉压', '弯曲'], chapters: ['ch4'] },
+  { id: 'mm2', label: '莫尔圆 / 强度理论 / 压杆稳定', keywords: ['莫尔圆', '主应力', '强度理论', 'Mises', 'Tresca', '欧拉', '压杆', '屈曲', 'Elastica', '失稳'], chapters: ['ch5'] },
+  { id: 'en', label: '卡氏定理 / 图乘法 / 动载电桥实验', keywords: ['卡氏', '图乘', '应变能', '力法', '动荷系数', '冲击', '电桥', '应变片', '应变花', '温补'], chapters: ['ch6'] },
+];
+
+const YAU_PRINCIPLES: PrincipleChoice[] = [
+  { id: 'cm1', label: '拉格朗日 / Noether 对称性 / 微振动', keywords: ['Lagrange', '拉格朗日', 'Noether', '诺特', '守恒', '小振动', '微振动', '分岔', '有效势'], chapters: ['ch1'] },
+  { id: 'cm2', label: '哈密顿相空间 / 正则变换 / 刚体欧拉', keywords: ['Hamilton', '哈密顿', '泊松', 'Liouville', '正则', '刚体', '欧拉方程', '惯量'], chapters: ['ch1'] },
+  { id: 'em', label: '麦克斯韦 / 边值镜像 / 多极与辐射', keywords: ['Maxwell', 'Gauss', 'Ampere', 'Biot', '亥姆霍兹', '镜像', '多极', '辐射', 'Larmor', 'Born-Infeld', '磁场'], chapters: ['ch2'] },
+  { id: 'stat', label: '系综配分函数 / 量子统计 / 相变', keywords: ['配分函数', '自由能', '热容', '玻色', '费米', 'BEC', 'Ising', '伊辛', '熵', '态密度', '黑洞热力学'], chapters: ['ch3'] },
+  { id: 'qm', label: '量子对称 / 升降算符 / 微扰与散射', keywords: ['时间反演', '反幺正', 'Kramers', '升降算符', '谐振子', '角动量', 'SU(2)', '微扰', '变分', '波函数', '隧穿'], chapters: ['ch4'] },
+  { id: 'gr', label: '度规变分 / Killing 矢量 / 黑洞视界', keywords: ['Killing', '克氏符', '测地线', '度规', '黎曼', 'Schwarzschild', '史瓦西', '霍金', '视界', 'Kruskal', 'Penrose'], chapters: ['ch5'] },
+  { id: 'qft', label: '对称破缺 / Wick 收缩 / 费曼图与 RG', keywords: ['Goldstone', '自发对称性破缺', 'O(N)', '库仑规范', '传播子', 'Wick', '费曼', '重整化', 'beta', '对易'], chapters: ['ch6'] },
+];
+
+function extractTargetFormula(markdown: string): string | undefined {
+  const blocks = [...markdown.matchAll(/\$\$([^$]+)\$\$/g)].map((m) => m[1].trim());
+  const inlines = [...markdown.matchAll(/\$([^$\n]+)\$/g)].map((m) => m[1].trim());
+  const all = [...blocks.reverse(), ...inlines.reverse()];
+  for (const expr of all) {
+    if (expr.includes('=') && expr.length >= 4 && expr.length <= 140 && !/\\begin\{/.test(expr)) {
+      const parts = expr.split('=');
+      const rhs = parts[parts.length - 1].trim();
+      if (rhs.length >= 2) return rhs;
+    }
+  }
+  return undefined;
+}
+
+function detectStepPrinciple(
+  stepText: string,
+  chapterId: string,
+  choices: PrincipleChoice[],
+): PrincipleChoice {
+  const hay = stepText.toLowerCase();
+  let best = choices[0];
+  let bestScore = -1;
+  for (const ch of choices) {
+    let score = ch.chapters.includes(chapterId) ? 2 : 0;
+    for (const kw of ch.keywords) {
+      if (hay.includes(kw.toLowerCase())) score += 3;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = ch;
+    }
+  }
+  return best;
+}
 
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 const RATING_LABELS: Record<SelfRating, string> = {
@@ -64,6 +141,7 @@ interface Props {
   onOpenContext: (corpusId: string, highlight?: string) => void;
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onOpenPdf: (target: Extract<ContextDrawerTarget, { kind: 'pdf' }>) => void;
+  onOpenOralSim?: (problemTitle: string) => void;
 }
 
 type TypeFilter = 'all' | 'mcq' | 'short_answer' | 'calculation' | 'comprehensive';
@@ -101,6 +179,7 @@ export function ProblemWalkthrough({
   onOpenContext,
   onOpenPptRef,
   onOpenPdf,
+  onOpenOralSim,
 }: Props) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -114,9 +193,22 @@ export function ProblemWalkthrough({
   const [copiedWhich, setCopiedWhich] = useState<string | null>(null);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
 
-  // Step-by-step walkthrough player state (guided mode)
+  // Step-by-step walkthrough player state (guided mode + backward fading + predict-before-reveal + self-explanation)
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [stepPlayerFocused, setStepPlayerFocused] = useState<boolean>(false);
+  const [fadingMap, setFadingMap] = useState<FadingStateMap>(() => loadFadingState());
+  const [predictBeforeReveal, setPredictBeforeReveal] = useState<boolean>(true);
+  const [revealedStepsMap, setRevealedStepsMap] = useState<Record<string, boolean>>({});
+  const [stepDraftsMap, setStepDraftsMap] = useState<Record<string, string>>({});
+  const [stepPredictMap, setStepPredictMap] = useState<Record<string, string>>({});
+  const [stepPrincipleMap, setStepPrincipleMap] = useState<Record<string, string>>({});
+  const [stepMathOpenMap, setStepMathOpenMap] = useState<Record<string, boolean>>({});
+  const [fadingNotice, setFadingNotice] = useState<string | null>(null);
+
+  const principleChoices = useMemo(
+    () => (SITE_CONFIG.appId.includes('yau') ? YAU_PRINCIPLES : ZPY_PRINCIPLES),
+    [],
+  );
 
   const visibleProblems = useMemo(() => {
     return problems.filter((p) => {
@@ -153,6 +245,7 @@ export function ProblemWalkthrough({
     setCopiedWhich(null);
     setActiveStepIdx(0);
     setStepPlayerFocused(false);
+    setFadingNotice(null);
     if (studyMode === 'blind') {
       setRevealedCount(0);
       setShowAnswerInBlind(false);
@@ -161,6 +254,39 @@ export function ProblemWalkthrough({
       setShowAnswerInBlind(true);
     }
   }, [activeProblem?.id, studyMode]);
+
+  const activeFadingRec = activeProblem
+    ? fadingMap[activeProblem.id] ?? { level: 0 as FadingLevel, streakAtLevel: 0 }
+    : { level: 0 as FadingLevel, streakAtLevel: 0 };
+
+  const handleSetFadingLevel = (level: FadingLevel) => {
+    if (!activeProblem) return;
+    const next: FadingStateMap = {
+      ...fadingMap,
+      [activeProblem.id]: { level, streakAtLevel: 0 },
+    };
+    setFadingMap(next);
+    saveFadingState(next);
+    setRevealedStepsMap({});
+    setFadingNotice(null);
+  };
+
+  const handleIndependentStepSuccess = (stepKey: string) => {
+    if (!activeProblem) return;
+    setRevealedStepsMap((prev) => ({ ...prev, [stepKey]: true }));
+    const res = recordFadingSuccess(fadingMap, activeProblem.id);
+    setFadingMap(res.next);
+    if (res.advanced) {
+      setFadingNotice(`连续 2 次独立推出成功！已自动进阶至「${FADING_LABELS[res.newLevel]}」`);
+    } else {
+      const curStreak = res.next[activeProblem.id]?.streakAtLevel ?? 0;
+      setFadingNotice(
+        activeFadingRec.level < 3
+          ? `已记录独立求解（当前等级连胜 ${curStreak}/2，再完成 ${Math.max(1, 2 - curStreak)} 次自动进阶）`
+          : '已处于最高阶「独立求解」训练等级！',
+      );
+    }
+  };
 
   const handleCopyBlock = async (id: string, text: string) => {
     await copyText(text);
@@ -472,6 +598,18 @@ export function ProblemWalkthrough({
               盲测遮挡
             </button>
           </div>
+
+          {onOpenOralSim && (
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => onOpenOralSim(activeProblem?.title ?? 'Yau Mathematical Physics Oral Practice')}
+              title="打开丘赛总决赛 40 分钟准备 + 30 分钟英文口试本地计时与录音模拟器"
+            >
+              <Mic size={14} aria-hidden="true" />
+              <span>40+30 英文口试</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -560,7 +698,7 @@ export function ProblemWalkthrough({
 
                 <RichExamContent markdown={activeProblem.stem} />
                 {renderDirectLocateBar(activeProblem)}
-                <DiagramRenderer type={activeProblem.diagramType} />
+                <DiagramRenderer type={activeProblem.diagramType} onJumpToExam={onSelectProblem} />
               </section>
 
               {/* Practice Mode Interactive Area */}
@@ -952,10 +1090,80 @@ export function ProblemWalkthrough({
                           )}
                         </div>
 
+                        {/* Backward-Fading & Predict-Before-Reveal Bar (Renkl/Atkinson 2003 + Crouch/Mazur 2004) */}
+                        <div className="step-fading-bar" role="region" aria-label="逆向渐隐与先预测训练控制">
+                          <div className="btn-group">
+                            <span style={{ fontWeight: 600, color: 'var(--color-text-2)' }}>逆向渐隐训练：</span>
+                            {([0, 1, 2, 3] as FadingLevel[]).map((lvl) => (
+                              <button
+                                key={lvl}
+                                type="button"
+                                className={activeFadingRec.level === lvl ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                                aria-pressed={activeFadingRec.level === lvl}
+                                onClick={() => handleSetFadingLevel(lvl)}
+                              >
+                                {FADING_LABELS[lvl]}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="btn-group">
+                            <button
+                              type="button"
+                              className={predictBeforeReveal ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                              aria-pressed={predictBeforeReveal}
+                              onClick={() => setPredictBeforeReveal((v) => !v)}
+                              title="揭晓隐藏步骤前先预测本步采用的核心方程/原理，强化迁移效果"
+                            >
+                              <HelpCircle size={12} aria-hidden="true" />
+                              <span>先预测再揭晓：{predictBeforeReveal ? '开' : '关'}</span>
+                            </button>
+                            {activeFadingRec.level > 0 && activeFadingRec.level < 3 && (
+                              <span className="badge badge--xs num">
+                                连胜 {activeFadingRec.streakAtLevel}/2 进阶
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {fadingNotice && (
+                          <div className="lab-predict__fb lab-predict__fb--ok" style={{ marginBottom: '10px' }}>
+                            <CheckCircle2 size={14} aria-hidden="true" />
+                            <span>{fadingNotice}</span>
+                          </div>
+                        )}
+
                         <div className="step-stack">
                           {activeProblem.steps
                             .slice(0, studyMode === 'blind' ? Math.max(1, revealedCount) : activeProblem.steps.length)
                             .map((st, idx) => {
+                              const totalSteps = activeProblem.steps.length;
+                              const fadedCount =
+                                activeFadingRec.level === 0
+                                  ? 0
+                                  : activeFadingRec.level === 1
+                                    ? Math.min(1, totalSteps)
+                                    : activeFadingRec.level === 2
+                                      ? Math.min(2, totalSteps)
+                                      : totalSteps;
+                              const stepKey = `${activeProblem.id}-s-${idx}`;
+                              const isFaded =
+                                idx >= totalSteps - fadedCount && !Boolean(revealedStepsMap[stepKey]);
+                              const stepTextCombined = `${st.title} ${st.teacherWalkthrough} ${st.marginNote}`;
+                              const canonicalPrinciple = detectStepPrinciple(
+                                stepTextCombined,
+                                activeProblem.chapterId,
+                                principleChoices,
+                              );
+                              const distractors = principleChoices
+                                .filter((c) => c.id !== canonicalPrinciple.id)
+                                .slice(0, 2);
+                              const predictOptions = [canonicalPrinciple, ...distractors].sort((a, b) =>
+                                ((a.id.charCodeAt(0) + idx) % 7) - ((b.id.charCodeAt(0) + idx) % 7),
+                              );
+                              const pickedPredict = stepPredictMap[stepKey];
+                              const pickedPrinciple = stepPrincipleMap[stepKey];
+                              const targetFormula = extractTargetFormula(st.teacherWalkthrough);
+
                               const isCurrent = stepPlayerFocused && idx === activeStepIdx;
                               const isFinished = stepPlayerFocused && idx < activeStepIdx;
                               const isFuture = stepPlayerFocused && idx > activeStepIdx;
@@ -982,30 +1190,182 @@ export function ProblemWalkthrough({
                                       </strong>
                                     </div>
                                     <span className="badge">
-                                      {st.kind === 'textbook'
-                                        ? '教材原话'
-                                        : st.kind === 'ppt_priority'
-                                          ? 'PPT 核心'
-                                          : <RichInline text={st.derivedFromDefinition ?? '严格推导'} />}
+                                      {isFaded
+                                        ? '逆向渐隐 · 待你补全'
+                                        : st.kind === 'textbook'
+                                          ? '教材原话'
+                                          : st.kind === 'ppt_priority'
+                                            ? 'PPT 核心'
+                                            : <RichInline text={st.derivedFromDefinition ?? '严格推导'} />}
                                     </span>
                                   </header>
-                                  <div className="step-card__body">
-                                    <RichExamContent markdown={st.teacherWalkthrough} />
-                                  </div>
-                                  <div className="margin-callout">
-                                    <Sparkles size={13} aria-hidden="true" />
-                                    <span>
-                                      <strong>考场速记：</strong>
-                                      <RichInline text={st.marginNote} />
-                                    </span>
-                                  </div>
-                                  {st.citations.map((c, ci) => (
-                                    <VerbatimCitationBlock
-                                      key={ci}
-                                      citation={c}
-                                      onOpenContext={onOpenContext}
-                                    />
-                                  ))}
+
+                                  {isFaded ? (
+                                    <div className="step-faded-blank">
+                                      {predictBeforeReveal && (
+                                        <div className="step-predict-box">
+                                          <span className="step-predict-box__q">
+                                            先预测：第 {idx + 1} 步应调用哪一核心物理原理 / 方程？
+                                          </span>
+                                          <div className="step-predict-box__opts">
+                                            {predictOptions.map((opt) => {
+                                              const isSel = pickedPredict === opt.id;
+                                              const isRight = opt.id === canonicalPrinciple.id;
+                                              return (
+                                                <button
+                                                  key={opt.id}
+                                                  type="button"
+                                                  disabled={Boolean(pickedPredict)}
+                                                  className={
+                                                    pickedPredict
+                                                      ? isRight
+                                                        ? 'chip chip--active chip--sm'
+                                                        : isSel
+                                                          ? 'chip chip--sm'
+                                                          : 'chip chip--sm'
+                                                      : 'chip chip--sm'
+                                                  }
+                                                  onClick={() => {
+                                                    setStepPredictMap((m) => ({ ...m, [stepKey]: opt.id }));
+                                                    recordPredictionOutcome(stepKey, isRight);
+                                                  }}
+                                                >
+                                                  {opt.label}
+                                                  {pickedPredict && isRight ? ' ✓' : ''}
+                                                  {pickedPredict && isSel && !isRight ? ' ✕' : ''}
+                                                </button>
+                                              );
+                                            })}
+                                          </div>
+                                          {pickedPredict && (
+                                            <span style={{ fontSize: '12px', color: 'var(--color-text-2)' }}>
+                                              {pickedPredict === canonicalPrinciple.id
+                                                ? '预测命中！现在试着写出本步关键推导式：'
+                                                : `提示：本步核心依托「${canonicalPrinciple.label}」，试着据此写出推导式：`}
+                                            </span>
+                                          )}
+                                        </div>
+                                      )}
+
+                                      <textarea
+                                        className="textarea"
+                                        rows={3}
+                                        placeholder="在此自行写出本步关键方程或结论，再点击下方按钮对照标准推导…"
+                                        value={stepDraftsMap[stepKey] ?? ''}
+                                        onChange={(e) =>
+                                          setStepDraftsMap((m) => ({ ...m, [stepKey]: e.target.value }))
+                                        }
+                                      />
+
+                                      <div className="btn-group">
+                                        <button
+                                          type="button"
+                                          className="btn btn--primary btn--xs"
+                                          onClick={() => handleIndependentStepSuccess(stepKey)}
+                                        >
+                                          <CheckCircle2 size={13} aria-hidden="true" />
+                                          <span>我已独立推出（揭晓并计 1 次成功）</span>
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="btn btn--secondary btn--xs"
+                                          onClick={() =>
+                                            setRevealedStepsMap((m) => ({ ...m, [stepKey]: true }))
+                                          }
+                                        >
+                                          <Eye size={13} aria-hidden="true" />
+                                          <span>直接揭晓本步对照</span>
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="btn btn--ghost btn--xs"
+                                          onClick={() =>
+                                            setStepMathOpenMap((m) => ({ ...m, [stepKey]: !m[stepKey] }))
+                                          }
+                                        >
+                                          <Calculator size={13} aria-hidden="true" />
+                                          <span>
+                                            {stepMathOpenMap[stepKey] ? '收起公式验算' : '公式键盘 / 符号验算'}
+                                          </span>
+                                        </button>
+                                      </div>
+
+                                      {stepMathOpenMap[stepKey] && (
+                                        <Suspense
+                                          fallback={
+                                            <div className="symbolic-box__loading">
+                                              正在按需载入本地 MathLive 公式键盘…
+                                            </div>
+                                          }
+                                        >
+                                          <SymbolicMathInput
+                                            expectedLatex={targetFormula}
+                                            expectedHint={
+                                              targetFormula
+                                                ? '输入等号右侧表达式后点击「符号等价验算」'
+                                                : '输入本步推导式辅助草稿排版'
+                                            }
+                                          />
+                                        </Suspense>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    <>
+                                      <div className="step-card__body">
+                                        <RichExamContent markdown={st.teacherWalkthrough} />
+                                      </div>
+                                      <div className="margin-callout">
+                                        <Sparkles size={13} aria-hidden="true" />
+                                        <span>
+                                          <strong>考场速记：</strong>
+                                          <RichInline text={st.marginNote} />
+                                        </span>
+                                      </div>
+
+                                      {/* Self-Explanation Principle Picker (Atkinson, Renkl & Merrill 2003) */}
+                                      <div className="principle-picker" onClick={(e) => e.stopPropagation()}>
+                                        <span style={{ fontWeight: 600, color: 'var(--color-text-2)' }}>
+                                          自我解释 · 本步依据的核心原理是？
+                                        </span>
+                                        <select
+                                          className="select-input"
+                                          aria-label={`第 ${idx + 1} 步依据的原理`}
+                                          value={pickedPrinciple ?? ''}
+                                          onChange={(e) =>
+                                            setStepPrincipleMap((m) => ({ ...m, [stepKey]: e.target.value }))
+                                          }
+                                        >
+                                          <option value="">请选择本步原理以强化迁移…</option>
+                                          {principleChoices.map((c) => (
+                                            <option key={c.id} value={c.id}>
+                                              {c.label}
+                                            </option>
+                                          ))}
+                                        </select>
+                                        {pickedPrinciple && (
+                                          <span
+                                            className={
+                                              pickedPrinciple === canonicalPrinciple.id
+                                                ? 'badge badge--success badge--xs'
+                                                : 'badge badge--warning badge--xs'
+                                            }
+                                          >
+                                            {pickedPrinciple === canonicalPrinciple.id
+                                              ? `✓ 原理辨识准确（${canonicalPrinciple.label}）`
+                                              : `参考归类：${canonicalPrinciple.label}`}
+                                          </span>
+                                        )}
+                                      </div>
+
+                                      {st.citations.map((c, ci) => (
+                                        <VerbatimCitationBlock
+                                          key={ci}
+                                          citation={c}
+                                          onOpenContext={onOpenContext}
+                                        />
+                                      ))}
+                                    </>
+                                  )}
                                 </article>
                               );
                             })}

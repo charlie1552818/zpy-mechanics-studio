@@ -5,14 +5,18 @@ import {
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
+  BookMarked,
   BookOpen,
   ChevronDown,
   ClipboardCheck,
   Clock,
   Download,
   ExternalLink,
+  Eye,
+  EyeOff,
   FileArchive,
   FileText,
+  FlaskConical,
   Image as ImageIcon,
   Layers,
   Lock,
@@ -38,6 +42,41 @@ import type { ResumeState } from '../utils/resumeStore';
 import { stripMarkdownPlain } from '../utils/markdownPlain';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
 import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
+import { LAB_CATALOG } from './labs/labCatalog';
+import { DiagramRenderer } from './InteractiveDiagrams';
+import { BilingualGlossaryModal } from './BilingualGlossaryModal';
+
+/**
+ * Splits a markdown/LaTeX cell at the first top-level `=` (depth 0 outside `{...}`)
+ * inside its first `$...$` span, or returns null to mask the full cell in hide-RHS self-test mode.
+ */
+function splitFormulaRhs(raw: string): { lhs: string; rhs: string } | null {
+  const m = raw.match(/^(.*?\$([^$]+)\$)(.*)$/s);
+  if (!m) return null;
+  const fullFirst = m[1];
+  const mathBody = m[2];
+  const tail = m[3];
+  const prefixBeforeDollar = fullFirst.slice(0, fullFirst.indexOf('$'));
+  let depth = 0;
+  let splitIdx = -1;
+  for (let i = 0; i < mathBody.length; i += 1) {
+    const ch = mathBody[i];
+    if (ch === '{') depth += 1;
+    else if (ch === '}') depth = Math.max(0, depth - 1);
+    else if (ch === '=' && depth === 0) {
+      splitIdx = i;
+      break;
+    }
+  }
+  if (splitIdx <= 0 || splitIdx >= mathBody.length - 1) return null;
+  const lhsMath = mathBody.slice(0, splitIdx + 1).trim();
+  const rhsMath = mathBody.slice(splitIdx + 1).trim();
+  if (!lhsMath || !rhsMath) return null;
+  return {
+    lhs: `${prefixBeforeDollar}$${lhsMath}$`,
+    rhs: `$${rhsMath}$${tail}`,
+  };
+}
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
 
@@ -111,7 +150,24 @@ export function KnowledgeFramework({
   const [matQuery, setMatQuery] = useState<string>('');
   const [showCollectionDetails, setShowCollectionDetails] = useState(false);
   const [previewImgUrl, setPreviewImgUrl] = useState<{ url: string; title: string } | null>(null);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [hideRhsMode, setHideRhsMode] = useState(false);
+  const [peekedKeys, setPeekedKeys] = useState<Record<string, boolean>>({});
+  const [labModuleFilter, setLabModuleFilter] = useState<string>('all');
+  const [activeLabId, setActiveLabId] = useState<string>(LAB_CATALOG[0]?.id ?? '');
   const baseUrl = import.meta.env.BASE_URL;
+
+  const filteredLabs = useMemo(
+    () =>
+      labModuleFilter === 'all'
+        ? LAB_CATALOG
+        : LAB_CATALOG.filter((l) => l.moduleId === labModuleFilter),
+    [labModuleFilter],
+  );
+
+  const togglePeek = (key: string) => {
+    setPeekedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const activeMap = MIND_MAPS.find((m) => m.id === activeMapId) ?? MIND_MAPS[0];
 
@@ -256,6 +312,25 @@ export function KnowledgeFramework({
                 >
                   <Printer size={14} aria-hidden="true" />
                   <span>打印 A4 速查纸</span>
+                </button>
+                <button
+                  type="button"
+                  className={hideRhsMode ? 'btn btn--primary btn--sm' : 'btn btn--secondary btn--sm'}
+                  aria-pressed={hideRhsMode}
+                  onClick={() => setHideRhsMode((v) => !v)}
+                  title="隐藏公式等号右侧用于主动回忆自测（打印 A4 时自动转为留白横线）"
+                >
+                  {hideRhsMode ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+                  <span>{hideRhsMode ? '退出自测留白' : '隐藏右侧自测'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  onClick={() => setGlossaryOpen(true)}
+                  title="查阅中英文物理术语、符号规范与正负号/度规惯例对照"
+                >
+                  <BookMarked size={14} aria-hidden="true" />
+                  <span>双语符号词典</span>
                 </button>
                 <button
                   type="button"
@@ -705,6 +780,79 @@ export function KnowledgeFramework({
         </div>
       </section>
 
+      {/* Section 1.5: Interactive Physics & Mechanics Labs Launcher */}
+      <section id="interactive-labs-section" className="fw-section no-print" aria-label="交互物理实验台">
+        <div className="fw-section__head">
+          <div>
+            <h2 className="fw-section__title">
+              <FlaskConical size={18} style={{ display: 'inline', verticalAlign: '-3px', marginRight: '6px' }} aria-hidden="true" />
+              交互物理实验台（先预测 → 拖拽验证 → 一句话解释）
+            </h2>
+            <p className="fw-section__sub">
+              全部 {LAB_CATALOG.length} 个自研本地矢量/数值实验台（零外部 CDN），覆盖 6 大核心模块高频误区，支持一键跳转配套真题。
+            </p>
+          </div>
+          <span className="badge badge--accent num">{LAB_CATALOG.length} 个交互实验</span>
+        </div>
+
+        <ScrollStrip role="tablist" ariaLabel="按模块筛选交互实验" className="fw-strip">
+          <button
+            type="button"
+            role="tab"
+            className={labModuleFilter === 'all' ? 'chip chip--active' : 'chip'}
+            aria-selected={labModuleFilter === 'all'}
+            onClick={() => setLabModuleFilter('all')}
+          >
+            全部模块 <span className="chip__count num">{LAB_CATALOG.length}</span>
+          </button>
+          {chapters.map((ch) => {
+            const cnt = LAB_CATALOG.filter((l) => l.moduleId === ch.id).length;
+            return (
+              <button
+                key={ch.id}
+                type="button"
+                role="tab"
+                className={labModuleFilter === ch.id ? 'chip chip--active' : 'chip'}
+                aria-selected={labModuleFilter === ch.id}
+                onClick={() => {
+                  setLabModuleFilter(ch.id);
+                  const first = LAB_CATALOG.find((l) => l.moduleId === ch.id);
+                  if (first) setActiveLabId(first.id);
+                }}
+              >
+                模块 {ch.num} · {ch.title.slice(0, 6)} <span className="chip__count num">{cnt}</span>
+              </button>
+            );
+          })}
+        </ScrollStrip>
+
+        <div className="lab-launcher-grid">
+          {filteredLabs.map((lab) => {
+            const isSel = activeLabId === lab.id;
+            return (
+              <button
+                key={lab.id}
+                type="button"
+                className={isSel ? 'lab-launcher-btn lab-launcher-btn--active' : 'lab-launcher-btn'}
+                aria-pressed={isSel}
+                onClick={() => setActiveLabId(lab.id)}
+              >
+                <span className="lab-launcher-btn__title">{lab.title}</span>
+                <span className="lab-launcher-btn__meta">
+                  {lab.moduleLabel} · 针对误区：{lab.misconception}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {activeLabId && (
+          <div style={{ marginTop: 'var(--space-3)' }}>
+            <DiagramRenderer key={activeLabId} type={activeLabId} onJumpToExam={onJumpToProblem} />
+          </div>
+        )}
+      </section>
+
       {/* Section 2: Chapter Blueprint Cards (2-column grid, build-time pre-rendered KaTeX, printable A4) */}
       <section className="fw-section print-section" aria-label="分章知识框架蓝图">
         <div className="fw-section__head">
@@ -742,14 +890,65 @@ export function KnowledgeFramework({
                 </ul>
 
                 <div className="blueprint-formulas">
-                  <div className="blueprint-formulas__label">高频公式与速算结论</div>
-                  {bp.formulasHtml.map((html, idx) => (
-                    <div
-                      key={idx}
-                      className="blueprint-formula-line"
-                      dangerouslySetInnerHTML={{ __html: html }}
-                    />
-                  ))}
+                  <div className="blueprint-formulas__label">
+                    高频公式与速算结论{hideRhsMode ? '（自测留白模式 · 点击或悬停核对）' : ''}
+                  </div>
+                  {bp.formulasHtml.map((html, idx) => {
+                    if (!hideRhsMode) {
+                      return (
+                        <div
+                          key={idx}
+                          className="blueprint-formula-line"
+                          dangerouslySetInnerHTML={{ __html: html }}
+                        />
+                      );
+                    }
+                    const fKey = `bp-${bp.chapterId}-${idx}`;
+                    const peeked = Boolean(peekedKeys[fKey]);
+                    const colonIdx = html.indexOf('：');
+                    const firstTagIdx = html.indexOf('<');
+                    if (colonIdx > 0 && (firstTagIdx === -1 || colonIdx < firstTagIdx)) {
+                      const labelPart = html.slice(0, colonIdx + 1);
+                      const rhsPart = html.slice(colonIdx + 1);
+                      return (
+                        <div key={idx} className="blueprint-formula-line">
+                          <span>{labelPart}</span>
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            className={peeked ? 'cheat-selftest-rhs cheat-selftest-rhs--peek' : 'cheat-selftest-rhs'}
+                            onClick={() => togglePeek(fKey)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                togglePeek(fKey);
+                              }
+                            }}
+                            title="点击或悬停查看公式；打印 A4 时自动留白"
+                            dangerouslySetInnerHTML={{ __html: rhsPart }}
+                          />
+                        </div>
+                      );
+                    }
+                    return (
+                      <div key={idx} className="blueprint-formula-line">
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          className={peeked ? 'cheat-selftest-rhs cheat-selftest-rhs--peek' : 'cheat-selftest-rhs'}
+                          onClick={() => togglePeek(fKey)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              togglePeek(fKey);
+                            }
+                          }}
+                          title="点击或悬停查看公式；打印 A4 时自动留白"
+                          dangerouslySetInnerHTML={{ __html: html }}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="callout callout--warning">
@@ -817,14 +1016,34 @@ export function KnowledgeFramework({
             <h2 className="fw-section__title">{SITE_CONFIG.cheatSheetTitle}</h2>
             <p className="fw-section__sub">{SITE_CONFIG.cheatSheetSub}</p>
           </div>
-          <button
-            type="button"
-            className="btn btn--secondary btn--sm no-print"
-            onClick={() => window.print()}
-          >
-            <Printer size={14} aria-hidden="true" />
-            <span>打印 A4 速查纸</span>
-          </button>
+          <div className="btn-group no-print">
+            <button
+              type="button"
+              className={hideRhsMode ? 'btn btn--primary btn--sm' : 'btn btn--secondary btn--sm'}
+              aria-pressed={hideRhsMode}
+              onClick={() => setHideRhsMode((v) => !v)}
+              title="隐藏等号右侧用于主动回忆自测（打印 A4 时输出填空卷）"
+            >
+              {hideRhsMode ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+              <span>{hideRhsMode ? '显示全部公式' : '隐藏右侧自测模式'}</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => setGlossaryOpen(true)}
+            >
+              <BookMarked size={14} aria-hidden="true" />
+              <span>符号与正负号惯例</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => window.print()}
+            >
+              <Printer size={14} aria-hidden="true" />
+              <span>{hideRhsMode ? '打印 A4 留白自测卷' : '打印 A4 速查纸'}</span>
+            </button>
+          </div>
         </div>
 
         {SITE_CONFIG.compareTables.map((tbl, tIdx) => (
@@ -848,11 +1067,58 @@ export function KnowledgeFramework({
                 <tbody>
                   {tbl.rows.map((row, rIdx) => (
                     <tr key={rIdx}>
-                      {row.map((cell, cIdx) => (
-                        <td key={cIdx}>
-                          {cIdx === 0 ? <strong><RichInline text={cell} /></strong> : <RichInline text={cell} />}
-                        </td>
-                      ))}
+                      {row.map((cell, cIdx) => {
+                        if (cIdx === 0 || !hideRhsMode) {
+                          return (
+                            <td key={cIdx}>
+                              {cIdx === 0 ? <strong><RichInline text={cell} /></strong> : <RichInline text={cell} />}
+                            </td>
+                          );
+                        }
+                        const cKey = `tbl-${tIdx}-${rIdx}-${cIdx}`;
+                        const peeked = Boolean(peekedKeys[cKey]);
+                        const split = splitFormulaRhs(cell);
+                        return (
+                          <td key={cIdx}>
+                            {split ? (
+                              <>
+                                <RichInline text={split.lhs} />{' '}
+                                <span
+                                  role="button"
+                                  tabIndex={0}
+                                  className={peeked ? 'cheat-selftest-rhs cheat-selftest-rhs--peek' : 'cheat-selftest-rhs'}
+                                  onClick={() => togglePeek(cKey)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      togglePeek(cKey);
+                                    }
+                                  }}
+                                  title="点击或悬停核对等号右侧；打印 A4 时自动留白"
+                                >
+                                  <RichInline text={split.rhs} />
+                                </span>
+                              </>
+                            ) : (
+                              <span
+                                role="button"
+                                tabIndex={0}
+                                className={peeked ? 'cheat-selftest-rhs cheat-selftest-rhs--peek' : 'cheat-selftest-rhs'}
+                                onClick={() => togglePeek(cKey)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    togglePeek(cKey);
+                                  }
+                                }}
+                                title="点击或悬停核对内容；打印 A4 时自动留白"
+                              >
+                                <RichInline text={cell} />
+                              </span>
+                            )}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>
@@ -1131,6 +1397,7 @@ export function KnowledgeFramework({
           </div>
         </div>
       )}
+      <BilingualGlossaryModal open={glossaryOpen} onClose={() => setGlossaryOpen(false)} />
     </div>
   );
 }

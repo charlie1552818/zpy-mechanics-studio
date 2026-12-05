@@ -4849,3 +4849,751 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* =====================================================================
+ * Upgrade Report Styles: Exam Schedule, Predict->Manipulate->Explain Labs,
+ * Symbolic MathLive Box, Confidence & Calibration, Fading, Glossary, Oral Sim,
+ * and A4 Hide-RHS Self-Test Print Mode (Strictly matches existing palette)
+ * ===================================================================== */
+.exam-schedule-meta {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.05));
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.exam-schedule-meta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.exam-schedule-meta__note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-2);
+}
+.exam-schedule-meta__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+.exam-schedule-meta__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* LabShell (Predict -> Manipulate -> Explain) */
+.lab-card {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lab-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 10px;
+}
+.lab-card__title {
+  font-size: var(--text-15);
+  font-weight: 700;
+  margin-top: 4px;
+}
+.lab-card__sub {
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+  margin-top: 2px;
+}
+.lab-predict {
+  padding: 10px 12px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lab-predict--done {
+  border-color: var(--color-border);
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.05));
+}
+.lab-predict__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lab-predict__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.lab-predict__q {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--text-13);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.lab-predict__opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+.lab-predict__opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  text-align: left;
+  cursor: pointer;
+}
+.lab-predict__opt:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+.lab-predict__opt--correct {
+  border-color: #2E6F40;
+  background: rgba(46, 111, 64, 0.12);
+}
+.lab-predict__opt--wrong {
+  border-color: #B84A27;
+  background: rgba(184, 74, 39, 0.12);
+}
+.lab-predict__key {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+.lab-predict__fb {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--text-13);
+  padding: 6px 8px;
+  border-left: 3px solid var(--color-accent);
+}
+.lab-predict__fb--ok {
+  border-left-color: #2E6F40;
+}
+.lab-predict__fb--miss {
+  border-left-color: #B84A27;
+}
+.lab-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lab-stage--locked .lab-controls {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.lab-stage__prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+}
+.lab-stage__canvas-wrap {
+  position: relative;
+  border: 1px solid var(--color-border);
+  background: #F8F6F1;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.lab-stage__canvas-wrap svg,
+.lab-stage__canvas-wrap canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.lab-stage__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 245, 238, 0.78);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-13);
+  font-weight: 600;
+  color: #1C1B18;
+  text-align: center;
+  padding: 12px;
+}
+.lab-stage__state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--color-text-2);
+  font-family: var(--font-mono);
+}
+.lab-stage__state-dot {
+  width: 7px;
+  height: 7px;
+  background: #265C8F;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+}
+.lab-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.lab-slider__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lab-slider__val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.lab-slider input[type='range'] {
+  width: 100%;
+  accent-color: #265C8F;
+  cursor: pointer;
+}
+.lab-eq-panel {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.06));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+.lab-eq-panel__line {
+  font-size: var(--text-14);
+}
+.lab-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lab-explain__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.lab-explain__input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-canvas);
+  font-size: var(--text-13);
+}
+
+/* Lab Launcher Strip inside KnowledgeFramework & KnowledgeStudio */
+.lab-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.lab-launcher-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.lab-launcher-btn:hover,
+.lab-launcher-btn--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.lab-launcher-btn__title {
+  font-size: var(--text-13);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.lab-launcher-btn__meta {
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+
+/* Symbolic MathLive + Compute Engine Box */
+.symbolic-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.symbolic-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.symbolic-box__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.symbolic-box__hint {
+  color: var(--color-text-3);
+}
+.symbolic-box__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.symbolic-box__chip {
+  font-family: var(--font-mono);
+  min-width: 34px;
+}
+.symbolic-box__field-host {
+  min-height: 44px;
+}
+.symbolic-mf {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 18px;
+  border: 1px solid var(--color-border-strong);
+  background: #F8F6F1;
+  color: #1C1B18;
+}
+.symbolic-box__loading {
+  font-size: 12px;
+  color: var(--color-text-3);
+  padding: 8px 0;
+}
+.symbolic-box__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.symbolic-box__raw {
+  font-size: 11px;
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.symbolic-box__verdict {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 9px;
+}
+.symbolic-box__verdict--ok {
+  background: rgba(46, 111, 64, 0.12);
+  color: #2E6F40;
+  border-left: 3px solid #2E6F40;
+}
+.symbolic-box__verdict--err {
+  background: rgba(184, 74, 39, 0.12);
+  color: #B84A27;
+  border-left: 3px solid #B84A27;
+}
+
+/* Confidence Picker, Calibration Bar & Method Pre-Check */
+.confidence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.05));
+  font-size: 12px;
+}
+.confidence-row__label {
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.confidence-pill {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+.confidence-pill--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.interleave-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid #265C8F;
+  background: var(--color-surface);
+  font-size: var(--text-13);
+  margin-bottom: 12px;
+}
+.method-precheck {
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-surface-subtle, rgba(128, 120, 104, 0.05));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.method-precheck__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+.calibration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.calibration-cell {
+  border: 1px solid var(--color-border);
+  padding: 8px 10px;
+  background: var(--color-canvas);
+  font-size: 12px;
+}
+.calibration-bar {
+  height: 7px;
+  background: var(--color-border);
+  margin-top: 6px;
+  position: relative;
+}
+.calibration-bar__fill {
+  height: 100%;
+  background: #265C8F;
+}
+
+/* Step Player Fading & Principle Self-Explanation */
+.step-fading-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.principle-picker {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-canvas);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.step-faded-blank {
+  padding: 12px;
+  border: 1px dashed var(--color-accent);
+  background: var(--color-accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Modal + Glossary + Oral Simulator */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 14, 12, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-card {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-card--wide {
+  width: min(860px, 100%);
+}
+.modal-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.modal-card__body {
+  padding: 14px 16px;
+  overflow-y: auto;
+}
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+.glossary-item {
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.glossary-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.glossary-item__zh {
+  font-size: var(--text-14);
+  margin-right: 6px;
+}
+.glossary-item__en {
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+.glossary-item__sym {
+  padding: 4px 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.glossary-item__note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-2);
+}
+
+/* Oral Simulator */
+.oral-sim {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.oral-sim__topic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.oral-sim__timer-card {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-canvas);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.oral-sim__clock {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.oral-sim__playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.oral-sim__privacy {
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+.oral-sim__err {
+  font-size: 12px;
+  color: #B84A27;
+}
+.oral-sim__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.oral-sim__panel {
+  border: 1px solid var(--color-border);
+  padding: 10px 12px;
+  background: var(--color-canvas);
+}
+.oral-sim__panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-13);
+  margin-bottom: 8px;
+}
+.oral-sim__rubric,
+.oral-sim__templates {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+.oral-sim__rubric {
+  list-style: none;
+  padding-left: 0;
+}
+.oral-sim__rubric label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* A4 Formula Sheet Self-Test Mode (Hide Right-Hand Sides for Active Recall) */
+.cheat-selftest-rhs {
+  display: inline-block;
+  min-width: 110px;
+  border-bottom: 1.5px dashed var(--color-border-strong);
+  color: transparent;
+  user-select: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(128, 120, 104, 0.08),
+    rgba(128, 120, 104, 0.08) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  padding: 0 6px;
+  cursor: pointer;
+}
+.cheat-selftest-rhs:hover,
+.cheat-selftest-rhs--peek {
+  color: var(--color-text);
+  background: transparent;
+}
+@media print {
+  .cheat-selftest-rhs {
+    color: transparent !important;
+    background: none !important;
+    border-bottom: 1px solid #333 !important;
+  }
+}
+
+/* KaTeX-safe hide-RHS self-test opacity override & misconception callout */
+.cheat-selftest-rhs > * {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.cheat-selftest-rhs:hover > *,
+.cheat-selftest-rhs--peek > * {
+  opacity: 1;
+}
+@media print {
+  .cheat-selftest-rhs > * {
+    opacity: 0 !important;
+  }
+}
+.high-conf-alert {
+  padding: 10px 12px;
+  border: 1px solid #B84A27;
+  border-left: 4px solid #B84A27;
+  background: rgba(184, 74, 39, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-13);
+}
+.lab-inline-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-surface);
+  font-size: var(--text-13);
+}
+.step-predict-box {
+  padding: 9px 11px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-predict-box__q {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.step-predict-box__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

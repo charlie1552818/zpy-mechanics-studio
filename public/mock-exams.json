@@ -364,7 +364,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-virtual"
     },
     {
       "id": "zpy-15-q2",
@@ -420,7 +421,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-15-q3",
@@ -476,7 +478,8 @@
           "pageNum": 137,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-15-q4",
@@ -532,7 +535,8 @@
           "pageNum": 586,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-15-q5",
@@ -588,7 +592,8 @@
           "pageNum": 73,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-15-q6",
@@ -644,7 +649,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-14-q1",
@@ -700,7 +706,8 @@
           "pageNum": 111,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-14-q2",
@@ -756,7 +763,8 @@
           "pageNum": 73,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-modes"
     },
     {
       "id": "zpy-14-q3",
@@ -812,7 +820,8 @@
           "pageNum": 383,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-14-q4",
@@ -868,7 +877,8 @@
           "pageNum": 291,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-14-q5",
@@ -924,7 +934,8 @@
           "pageNum": 113,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-14-q6",
@@ -980,7 +991,8 @@
           "pageNum": 90,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-13-q1",
@@ -1036,7 +1048,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-virtual"
     },
     {
       "id": "zpy-13-q2",
@@ -1092,7 +1105,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-13-q3",
@@ -1148,7 +1162,8 @@
           "pageNum": 319,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-truss"
     },
     {
       "id": "zpy-13-q4",
@@ -1204,7 +1219,8 @@
           "pageNum": 122,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-13-q5",
@@ -1260,7 +1276,8 @@
           "pageNum": 156,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-13-q6",
@@ -1316,7 +1333,8 @@
           "pageNum": 26,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-13-q7",
@@ -1372,7 +1390,8 @@
           "pageNum": 842,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-12-q1",
@@ -1428,7 +1447,8 @@
           "pageNum": 35,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-12-q2",
@@ -1484,7 +1504,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-12-q3",
@@ -1540,7 +1561,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-12-q4",
@@ -1596,7 +1618,8 @@
           "pageNum": 14,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-12-q5",
@@ -1652,7 +1675,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-11-q1",
@@ -1700,7 +1724,8 @@
           "pageNum": 25,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-11-q2",
@@ -1756,7 +1781,8 @@
           "pageNum": 231,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-11-q3",
@@ -1812,7 +1838,8 @@
           "pageNum": 396,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-virtual"
     },
     {
       "id": "zpy-11-q4",
@@ -1860,7 +1887,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-11-q5",
@@ -1916,7 +1944,8 @@
           "pageNum": 231,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-11-q6",
@@ -1972,7 +2001,8 @@
           "pageNum": 14,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-11-q7",
@@ -2028,7 +2058,8 @@
           "pageNum": 35,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-11-q8",
@@ -2084,7 +2115,8 @@
           "pageNum": 383,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-11-q9",
@@ -2140,7 +2172,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-11-q10",
@@ -2196,7 +2229,8 @@
           "pageNum": 43,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-11-q11",
@@ -2252,7 +2286,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-11-q12",
@@ -2308,7 +2343,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-11-q13",
@@ -2364,7 +2400,8 @@
           "pageNum": 820,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-11-q14",
@@ -2420,7 +2457,8 @@
           "pageNum": 225,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-10-q1",
@@ -2476,7 +2514,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-10-q2",
@@ -2532,7 +2571,8 @@
           "pageNum": 396,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-virtual"
     },
     {
       "id": "zpy-10-q3",
@@ -2588,7 +2628,8 @@
           "pageNum": 171,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-10-q4",
@@ -2644,7 +2685,8 @@
           "pageNum": 137,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-09-q1",
@@ -2700,7 +2742,8 @@
           "pageNum": 156,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-09-q2",
@@ -2756,7 +2799,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-09-q3",
@@ -2812,7 +2856,8 @@
           "pageNum": 28,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-09-q4",
@@ -2868,7 +2913,8 @@
           "pageNum": 291,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-09-q5",
@@ -2924,7 +2970,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-08-q1",
@@ -2980,7 +3027,8 @@
           "pageNum": 26,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-08-q2",
@@ -3036,7 +3084,8 @@
           "pageNum": 486,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-08-q3",
@@ -3092,7 +3141,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-08-q4",
@@ -3140,7 +3190,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-08-q5",
@@ -3196,7 +3247,8 @@
           "pageNum": 112,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-07-q1",
@@ -3252,7 +3304,8 @@
           "pageNum": 281,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-07-q2",
@@ -3308,7 +3361,8 @@
           "pageNum": 71,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-07-q3",
@@ -3364,7 +3418,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-07-q4",
@@ -3420,7 +3475,8 @@
           "pageNum": 156,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-impact-factor"
     },
     {
       "id": "zpy-06-q1",
@@ -3476,7 +3532,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-06-q2",
@@ -3532,7 +3589,8 @@
           "pageNum": 42,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-06-q3",
@@ -3588,7 +3646,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-06-q4",
@@ -3644,7 +3703,8 @@
           "pageNum": 146,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch1-q1",
@@ -3707,7 +3767,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-drill-ch1-q2",
@@ -3770,7 +3831,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-drill-ch1-q3",
@@ -3833,7 +3895,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-drill-ch1-q4",
@@ -3896,7 +3959,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-drill-ch1-q5",
@@ -3959,7 +4023,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-truss"
     },
     {
       "id": "zpy-drill-ch1-q6",
@@ -4022,7 +4087,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch1-q7",
@@ -4085,7 +4151,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch1-q8",
@@ -4148,7 +4215,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-drill-ch1-q9",
@@ -4211,7 +4279,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch1-q10",
@@ -4274,7 +4343,8 @@
           "pageNum": 135,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-drill-ch2-q1",
@@ -4337,7 +4407,8 @@
           "pageNum": 200,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "zpy-drill-ch2-q2",
@@ -4400,7 +4471,8 @@
           "pageNum": 200,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "zpy-drill-ch2-q3",
@@ -4463,7 +4535,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q4",
@@ -4526,7 +4599,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q5",
@@ -4589,7 +4663,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q6",
@@ -4652,7 +4727,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q7",
@@ -4715,7 +4791,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q8",
@@ -4778,7 +4855,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch2-q9",
@@ -4841,7 +4919,8 @@
           "pageNum": 200,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "zpy-drill-ch2-q10",
@@ -4904,7 +4983,8 @@
           "pageNum": 200,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "zpy-drill-ch3-q1",
@@ -4967,7 +5047,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q2",
@@ -5030,7 +5111,8 @@
           "pageNum": 80,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-drill-ch3-q3",
@@ -5093,7 +5175,8 @@
           "pageNum": 80,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-drill-ch3-q4",
@@ -5164,7 +5247,8 @@
           "pageNum": 14,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q5",
@@ -5235,7 +5319,8 @@
           "pageNum": 14,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q6",
@@ -5306,7 +5391,8 @@
           "pageNum": 14,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-virtual"
     },
     {
       "id": "zpy-drill-ch3-q7",
@@ -5369,7 +5455,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-drill-ch3-q8",
@@ -5432,7 +5519,8 @@
           "pageNum": 200,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "zpy-drill-ch3-q9",
@@ -5503,7 +5591,8 @@
           "pageNum": 14,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q10",
@@ -5566,7 +5655,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch4-q1",
@@ -5629,7 +5719,8 @@
           "pageNum": 14,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q2",
@@ -5692,7 +5783,8 @@
           "pageNum": 302,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-drill-ch4-q3",
@@ -5755,7 +5847,8 @@
           "pageNum": 122,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q4",
@@ -5826,7 +5919,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q5",
@@ -5889,7 +5983,8 @@
           "pageNum": 122,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q6",
@@ -5952,7 +6047,8 @@
           "pageNum": 46,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q7",
@@ -6023,7 +6119,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q8",
@@ -6086,7 +6183,8 @@
           "pageNum": 302,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q9",
@@ -6157,7 +6255,8 @@
           "pageNum": 43,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch4-q10",
@@ -6228,7 +6327,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch5-q1",
@@ -6299,7 +6399,8 @@
           "pageNum": 383,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q2",
@@ -6370,7 +6471,8 @@
           "pageNum": 319,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-drill-ch5-q3",
@@ -6441,7 +6543,8 @@
           "pageNum": 383,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q4",
@@ -6512,7 +6615,8 @@
           "pageNum": 383,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q5",
@@ -6575,7 +6679,8 @@
           "pageNum": 14,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q6",
@@ -6646,7 +6751,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-drill-ch5-q7",
@@ -6717,7 +6823,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-drill-ch5-q8",
@@ -6788,7 +6895,8 @@
           "pageNum": 319,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q9",
@@ -6859,7 +6967,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-drill-ch5-q10",
@@ -6922,7 +7031,8 @@
           "pageNum": 302,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-drill-ch6-q1",
@@ -6993,7 +7103,8 @@
           "pageNum": 35,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-drill-ch6-q2",
@@ -7064,7 +7175,8 @@
           "pageNum": 35,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-drill-ch6-q3",
@@ -7127,7 +7239,8 @@
           "pageNum": 586,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-impact-factor"
     },
     {
       "id": "zpy-drill-ch6-q4",
@@ -7190,7 +7303,8 @@
           "pageNum": 586,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-impact-factor"
     },
     {
       "id": "zpy-drill-ch6-q5",
@@ -7253,7 +7367,8 @@
           "pageNum": 225,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-drill-ch6-q6",
@@ -7324,7 +7439,8 @@
           "pageNum": 180,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-drill-ch6-q7",
@@ -7387,7 +7503,8 @@
           "pageNum": 14,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-drill-ch6-q8",
@@ -7458,7 +7575,8 @@
           "pageNum": 43,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-drill-ch6-q9",
@@ -7529,7 +7647,8 @@
           "pageNum": 156,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-drill-ch6-q10",
@@ -7600,7 +7719,8 @@
           "pageNum": 156,
           "totalPages": 222
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     }
   ]
 }

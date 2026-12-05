@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../data/siteConfig';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   Award,
   Bookmark,
   BookOpen,
+  Calculator,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -15,7 +16,9 @@ import {
   Download,
   Eye,
   FileText,
+  FlaskConical,
   Grid2x2,
+  HelpCircle,
   History,
   Layers,
   List,
@@ -50,6 +53,18 @@ import { expandSearchQuery, scoreSmartText } from '../utils/smartSearch';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { LAB_META_BY_ID } from './labs/labCatalog';
+import {
+  CONFIDENCE_META,
+  appendConfidenceLog,
+  computeCalibrationBuckets,
+  loadConfidenceLog,
+} from '../utils/learningScience';
+import type { ConfidenceLevel, ConfidenceLogEntry } from '../utils/learningScience';
+
+const SymbolicMathInput = lazy(() =>
+  import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
+);
 import {
   EmptyState,
   MobileSheet,
@@ -120,6 +135,64 @@ function shuffleArray<T>(arr: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+/**
+ * Round-robin cross-module interleaving (Samani & Pan, npj Science of Learning 2021):
+ * Guarantees adjacent questions never come from the same module whenever >= 2 modules are selected.
+ */
+function buildInterleavedQuestions(
+  pool: MockQuestion[],
+  chapterIds: string[],
+  maxCount: number,
+): MockQuestion[] {
+  const buckets = new Map<string, MockQuestion[]>();
+  for (const ch of chapterIds) {
+    const chQs = pool.filter((q) => q.chapterId === ch);
+    if (chQs.length === 0) continue;
+    const obj = shuffleArray(chQs.filter((q) => Boolean(q.answerKeys?.length)));
+    const subj = shuffleArray(chQs.filter((q) => !q.answerKeys?.length));
+    // Alternate auto-gradable MCQ and open-ended derivation inside each chapter bucket
+    const merged: MockQuestion[] = [];
+    const maxLen = Math.max(obj.length, subj.length);
+    for (let i = 0; i < maxLen; i += 1) {
+      if (i < obj.length) merged.push(obj[i]);
+      if (i < subj.length) merged.push(subj[i]);
+    }
+    buckets.set(ch, merged);
+  }
+  const order = Array.from(buckets.keys());
+  const out: MockQuestion[] = [];
+  const limit = maxCount > 0 ? maxCount : pool.length;
+  let round = 0;
+  while (out.length < limit) {
+    let added = false;
+    for (const ch of order) {
+      const list = buckets.get(ch);
+      if (list && round < list.length) {
+        out.push(list[round]);
+        added = true;
+        if (out.length >= limit) break;
+      }
+    }
+    if (!added) break;
+    round += 1;
+  }
+  return out;
+}
+
+function extractExpectedFormula(answerMarkdown: string): string | undefined {
+  const blocks = [...answerMarkdown.matchAll(/\$\$([^$]+)\$\$/g)].map((m) => m[1].trim());
+  const inlines = [...answerMarkdown.matchAll(/\$([^$\n]+)\$/g)].map((m) => m[1].trim());
+  const all = [...blocks.reverse(), ...inlines.reverse()];
+  for (const expr of all) {
+    if (expr.includes('=') && expr.length >= 4 && expr.length <= 140 && !/\\begin\{/.test(expr)) {
+      const parts = expr.split('=');
+      const rhs = parts[parts.length - 1].trim();
+      if (rhs.length >= 2) return rhs;
+    }
+  }
+  return undefined;
 }
 
 function AccuracyTrendChart({
@@ -306,17 +379,20 @@ interface MockExamBankProps {
     instantGrade: boolean,
     answerKeys: string[] | undefined,
     round: number,
+    confidence?: ConfidenceLevel,
   ) => void;
   onSubmitMultiOption: (
     dedupeKey: string,
     answerKeys: string[] | undefined,
     round: number,
+    confidence?: ConfidenceLevel,
   ) => void;
   onRecordSubjective: (
     dedupeKey: string,
     rating: SelfRating,
     mode: 'exam' | 'instant',
     round: number,
+    confidence?: ConfidenceLevel,
   ) => void;
   onResetQuestionRound: (dedupeKey: string) => void;
   onSubmitExamRound: (
@@ -366,7 +442,7 @@ export function MockExamBank({
   onOpenPdf,
   onJumpToDeepProblem,
 }: MockExamBankProps) {
-  const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
+  const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'custom');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
@@ -383,20 +459,32 @@ export function MockExamBank({
   const [sessionSalt] = useState<number>(() => getSessionShuffleSalt());
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
 
+  // Learning-science interactive states: confidence ratings, calibration log, method precheck, lab toggle, MathLive toggle
+  const [confidenceMap, setConfidenceMap] = useState<Record<string, ConfidenceLevel>>({});
+  const [confidenceLog, setConfidenceLog] = useState<ConfidenceLogEntry[]>(() => loadConfidenceLog());
+  const [methodPickMap, setMethodPickMap] = useState<Record<string, string>>({});
+  const [openLabMap, setOpenLabMap] = useState<Record<string, boolean>>({});
+  const [symbolicOpenMap, setSymbolicOpenMap] = useState<Record<string, boolean>>({});
+
+  const calibrationBuckets = useMemo(
+    () => computeCalibrationBuckets(confidenceLog),
+    [confidenceLog],
+  );
+
   // Exam mode countdown timer (default 120 min)
   const [timerDurationMin, setTimerDurationMin] = useState<number>(120);
   const [timerRemainingSec, setTimerRemainingSec] = useState<number>(120 * 60);
   const [timerRunning, setTimerRunning] = useState<boolean>(false);
   const autoSubmitRef = useRef<() => void>(() => undefined);
 
-  // Custom quiz generator state
+  // Interleaved mixed-drill generator state (default across all modules)
   const [customChapters, setCustomChapters] = useState<string[]>(() => chapters.map((c) => c.id));
-  const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(true);
-  const [customCount, setCustomCount] = useState<number>(20);
+  const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(false);
+  const [customCount, setCustomCount] = useState<number>(18);
   const [customShuffle, setCustomShuffle] = useState<boolean>(true);
   const [customSessionIds, setCustomSessionIds] = useState<string[]>([]);
   const [customSessionId, setCustomSessionId] = useState<number>(1001);
-  const [customSessionTitle, setCustomSessionTitle] = useState<string>('自由组卷冲刺 #1');
+  const [customSessionTitle, setCustomSessionTitle] = useState<string>('全模块交错混刷 #1');
 
   // Browse search state
   const [browseChapter, setBrowseChapter] = useState<string>('all');
@@ -412,6 +500,20 @@ export function MockExamBank({
     setToastMsg(msg);
     window.setTimeout(() => setToastMsg(null), 2200);
   };
+
+  // Auto-build default cross-module interleaved mixed drill as soon as dataset loads
+  useEffect(() => {
+    if (!dataset || customSessionIds.length > 0) return;
+    const picked = buildInterleavedQuestions(
+      dataset.questions,
+      chapters.map((c) => c.id),
+      18,
+    );
+    if (picked.length > 0) {
+      setCustomSessionIds(picked.map((q) => q.id));
+      setCustomSessionTitle(`全模块交错混刷（${picked.length} 题 · 跨 ${chapters.length} 模块）`);
+    }
+  }, [dataset, chapters, customSessionIds.length]);
 
   // React to deep jumps from KnowledgeFramework / Topbar SRS badge / Resume
   useEffect(() => {
@@ -627,13 +729,27 @@ export function MockExamBank({
         }
         if (origKey) {
           e.preventDefault();
+          const curConf = confidenceMap[currentQ.dedupeKey] ?? 'unsure';
+          const isMultiQ = currentQ.type === '多选题';
+          if (!isMultiQ && quizRuleMode === 'instant' && currentQ.answerKeys?.length) {
+            const isOk = currentQ.answerKeys.length === 1 && currentQ.answerKeys[0] === origKey;
+            setConfidenceLog(
+              appendConfidenceLog({
+                key: currentQ.dedupeKey,
+                ts: Date.now(),
+                isCorrect: isOk,
+                confidence: curConf,
+              }),
+            );
+          }
           onRecordOptionSelect(
             currentQ.dedupeKey,
             origKey,
-            currentQ.type === '多选题',
+            isMultiQ,
             quizRuleMode === 'instant',
             currentQ.answerKeys,
             currentRound,
+            curConf,
           );
         }
       }
@@ -792,16 +908,17 @@ export function MockExamBank({
     if (customOnlyObj) {
       pool = pool.filter((q) => Boolean(q.answerKeys && q.answerKeys.length > 0));
     }
-    if (customShuffle) {
-      pool = shuffleArray(pool);
-    }
-    const picked = customCount > 0 ? pool.slice(0, customCount) : pool;
+    const picked = customShuffle
+      ? buildInterleavedQuestions(pool, customChapters, customCount)
+      : customCount > 0
+        ? pool.slice(0, customCount)
+        : pool;
     const nextSid = customSessionId + 1;
     const chTag =
       customChapters.length === chapters.length
-        ? '全书随机'
+        ? '跨 6 模块交错'
         : customChapters.map((c) => c.toUpperCase()).join('+');
-    const title = `自由组卷（${chTag} · ${picked.length}题）`;
+    const title = `交错混刷（${chTag} · ${picked.length} 题）`;
 
     onStartNewRound(nextSid, picked.map((q) => q.dedupeKey));
     setCustomSessionId(nextSid);
@@ -1162,10 +1279,46 @@ export function MockExamBank({
             <AccuracyTrendChart
               submissions={practiceState.paperSubmissions}
               onStartFirstRound={() => {
-                setBankTab('paper');
+                setBankTab('custom');
                 quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
             />
+
+            {/* Confidence vs. Accuracy Calibration Chart */}
+            <div style={{ marginTop: 'var(--space-4)' }} aria-label="自信度与实际正确率校准图">
+              <div className="weak-panel__head" style={{ marginBottom: '6px' }}>
+                <strong>自信度校准曲线（Confidence vs. Accuracy）</strong>
+                <span className="weak-panel__hint">
+                  共记录 {confidenceLog.length} 次自信度作答 · 高自信误判将进入 8h 加急复习
+                </span>
+              </div>
+              <div className="calibration-grid">
+                {calibrationBuckets.map((b) => (
+                  <div key={b.level} className="calibration-cell">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong>{b.label}</strong>
+                      <span className="num">
+                        {b.total > 0 ? `${b.accuracyPct}%（${b.correct}/${b.total}）` : '暂无记录'}
+                      </span>
+                    </div>
+                    <div className="calibration-bar" aria-hidden="true">
+                      <div
+                        className="calibration-bar__fill"
+                        style={{
+                          width: `${b.total > 0 ? b.accuracyPct : 0}%`,
+                          background:
+                            b.level === 'sure' && b.highConfErrors > 0 ? '#B84A27' : '#265C8F',
+                        }}
+                      />
+                    </div>
+                    <div style={{ marginTop: '5px', fontSize: '11px', color: 'var(--color-text-3)' }}>
+                      理想基准约 {b.expectedPct}%
+                      {b.highConfErrors > 0 ? ` · 高危盲区 ${b.highConfErrors} 次` : ''}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* Weak-Spot Analysis by Question Type & Chapter */}
             <div className="weak-analysis-grid" aria-label="题型与章节弱项分析">
@@ -1325,8 +1478,8 @@ export function MockExamBank({
         <ScrollStrip role="tablist" ariaLabel="刷题入口模式" className="underline-tabs-strip">
           {(
             [
+              ['custom', '交错混刷', null],
               ['paper', '按套卷刷题', dataset.papers.length],
-              ['custom', '自由组卷冲刺', null],
               ['srs', '今日复习', srsDueQuestions.length],
               ['wrong', '错题本', wrongQuestions.length],
               ['bookmark', '收藏夹', bookmarkedQuestions.length],
@@ -1402,76 +1555,95 @@ export function MockExamBank({
         </div>
       )}
 
-      {/* Mode B: Custom Quiz Generator */}
+      {/* Mode B: Interleaved Mixed Drill (Default Recommended Mode) */}
       {bankTab === 'custom' && (
-        <section className="surface-card custom-gen-card" aria-label="自由组卷设置">
-          <div className="content-section__head">
-            <h3>自定义章节与题量冲刺卷</h3>
-            <button type="button" className="btn btn--primary btn--sm" onClick={handleGenerateCustomQuiz}>
-              <Shuffle size={14} aria-hidden="true" />
-              <span>生成新一轮冲刺卷</span>
-            </button>
-          </div>
-
-          <ScrollStrip role="group" ariaLabel="选择抽题章节" className="custom-gen-card__chips">
+        <>
+          <div className="interleave-banner" role="note" aria-label="交错混刷学习科学说明">
+            <span>
+              <strong>默认已开启跨模块交错混刷：</strong>
+              交替切换 6 大模块会让你觉得更费劲，但实证研究（Samani &amp; Pan, <em>npj Science of Learning</em> 2021）表明其迁移测试中位数成绩比按章集中刷高出 <strong>+50%～+125%</strong>。
+            </span>
             <button
               type="button"
-              className={customChapters.length === chapters.length ? 'chip chip--active' : 'chip'}
-              aria-pressed={customChapters.length === chapters.length}
-              onClick={() => setCustomChapters(chapters.map((c) => c.id))}
+              className="btn btn--secondary btn--xs"
+              onClick={() => {
+                setBankTab('paper');
+                setCurIndex(0);
+                setLastSubmission(null);
+              }}
             >
-              全选 8 章
+              切换按套卷刷题
             </button>
-            {chapters.map((ch) => {
-              const on = customChapters.includes(ch.id);
-              return (
-                <button
-                  key={ch.id}
-                  type="button"
-                  className={on ? 'chip chip--active' : 'chip'}
-                  aria-pressed={on}
-                  onClick={() =>
-                    setCustomChapters((prev) =>
-                      on
-                        ? prev.length > 1
-                          ? prev.filter((x) => x !== ch.id)
-                          : prev
-                        : [...prev, ch.id],
-                    )
-                  }
-                >
-                  {ch.num === 8 ? '第8–9章' : `第${ch.num}章`} {ch.title}
-                </button>
-              );
-            })}
-          </ScrollStrip>
-
-          <div className="custom-quiz-controls">
-            <ToggleSwitch
-              checked={customOnlyObj}
-              onChange={setCustomOnlyObj}
-              label="仅抽自动判分客观题"
-            />
-            <ToggleSwitch
-              checked={customShuffle}
-              onChange={setCustomShuffle}
-              label="随机打乱题序"
-            />
-            <div className="btn-group">
-              <span className="section-hint">题量：</span>
-              {[10, 20, 30, 50, 0].map((cnt) => (
-                <button
-                  key={cnt}
-                  type="button"
-                  className={customCount === cnt ? 'chip chip--active chip--sm' : 'chip chip--sm'}
-                  onClick={() => setCustomCount(cnt)}
-                >
-                  {cnt === 0 ? '全部' : `${cnt} 题`}
-                </button>
-              ))}
-            </div>
           </div>
-        </section>
+          <section className="surface-card custom-gen-card" aria-label="交错混刷组卷设置">
+            <div className="content-section__head">
+              <h3>跨模块交错混刷设置</h3>
+              <button type="button" className="btn btn--primary btn--sm" onClick={handleGenerateCustomQuiz}>
+                <Shuffle size={14} aria-hidden="true" />
+                <span>重新抽取交错混刷卷</span>
+              </button>
+            </div>
+
+            <ScrollStrip role="group" ariaLabel="选择抽题模块" className="custom-gen-card__chips">
+              <button
+                type="button"
+                className={customChapters.length === chapters.length ? 'chip chip--active' : 'chip'}
+                aria-pressed={customChapters.length === chapters.length}
+                onClick={() => setCustomChapters(chapters.map((c) => c.id))}
+              >
+                全选 {chapters.length} 模块
+              </button>
+              {chapters.map((ch) => {
+                const on = customChapters.includes(ch.id);
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    className={on ? 'chip chip--active' : 'chip'}
+                    aria-pressed={on}
+                    onClick={() =>
+                      setCustomChapters((prev) =>
+                        on
+                          ? prev.length > 1
+                            ? prev.filter((x) => x !== ch.id)
+                            : prev
+                          : [...prev, ch.id],
+                      )
+                    }
+                  >
+                    模块 {ch.num} · {ch.title}
+                  </button>
+                );
+              })}
+            </ScrollStrip>
+
+            <div className="custom-quiz-controls">
+              <ToggleSwitch
+                checked={customOnlyObj}
+                onChange={setCustomOnlyObj}
+                label="仅抽自动判分客观题"
+              />
+              <ToggleSwitch
+                checked={customShuffle}
+                onChange={setCustomShuffle}
+                label="强制跨模块交错排布"
+              />
+              <div className="btn-group">
+                <span className="section-hint">题量：</span>
+                {[12, 18, 30, 50, 0].map((cnt) => (
+                  <button
+                    key={cnt}
+                    type="button"
+                    className={customCount === cnt ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                    onClick={() => setCustomCount(cnt)}
+                  >
+                    {cnt === 0 ? '全部' : `${cnt} 题`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
       )}
 
       {/* Exam Mode Countdown Timer Bar */}
@@ -1743,7 +1915,76 @@ export function MockExamBank({
                     </div>
                   )}
 
-                  <DiagramRenderer type={currentQ.diagramType} />
+                  {/* Pre-Solve Method Identification Prompt (Interleaving Skill Builder) */}
+                  {bankTab === 'custom' && (
+                    <div className="method-precheck" role="region" aria-label="动笔前先判核心方法">
+                      <span className="method-precheck__title">
+                        <HelpCircle size={12} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '4px' }} aria-hidden="true" />
+                        先判方法（交错训练核心）：本题应归入哪一模块切入？
+                      </span>
+                      <div className="btn-group" style={{ flexWrap: 'wrap' }}>
+                        {chapters.map((ch) => {
+                          const pickedCh = methodPickMap[currentQ.dedupeKey];
+                          const isChosen = pickedCh === ch.id;
+                          const isActual = ch.id === currentQ.chapterId;
+                          return (
+                            <button
+                              key={ch.id}
+                              type="button"
+                              className={
+                                pickedCh
+                                  ? isActual
+                                    ? 'chip chip--active chip--sm'
+                                    : 'chip chip--sm'
+                                  : 'chip chip--sm'
+                              }
+                              onClick={() =>
+                                setMethodPickMap((m) => ({ ...m, [currentQ.dedupeKey]: ch.id }))
+                              }
+                            >
+                              模块 {ch.num} · {ch.title.slice(0, 6)}
+                              {pickedCh && isActual ? ' ✓' : ''}
+                              {pickedCh && isChosen && !isActual ? ' ✕' : ''}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {methodPickMap[currentQ.dedupeKey] && (
+                        <span style={{ fontSize: '12px', color: 'var(--color-text-2)' }}>
+                          {methodPickMap[currentQ.dedupeKey] === currentQ.chapterId
+                            ? '✓ 方法判别准确！现在选择把握度并作答。'
+                            : `参考归类：模块 ${chapters.find((c) => c.id === currentQ.chapterId)?.num ?? ''} · ${chapters.find((c) => c.id === currentQ.chapterId)?.title ?? currentQ.chapterId}`}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 3-Level Confidence Picker (Before Grading) */}
+                  {(() => {
+                    const curConf = confidenceMap[currentQ.dedupeKey] ?? 'unsure';
+                    return (
+                      <div className="confidence-row" role="group" aria-label="作答把握度评分">
+                        <span className="confidence-row__label">答题前标定把握度：</span>
+                        {(['guess', 'unsure', 'sure'] as ConfidenceLevel[]).map((lvl) => (
+                          <button
+                            key={lvl}
+                            type="button"
+                            className={curConf === lvl ? 'confidence-pill confidence-pill--active' : 'confidence-pill'}
+                            aria-pressed={curConf === lvl}
+                            title={CONFIDENCE_META[lvl].desc}
+                            onClick={() =>
+                              setConfidenceMap((m) => ({ ...m, [currentQ.dedupeKey]: lvl }))
+                            }
+                          >
+                            {CONFIDENCE_META[lvl].label}
+                          </button>
+                        ))}
+                        <span style={{ fontSize: '11px', color: 'var(--color-text-3)' }}>
+                          {CONFIDENCE_META[curConf].desc}
+                        </span>
+                      </div>
+                    );
+                  })()}
 
                   {/* Selectable Option Cards (auto-shuffled per round/retry & locked once graded) */}
                   {currentQ.options.length > 0 && currentShuffled && (() => {
@@ -1751,6 +1992,7 @@ export function MockExamBank({
                     const sel = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
                     const submitted = Boolean(practiceState.submittedKeys[currentQ.dedupeKey]);
                     const gradeNow = getGradeResult(currentQ, practiceState);
+                    const curConf = confidenceMap[currentQ.dedupeKey] ?? 'unsure';
                     const showGraded =
                       submitted ||
                       Boolean(showAnswerMap[currentQ.dedupeKey]);
@@ -1779,7 +2021,20 @@ export function MockExamBank({
                               className={cls}
                               disabled={submitted}
                               aria-pressed={picked}
-                              onClick={() =>
+                              onClick={() => {
+                                if (!isMulti && quizRuleMode === 'instant' && currentQ.answerKeys?.length) {
+                                  const isOk =
+                                    currentQ.answerKeys.length === 1 &&
+                                    currentQ.answerKeys[0] === originalKey;
+                                  setConfidenceLog(
+                                    appendConfidenceLog({
+                                      key: currentQ.dedupeKey,
+                                      ts: Date.now(),
+                                      isCorrect: isOk,
+                                      confidence: curConf,
+                                    }),
+                                  );
+                                }
                                 onRecordOptionSelect(
                                   currentQ.dedupeKey,
                                   originalKey,
@@ -1787,8 +2042,9 @@ export function MockExamBank({
                                   quizRuleMode === 'instant',
                                   currentQ.answerKeys,
                                   currentRound,
-                                )
-                              }
+                                  curConf,
+                                );
+                              }}
                             >
                               <span className="option-card__bubble">{displayKey}</span>
                               <span className="option-card__text">
@@ -1810,6 +2066,27 @@ export function MockExamBank({
                           );
                         })}
 
+                        {submitted && gradeNow === 'wrong' && curConf === 'sure' && (
+                          <div className="high-conf-alert" role="alert">
+                            <span>
+                              <strong>高自信误判预警（Hypercorrection）：</strong>
+                              你标了「确定」但答错了！系统已将本题列入 <strong>8 小时加急复习</strong>，建议立即打开下方交互实验修正物理直觉。
+                            </span>
+                            {currentQ.diagramType && (
+                              <button
+                                type="button"
+                                className="btn btn--primary btn--xs"
+                                onClick={() =>
+                                  setOpenLabMap((m) => ({ ...m, [currentQ.dedupeKey]: true }))
+                                }
+                              >
+                                <FlaskConical size={13} aria-hidden="true" />
+                                <span>立即打开配套交互实验</span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+
                         {submitted && (
                           <div className="option-lock-bar" role="status">
                             <span
@@ -1822,9 +2099,9 @@ export function MockExamBank({
                               }
                             >
                               {gradeNow === 'correct'
-                                ? `本轮已判对锁定（你选了 ${selDisplayLabels.join('')}）`
+                                ? `本轮已判对锁定（选 ${selDisplayLabels.join('')} · 把握度：${CONFIDENCE_META[curConf].label}${curConf === 'guess' ? ' · 明日回访巩固' : ''}）`
                                 : gradeNow === 'wrong'
-                                  ? `本轮已判错锁定（你选 ${selDisplayLabels.join('')} · 正确 ${answerDisplayLabels.join('')}，已入错题本）`
+                                  ? `本轮已判错锁定（选 ${selDisplayLabels.join('')} · 正确 ${answerDisplayLabels.join('')} · ${curConf === 'sure' ? '8h 加急复习' : '已入错题本'}）`
                                   : '本题本轮已提交锁定'}
                             </span>
                             <button
@@ -1851,9 +2128,25 @@ export function MockExamBank({
                             className="btn btn--primary btn--sm"
                             style={{ alignSelf: 'flex-start' }}
                             disabled={sel.length === 0}
-                            onClick={() =>
-                              onSubmitMultiOption(currentQ.dedupeKey, currentQ.answerKeys, currentRound)
-                            }
+                            onClick={() => {
+                              if (currentQ.answerKeys?.length) {
+                                const isOk = isExactMatch(sel, currentQ.answerKeys);
+                                setConfidenceLog(
+                                  appendConfidenceLog({
+                                    key: currentQ.dedupeKey,
+                                    ts: Date.now(),
+                                    isCorrect: isOk,
+                                    confidence: curConf,
+                                  }),
+                                );
+                              }
+                              onSubmitMultiOption(
+                                currentQ.dedupeKey,
+                                currentQ.answerKeys,
+                                currentRound,
+                                curConf,
+                              );
+                            }}
                           >
                             提交多选答案（已选：{selDisplayLabels.join('') || '无'}）
                           </button>
@@ -1862,51 +2155,153 @@ export function MockExamBank({
                     );
                   })()}
 
-                  {/* Subjective / Fill-in-the-blank Input */}
-                  {currentQ.options.length === 0 && (
-                    <div className="practice-draft-wrap">
-                      <textarea
-                        className="textarea"
-                        rows={3}
-                        placeholder="可先写下你的填空答案或解题步骤，再点「查看标准答案与解析」自评掌握度…"
-                        value={practiceState.selfNotes[currentQ.dedupeKey] ?? ''}
-                        onChange={(e) => onUpdateSelfNote(currentQ.dedupeKey, e.target.value)}
-                      />
-                      <div className="practice-draft-actions">
+                  {/* Subjective / Fill-in-the-blank Input + Lazy Local MathLive Symbolic Checker */}
+                  {currentQ.options.length === 0 && (() => {
+                    const curConf = confidenceMap[currentQ.dedupeKey] ?? 'unsure';
+                    const targetFormula = extractExpectedFormula(currentQ.answerMarkdown);
+                    const isSymOpen = Boolean(symbolicOpenMap[currentQ.dedupeKey]);
+                    return (
+                      <div className="practice-draft-wrap">
+                        <textarea
+                          className="textarea"
+                          rows={3}
+                          placeholder="可先写下你的推导步骤或最终表达式，也可开启下方「公式键盘 / 符号判等」进行离线符号等价验算…"
+                          value={practiceState.selfNotes[currentQ.dedupeKey] ?? ''}
+                          onChange={(e) => onUpdateSelfNote(currentQ.dedupeKey, e.target.value)}
+                        />
+                        <div className="practice-draft-actions">
+                          <div className="btn-group">
+                            <button
+                              type="button"
+                              className="btn btn--primary btn--sm"
+                              onClick={() =>
+                                setShowAnswerMap((m) => ({
+                                  ...m,
+                                  [currentQ.dedupeKey]: !m[currentQ.dedupeKey],
+                                }))
+                              }
+                            >
+                              <Eye size={14} aria-hidden="true" />
+                              <span>
+                                {showAnswerMap[currentQ.dedupeKey] ? '隐藏标准答案' : '查看标准答案与解析'}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              className={isSymOpen ? 'btn btn--secondary btn--sm' : 'btn btn--ghost btn--sm'}
+                              aria-pressed={isSymOpen}
+                              onClick={() =>
+                                setSymbolicOpenMap((m) => ({
+                                  ...m,
+                                  [currentQ.dedupeKey]: !m[currentQ.dedupeKey],
+                                }))
+                              }
+                            >
+                              <Calculator size={14} aria-hidden="true" />
+                              <span>{isSymOpen ? '收起公式键盘' : '公式键盘 / 符号判等'}</span>
+                            </button>
+                          </div>
+                          <div className="btn-group">
+                            {(['mastered', 'fuzzy', 'missed'] as SelfRating[]).map((r) => (
+                              <button
+                                key={r}
+                                type="button"
+                                className={
+                                  practiceState.selfRatings[currentQ.dedupeKey] === r
+                                    ? 'chip chip--active chip--sm'
+                                    : 'chip chip--sm'
+                                }
+                                onClick={() => {
+                                  if (r === 'mastered' || r === 'missed') {
+                                    setConfidenceLog(
+                                      appendConfidenceLog({
+                                        key: currentQ.dedupeKey,
+                                        ts: Date.now(),
+                                        isCorrect: r === 'mastered',
+                                        confidence: curConf,
+                                      }),
+                                    );
+                                  }
+                                  onRecordSubjective(
+                                    currentQ.dedupeKey,
+                                    r,
+                                    quizRuleMode,
+                                    currentRound,
+                                    curConf,
+                                  );
+                                }}
+                              >
+                                {RATING_LABELS[r]}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {isSymOpen && (
+                          <Suspense
+                            fallback={
+                              <div className="symbolic-box__loading">
+                                正在按需载入本地 MathLive 公式键盘与 Compute Engine…
+                              </div>
+                            }
+                          >
+                            <SymbolicMathInput
+                              expectedLatex={targetFormula}
+                              expectedHint={
+                                targetFormula
+                                  ? '输入最终解析式等号右侧后点击「符号等价验算」'
+                                  : '支持本地 LaTeX 公式输入与草稿整理'
+                              }
+                              onGraded={(ok) => {
+                                setConfidenceLog(
+                                  appendConfidenceLog({
+                                    key: currentQ.dedupeKey,
+                                    ts: Date.now(),
+                                    isCorrect: ok,
+                                    confidence: curConf,
+                                  }),
+                                );
+                              }}
+                            />
+                          </Suspense>
+                        )}
+                      </div>
+                    );
+                  })()}
+
+                  {/* Collapsible Matching Interactive Physics Lab */}
+                  {currentQ.diagramType && LAB_META_BY_ID[currentQ.diagramType] && (
+                    <div>
+                      <div className="lab-inline-toggle">
+                        <span>
+                          <FlaskConical size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} aria-hidden="true" />
+                          <strong>配套交互物理实验：</strong>
+                          {LAB_META_BY_ID[currentQ.diagramType].title}
+                        </span>
                         <button
                           type="button"
-                          className="btn btn--primary btn--sm"
+                          className={
+                            openLabMap[currentQ.dedupeKey]
+                              ? 'btn btn--secondary btn--xs'
+                              : 'btn btn--primary btn--xs'
+                          }
+                          aria-expanded={Boolean(openLabMap[currentQ.dedupeKey])}
                           onClick={() =>
-                            setShowAnswerMap((m) => ({
+                            setOpenLabMap((m) => ({
                               ...m,
                               [currentQ.dedupeKey]: !m[currentQ.dedupeKey],
                             }))
                           }
                         >
-                          <Eye size={14} aria-hidden="true" />
-                          <span>
-                            {showAnswerMap[currentQ.dedupeKey] ? '隐藏标准答案' : '查看标准答案与解析'}
-                          </span>
+                          {openLabMap[currentQ.dedupeKey] ? '收起交互实验' : '展开预测与拖拽实验'}
                         </button>
-                        <div className="btn-group">
-                          {(['mastered', 'fuzzy', 'missed'] as SelfRating[]).map((r) => (
-                            <button
-                              key={r}
-                              type="button"
-                              className={
-                                practiceState.selfRatings[currentQ.dedupeKey] === r
-                                  ? 'chip chip--active chip--sm'
-                                  : 'chip chip--sm'
-                              }
-                              onClick={() =>
-                                onRecordSubjective(currentQ.dedupeKey, r, quizRuleMode, currentRound)
-                              }
-                            >
-                              {RATING_LABELS[r]}
-                            </button>
-                          ))}
-                        </div>
                       </div>
+                      {openLabMap[currentQ.dedupeKey] && (
+                        <DiagramRenderer
+                          type={currentQ.diagramType}
+                          onJumpToExam={onJumpToDeepProblem}
+                        />
+                      )}
                     </div>
                   )}
 

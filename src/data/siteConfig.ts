@@ -6,6 +6,15 @@ export interface SiteConfig {
   brandTitle: string;
   courseName: string;
   defaultExamDate: string;
+  examSchedule: {
+    examDate: string;
+    examTime: string;
+    status: 'projected' | 'official';
+    statusNote: string;
+    sourceLabel: string;
+    sourceUrl: string;
+    lastVerified: string;
+  };
   examSprintTip: string;
   eyebrowBadge: string;
   heroLead: string;
@@ -48,6 +57,15 @@ const RAW = {
   "brandTitle": "周培源力学工作台",
   "courseName": "全国周培源大学生力学竞赛",
   "defaultExamDate": "2027-05-16",
+  "examSchedule": {
+    "examDate": "2027-05-16",
+    "examTime": "08:30–12:00（3.5h 闭卷）",
+    "status": "projected",
+    "statusNote": "2027 第十六届官方日期尚未公布（预计 2026 年底–2027 年 1 月发布通知），暂按第 13–15 届（5 月中下旬周日 08:30–12:00）规律推算，亦可能落在 2027-05-23。",
+    "sourceLabel": "中国力学学会周培源竞赛官网",
+    "sourceUrl": "http://zpy.cstam.org.cn/index.aspx",
+    "lastVerified": "2026-12-05"
+  },
   "examSprintTip": "冲刺阶段建议：主攻第 11–15 届提高题（锁定全国前 5% 门槛）、复盘错题本与 A4 公式速查纸，并熟悉卡西欧 FX-999CN CW 计算器操作。",
   "eyebrowBadge": "第十六届（2027）全国周培源大学生力学竞赛备考工作台",
   "heroLead": "按教育部力学教指委 A 类要求，全本上线 18 部核心力学教材（哈工大/孙训方/刘鸿文/北大刘川/朗道/Goldstein/结构力学）与第 6–15 届全真 LaTeX 精排真题、纯矢量力学图示及《力学与实践》官方解析。",
@@ -871,6 +889,10 @@ const RAW = {
 
 export const SITE_CONFIG: SiteConfig = {
   ...RAW,
+  examSchedule: {
+    ...RAW.examSchedule,
+    status: RAW.examSchedule.status as 'projected' | 'official',
+  },
   classifyPaperGroup(p: MockPaper) {
     if (p.title.includes('专项速测') || p.title.includes('自动判分')) {
       return '6 大模块概念公式速测（自动判分）';

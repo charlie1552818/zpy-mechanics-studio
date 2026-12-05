@@ -114,7 +114,8 @@
       "linkedProblems": [
         "zpy-w-14-1",
         "zpy-w-07-1"
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "kc-ch1-2",
@@ -146,7 +147,8 @@
           "marginNote": "先附属后基本，零杆先删再算，中间铰 $M = 0$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-truss"
     },
     {
       "id": "kc-ch1-3",
@@ -178,7 +180,8 @@
           "marginNote": "先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-friction"
     },
     {
       "id": "kc-ch2-1",
@@ -213,7 +216,8 @@
       "linkedProblems": [
         "zpy-w-15-1",
         "zpy-w-14-6"
-      ]
+      ],
+      "diagramType": "zpy-compound"
     },
     {
       "id": "kc-ch2-2",
@@ -245,7 +249,8 @@
           "marginNote": "纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "kc-ch2-3",
@@ -277,7 +282,8 @@
           "marginNote": "绝对导数 = 相对导数 + $\\boldsymbol{\\omega}_e \\times$ 矢量"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-euler"
     },
     {
       "id": "kc-ch3-1",
@@ -313,7 +319,8 @@
         "zpy-w-14-2",
         "zpy-w-13-1",
         "zpy-w-08-1"
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "kc-ch3-2",
@@ -345,7 +352,8 @@
           "marginNote": "碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "kc-ch3-3",
@@ -377,7 +385,8 @@
           "marginNote": "稳定平衡 $\\iff V''(q_0)>0$，固有频率 $\\omega_n=\\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-modes"
     },
     {
       "id": "kc-ch4-1",
@@ -411,7 +420,8 @@
       ],
       "linkedProblems": [
         "zpy-w-14-mm"
-      ]
+      ],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "kc-ch4-2",
@@ -443,7 +453,8 @@
           "marginNote": "闭口布雷特 $\\tau = T/(2A_0 t)$，移轴必经形心轴 $z_c$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "kc-ch4-3",
@@ -475,7 +486,8 @@
           "marginNote": "叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "kc-ch5-1",
@@ -510,7 +522,8 @@
       "linkedProblems": [
         "zpy-w-15-nonlin",
         "zpy-w-11-mm"
-      ]
+      ],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "kc-ch5-2",
@@ -542,7 +555,8 @@
           "marginNote": "圆轴弯扭 $M_{r3}=\\sqrt{M^2+T^2},\\; M_{r4}=\\sqrt{M^2+0.75T^2}$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "kc-ch5-3",
@@ -574,7 +588,8 @@
           "marginNote": "分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "kc-ch6-1",
@@ -609,7 +624,8 @@
       "linkedProblems": [
         "zpy-w-12-en",
         "zpy-w-15-exp"
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "kc-ch6-2",
@@ -641,7 +657,8 @@
           "marginNote": "自由落体 $K_d=1+\\sqrt{1+2h/\\Delta_{st}}$；水平冲击无势能项"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-impact-factor"
     },
     {
       "id": "kc-ch6-3",
@@ -673,7 +690,8 @@
           "marginNote": "电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭"
         }
       ],
-      "linkedProblems": []
+      "linkedProblems": [],
+      "diagramType": "zpy-wheatstone"
     }
   ],
   "problems": [
@@ -784,7 +802,8 @@
           "pageNum": 297,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-ic"
     },
     {
       "id": "zpy-w-14-1",
@@ -893,7 +912,8 @@
           "pageNum": 111,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-w-14-2",
@@ -1002,7 +1022,8 @@
           "pageNum": 73,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-modes"
     },
     {
       "id": "zpy-w-14-6",
@@ -1111,7 +1132,8 @@
           "pageNum": 90,
           "totalPages": 210
         }
-      ]
+      ],
+      "diagramType": "zpy-euler"
     },
     {
       "id": "zpy-w-13-1",
@@ -1220,7 +1242,8 @@
           "pageNum": 331,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-impact"
     },
     {
       "id": "zpy-w-14-mm",
@@ -1329,7 +1352,8 @@
           "pageNum": 248,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-w-15-nonlin",
@@ -1438,7 +1462,8 @@
           "pageNum": 171,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-w-08-1",
@@ -1547,7 +1572,8 @@
           "pageNum": 26,
           "totalPages": 192
         }
-      ]
+      ],
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-w-07-1",
@@ -1656,7 +1682,8 @@
           "pageNum": 281,
           "totalPages": 448
         }
-      ]
+      ],
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-w-11-mm",
@@ -1765,7 +1792,8 @@
           "pageNum": 538,
           "totalPages": 914
         }
-      ]
+      ],
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-w-12-en",
@@ -1874,7 +1902,8 @@
           "pageNum": 43,
           "totalPages": 85
         }
-      ]
+      ],
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-w-15-exp",
@@ -1983,7 +2012,8 @@
           "pageNum": 225,
           "totalPages": 414
         }
-      ]
+      ],
+      "diagramType": "zpy-wheatstone"
     }
   ]
 }

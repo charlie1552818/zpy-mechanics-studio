@@ -3,10 +3,12 @@ import {
   ArrowRight,
   Calendar,
   Download,
+  ExternalLink,
   FileText,
   Printer,
   X,
 } from 'lucide-react';
+import { SITE_CONFIG } from '../data/siteConfig';
 import { ProgressRing } from './UiPrimitives';
 import { computeDailyPlan, getDaysUntilExam } from '../utils/examPlanStore';
 
@@ -64,6 +66,8 @@ export function ExamCountdownPopover({
     };
   }, [open]);
 
+  const schedule = SITE_CONFIG.examSchedule;
+  const isDefaultProjected = schedule.status === 'projected' && examDate === schedule.examDate;
   const daysLeft = getDaysUntilExam(examDate);
   const plan =
     daysLeft !== null
@@ -79,7 +83,9 @@ export function ExamCountdownPopover({
         aria-haspopup="dialog"
         onClick={() => setOpen((v) => !v)}
         title={`已掌握真题 ${solvedCount}/${totalProblems} · 最近正确率 ${latestRoundAcc}${
-          daysLeft !== null ? ` · 距离考试 ${Math.max(0, daysLeft)} 天` : ''
+          daysLeft !== null
+            ? ` · ${isDefaultProjected ? '预计' : ''}距离考试 ${Math.max(0, daysLeft)} 天（${schedule.examTime}）`
+            : ''
         }`}
         aria-label={`学习进度与考试倒计时：已掌握真题 ${solvedCount}/${totalProblems}`}
       >
@@ -93,7 +99,11 @@ export function ExamCountdownPopover({
           </span>
           {daysLeft !== null ? (
             <span className="progress-widget__acc">
-              {daysLeft > 0 ? `距考 ${daysLeft} 天` : daysLeft === 0 ? '今日考试' : '考试已过'}
+              {daysLeft > 0
+                ? `${isDefaultProjected ? '预计 ' : ''}距考 ${daysLeft} 天`
+                : daysLeft === 0
+                  ? '今日考试'
+                  : '考试已过'}
             </span>
           ) : (
             <span className="progress-widget__acc">{latestRoundAcc}</span>
@@ -118,9 +128,28 @@ export function ExamCountdownPopover({
             </button>
           </div>
 
+          <div className="exam-schedule-meta">
+            <div className="exam-schedule-meta__row">
+              <span className={schedule.status === 'official' ? 'badge badge--success badge--xs' : 'badge badge--accent badge--xs'}>
+                {schedule.status === 'official' ? '官方已公布' : '预计 · 按往届规律推算'}
+              </span>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--color-text-2)' }}>
+                {schedule.examDate} · {schedule.examTime}
+              </span>
+            </div>
+            <p className="exam-schedule-meta__note">{schedule.statusNote}</p>
+            <div className="exam-schedule-meta__foot">
+              <a href={schedule.sourceUrl} target="_blank" rel="noreferrer" className="exam-schedule-meta__link">
+                <span>核查官网：{schedule.sourceLabel}</span>
+                <ExternalLink size={11} aria-hidden="true" />
+              </a>
+              <span className="num">最近核验：{schedule.lastVerified}</span>
+            </div>
+          </div>
+
           <div className="exam-popover__date-row">
             <label htmlFor="exam-date-input" className="exam-popover__label">
-              设定考试日期
+              自定义目标日期
             </label>
             <div className="btn-group">
               <input
@@ -134,9 +163,9 @@ export function ExamCountdownPopover({
                 <button
                   type="button"
                   className="btn btn--ghost btn--xs"
-                  onClick={() => onChangeExamDate('')}
+                  onClick={() => onChangeExamDate(schedule.examDate)}
                 >
-                  清除
+                  重置预计
                 </button>
               )}
             </div>
@@ -147,7 +176,8 @@ export function ExamCountdownPopover({
               <div className="exam-popover__countdown num">
                 {daysLeft !== null && daysLeft > 0 ? (
                   <>
-                    距离考试还有 <strong>{daysLeft}</strong> 天
+                    {isDefaultProjected ? '预计距离考试还有 ' : '距离考试还有 '}
+                    <strong>{daysLeft}</strong> 天
                   </>
                 ) : daysLeft === 0 ? (
                   <strong>今天就是考试日，稳住心态！</strong>

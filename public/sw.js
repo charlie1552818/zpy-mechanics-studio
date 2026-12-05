@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'zpy-mechanics-studio-shell-v9';
-const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v9';
+const SHELL_CACHE = 'zpy-mechanics-studio-shell-v10';
+const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v10';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;
@@ -72,7 +72,7 @@ self.addEventListener('fetch', (event) => {
 
   // Static JS/CSS/fonts/SVGs/JSON: stale-while-revalidate (skip PDFs so 206 Range streaming stays native)
   const isCacheableAsset =
-    /\.(?:js|css|woff2?|svg|png|json|webmanifest)$/i.test(url.pathname);
+    /\.(?:js|css|woff2?|ttf|svg|png|json|webmanifest|wasm|wav)$/i.test(url.pathname);
   if (!isCacheableAsset) return;
 
   event.respondWith(

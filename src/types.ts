@@ -47,6 +47,7 @@ export interface KnowledgeCard {
   };
   anchors: CardAnchor[];
   linkedProblems: string[];
+  diagramType?: DiagramType;
 }
 
 export interface ProblemTrigger {
@@ -288,6 +289,7 @@ export interface MockAttemptRecord {
   selected?: string[];
   isCorrect?: boolean;
   selfRating?: 'mastered' | 'fuzzy' | 'missed';
+  confidence?: 'guess' | 'unsure' | 'sure';
   note?: string;
 }
 

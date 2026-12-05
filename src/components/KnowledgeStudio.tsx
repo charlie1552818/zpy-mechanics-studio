@@ -19,6 +19,8 @@ import { RichExamContent, RichInline } from './RichExamContent';
 import { PPT_PDF_MAP } from './ContextDrawer';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
+import { DiagramRenderer } from './InteractiveDiagrams';
+import { LAB_META_BY_ID } from './labs/labCatalog';
 
 interface Props {
   chapters: Chapter[];
@@ -355,6 +357,22 @@ export function KnowledgeStudio({
                   </div>
                 </div>
               </section>
+
+              {/* Section 1.5: Interactive Explorable Physics Lab */}
+              {activeCard.diagramType && LAB_META_BY_ID[activeCard.diagramType] && (
+                <section className="content-section" aria-label="配套交互物理实验">
+                  <div className="content-section__head">
+                    <h3>交互实验探索</h3>
+                    <span className="section-hint">
+                      易错纠正：{LAB_META_BY_ID[activeCard.diagramType].misconception}
+                    </span>
+                  </div>
+                  <DiagramRenderer
+                    type={activeCard.diagramType}
+                    onJumpToExam={onJumpToProblem}
+                  />
+                </section>
+              )}
 
               {/* Section 2: Textbook Verbatim Side-by-Side */}
               <section className="content-section" aria-label="教材原文对照">
