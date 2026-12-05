@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '../data/siteConfig';
 const DB_NAME = `${SITE_CONFIG.appId}-cache-v1`;
 const STORE_NAME = 'json_datasets';
-const CACHE_VERSION = '2026-12-05-v14';
+const CACHE_VERSION = '2026-12-05-v15';
 
 interface CacheEnvelope<T> {
   key: string;

@@ -377,3 +377,55 @@ export interface PptCorpusRecord {
   title: string;
   text: string;
 }
+
+
+export interface PdfClipSlice {
+  page: number;
+  y0: number;
+  y1: number;
+  x0?: number;
+  x1?: number;
+}
+
+export interface TextbookExercise {
+  id: string;
+  bookId: string;
+  bookTitle: string;
+  chapterId: string;
+  chapterTitle: string;
+  moduleId: string;
+  number: string;
+  kind: 'problem' | 'exercise' | 'derivation' | 'thinking' | 'quiz' | 'section';
+  title: string;
+  searchText: string;
+  pdfPath: string;
+  page: number;
+  clips: PdfClipSlice[];
+  hasSolution: boolean;
+  solutionPdfPath?: string | null;
+  solutionPage?: number | null;
+  solutionLabel?: string | null;
+  solutionClips?: PdfClipSlice[] | null;
+}
+
+export interface TextbookBookMeta {
+  id: string;
+  title: string;
+  shortTitle: string;
+  author: string;
+  pdfPath: string;
+  totalPages: number;
+  exerciseCount: number;
+  solutionCount: number;
+  moduleIds: string[];
+  chapters: Array<{ id: string; title: string; count: number }>;
+}
+
+export interface TextbookExerciseDataset {
+  version: string;
+  generatedAt: string;
+  totalExercises: number;
+  totalWithSolutions: number;
+  books: TextbookBookMeta[];
+  exercises: TextbookExercise[];
+}

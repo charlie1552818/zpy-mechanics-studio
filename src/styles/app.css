@@ -5652,3 +5652,257 @@
 :root[data-theme="dark"] .rich-exam__figure--orig .rich-exam__img {
   filter: invert(0.92) contrast(1.06);
 }
+
+
+/* =====================================================================
+ * Exhaustive Textbook Exercise Bank & Native PDF Region Clip Rendering
+ * ===================================================================== */
+.tb-ex-bank {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tb-ex-banner {
+  margin-bottom: 0;
+}
+.tb-ex-books .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip__count {
+  font-size: 0.76rem;
+  opacity: 0.75;
+}
+.tb-ex-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.tb-ex-toolbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tb-ex-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.tb-ex-select-wrap select {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  max-width: 280px;
+}
+.tb-ex-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+}
+.tb-ex-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.tb-ex-search {
+  width: 100%;
+  padding: 6px 28px 6px 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+.tb-ex-search-clear {
+  position: absolute;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+}
+.tb-ex-toolbar__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tb-ex-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.tb-ex-count-hint {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.tb-ex-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tb-ex-card__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tb-ex-zoom {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.tb-ex-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+.tb-ex-card__title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-family: var(--font-exam);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.tb-ex-card__page {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.pdf-region-clip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 14px;
+  overflow-x: auto;
+}
+.pdf-region-clip--zoomed {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.pdf-region-slice {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.pdf-region-slice__divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 4px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.pdf-region-slice__divider::before,
+.pdf-region-slice__divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--border);
+}
+.pdf-region-clip__canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  /* Light warm-paper integration: brightens faint scan backgrounds to white, then melts white away */
+  filter: brightness(1.03) contrast(1.06);
+  mix-blend-mode: multiply;
+  transition: opacity 0.16s ease;
+}
+.pdf-region-clip--zoomed .pdf-region-clip__canvas {
+  max-width: none;
+}
+.pdf-region-clip__canvas--loading {
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .pdf-region-clip__canvas {
+  filter: invert(0.91) contrast(1.06);
+  mix-blend-mode: lighten;
+}
+.pdf-region-skeleton {
+  width: 100%;
+  min-height: 110px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pdf-region-clip__more {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+.tb-ex-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.tb-ex-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tb-ex-draft,
+.tb-ex-symbolic {
+  margin-top: 10px;
+}
+.tb-ex-nav-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tb-ex-sol-card {
+  margin-top: 14px;
+}
+.tb-ex-grid {
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+}
+.tb-ex-cell {
+  width: auto;
+  min-width: 44px;
+  padding: 0 4px;
+  font-size: 0.74rem;
+}
+.tb-ex-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}

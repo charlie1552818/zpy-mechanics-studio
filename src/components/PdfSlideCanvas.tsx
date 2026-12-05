@@ -19,7 +19,7 @@ async function getPdfJs(): Promise<PdfJsModule> {
 
 const fullFetchUrls = new Set<string>();
 
-async function loadPdfDoc(url: string, forceFullFetch = false): Promise<PdfDocProxy> {
+export async function loadPdfDoc(url: string, forceFullFetch = false): Promise<PdfDocProxy> {
   if (forceFullFetch) {
     fullFetchUrls.add(url);
     docCache.delete(url);

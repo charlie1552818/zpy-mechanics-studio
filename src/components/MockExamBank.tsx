@@ -65,6 +65,9 @@ import type { ConfidenceLevel, ConfidenceLogEntry } from '../utils/learningScien
 const SymbolicMathInput = lazy(() =>
   import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
 );
+const TextbookExerciseBank = lazy(() =>
+  import('./TextbookExerciseBank').then((m) => ({ default: m.TextbookExerciseBank })),
+);
 import {
   EmptyState,
   MobileSheet,
@@ -77,7 +80,7 @@ import {
 } from './UiPrimitives';
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
-type BankTab = 'paper' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse';
+type BankTab = 'paper' | 'custom' | 'exercises' | 'srs' | 'wrong' | 'bookmark' | 'browse';
 type QuizRuleMode = 'instant' | 'exam';
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 
@@ -442,7 +445,17 @@ export function MockExamBank({
   onOpenPdf,
   onJumpToDeepProblem,
 }: MockExamBankProps) {
-  const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'custom');
+  const [bankTab, setBankTab] = useState<BankTab>(() => {
+    if (initialTab) return initialTab;
+    try {
+      const p = new URLSearchParams(window.location.search).get('tab');
+      if (p === 'exercises') return 'exercises';
+    } catch {
+      // ignore
+    }
+    return 'custom';
+  });
+  const [tbExerciseCount, setTbExerciseCount] = useState<number>(2627);
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
@@ -658,7 +671,7 @@ export function MockExamBank({
 
   // Report phone quiz focus mode so bottom tab bar hides while actively answering
   useEffect(() => {
-    onQuizFocusChange(bankTab !== 'browse' && activeQuestions.length > 0);
+    onQuizFocusChange(bankTab !== 'browse' && bankTab !== 'exercises' && activeQuestions.length > 0);
   }, [bankTab, activeQuestions.length, onQuizFocusChange]);
 
   // Track resume progress on paper mode
@@ -687,7 +700,7 @@ export function MockExamBank({
 
   // Keyboard shortcuts: A-D / 1-4 to pick option, Left/Right to navigate questions
   useEffect(() => {
-    if (bankTab === 'browse' || !currentQ) return;
+    if (bankTab === 'browse' || bankTab === 'exercises' || !currentQ) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -1480,6 +1493,7 @@ export function MockExamBank({
             [
               ['custom', '交错混刷', null],
               ['paper', '按套卷刷题', dataset.papers.length],
+              ['exercises', '教材课后习题', tbExerciseCount],
               ['srs', '今日复习', srsDueQuestions.length],
               ['wrong', '错题本', wrongQuestions.length],
               ['bookmark', '收藏夹', bookmarkedQuestions.length],
@@ -1506,7 +1520,7 @@ export function MockExamBank({
           ))}
         </ScrollStrip>
 
-        {bankTab !== 'browse' && (
+        {bankTab !== 'browse' && bankTab !== 'exercises' && (
           <div className="segmented" role="group" aria-label="判分方式">
             <button
               type="button"
@@ -1646,8 +1660,19 @@ export function MockExamBank({
         </>
       )}
 
+      {/* Exhaustive Local Textbook Exercise Bank */}
+      {bankTab === 'exercises' && (
+        <Suspense fallback={<SkeletonCards count={3} label="正在打开教材课后习题库…" />}>
+          <TextbookExerciseBank
+            chapters={chapters}
+            onOpenPdf={onOpenPdf}
+            onLoadedCount={setTbExerciseCount}
+          />
+        </Suspense>
+      )}
+
       {/* Exam Mode Countdown Timer Bar */}
-      {bankTab !== 'browse' && quizRuleMode === 'exam' && (
+      {bankTab !== 'browse' && bankTab !== 'exercises' && quizRuleMode === 'exam' && (
         <div className="exam-timer-bar" role="region" aria-label="整卷模考计时器">
           <div className="exam-timer-bar__left">
             <Timer size={16} aria-hidden="true" />
@@ -1704,7 +1729,7 @@ export function MockExamBank({
       )}
 
       {/* Submission Result Banner */}
-      {lastSubmission && bankTab !== 'browse' && (
+      {lastSubmission && bankTab !== 'browse' && bankTab !== 'exercises' && (
         <section className="role-card role-card--answer submission-banner" aria-label="本轮交卷成绩单">
           <div className="submission-banner__top">
             <div className="submission-banner__title">
@@ -1771,7 +1796,7 @@ export function MockExamBank({
       )}
 
       {/* Interactive Quiz Workbench */}
-      {bankTab !== 'browse' && (
+      {bankTab !== 'browse' && bankTab !== 'exercises' && (
         <>
           {activeQuestions.length === 0 ? (
             <EmptyState
