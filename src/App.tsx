@@ -1582,8 +1582,8 @@ export default function App() {
               <div className="page-header__meta">
                 <span className="badge badge--accent num">
                   {(
-                    STUDY_INDEX.meta.wordParagraphsIndexed +
-                    STUDY_INDEX.meta.pptSlidesIndexed +
+                    (manifest?.textbookParagraphsIndexed ?? STUDY_INDEX.meta.wordParagraphsIndexed) +
+                    (manifest?.pptSlidesIndexed ?? STUDY_INDEX.meta.pptSlidesIndexed) +
                     (manifest?.notesPagesIndexed ?? 0)
                   ).toLocaleString()}{' '}
                   检索单元
