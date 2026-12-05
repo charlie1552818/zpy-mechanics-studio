@@ -612,7 +612,12 @@ export default function App() {
   }, [activeView, drawerTarget, notesCorpus, notesLoading, notesError, fetchNotesCorpus]);
 
   useEffect(() => {
-    if (activeView === 'framework' && !manifest && !manifestLoading && !manifestError) {
+    if (
+      (activeView === 'framework' || activeView === 'reader') &&
+      !manifest &&
+      !manifestLoading &&
+      !manifestError
+    ) {
       void fetchManifest();
     }
   }, [activeView, manifest, manifestLoading, manifestError, fetchManifest]);
@@ -1582,9 +1587,9 @@ export default function App() {
               <div className="page-header__meta">
                 <span className="badge badge--accent num">
                   {(
-                    (manifest?.textbookParagraphsIndexed ?? STUDY_INDEX.meta.wordParagraphsIndexed) +
-                    (manifest?.pptSlidesIndexed ?? STUDY_INDEX.meta.pptSlidesIndexed) +
-                    (manifest?.notesPagesIndexed ?? 0)
+                    (corpus?.length ?? manifest?.textbookParagraphsIndexed ?? STUDY_INDEX.meta.wordParagraphsIndexed) +
+                    (pptCorpus?.length ?? manifest?.pptSlidesIndexed ?? STUDY_INDEX.meta.pptSlidesIndexed) +
+                    (notesCorpus?.length ?? manifest?.notesPagesIndexed ?? 0)
                   ).toLocaleString()}{' '}
                   检索单元
                 </span>
