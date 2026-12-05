@@ -68,9 +68,9 @@ const RAW = {
   },
   "examSprintTip": "冲刺阶段建议：主攻第 11–15 届提高题（锁定全国前 5% 门槛）、复盘错题本与 A4 公式速查纸，并熟悉卡西欧 FX-999CN CW 计算器操作。",
   "eyebrowBadge": "第十六届（2027）全国周培源大学生力学竞赛备考工作台",
-  "heroLead": "按教育部力学教指委 A 类与全国周培源竞赛组委会参考考纲，全本上线 20 部核心力学与竞赛教材（哈工大/孙训方/刘鸿文/北大刘川/高云峰《力学小问题》/费曼第1卷/朗道/Goldstein/结构力学）与第 1–15 届全真真题（第 6–15 届 LaTeX 精排+原版图示，第 1–4 届完整试题与答案）。",
-  "heroDetails": "完整收录本地 142 份核心资料（357.12 MB）：含 20 部完整专业力学与竞赛教材（含高云峰等《力学小问题及全国大学生力学竞赛试题》与费曼物理学讲义第1卷，全部支持站内 PDF.js 翻页与正文检索）、官方《考试范围（参考）》、第 1–15 届个人赛真题与官方详答（含山东科技大学第十届彩色标分版）、9 篇《力学与实践》官方解析、12 张官网截图，以及 MIT 2.001/2.002/2.003SC 开源力学实验讲义。",
-  "heroUsageTip": "本页集成 7 张矢量思维导图、6 模块考点蓝图、KaTeX 公式速查表与 142 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜 1,918 条专业教材、官方考纲、讲义与真题正文。",
+  "heroLead": "按教育部力学教指委 A 类与全国周培源竞赛组委会参考考纲，全本上线 22 部核心力学教材与名校深水讲义（哈工大/孙训方/刘鸿文/北大刘川/高云峰《力学小问题》/MIT 2.080J 结构力学全本+5套全解/Caltech Golwala 396页/MIT 2.032/剑桥 Tong 习题卷/费曼第1卷/朗道/Goldstein）与第 1–15 届全真真题。",
+  "heroDetails": "完整收录本地 168 份核心资料（389.52 MB）：含 22 部完整专业力学与名校深水教材讲义（新增 MIT 2.080J 204页全本与 5 套官方详答、Caltech Golwala 396页经典力学、MIT 2.032 高等动力学、剑桥 David Tong 动力学 4 套官方习题卷，全部支持精确起止页精读提示与正文检索）、官方《考试范围（参考）》、第 1–15 届真题与官方详答。",
+  "heroUsageTip": "本页集成 7 张矢量思维导图、6 模块考点蓝图、KaTeX 公式速查表与 168 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜 1,958 条专业教材、名校深水讲义、官方考纲与真题正文。",
   "printHeaderTitle": "全国周培源大学生力学竞赛核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "覆盖教育部 A 类理论力学 + 材料力学 + 能量法与实验电测高频公式与避坑要点 · 周培源力学工作台",
   "kpiQuizVal": "120",
@@ -79,33 +79,33 @@ const RAW = {
     "knowledge": "18 卡 · 6 模块",
     "problems": "12 道经典精讲",
     "mockbank": "16 卷 · 120 题",
-    "reader": "1,918 单元"
+    "reader": "1,958 单元"
   },
   "moduleDescs": {
     "knowledge": "教育部教指委 A 类考纲提炼、官方解析锚点与旁批注打卡",
     "problems": "第 7–15 届经典大题与实验方案分步推导、审题触发器与满分模板",
-    "mockbank": "第 6–15 届全真原卷拆题 + 教材课后习题库（含高云峰力学小问题与第1–4届真题）",
-    "reader": "秒搜历届真题与官方详答、组委会考试范围、《力学与实践》解析与 20 部教材"
+    "mockbank": "第 6–15 届全真原卷拆题 + 16 部教材与 MIT/剑桥高阶习题共 2,710 题",
+    "reader": "秒搜历届真题、组委会考试范围、《力学与实践》解析与 22 部中外名校深水教材"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 142 份专业教材/真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 168 份专业教材/名校讲义/真题资料中心",
     "knowledge": "18 张分模块考纲精读卡片与旁批注打卡",
     "problems": "12 道第 7–15 届经典真题分步精讲与考场模板",
-    "mockbank": "16 套卷共 120 题 + 15 部教材与竞赛习题全库",
-    "reader": "跨 1,918 条专业教材、组委会考纲、开源讲义与历届真题全文智能检索"
+    "mockbank": "16 套卷共 120 题 + 16 部教材与 MIT/剑桥高阶习题共 2,710 题",
+    "reader": "跨 1,958 条专业教材、MIT 2.080J/Caltech 深水讲义、组委会考纲与历届真题全文检索"
   },
   "problemsPageSub": "精选第 7–15 届周培源力学竞赛代表性基础题、提高题与实验大纲题共 12 道，支持实战自测、分步精讲与盲测遮挡。",
-  "readerPageSub": "跨 20 部专业力学与竞赛教材正文（1213 节）、开源讲义与官方解析（441 页）、官方考纲与历届真题详答 PDF（264 页）智能检索。",
+  "readerPageSub": "跨 22 部专业力学与名校深水教材正文（1234 节）、开源讲义与官方解析（441 页）、官方考纲、历届真题与 MIT/剑桥深水习题（283 页）智能检索。",
   "readerUsageTip": "支持物理力学同义词与缩写（拉氏→拉格朗日、莫尔→莫尔圆/图乘法、虚功→虚位移、欧拉→压杆稳定、电桥→应变电测）与拼音首字母；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（弧边三角、轮对、拉格朗日、莫尔圆、压杆、电桥）…",
-  "readerSearchPlaceholder": "输入力学概念、公式或届次（如 科氏加速度、考试范围、力学小问题、拉格朗日、欧拉临界力、第十届）…",
-  "paletteCorpusHint": "跨 1,918 条提取正文（20 部专业与竞赛教材 · 组委会考试范围 · 力学与实践 · 历届真题 · MIT 开源讲义）",
+  "readerSearchPlaceholder": "输入力学概念、公式或名校讲义（如 科氏加速度、2.080J、屈曲、考试范围、力学小问题、Golwala）…",
+  "paletteCorpusHint": "跨 1,958 条提取正文（22 部专业与名校深水教材 · MIT 2.080J/2.032 · Caltech Golwala · 剑桥 Tong · 历届真题）",
   "readerTabLabels": {
-    "textbook": "20 部专业与竞赛教材正文",
+    "textbook": "22 部专业与名校深水教材正文",
     "ppt": "开源讲义与官方解析",
-    "notesPdf": "官方考纲与历届真题详答 PDF"
+    "notesPdf": "官方考纲、历届真题与 MIT/剑桥习题"
   },
-  "materialsSub": "全部 20 部专业力学与竞赛教材（含高云峰《力学小问题》与费曼第1卷）、组委会参考考试范围、第 1–15 届真题与彩色评分标准、9 篇《力学与实践》论文及 MIT 开源实验讲义均支持站内高清翻页与下载。",
+  "materialsSub": "全部 168 份本地专业教材、MIT 2.080J 结构力学全本+5套全解、Caltech Golwala 396页、MIT 2.032、剑桥 Tong 动力学官方习题卷、高云峰《力学小问题》、组委会考纲与第 1–15 届真题均支持站内高清翻页与下载。",
   "cheatSheetTitle": "周培源考前 3 分钟核心速查表",
   "cheatSheetSub": "理论力学方法选型矩阵 + 材料力学四大变形/组合/稳定/电测公式总览（支持 A4 打印）。",
   "mindMaps": [
@@ -913,6 +913,137 @@ const RAW = {
       "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
       "totalSlides": 17,
       "displayName": "第十届全国周培源个人赛详细参考解答及评分标准（彩色标分版）"
+    }
+,
+    "mit-2080j-structural-mechanics.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-structural-mechanics.pdf",
+      "totalSlides": 204,
+      "displayName": "MIT 2.080J · Prof. Tomasz Wierzbicki《Structura"
+    },
+    "caltech-golwala-ph106ab-cm.pdf": {
+      "pdfUrl": "materials/uni-deep/caltech-golwala-ph106ab-cm.pdf",
+      "totalSlides": 396,
+      "displayName": "Caltech Ph106ab · Prof. Sunil Golwala《Classica"
+    },
+    "mit-2032-session01.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session01.pdf",
+      "totalSlides": 4,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 1 Lectur"
+    },
+    "mit-2032-session02.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session02.pdf",
+      "totalSlides": 2,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 2 Lectur"
+    },
+    "mit-2032-session03.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session03.pdf",
+      "totalSlides": 2,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 3 Lectur"
+    },
+    "mit-2032-session04.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session04.pdf",
+      "totalSlides": 4,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 4 Lectur"
+    },
+    "mit-2032-session05.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session05.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 5 Lectur"
+    },
+    "mit-2032-session06.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session06.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 6 Lectur"
+    },
+    "mit-2032-session07.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session07.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 7 Lectur"
+    },
+    "mit-2032-session08.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session08.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 8 Lectur"
+    },
+    "mit-2032-session09.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session09.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 9 Lectur"
+    },
+    "mit-2032-session10.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2032-session10.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.032 Advanced Dynamics · Session 10 Lectu"
+    },
+    "mit-2080j-ps1-sol.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps1-sol.pdf",
+      "totalSlides": 16,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps2-sol.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps2-sol.pdf",
+      "totalSlides": 22,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps3-sol.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps3-sol.pdf",
+      "totalSlides": 10,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps4-sol.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps4-sol.pdf",
+      "totalSlides": 22,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps5-sol.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps5-sol.pdf",
+      "totalSlides": 11,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps1.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps1.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps2.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps2.pdf",
+      "totalSlides": 5,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps3.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps3.pdf",
+      "totalSlides": 2,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps4.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps4.pdf",
+      "totalSlides": 4,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "mit-2080j-ps5.pdf": {
+      "pdfUrl": "materials/uni-deep/mit-2080j-ps5.pdf",
+      "totalSlides": 3,
+      "displayName": "MIT 2.080J Structural Mechanics · Problem Set "
+    },
+    "tong-dynamics-sheet1.pdf": {
+      "pdfUrl": "materials/uni-deep/tong-dynamics-sheet1.pdf",
+      "totalSlides": 3,
+      "displayName": "Cambridge David Tong《Classical Dynamics》官方习题卷 "
+    },
+    "tong-dynamics-sheet2.pdf": {
+      "pdfUrl": "materials/uni-deep/tong-dynamics-sheet2.pdf",
+      "totalSlides": 4,
+      "displayName": "Cambridge David Tong《Classical Dynamics》官方习题卷 "
+    },
+    "tong-dynamics-sheet3.pdf": {
+      "pdfUrl": "materials/uni-deep/tong-dynamics-sheet3.pdf",
+      "totalSlides": 3,
+      "displayName": "Cambridge David Tong《Classical Dynamics》官方习题卷 "
+    },
+    "tong-dynamics-sheet4.pdf": {
+      "pdfUrl": "materials/uni-deep/tong-dynamics-sheet4.pdf",
+      "totalSlides": 3,
+      "displayName": "Cambridge David Tong《Classical Dynamics》官方习题卷 "
     }
   },
   "chapterToDeck": {

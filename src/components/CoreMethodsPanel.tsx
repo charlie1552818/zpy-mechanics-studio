@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,12 @@ import {
 import type { ContextDrawerTarget, CoreMethodsDataset } from '../types';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { PdfRegionClip } from './PdfRegionClip';
+import {
+  formatPageRange,
+  loadReadRefKeys,
+  makeRefReadKey,
+  subscribeReadRefChanges,
+} from '../utils/refReadStore';
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
 
@@ -48,6 +54,9 @@ export function CoreMethodsPanel({
   const [openExSolutions, setOpenExSolutions] = useState<Record<string, boolean>>({});
   const [showMatrix, setShowMatrix] = useState<boolean>(true);
   const [zoom, setZoom] = useState<number>(1.0);
+  const [readRefKeys, setReadRefKeys] = useState<Record<string, number>>(() => loadReadRefKeys());
+
+  useEffect(() => subscribeReadRefChanges(() => setReadRefKeys(loadReadRefKeys())), []);
 
   const methodIndex = useMemo(() => {
     const idx = dataset.methods.findIndex((m) => m.id === activeMethodId);
@@ -227,6 +236,9 @@ export function CoreMethodsPanel({
         <div className="cm-ref-list">
           {method.textbookRefs.map((ref) => {
             const isOpen = Boolean(openRefPreviews[ref.id]);
+            const endPg = ref.endPageNum && ref.endPageNum >= ref.pageNum ? ref.endPageNum : ref.pageNum;
+            const span = endPg - ref.pageNum + 1;
+            const isRead = Boolean(readRefKeys[makeRefReadKey(ref.pdfUrl, ref.pageNum, endPg)]);
             return (
               <article key={ref.id} className="cm-ref-card">
                 <div className="cm-ref-card__top">
@@ -234,8 +246,9 @@ export function CoreMethodsPanel({
                     <div className="badge-row">
                       <span className="badge badge--accent">{ref.bookTitle}</span>
                       <span className="badge num">
-                        PDF 第 {ref.pageNum} / {ref.totalPages} 页
+                        {formatPageRange(ref.pageNum, endPg)} / {ref.totalPages} 页（共 {span} 页）
                       </span>
+                      {isRead && <span className="badge badge--success">✓ 已读完</span>}
                     </div>
                     <h4 className="cm-ref-card__sec">{ref.section}</h4>
                     <p className="cm-ref-card__note">{ref.highlightNote}</p>
@@ -258,8 +271,10 @@ export function CoreMethodsPanel({
                           kind: 'pdf',
                           pdfUrl: ref.pdfUrl,
                           title: ref.bookTitle,
-                          subtitle: ref.section,
+                          subtitle: `${ref.section} · 推荐 ${formatPageRange(ref.pageNum, endPg)}`,
                           pageNum: ref.pageNum,
+                          sectionStartPage: ref.pageNum,
+                          endPageNum: endPg,
                           totalPages: ref.totalPages,
                           downloadUrl: ref.pdfUrl,
                           downloadName: ref.docFile,
@@ -267,7 +282,7 @@ export function CoreMethodsPanel({
                       }
                     >
                       <FileText size={14} aria-hidden="true" />
-                      <span>阅读器第 {ref.pageNum} 页</span>
+                      <span>阅读器 {formatPageRange(ref.pageNum, endPg)}</span>
                     </button>
                   </div>
                 </div>

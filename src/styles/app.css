@@ -6243,3 +6243,77 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== PDF Section Reading Progress & Completion Banner ===== */
+.viewer-range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-subtle, var(--color-surface));
+  font-size: var(--text-13);
+  color: var(--color-text-2);
+}
+.viewer-range-bar--done {
+  background: var(--color-success-soft);
+  border-bottom-color: var(--color-success-border);
+  color: var(--color-success);
+}
+.viewer-range-bar--before {
+  background: var(--color-warning-soft, var(--color-surface));
+  border-bottom-color: var(--color-warning-border, var(--color-border));
+}
+.viewer-range-bar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.viewer-range-bar__icon {
+  flex: 0 0 auto;
+}
+.viewer-range-bar__text {
+  line-height: 1.45;
+}
+.viewer-range-bar__track {
+  display: inline-block;
+  width: 92px;
+  height: 6px;
+  background: var(--color-border);
+  overflow: hidden;
+  vertical-align: middle;
+}
+.viewer-range-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 160ms ease;
+}
+.viewer-range-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.textbook-ref-btn--read {
+  border-color: var(--color-success-border);
+}
+.textbook-ref-btn__tot {
+  opacity: 0.65;
+  font-weight: 400;
+}
+.textbook-ref-btn__done {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success-border);
+}

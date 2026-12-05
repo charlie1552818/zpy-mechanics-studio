@@ -54,6 +54,12 @@ import type { ResumeState } from '../utils/resumeStore';
 import { expandSearchQuery, scoreSmartText } from '../utils/smartSearch';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { fetchJsonCached } from '../utils/corpusCache';
+import {
+  formatPageRange,
+  loadReadRefKeys,
+  makeRefReadKey,
+  subscribeReadRefChanges,
+} from '../utils/refReadStore';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
@@ -461,7 +467,7 @@ export function MockExamBank({
     }
     return 'custom';
   });
-  const [tbExerciseCount, setTbExerciseCount] = useState<number>(2701);
+  const [tbExerciseCount, setTbExerciseCount] = useState<number>(2710);
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
@@ -485,6 +491,7 @@ export function MockExamBank({
   const [openLabMap, setOpenLabMap] = useState<Record<string, boolean>>({});
   const [symbolicOpenMap, setSymbolicOpenMap] = useState<Record<string, boolean>>({});
   const [coreMethodsData, setCoreMethodsData] = useState<CoreMethodsDataset | null>(null);
+  const [readRefKeys, setReadRefKeys] = useState<Record<string, number>>(() => loadReadRefKeys());
   const [activeMethodId, setActiveMethodId] = useState<string | null>(() => {
     try {
       return new URLSearchParams(window.location.search).get('method') || null;
@@ -502,6 +509,10 @@ export function MockExamBank({
       setActiveMethodId(null);
     }
   }, [bankTab, selectedPaperId]);
+
+  useEffect(() => {
+    return subscribeReadRefChanges(() => setReadRefKeys(loadReadRefKeys()));
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -2546,37 +2557,48 @@ export function MockExamBank({
 
                   {/* Curated Core Textbook Direct Page-Jump Strip */}
                   {(currentQ.textbookRefs?.length ?? 0) > 0 && (
-                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起始页">
+                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起止页码">
                       <div className="textbook-ref-strip__head">
                         <BookOpen size={14} aria-hidden="true" />
                         <span>对应核心教材精读</span>
-                        <span className="textbook-ref-strip__hint">· 点击直达原书对应章节起始页</span>
+                        <span className="textbook-ref-strip__hint">· 标注起止页码，读完该区间自动提示</span>
                       </div>
                       <div className="textbook-ref-strip__list">
-                        {currentQ.textbookRefs!.map((ref, idx) => (
-                          <button
-                            key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
-                            type="button"
-                            className="textbook-ref-btn"
-                            title={`打开 ${ref.bookTitle}（${ref.topic}），定位到第 ${ref.pageNum} 页`}
-                            onClick={() =>
-                              onOpenPdf({
-                                kind: 'pdf',
-                                pdfUrl: ref.pdfUrl,
-                                title: ref.bookTitle,
-                                subtitle: `${ref.topic} · ${ref.docFile}`,
-                                pageNum: ref.pageNum,
-                                totalPages: ref.totalPages,
-                              })
-                            }
-                          >
-                            <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
-                            <span className="textbook-ref-btn__topic">{ref.topic}</span>
-                            <span className="textbook-ref-btn__page">
-                              P{ref.pageNum}/{ref.totalPages}
-                            </span>
-                          </button>
-                        ))}
+                        {currentQ.textbookRefs!.map((ref, idx) => {
+                          const endPg = ref.endPageNum && ref.endPageNum >= ref.pageNum ? ref.endPageNum : ref.pageNum;
+                          const span = endPg - ref.pageNum + 1;
+                          const isRead = Boolean(readRefKeys[makeRefReadKey(ref.pdfUrl, ref.pageNum, endPg)]);
+                          return (
+                            <button
+                              key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
+                              type="button"
+                              className={isRead ? 'textbook-ref-btn textbook-ref-btn--read' : 'textbook-ref-btn'}
+                              title={`打开 ${ref.bookTitle}（${ref.topic}），精读第 ${ref.pageNum}–${endPg} 页（共 ${span} 页），读到第 ${endPg} 页自动提示完成`}
+                              onClick={() =>
+                                onOpenPdf({
+                                  kind: 'pdf',
+                                  pdfUrl: ref.pdfUrl,
+                                  title: ref.bookTitle,
+                                  subtitle: `${ref.topic} · 推荐 ${formatPageRange(ref.pageNum, endPg)}`,
+                                  pageNum: ref.pageNum,
+                                  sectionStartPage: ref.pageNum,
+                                  endPageNum: endPg,
+                                  totalPages: ref.totalPages,
+                                  downloadUrl: ref.pdfUrl,
+                                  downloadName: ref.docFile,
+                                })
+                              }
+                            >
+                              <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
+                              <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                              <span className="textbook-ref-btn__page num">
+                                {formatPageRange(ref.pageNum, endPg)}
+                                <span className="textbook-ref-btn__tot">/{ref.totalPages}</span>
+                                {isRead && <span className="textbook-ref-btn__done">✓ 已读</span>}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -2937,36 +2959,46 @@ export function MockExamBank({
                     <RichExamContent markdown={q.answerMarkdown} />
                   </div>
                   {(q.textbookRefs?.length ?? 0) > 0 && (
-                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起始页">
+                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起止页码">
                       <div className="textbook-ref-strip__head">
                         <BookOpen size={14} aria-hidden="true" />
                         <span>对应核心教材精读</span>
-                        <span className="textbook-ref-strip__hint">· 一键跳页</span>
+                        <span className="textbook-ref-strip__hint">· 起止页码，读完提示</span>
                       </div>
                       <div className="textbook-ref-strip__list">
-                        {q.textbookRefs!.map((ref, idx) => (
-                          <button
-                            key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
-                            type="button"
-                            className="textbook-ref-btn"
-                            onClick={() =>
-                              onOpenPdf({
-                                kind: 'pdf',
-                                pdfUrl: ref.pdfUrl,
-                                title: ref.bookTitle,
-                                subtitle: `${ref.topic} · ${ref.docFile}`,
-                                pageNum: ref.pageNum,
-                                totalPages: ref.totalPages,
-                              })
-                            }
-                          >
-                            <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
-                            <span className="textbook-ref-btn__topic">{ref.topic}</span>
-                            <span className="textbook-ref-btn__page">
-                              P{ref.pageNum}/{ref.totalPages}
-                            </span>
-                          </button>
-                        ))}
+                        {q.textbookRefs!.map((ref, idx) => {
+                          const endPg = ref.endPageNum && ref.endPageNum >= ref.pageNum ? ref.endPageNum : ref.pageNum;
+                          const isRead = Boolean(readRefKeys[makeRefReadKey(ref.pdfUrl, ref.pageNum, endPg)]);
+                          return (
+                            <button
+                              key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
+                              type="button"
+                              className={isRead ? 'textbook-ref-btn textbook-ref-btn--read' : 'textbook-ref-btn'}
+                              onClick={() =>
+                                onOpenPdf({
+                                  kind: 'pdf',
+                                  pdfUrl: ref.pdfUrl,
+                                  title: ref.bookTitle,
+                                  subtitle: `${ref.topic} · 推荐 ${formatPageRange(ref.pageNum, endPg)}`,
+                                  pageNum: ref.pageNum,
+                                  sectionStartPage: ref.pageNum,
+                                  endPageNum: endPg,
+                                  totalPages: ref.totalPages,
+                                  downloadUrl: ref.pdfUrl,
+                                  downloadName: ref.docFile,
+                                })
+                              }
+                            >
+                              <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
+                              <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                              <span className="textbook-ref-btn__page num">
+                                {formatPageRange(ref.pageNum, endPg)}
+                                <span className="textbook-ref-btn__tot">/{ref.totalPages}</span>
+                                {isRead && <span className="textbook-ref-btn__done">✓ 已读</span>}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}

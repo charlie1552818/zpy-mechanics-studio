@@ -93,6 +93,7 @@ export interface TextbookRefLink {
   pdfUrl: string;
   docFile: string;
   pageNum: number;
+  endPageNum?: number;
   totalPages: number;
 }
 
@@ -242,6 +243,8 @@ export type ContextDrawerTarget =
       title: string;
       subtitle?: string;
       pageNum: number;
+      sectionStartPage?: number;
+      endPageNum?: number;
       totalPages?: number;
       downloadUrl?: string;
       downloadName?: string;
@@ -437,6 +440,7 @@ export interface CoreMethodTextbookRef {
   pdfUrl: string;
   docFile: string;
   pageNum: number;
+  endPageNum?: number;
   totalPages: number;
   highlightNote: string;
   previewClips: PdfClipSlice[];

@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  CheckCircle2,
   Copy,
   Download,
   ExternalLink,
@@ -23,6 +24,7 @@ import type {
 import { HighlightedText } from './VerbatimLocatorBar';
 import { PdfSlideCanvas } from './PdfSlideCanvas';
 import { SkeletonCards } from './UiPrimitives';
+import { markRefSectionRead } from '../utils/refReadStore';
 
 interface Props {
   target: ContextDrawerTarget | null;
@@ -113,6 +115,22 @@ export function ContextDrawer({
   const totalSlides = isPdf
     ? loadedPdfPages ?? target?.totalPages ?? 1
     : loadedPdfPages ?? pptPdfInfo?.totalSlides ?? 1;
+
+  // Recommended section reading range & automatic completion tracking
+  const pdfRange = useMemo(() => {
+    if (!isPdf || !target.endPageNum) return null;
+    const start = Math.max(1, target.sectionStartPage ?? target.pageNum);
+    const end = Math.max(start, Math.min(totalSlides, target.endPageNum));
+    const span = end - start + 1;
+    return { start, end, span };
+  }, [isPdf, target, totalSlides]);
+
+  useEffect(() => {
+    if (!isPdf || !pdfRange) return;
+    if (activeSlideNum >= pdfRange.end) {
+      markRefSectionRead(target.pdfUrl, pdfRange.start, pdfRange.end);
+    }
+  }, [isPdf, pdfRange, activeSlideNum, target]);
 
   // Lock body scroll, trap focus inside modal, support Esc / ArrowLeft / ArrowRight
   useEffect(() => {
@@ -419,6 +437,98 @@ export function ContextDrawer({
             </button>
           </div>
         </header>
+
+        {/* Recommended Section Reading Progress & Completion Alert Banner */}
+        {isPdf && pdfRange && (() => {
+          const isBefore = activeSlideNum < pdfRange.start;
+          const isDone = activeSlideNum >= pdfRange.end;
+          const isPast = activeSlideNum > pdfRange.end;
+          const curStep = Math.max(1, Math.min(pdfRange.span, activeSlideNum - pdfRange.start + 1));
+          const pct = isBefore ? 0 : Math.min(100, Math.round((curStep / pdfRange.span) * 100));
+          const remaining = Math.max(0, pdfRange.end - activeSlideNum);
+
+          return (
+            <div
+              className={
+                isDone
+                  ? 'viewer-range-bar viewer-range-bar--done'
+                  : isBefore
+                    ? 'viewer-range-bar viewer-range-bar--before'
+                    : 'viewer-range-bar'
+              }
+              role="status"
+              aria-live="polite"
+            >
+              <div className="viewer-range-bar__main">
+                {isDone ? (
+                  <>
+                    <CheckCircle2 size={16} className="viewer-range-bar__icon" aria-hidden="true" />
+                    <span className="viewer-range-bar__text">
+                      {isPast ? (
+                        <>
+                          <strong>已完成本节推荐精读（P.{pdfRange.start}–{pdfRange.end}，共 {pdfRange.span} 页）</strong>
+                          ，当前位于第 {activeSlideNum} 页延伸阅读区。
+                        </>
+                      ) : (
+                        <>
+                          <strong>已读完本考点推荐区间（P.{pdfRange.start}–{pdfRange.end}，共 {pdfRange.span} 页）！</strong>
+                          已自动标记为已读，可继续向后延伸阅读或返回刷题。
+                        </>
+                      )}
+                    </span>
+                  </>
+                ) : isBefore ? (
+                  <>
+                    <BookOpen size={15} className="viewer-range-bar__icon" aria-hidden="true" />
+                    <span className="viewer-range-bar__text">
+                      当前第 {activeSlideNum} 页位于推荐区间之前（推荐精读：<strong>P.{pdfRange.start}–{pdfRange.end}</strong>，共 {pdfRange.span} 页）
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <BookOpen size={15} className="viewer-range-bar__icon" aria-hidden="true" />
+                    <span className="viewer-range-bar__text num">
+                      本节推荐精读：<strong>P.{pdfRange.start}–{pdfRange.end}</strong>（第 {curStep} / {pdfRange.span} 页
+                      {remaining > 0 ? ` · 距本节结束还剩 ${remaining} 页` : ''}）
+                    </span>
+                    <span className="viewer-range-bar__track" aria-hidden="true">
+                      <span className="viewer-range-bar__fill" style={{ width: `${pct}%` }} />
+                    </span>
+                  </>
+                )}
+              </div>
+              <div className="viewer-range-bar__actions">
+                {activeSlideNum !== pdfRange.start && (
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--xs"
+                    onClick={() => setSlideSafe(pdfRange.start)}
+                  >
+                    回到起页 P.{pdfRange.start}
+                  </button>
+                )}
+                {!isDone && (
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--xs"
+                    onClick={() => setSlideSafe(pdfRange.end)}
+                  >
+                    跳至止页 P.{pdfRange.end}
+                  </button>
+                )}
+                {isDone && (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--xs"
+                    onClick={onClose}
+                  >
+                    完成并返回刷题
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Body */}
         {isTextbook ? (
