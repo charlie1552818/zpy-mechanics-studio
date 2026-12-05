@@ -707,7 +707,7 @@
           "totalPages": 414
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-14-q2",
@@ -992,7 +992,7 @@
           "totalPages": 210
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-modes"
     },
     {
       "id": "zpy-13-q1",
@@ -1163,7 +1163,7 @@
           "totalPages": 414
         }
       ],
-      "diagramType": "zpy-truss"
+      "diagramType": "zpy-shear-moment"
     },
     {
       "id": "zpy-13-q4",
@@ -1220,7 +1220,7 @@
           "totalPages": 914
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-13-q5",
@@ -1782,7 +1782,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-11-q3",
@@ -1839,7 +1839,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-virtual"
+      "diagramType": "zpy-truss"
     },
     {
       "id": "zpy-11-q4",
@@ -2059,7 +2059,7 @@
           "totalPages": 85
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-11-q8",
@@ -2686,7 +2686,7 @@
           "totalPages": 222
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-buckling"
     },
     {
       "id": "zpy-09-q1",
@@ -2857,7 +2857,7 @@
           "totalPages": 210
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-09-q4",
@@ -3142,7 +3142,7 @@
           "totalPages": 914
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-08-q4",
@@ -3191,7 +3191,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-08-q5",
@@ -3305,7 +3305,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-07-q2",
@@ -3419,7 +3419,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-07-q4",
@@ -3647,7 +3647,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-06-q4",
@@ -3704,7 +3704,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch1-q1",
@@ -3960,7 +3960,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-drill-ch1-q5",
@@ -4088,7 +4088,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-drill-ch1-q7",
@@ -4152,7 +4152,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-fbd"
     },
     {
       "id": "zpy-drill-ch1-q8",
@@ -4280,7 +4280,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-friction"
     },
     {
       "id": "zpy-drill-ch1-q10",
@@ -5456,7 +5456,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q8",
@@ -5520,7 +5520,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-compound"
+      "diagramType": "zpy-phase"
     },
     {
       "id": "zpy-drill-ch3-q9",
@@ -5848,7 +5848,7 @@
           "totalPages": 914
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-drill-ch4-q4",
@@ -6048,7 +6048,7 @@
           "totalPages": 448
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-drill-ch4-q7",
@@ -6184,7 +6184,7 @@
           "totalPages": 914
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-torsion-deflection"
     },
     {
       "id": "zpy-drill-ch4-q9",
@@ -6472,7 +6472,7 @@
           "totalPages": 414
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-mohr"
     },
     {
       "id": "zpy-drill-ch5-q3",
@@ -7504,7 +7504,7 @@
           "totalPages": 914
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-wheatstone"
     },
     {
       "id": "zpy-drill-ch6-q8",
@@ -7576,7 +7576,7 @@
           "totalPages": 85
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-castigliano"
     },
     {
       "id": "zpy-drill-ch6-q9",
