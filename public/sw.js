@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'zpy-mechanics-studio-shell-v13';
-const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v13';
+const SHELL_CACHE = 'zpy-mechanics-studio-shell-v14';
+const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v14';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;
@@ -70,9 +70,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static JS/CSS/fonts/SVGs/JSON: stale-while-revalidate (skip PDFs so 206 Range streaming stays native)
+  // JSON datasets: network-first so returning browsers never poison IndexedDB with stale JSON
+  if (/\.json$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then((cache) =>
+        fetch(req)
+          .then((res) => {
+            if (res && res.ok && res.status === 200) {
+              cache.put(req, res.clone()).then(() => trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES));
+            }
+            return res;
+          })
+          .catch(() => cache.match(req)),
+      ),
+    );
+    return;
+  }
+
+  // Static JS/CSS/fonts/SVGs/PNGs: stale-while-revalidate (skip PDFs so 206 Range streaming stays native)
   const isCacheableAsset =
-    /\.(?:js|css|woff2?|ttf|svg|png|json|webmanifest|wasm|wav)$/i.test(url.pathname);
+    /\.(?:js|css|woff2?|ttf|svg|png|webmanifest|wasm|wav)$/i.test(url.pathname);
   if (!isCacheableAsset) return;
 
   event.respondWith(

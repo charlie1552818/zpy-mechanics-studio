@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '../data/siteConfig';
 const DB_NAME = `${SITE_CONFIG.appId}-cache-v1`;
 const STORE_NAME = 'json_datasets';
-const CACHE_VERSION = '2026-12-05-v13';
+const CACHE_VERSION = '2026-12-05-v14';
 
 interface CacheEnvelope<T> {
   key: string;
@@ -76,7 +76,16 @@ export async function fetchJsonCached<T>(cacheKey: string, url: string): Promise
   if (cached !== null) {
     return cached;
   }
-  const res = await fetch(url);
+  // Append CACHE_VERSION query param so older active Service Workers can never
+  // serve stale unversioned JSON from runtime cache into a newer IndexedDB version.
+  const sep = url.includes('?') ? '&' : '?';
+  const versionedUrl = `${url}${sep}v=${encodeURIComponent(CACHE_VERSION)}`;
+  let res: Response;
+  try {
+    res = await fetch(versionedUrl, { cache: 'no-store' });
+  } catch {
+    res = await fetch(url);
+  }
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);
   }
