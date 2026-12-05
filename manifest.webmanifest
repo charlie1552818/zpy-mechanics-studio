@@ -1,0 +1,25 @@
+{
+  "name": "周培源力学工作台 · 考纲精读、历届真题与循环刷题",
+  "short_name": "周培源力学工作台",
+  "description": "全国周培源大学生力学竞赛备考工作台：7 张纯矢量导图、18 张考纲精读卡、12 道经典真题精讲、第 6–15 届全真试卷与分章自动判分题库、官方通知实验大纲与《力学与实践》解析全文检索。",
+  "start_url": "/zpy-mechanics-studio/",
+  "scope": "/zpy-mechanics-studio/",
+  "display": "standalone",
+  "background_color": "#ECE4D2",
+  "theme_color": "#1B1A17",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/zpy-mechanics-studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/zpy-mechanics-studio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
