@@ -413,10 +413,20 @@ export function RichExamContent({ markdown }: { markdown: string }) {
           const resolvedSrc = /^https?:\/\//i.test(block.src)
             ? block.src
             : `${import.meta.env.BASE_URL}${block.src.replace(/^\//, '')}`;
+          const isOrigMono = /figures\/orig-/.test(block.src);
+          const showCaption = Boolean(block.alt && block.alt.trim() && !/^原卷图/.test(block.alt.trim()));
           return (
-            <figure key={idx} className="rich-exam__figure">
-              <img src={resolvedSrc} alt={block.alt} className="rich-exam__img" loading="lazy" />
-              {block.alt && <figcaption className="rich-exam__figcaption">{block.alt}</figcaption>}
+            <figure
+              key={idx}
+              className={isOrigMono ? 'rich-exam__figure rich-exam__figure--orig' : 'rich-exam__figure'}
+            >
+              <img
+                src={resolvedSrc}
+                alt={block.alt || '原卷配图'}
+                className="rich-exam__img"
+                loading="lazy"
+              />
+              {showCaption && <figcaption className="rich-exam__figcaption">{block.alt}</figcaption>}
             </figure>
           );
         }

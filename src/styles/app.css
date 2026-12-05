@@ -5599,3 +5599,56 @@
 }
 
 .countdown-popover .btn, .plan-popover .btn { white-space: normal; height: auto; text-align: left; line-height: 1.4; }
+
+/* =====================================================================
+ * Academic Typography (STIX Two Text + Inter) & Authentic B&W Exam Figures
+ * ===================================================================== */
+.rich-exam,
+.role-card--question,
+.role-card--answer,
+.option-card__text,
+.elim-card__body,
+.step-card__body,
+.detail-card-head__title {
+  font-family: var(--font-exam);
+}
+.rich-exam {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  letter-spacing: 0.004em;
+}
+.rich-exam__heading {
+  font-family: var(--font-exam);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.rich-exam__figure--orig {
+  margin: 18px auto;
+  padding: 6px 4px;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.rich-exam__figure--orig .rich-exam__img {
+  max-width: min(100%, 540px);
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.rich-exam__figure--orig .rich-exam__figcaption {
+  font-family: var(--font-exam);
+  font-size: 0.875rem;
+  color: var(--color-text-2);
+  text-align: center;
+}
+:root[data-theme="dark"] .rich-exam__figure--orig .rich-exam__img {
+  filter: invert(0.92) contrast(1.06);
+}
