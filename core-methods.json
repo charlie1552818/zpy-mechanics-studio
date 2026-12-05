@@ -80,7 +80,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 210
+          "totalPages": 210,
+          "endPageNum": 53
         },
         {
           "id": "zpy-m1-morin-s5",
@@ -106,7 +107,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 623
+          "totalPages": 623,
+          "endPageNum": 207
         },
         {
           "id": "zpy-m1-landau-s5",
@@ -132,7 +134,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 192
+          "totalPages": 192,
+          "endPageNum": 25
         },
         {
           "id": "zpy-m1-goldstein-s26",
@@ -158,7 +161,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 665
+          "totalPages": 665,
+          "endPageNum": 79
         },
         {
           "id": "zpy-m1-tong-s24",
@@ -184,7 +188,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 139
+          "totalPages": 139,
+          "endPageNum": 37
         }
       ],
       "exercises": [
@@ -515,7 +520,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 448
+          "totalPages": 448,
+          "endPageNum": 296
         },
         {
           "id": "zpy-m2-morin-s46",
@@ -541,7 +547,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 623
+          "totalPages": 623,
+          "endPageNum": 145
         },
         {
           "id": "zpy-m2-landau-s8-13",
@@ -567,7 +574,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 192
+          "totalPages": 192,
+          "endPageNum": 43
         },
         {
           "id": "zpy-m2-feynman-ch19",
@@ -593,7 +601,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 968
+          "totalPages": 968,
+          "endPageNum": 361
         },
         {
           "id": "zpy-m2-gao-ch2",
@@ -619,7 +628,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 241
+          "totalPages": 241,
+          "endPageNum": 108
         }
       ],
       "exercises": [
@@ -1001,7 +1011,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 448
+          "totalPages": 448,
+          "endPageNum": 395
         },
         {
           "id": "zpy-m3-gaoxian-s115",
@@ -1027,7 +1038,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 373
+          "totalPages": 373,
+          "endPageNum": 128
         },
         {
           "id": "zpy-m3-morin-s53",
@@ -1053,7 +1065,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 623
+          "totalPages": 623,
+          "endPageNum": 201
         },
         {
           "id": "zpy-m3-goldstein-s24",
@@ -1079,7 +1092,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 665
+          "totalPages": 665,
+          "endPageNum": 70
         }
       ],
       "exercises": [
@@ -1363,7 +1377,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 141
+          "totalPages": 141,
+          "endPageNum": 68
         },
         {
           "id": "zpy-m4-hit2-s48",
@@ -1389,7 +1404,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 210
+          "totalPages": 210,
+          "endPageNum": 139
         },
         {
           "id": "zpy-m4-landau-s23",
@@ -1415,7 +1431,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 192
+          "totalPages": 192,
+          "endPageNum": 86
         },
         {
           "id": "zpy-m4-morin-s35",
@@ -1441,7 +1458,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 623
+          "totalPages": 623,
+          "endPageNum": 107
         },
         {
           "id": "zpy-m4-gaoxian-s171",
@@ -1467,7 +1485,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 373
+          "totalPages": 373,
+          "endPageNum": 183
         },
         {
           "id": "zpy-m4-chentong-s117",
@@ -1493,7 +1512,8 @@
               "x1": 0.96
             }
           ],
-          "totalPages": 150
+          "totalPages": 150,
+          "endPageNum": 130
         }
       ],
       "exercises": [

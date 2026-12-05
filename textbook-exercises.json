@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-05-v17",
+  "version": "2026-12-05-v19",
   "generatedAt": "2026-12-05T09:46:36.669294+00:00",
-  "totalExercises": 2701,
-  "totalWithSolutions": 1670,
+  "totalExercises": 2710,
+  "totalWithSolutions": 1675,
   "books": [
     {
       "id": "morin-cm",
@@ -1120,6 +1120,33 @@
           "id": "lec26",
           "title": "课时十三  练习题",
           "count": 8
+        }
+      ]
+    },
+    {
+      "id": "mit-cam-deep-mechanics",
+      "title": "MIT 2.080J 结构力学（5套含全解）& 剑桥 David Tong 动力学高阶习题卷（4套）",
+      "shortTitle": "MIT 2.080J & 剑桥习题",
+      "author": "MIT Wierzbicki · Cambridge David Tong",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps1.pdf",
+      "totalPages": 20,
+      "exerciseCount": 9,
+      "solutionCount": 5,
+      "moduleIds": [
+        "ch3",
+        "ch4",
+        "ch5"
+      ],
+      "chapters": [
+        {
+          "id": "mit-2080j",
+          "title": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+          "count": 5
+        },
+        {
+          "id": "cam-tong-dyn",
+          "title": "Cambridge David Tong 经典动力学官方习题卷（4 套）",
+          "count": 4
         }
       ]
     }
@@ -103017,6 +103044,809 @@
           "x1": 0.965
         }
       ]
+    },
+    {
+      "id": "zpy-ex-uni-mit2080j-ps1",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "mit-2080j",
+      "chapterTitle": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+      "moduleId": "ch5",
+      "number": "MIT 2.080J · Problem Set 1",
+      "kind": "problem",
+      "title": "MIT 2.080J Structural Mechanics · Problem Set 1（附完整官方详答）",
+      "searchText": "MIT 2.080J Structural Mechanics · Problem Set 1（附完整官方详答） Lecture 2 The Concept of Strain Problem 2-1: A thin- walled steel pipe of length 60 cm, diameter 6 cm, and wall thickness 0.12 cm is stretched 0.01 cm axially, expanded 0.001 cm in diameter, and twisted through 1o. Determine the strain components of the pipe. Note that the shell with a diameter to thickness ratio of 50 is predominately in the membrane state. For plane stress there are only 3 components of the strain tensor. C’ x1 x2 A B C O A’ B’",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps1.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": true,
+      "solutionPdfPath": "materials/uni-deep/mit-2080j-ps1-sol.pdf",
+      "solutionPage": 1,
+      "solutionLabel": "MIT 2.080J Problem Set 1 完整官方详答",
+      "solutionClips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 6,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 7,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 8,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 9,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 10,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 11,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 12,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ]
+    },
+    {
+      "id": "zpy-ex-uni-mit2080j-ps2",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "mit-2080j",
+      "chapterTitle": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+      "moduleId": "ch5",
+      "number": "MIT 2.080J · Problem Set 2",
+      "kind": "problem",
+      "title": "MIT 2.080J Structural Mechanics · Problem Set 2（附完整官方详答）",
+      "searchText": "MIT 2.080J Structural Mechanics · Problem Set 2（附完整官方详答） Lecture 3 The Concept of Stress, Generalized Stresses and Equilibrium Problem 3-1: Cauchy’s Stress Theorem Cauchy’s stress theorem states that in a stress tensor field there is a traction vector t that linearly depends on the outward unit normal n: a. Express Cauchy’s stress theorem in index form. b. Suppose the state of stress at a point in x, y, z coordinate system is given by the matrix below. Determine the normal stress ın and the shear stres",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps2.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": true,
+      "solutionPdfPath": "materials/uni-deep/mit-2080j-ps2-sol.pdf",
+      "solutionPage": 1,
+      "solutionLabel": "MIT 2.080J Problem Set 2 完整官方详答",
+      "solutionClips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 6,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 7,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 8,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 9,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 10,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 11,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 12,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ]
+    },
+    {
+      "id": "zpy-ex-uni-mit2080j-ps3",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "mit-2080j",
+      "chapterTitle": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+      "moduleId": "ch5",
+      "number": "MIT 2.080J · Problem Set 3",
+      "kind": "problem",
+      "title": "MIT 2.080J Structural Mechanics · Problem Set 3（附完整官方详答）",
+      "searchText": "MIT 2.080J Structural Mechanics · Problem Set 3（附完整官方详答） Lecture 4 Development of Constitutive Equations for Continuum, Beams and Plates Problem 4-1: Summation Convention Hooke’s law, a constitutive equation for a linear, elastic material, can be written in general form as: V ij \u000e OH kkGij 2PHij where Ȝ and ȝ are Làme constants. a) Expand Hooke’s Law. How many independent equations are there? b) Express Ȝ and ȝ in terms of Young’s Modulus, E, and Poisson’s ratio, Ȟ. c) Where does the symmetry of the st",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps3.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": true,
+      "solutionPdfPath": "materials/uni-deep/mit-2080j-ps3-sol.pdf",
+      "solutionPage": 1,
+      "solutionLabel": "MIT 2.080J Problem Set 3 完整官方详答",
+      "solutionClips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 6,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 7,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 8,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 9,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 10,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ]
+    },
+    {
+      "id": "zpy-ex-uni-mit2080j-ps4",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "mit-2080j",
+      "chapterTitle": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+      "moduleId": "ch5",
+      "number": "MIT 2.080J · Problem Set 4",
+      "kind": "problem",
+      "title": "MIT 2.080J Structural Mechanics · Problem Set 4（附完整官方详答）",
+      "searchText": "MIT 2.080J Structural Mechanics · Problem Set 4（附完整官方详答） Lecture 5 Solution Method for Beam Deflection Problem 5-1: Consider the clamped-clamped elastic beam loaded by a uniformly distributed line load q. q l x EI a) Formulate the boundary conditions. b) Find the deflected shape of the beam using the direct integration method. c) Find the maximum deflection magnitude and location. d) Determine the location and magnitude of the maximum stress in the beam. 1\u0003 \u0003 Problem 5-2: Calculate the second moment of",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps4.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": true,
+      "solutionPdfPath": "materials/uni-deep/mit-2080j-ps4-sol.pdf",
+      "solutionPage": 1,
+      "solutionLabel": "MIT 2.080J Problem Set 4 完整官方详答",
+      "solutionClips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 6,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 7,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 8,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 9,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 10,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 11,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 12,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ]
+    },
+    {
+      "id": "zpy-ex-uni-mit2080j-ps5",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "mit-2080j",
+      "chapterTitle": "MIT 2.080J 结构力学与塑性/屈曲（5 套含全解）",
+      "moduleId": "ch5",
+      "number": "MIT 2.080J · Problem Set 5",
+      "kind": "problem",
+      "title": "MIT 2.080J Structural Mechanics · Problem Set 5（附完整官方详答）",
+      "searchText": "MIT 2.080J Structural Mechanics · Problem Set 5（附完整官方详答） Lecture 6 Moderately Large Deflection Theory of Beams Problem 6-1: Part A: The department of Highways and Public Works of the state of California is in the process of improving the design of bridge overpasses to meet earthquake safety criteria. As a highly paid consultant to the project, you were asked to evaluate its soundness. You rush back to your lecture notes, and you model the overpass as a simply supported beam of span L with an overhang ǻ",
+      "pdfPath": "materials/uni-deep/mit-2080j-ps5.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": true,
+      "solutionPdfPath": "materials/uni-deep/mit-2080j-ps5-sol.pdf",
+      "solutionPage": 1,
+      "solutionLabel": "MIT 2.080J Problem Set 5 完整官方详答",
+      "solutionClips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 5,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 6,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 7,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 8,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 9,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 10,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 11,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ]
+    },
+    {
+      "id": "zpy-ex-uni-tong-dyn-sh1",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "cam-tong-dyn",
+      "chapterTitle": "Cambridge David Tong 经典动力学官方习题卷（4 套）",
+      "moduleId": "ch3",
+      "number": "Cambridge Tong · Sheet 1 · Lagrangian Formalism & Symmetries",
+      "kind": "problem",
+      "title": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 1 · Lagrangian Formalism & Symmetries",
+      "searchText": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 1 · Lagrangian Formalism & Symmetries Classical Dynamics: Example Sheet 1 Dr David Tong, October 2005 1. Consider a system with n dynamical degrees of freedom qa, a = 1, . . ., n. The most general form for a purely kinetic Lagrangian is L = 1 2 gab(qc) ˙qa ˙qb (1) where we use the summation convention in which all repeated indices are summed over. The functions gab = gba depend on all the generalised coordinates. Assume that det(gab)̸ = 0 so that the inverse matrix gab exists (gabgbc",
+      "pdfPath": "materials/uni-deep/tong-dynamics-sheet1.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": false,
+      "solutionPdfPath": null,
+      "solutionPage": null,
+      "solutionLabel": null,
+      "solutionClips": null
+    },
+    {
+      "id": "zpy-ex-uni-tong-dyn-sh2",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "cam-tong-dyn",
+      "chapterTitle": "Cambridge David Tong 经典动力学官方习题卷（4 套）",
+      "moduleId": "ch3",
+      "number": "Cambridge Tong · Sheet 2 · Normal Modes, Coupled Oscillations & Tops",
+      "kind": "problem",
+      "title": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 2 · Normal Modes, Coupled Oscillations & Tops",
+      "searchText": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 2 · Normal Modes, Coupled Oscillations & Tops Classical Dynamics: Example Sheet 2 Dr David Tong, October 2005 1. The linear triatomic molecule drawn in ﬁgure 1 consists of two identical outer atoms of mass m and a middle atom of mass M. It is a rough approximation to CO2. The interactions between neighbouring atoms are governed by a complicated poten- \u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0002 \u0002\u0001\u0002\u0001\u0002\u0001\u0002 \u0002 \u0002\u0001\u0002\u0001\u0002\u0001\u0002 \u0002 \u0002\u0001\u0002\u0001\u0002\u0001\u0002 \u0002 \u0002\u0001\u0002\u0001\u0002\u0001\u0002 \u0002 \u0002\u0001\u0002\u0001\u0002\u0001\u0002 \u0002 \u0002\u0001\u0002\u0001\u0002\u0001",
+      "pdfPath": "materials/uni-deep/tong-dynamics-sheet2.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 4,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": false,
+      "solutionPdfPath": null,
+      "solutionPage": null,
+      "solutionLabel": null,
+      "solutionClips": null
+    },
+    {
+      "id": "zpy-ex-uni-tong-dyn-sh3",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "cam-tong-dyn",
+      "chapterTitle": "Cambridge David Tong 经典动力学官方习题卷（4 套）",
+      "moduleId": "ch3",
+      "number": "Cambridge Tong · Sheet 3 · Euler's Equations & Rigid Bodies",
+      "kind": "problem",
+      "title": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 3 · Euler's Equations & Rigid Bodies",
+      "searchText": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 3 · Euler's Equations & Rigid Bodies Classical Dynamics: Example Sheet 3 Dr David Tong, November 2005 1. Show that the eﬀect of three rotations by Euler angles results in the relationship ea = Rab˜eb between the body frame axes {ea} and the space frame axes {˜e} where the orthogonal matrix R is R =    cos ψ cos φ −cos θ sin φ sin ψ sin φ cos ψ + cos θ sin ψ cos φ sin θ sin ψ −cos φ sin ψ −cos θ cos ψ sin φ −sin ψ sin φ + cos θ cos ψ cos φ sin θ cos ψ sin θ sin φ −sin θ cos φ cos ",
+      "pdfPath": "materials/uni-deep/tong-dynamics-sheet3.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": false,
+      "solutionPdfPath": null,
+      "solutionPage": null,
+      "solutionLabel": null,
+      "solutionClips": null
+    },
+    {
+      "id": "zpy-ex-uni-tong-dyn-sh4",
+      "bookId": "mit-cam-deep-mechanics",
+      "bookTitle": "MIT 2.080J 结构力学（含全解）& 剑桥 Tong 动力学高阶习题卷",
+      "chapterId": "cam-tong-dyn",
+      "chapterTitle": "Cambridge David Tong 经典动力学官方习题卷（4 套）",
+      "moduleId": "ch3",
+      "number": "Cambridge Tong · Sheet 4 · Hamiltonian Formalism & Canonical Transforms",
+      "kind": "problem",
+      "title": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 4 · Hamiltonian Formalism & Canonical Transforms",
+      "searchText": "Cambridge David Tong《Classical Dynamics》官方习题卷 Sheet 4 · Hamiltonian Formalism & Canonical Transforms Classical Dynamics: Example Sheet 4 Dr David Tong, November 2005 1. Verify the Jacobi identity for Poisson brackets: {f, {g, h}} + {g, {h, f}} + {h, {f, g}} = 0 (1) 2. A particle with mass m, position x and momentum p has angular momentum L = x × p. Evaluate {xj, Lk}, {pj, Lk}, {Lj, Lk} and {Li, L2}. The Runge-Lenz vector is deﬁned as A = p × L −ˆr where ˆr = r/|r|. Prove that {La, Ab} = ϵabcAc. If the system is described by the Hamiltonian H = (",
+      "pdfPath": "materials/uni-deep/tong-dynamics-sheet4.pdf",
+      "page": 1,
+      "clips": [
+        {
+          "page": 1,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 2,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        },
+        {
+          "page": 3,
+          "y0": 0.03,
+          "y1": 0.97,
+          "x0": 0.03,
+          "x1": 0.97
+        }
+      ],
+      "hasSolution": false,
+      "solutionPdfPath": null,
+      "solutionPage": null,
+      "solutionLabel": null,
+      "solutionClips": null
     }
   ]
 }
