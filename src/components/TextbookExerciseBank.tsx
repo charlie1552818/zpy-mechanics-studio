@@ -577,7 +577,10 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
               <div className="tb-ex-card__heading">
                 <h2 className="tb-ex-card__title">{activeEx.number}</h2>
                 <span className="tb-ex-card__page num">
-                  原书第 {activeEx.page} 页 · 快捷键 ← / → 切题{activeEx.hasSolution ? ' · Space 展开解答' : ''}
+                  原书第 {activeEx.page} 页 · 快捷键 ← / → 切题
+                  {activeEx.hasSolution && activeEx.solutionPdfPath && activeEx.solutionClips
+                    ? ' · Space 展开解答'
+                    : ''}
                 </span>
               </div>
 
@@ -600,6 +603,11 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                       {showSolution ? <EyeOff size={14} /> : <Eye size={14} />}
                       <span>{showSolution ? '收起原书解答' : '揭晓原书解答'}</span>
                     </button>
+                  ) : activeEx.hasSolution ? (
+                    <span className="badge badge--success">
+                      <CheckCircle2 size={12} aria-hidden="true" />
+                      {activeEx.solutionLabel || '本题原书已直附完整解答'}
+                    </span>
                   ) : (
                     <span className="badge badge--quiet">
                       <HelpCircle size={12} aria-hidden="true" />

@@ -68,9 +68,9 @@ const RAW = {
   },
   "examSprintTip": "冲刺阶段建议：主攻第 11–15 届提高题（锁定全国前 5% 门槛）、复盘错题本与 A4 公式速查纸，并熟悉卡西欧 FX-999CN CW 计算器操作。",
   "eyebrowBadge": "第十六届（2027）全国周培源大学生力学竞赛备考工作台",
-  "heroLead": "按教育部力学教指委 A 类要求，全本上线 18 部核心力学教材（哈工大/孙训方/刘鸿文/北大刘川/朗道/Goldstein/结构力学）与第 6–15 届全真 LaTeX 精排真题、纯矢量力学图示及《力学与实践》官方解析。",
-  "heroDetails": "完整收录本地 138 份核心资料（338.74 MB）：含 18 部完整专业力学教材（全部支持站内 PDF.js 翻页与正文检索，备赛计划已独立归档不混充教材）、第 1–15 届个人赛真题与官方详答（第 6–15 届已全部重排为规范 LaTeX + 纯矢量 SVG 力学图）、9 篇《力学与实践》官方解析、12 张官方与教指委截图，以及 MIT 2.001/2.002/2.003SC 开源力学实验讲义。",
-  "heroUsageTip": "本页集成 7 张矢量思维导图、6 模块考点蓝图、KaTeX 公式速查表与 138 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜 1,843 条专业教材、讲义与真题正文。",
+  "heroLead": "按教育部力学教指委 A 类与全国周培源竞赛组委会参考考纲，全本上线 20 部核心力学与竞赛教材（哈工大/孙训方/刘鸿文/北大刘川/高云峰《力学小问题》/费曼第1卷/朗道/Goldstein/结构力学）与第 1–15 届全真真题（第 6–15 届 LaTeX 精排+原版图示，第 1–4 届完整试题与答案）。",
+  "heroDetails": "完整收录本地 142 份核心资料（357.12 MB）：含 20 部完整专业力学与竞赛教材（含高云峰等《力学小问题及全国大学生力学竞赛试题》与费曼物理学讲义第1卷，全部支持站内 PDF.js 翻页与正文检索）、官方《考试范围（参考）》、第 1–15 届个人赛真题与官方详答（含山东科技大学第十届彩色标分版）、9 篇《力学与实践》官方解析、12 张官网截图，以及 MIT 2.001/2.002/2.003SC 开源力学实验讲义。",
+  "heroUsageTip": "本页集成 7 张矢量思维导图、6 模块考点蓝图、KaTeX 公式速查表与 142 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜 1,918 条专业教材、官方考纲、讲义与真题正文。",
   "printHeaderTitle": "全国周培源大学生力学竞赛核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "覆盖教育部 A 类理论力学 + 材料力学 + 能量法与实验电测高频公式与避坑要点 · 周培源力学工作台",
   "kpiQuizVal": "120",
@@ -79,33 +79,33 @@ const RAW = {
     "knowledge": "18 卡 · 6 模块",
     "problems": "12 道经典精讲",
     "mockbank": "16 卷 · 120 题",
-    "reader": "1,843 单元"
+    "reader": "1,918 单元"
   },
   "moduleDescs": {
     "knowledge": "教育部教指委 A 类考纲提炼、官方解析锚点与旁批注打卡",
     "problems": "第 7–15 届经典大题与实验方案分步推导、审题触发器与满分模板",
-    "mockbank": "第 6–15 届全真原卷拆题 + 6 模块自动判分概念速测与错题复习",
-    "reader": "秒搜历届真题与官方详答、《力学与实践》解析与 MIT 开源实验讲义"
+    "mockbank": "第 6–15 届全真原卷拆题 + 教材课后习题库（含高云峰力学小问题与第1–4届真题）",
+    "reader": "秒搜历届真题与官方详答、组委会考试范围、《力学与实践》解析与 20 部教材"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 138 份专业教材/真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 142 份专业教材/真题资料中心",
     "knowledge": "18 张分模块考纲精读卡片与旁批注打卡",
     "problems": "12 道第 7–15 届经典真题分步精讲与考场模板",
-    "mockbank": "16 套卷共 120 题（全真 LaTeX 精排+矢量图 + 60 题自动判分）",
-    "reader": "跨 1,843 条专业教材、开源讲义与历届真题全文智能检索"
+    "mockbank": "16 套卷共 120 题 + 15 部教材与竞赛习题全库",
+    "reader": "跨 1,918 条专业教材、组委会考纲、开源讲义与历届真题全文智能检索"
   },
   "problemsPageSub": "精选第 7–15 届周培源力学竞赛代表性基础题、提高题与实验大纲题共 12 道，支持实战自测、分步精讲与盲测遮挡。",
-  "readerPageSub": "跨 18 部专业力学教材正文（1144 节）、开源讲义与官方解析（441 页）、历届真题与官方详答 PDF（258 页）智能检索。",
+  "readerPageSub": "跨 20 部专业力学与竞赛教材正文（1213 节）、开源讲义与官方解析（441 页）、官方考纲与历届真题详答 PDF（264 页）智能检索。",
   "readerUsageTip": "支持物理力学同义词与缩写（拉氏→拉格朗日、莫尔→莫尔圆/图乘法、虚功→虚位移、欧拉→压杆稳定、电桥→应变电测）与拼音首字母；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（弧边三角、轮对、拉格朗日、莫尔圆、压杆、电桥）…",
-  "readerSearchPlaceholder": "输入力学概念、公式或届次（如 科氏加速度、拉格朗日、欧拉临界力、布雷特、应变电桥、第十五届）…",
-  "paletteCorpusHint": "跨 1,843 条提取正文（18 部专业教材 · 力学与实践 · 历届真题 · MIT 开源讲义）",
+  "readerSearchPlaceholder": "输入力学概念、公式或届次（如 科氏加速度、考试范围、力学小问题、拉格朗日、欧拉临界力、第十届）…",
+  "paletteCorpusHint": "跨 1,918 条提取正文（20 部专业与竞赛教材 · 组委会考试范围 · 力学与实践 · 历届真题 · MIT 开源讲义）",
   "readerTabLabels": {
-    "textbook": "18 部专业力学教材正文",
+    "textbook": "20 部专业与竞赛教材正文",
     "ppt": "开源讲义与官方解析",
-    "notesPdf": "历届真题与官方详答 PDF"
+    "notesPdf": "官方考纲与历届真题详答 PDF"
   },
-  "materialsSub": "全部 18 部专业力学教材、官方通知与实验大纲、第 1–15 届真题与评分标准、9 篇《力学与实践》论文及 MIT 开源实验讲义均支持站内高清翻页与下载。",
+  "materialsSub": "全部 20 部专业力学与竞赛教材（含高云峰《力学小问题》与费曼第1卷）、组委会参考考试范围、第 1–15 届真题与彩色评分标准、9 篇《力学与实践》论文及 MIT 开源实验讲义均支持站内高清翻页与下载。",
   "cheatSheetTitle": "周培源考前 3 分钟核心速查表",
   "cheatSheetSub": "理论力学方法选型矩阵 + 材料力学四大变形/组合/稳定/电测公式总览（支持 A4 打印）。",
   "mindMaps": [
@@ -225,6 +225,24 @@ const RAW = {
       "pages": 44,
       "fileName": "zpy-14th-2023-sol.pdf",
       "docKey": "sol-14th"
+    },
+    {
+      "label": "官方考试范围（参考）",
+      "pdfUrl": "materials/official/zpy-exam-scope-ref.pdf",
+      "title": "全国周培源大学生力学竞赛考试范围（参考）",
+      "subtitle": "竞赛组委会参考大纲（理力/材力基本+专题）",
+      "pages": 2,
+      "fileName": "zpy-exam-scope-ref.pdf",
+      "docKey": "off-exam-scope-ref"
+    },
+    {
+      "label": "高云峰《力学小问题+1-4届》",
+      "pdfUrl": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "title": "高云峰等《力学小问题及全国大学生力学竞赛试题》",
+      "subtitle": "241 页 · 180 道力学小问题详解 + 1988–2000 第1–4届真题",
+      "pages": 241,
+      "fileName": "gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "docKey": "tb-gao-yunfeng"
     }
   ],
   "compareTables": [
@@ -875,6 +893,26 @@ const RAW = {
       "pdfUrl": "materials/textbooks/structural-statics-formulas.pdf",
       "totalSlides": 43,
       "displayName": "《结构静力学与图乘法核心公式手册》"
+    },
+    "gao-yunfeng-mechanics-puzzles-comp.pdf": {
+      "pdfUrl": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "totalSlides": 241,
+      "displayName": "高云峰等《力学小问题及全国大学生力学竞赛试题》"
+    },
+    "feynman-lectures-vol1.pdf": {
+      "pdfUrl": "materials/textbooks/feynman-lectures-vol1.pdf",
+      "totalSlides": 968,
+      "displayName": "Feynman《物理学讲义 第1卷：力学、辐射与热》"
+    },
+    "zpy-exam-scope-ref.pdf": {
+      "pdfUrl": "materials/official/zpy-exam-scope-ref.pdf",
+      "totalSlides": 2,
+      "displayName": "全国周培源大学生力学竞赛考试范围（参考）"
+    },
+    "zpy-10th-2015-rubric-detailed.pdf": {
+      "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+      "totalSlides": 17,
+      "displayName": "第十届全国周培源个人赛详细参考解答及评分标准（彩色标分版）"
     }
   },
   "chapterToDeck": {

@@ -1,10 +1,10 @@
 {
-  "totalFiles": 138,
-  "totalSizeMB": 338.74,
+  "totalFiles": 142,
+  "totalSizeMB": 357.12,
   "pptSlidesIndexed": 441,
-  "textbookParagraphsIndexed": 1144,
+  "textbookParagraphsIndexed": 1213,
   "syllabusLinesIndexed": 120,
-  "notesPagesIndexed": 258,
+  "notesPagesIndexed": 264,
   "deckCounts": {
     "lxsj-15th-exam.pdf": 3,
     "lxsj-15th-nudt-reform.pdf": 7,
@@ -269,6 +269,38 @@
       "chapterId": "ch2",
       "indexed": true,
       "note": "本地原版专业教材已全本上传 · 623 页（已提取 90 节教材正文入检索库，支持站内翻页与下载）"
+    },
+    {
+      "id": "tb-gao-yunfeng",
+      "docKey": "tb-gao-yunfeng",
+      "category": "拔高与竞赛教材",
+      "title": "高云峰、蒋持平等《力学小问题及全国大学生力学竞赛试题》（含第1–4届真题）",
+      "fileName": "gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "urlPath": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "previewPdfUrl": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+      "pages": 241,
+      "ext": "pdf",
+      "sizeBytes": 2894584,
+      "sizeLabel": "2.76 MB",
+      "chapterId": "ch3",
+      "indexed": true,
+      "note": "清华大学/力学与实践经典竞赛书全本上传 · 241 页（含 180 道理论/材料力学小问题详解 + 1988–2000 第1–4届全国竞赛试题与官方答案，已接入教材课后习题库）"
+    },
+    {
+      "id": "tb-feynman-vol1",
+      "docKey": "tb-feynman-vol1",
+      "category": "拔高与竞赛教材",
+      "title": "Richard P. Feynman《费曼物理学讲义 第1卷：力学、辐射与热》（New Millennium Ed.）",
+      "fileName": "feynman-lectures-vol1.pdf",
+      "urlPath": "materials/textbooks/feynman-lectures-vol1.pdf",
+      "previewPdfUrl": "materials/textbooks/feynman-lectures-vol1.pdf",
+      "pages": 968,
+      "ext": "pdf",
+      "sizeBytes": 11494058,
+      "sizeLabel": "10.96 MB",
+      "chapterId": "ch3",
+      "indexed": true,
+      "note": "新千年全矢量高清原版 · 968 页（全 52 章，已提取 52 节核心正文入全文检索库，力学/振动/对称性物理直觉首选）"
     },
     {
       "id": "tb-landau-v7",
@@ -553,6 +585,22 @@
       "chapterId": "ch6",
       "indexed": true,
       "note": "中国力学学会官方正式红头文件 · 共 5 页，支持站内翻页与全文检索"
+    },
+    {
+      "id": "off-exam-scope-ref",
+      "docKey": "off-exam-scope-ref",
+      "category": "官方通知与大纲",
+      "title": "全国周培源大学生力学竞赛考试范围（参考·竞赛组委会）",
+      "fileName": "zpy-exam-scope-ref.pdf",
+      "urlPath": "materials/official/zpy-exam-scope-ref.pdf",
+      "previewPdfUrl": "materials/official/zpy-exam-scope-ref.pdf",
+      "pages": 2,
+      "ext": "pdf",
+      "sizeBytes": 226139,
+      "sizeLabel": "0.22 MB",
+      "chapterId": "all",
+      "indexed": true,
+      "note": "全国周培源大学生力学竞赛组委会参考考纲原件 · 2 页纯矢量文字（完整列出理论力学与材料力学基本部分+专题部分，全文已逐行入检索库）"
     },
     {
       "id": "lxsj-15th-exam",
@@ -1033,6 +1081,22 @@
       "chapterId": "all",
       "indexed": false,
       "note": "第 1 届官方个人赛原卷 · 共 9 页（扫描原件，支持站内高清翻页）"
+    },
+    {
+      "id": "sol-10th-rubric",
+      "docKey": "sol-10th-rubric",
+      "category": "历届真题与解答",
+      "title": "第十届（2015）全国周培源个人赛详细参考解答及评分标准（山东科技大学·彩色标分版）",
+      "fileName": "zpy-10th-2015-rubric-detailed.pdf",
+      "urlPath": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+      "previewPdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+      "pages": 17,
+      "ext": "pdf",
+      "sizeBytes": 4653164,
+      "sizeLabel": "4.44 MB",
+      "chapterId": "all",
+      "indexed": true,
+      "note": "命题校山东科技大学官方原版彩色标分评分细则 · 17 页（含黄色得分点①②③、绿色给分说明、电测 5 种方案与木梁 4 种加固方案，已直连第10届真题每道大题）"
     },
     {
       "id": "zpy-daily-plan",

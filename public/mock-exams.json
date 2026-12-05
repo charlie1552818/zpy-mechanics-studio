@@ -2491,6 +2491,14 @@
       ],
       "textbookRefs": [
         {
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "topic": "第1题（30分）彩色标分官方详细解答与得分点",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 1,
+          "totalPages": 17
+        },
+        {
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "topic": "第4章 摩擦、摩擦角与自锁",
           "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
@@ -2547,6 +2555,14 @@
         6
       ],
       "textbookRefs": [
+        {
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "topic": "第2题（25分）彩色标分官方详细解答与得分点",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 4,
+          "totalPages": 17
+        },
         {
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "topic": "第2章 平面力系与组合梁平衡",
@@ -2605,6 +2621,14 @@
       ],
       "textbookRefs": [
         {
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "topic": "第3题（30分）彩色标分官方详答（含电测 5 种方案）",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 6,
+          "totalPages": 17
+        },
+        {
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "topic": "第8章 组合变形（斜弯/拉弯/弯扭）",
           "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
@@ -2661,6 +2685,14 @@
         6
       ],
       "textbookRefs": [
+        {
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "topic": "第4题（35分）彩色标分官方详答（含 4 种加固方案）",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 11,
+          "totalPages": 17
+        },
         {
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "topic": "§4-4/4-5 弯曲正应力与切应力",

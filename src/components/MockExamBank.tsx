@@ -455,7 +455,7 @@ export function MockExamBank({
     }
     return 'custom';
   });
-  const [tbExerciseCount, setTbExerciseCount] = useState<number>(2627);
+  const [tbExerciseCount, setTbExerciseCount] = useState<number>(2701);
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [onlyObjective, setOnlyObjective] = useState<boolean>(false);
