@@ -429,3 +429,68 @@ export interface TextbookExerciseDataset {
   books: TextbookBookMeta[];
   exercises: TextbookExercise[];
 }
+
+export interface CoreMethodTextbookRef {
+  id: string;
+  bookTitle: string;
+  section: string;
+  pdfUrl: string;
+  docFile: string;
+  pageNum: number;
+  totalPages: number;
+  highlightNote: string;
+  previewClips: PdfClipSlice[];
+}
+
+export interface CoreMethodExercise {
+  id: string;
+  bookId: string;
+  bookTitle: string;
+  chapterTitle: string;
+  number: string;
+  title: string;
+  reason: string;
+  pdfPath: string;
+  page: number;
+  totalPages: number;
+  clips: PdfClipSlice[];
+  hasSolution: boolean;
+  solutionPdfPath?: string | null;
+  solutionPage?: number | null;
+  solutionTotalPages?: number;
+  solutionLabel?: string | null;
+  solutionClips?: PdfClipSlice[] | null;
+}
+
+export interface CoreMethodItem {
+  id: string;
+  code: string;
+  shortTitle: string;
+  sidebarHint: string;
+  title: string;
+  badge: string;
+  tone: 'accent' | 'success' | 'warn' | 'info';
+  summary: string;
+  derivationMarkdown: string;
+  textbookRefs: CoreMethodTextbookRef[];
+  exercises: CoreMethodExercise[];
+}
+
+export interface CoreMethodsDataset {
+  version: string;
+  siteId: string;
+  title: string;
+  subtitle: string;
+  sidebarTitle: string;
+  sidebarSubtitle: string;
+  anchorPaperId: number | null;
+  anchorQuestionIndex: number | null;
+  anchorQuestionId: string | null;
+  anchorQuestionLabel: string;
+  selectionMatrix: {
+    title: string;
+    headers: string[];
+    rows: string[][];
+  };
+  methods: CoreMethodItem[];
+}

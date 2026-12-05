@@ -1,0 +1,1847 @@
+{
+  "version": "2026-12-05-v18",
+  "siteId": "zpy-mechanics-studio",
+  "title": "理论力学四大核心通法专题",
+  "subtitle": "打通滑移摆、耦合微振动与约束动力学四大基本方法，精确定位本地 10 部经典教材页码与课后习题",
+  "sidebarTitle": "四大核心通法",
+  "sidebarSubtitle": "滑移摆与耦合微振动 · 理论力学",
+  "anchorPaperId": null,
+  "anchorQuestionIndex": null,
+  "anchorQuestionId": null,
+  "anchorQuestionLabel": "当前真题页面",
+  "selectionMatrix": {
+    "title": "考场 4 大核心工具选型速查矩阵",
+    "headers": [
+      "题型与自由度场景",
+      "首选主力工具",
+      "10 秒验算 / 补强工具",
+      "高频避坑要点"
+    ],
+    "rows": [
+      [
+        "1–2 自由度（含无摩擦滑移、转动约束）求微振动频率",
+        "01 拉格朗日 + 循环坐标消元",
+        "02 质心系等效 + $M\\to\\infty$ 极限检验",
+        "$p_i \\neq 0$ 时必须用劳斯函数 $R = L - p_i\\dot{q}_i$，严禁把 $\\dot{q}_i$ 直接代回 $L$"
+      ],
+      [
+        "高对称两体问题 / 滑移圆锥摆 / 摆球椭圆轨道曲率",
+        "02 质心系等效 / 瞬心法",
+        "01 拉格朗日方程复核有效势能",
+        "滑块 $M$ 仅作水平平动，等效转动惯量仅计水平位移贡献 $I_{\\text{eff}}=\\mu l^2$"
+      ],
+      [
+        "求特定瞬间的杆张力 $T$、脱离角 $\\theta^*$、支座反力 $N$",
+        "03 牛顿第二定律（切/法向 + 能量守恒）",
+        "第一类拉格朗日乘子法 $\\lambda\\,\\partial f/\\partial q_k$",
+        "先明确定义张力正方向（拉为正/压为负），大角下落切勿丢掉向心项 $m v^2/\\rho$"
+      ],
+      [
+        "3+ 自由度耦合摆 / 分子振动 / 含平动零频模态",
+        "04 简正坐标矩阵 $\\det(\\mathbf{K}-\\omega^2\\mathbf{M})=0$",
+        "对称/反对称试探模式 + 哈密顿正则检查守恒量",
+        "动能写成 $\\frac{1}{2}\\dot{\\mathbf{q}}^{\\mathsf{T}}\\mathbf{M}\\dot{\\mathbf{q}}$ 时别漏非对角交叉项的 $1/2$ 因子"
+      ]
+    ]
+  },
+  "methods": [
+    {
+      "id": "lagrangian-cyclic",
+      "code": "01",
+      "shortTitle": "拉格朗日 + 循环坐标消元",
+      "sidebarHint": "考场首选 · 劳斯约化",
+      "title": "1. 拉格朗日方程 + 循环坐标消元（考场最标准、最推荐）",
+      "badge": "考场最标准 · 首选",
+      "tone": "accent",
+      "summary": "通过广义坐标写出 T、V，识别循环坐标并用广义动量守恒/劳斯函数消元，彻底避开理想约束内力，直接导出有效单自由度微振动方程。",
+      "derivationMarkdown": "### 核心定位：多自由度滑动约束系统的黄金标准\n\n面对 2026 年第十七届丘赛半决赛第 1 题（**滑移摆 Sliding Pendulum**）这类带无摩擦滑块与轻杆耦合的系统，拉格朗日方程 + 循环坐标消元（劳斯约化 Routhian Reduction）能够**彻底绕开约束内力**（杆张力 $T$ 与导轨法向支持力 $N$），在 5 行内直接得到精确有效单自由度方程。\n\n#### 1. 选定广义坐标并写出完整拉格朗日量\n取滑块 $M$ 的水平位移 $x$ 与摆杆偏离竖直向下的夹角 $\\theta$ 为广义坐标，摆球 $m$ 的笛卡儿坐标为：\n$$x_m = x + l\\sin\\theta, \\qquad z_m = -l\\cos\\theta$$\n求导得速度分量 $\\dot{x}_m = \\dot{x} + l\\dot{\\theta}\\cos\\theta$、$\\dot{z}_m = l\\dot{\\theta}\\sin\\theta$，系统总拉格朗日量为：\n$$L(x,\\theta,\\dot{x},\\dot{\\theta}) = \\frac{1}{2}(M+m)\\dot{x}^2 + ml\\dot{x}\\dot{\\theta}\\cos\\theta + \\frac{1}{2}ml^2\\dot{\\theta}^2 + mgl\\cos\\theta$$\n\n#### 2. 识别循环坐标（Ignorable Coordinate）并消去 $\\dot{x}$\n观察发现坐标 $x$ 不显含于 $L$ 中（$\\dfrac{\\partial L}{\\partial x} = 0$），故 $x$ 为**循环坐标**，其共轭广义动量严格守恒（即水平方向总动量守恒）：\n$$p_x = \\frac{\\partial L}{\\partial \\dot{x}} = (M+m)\\dot{x} + ml\\dot{\\theta}\\cos\\theta = \\text{const}$$\n在质心水平静止参考系中取 $p_x = 0$，立即解出：\n$$\\dot{x} = -\\frac{m}{M+m}l\\dot{\\theta}\\cos\\theta$$\n\n#### 3. 构造有效单自由度拉格朗日量（劳斯函数 $R = L - p_x\\dot{x}$）\n将 $\\dot{x}$ 代回 $L$（当 $p_x = 0$ 时劳斯函数 $R$ 与直接代回后的 $L_{\\text{eff}}$ 一致；若 $p_x \\neq 0$，**务必使用劳斯函数 $R = L - p_x\\dot{x}$，切忌直接把守恒量代入 $L$**！）：\n$$L_{\\text{eff}}(\\theta,\\dot{\\theta}) = \\frac{1}{2}ml^2\\left(1 - \\frac{m}{M+m}\\cos^2\\theta\\right)\\dot{\\theta}^2 + mgl\\cos\\theta$$\n\n#### 4. 平衡点二阶泰勒展开，直接读出微振动角频率\n在稳定平衡位置 $\\theta = 0$ 附近保留至二阶小量（$\\cos\\theta \\approx 1 - \\frac{1}{2}\\theta^2$，$\\cos^2\\theta \\approx 1$）：\n$$L_{\\text{eff}} \\approx \\frac{1}{2}\\left(\\frac{Mm}{M+m}l^2\\right)\\dot{\\theta}^2 - \\frac{1}{2}(mgl)\\theta^2 + \\text{const} = \\frac{1}{2}I_{\\text{eff}}\\dot{\\theta}^2 - \\frac{1}{2}k_{\\text{eff}}\\theta^2$$\n立即读出平面小振动角频率：\n$$\\omega_0 = \\sqrt{\\frac{k_{\\text{eff}}}{I_{\\text{eff}}}} = \\sqrt{\\frac{M+m}{M}\\frac{g}{l}}$$\n\n> **考场避坑清单：**\n> 1. **极限检验**：$M \\to \\infty$ 时 $\\omega_0 \\to \\sqrt{g/l}$（退化为固定悬点单摆）；$M \\to 0$ 时 $\\omega_0 \\to \\infty$（滑块无惯性，摆球只能在原地上下微动）。\n> 2. **非零共轭动量必用劳斯函数**：当做第（2）问**滑移圆锥摆**时，方位角 $\\varphi$ 是循环坐标且 $p_\\varphi \\neq 0$，必须通过 $R = L - p_\\varphi \\dot{\\varphi}$（变号！）构造有效势能 $V_{\\text{eff}}(\\theta) = \\frac{p_\\varphi^2}{2 I(\\theta)} - mgl\\cos\\theta$，绝不能把 $\\dot{\\varphi}(p_\\varphi,\\theta)$ 直接塞回 $L$ 中求极值！\n",
+      "textbookRefs": [
+        {
+          "id": "zpy-m1-hit2-s15",
+          "bookTitle": "哈工大《理论力学（II·第8版）》",
+          "section": "§1-3 保守系平衡稳定性 (P.28) & §1-5 第二类拉格朗日方程与循环积分 (P.35)",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "highlightNote": "周培源命题组最核心参考教材：详述第二类拉格朗日方程、广义动量积分（循环坐标）与能量积分。",
+          "previewClips": [
+            {
+              "page": 35,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 36,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 210
+        },
+        {
+          "id": "zpy-m1-morin-s5",
+          "bookTitle": "David Morin《Classical Mechanics（附习题全解）》",
+          "section": "§5.1 Euler-Lagrange (P.190), §5.5 Conservation/Cyclic (P.204) & §5.7 Small Oscillations (P.210)",
+          "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
+          "docFile": "morin-classical-mechanics.pdf",
+          "pageNum": 204,
+          "highlightNote": "Morin 第 5 章极详尽地示范了无摩擦滑移斜面/滑移摆如何用拉格朗日方程与循环坐标秒解，并附完整题解。",
+          "previewClips": [
+            {
+              "page": 204,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 205,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-m1-landau-s5",
+          "bookTitle": "朗道《理论物理学教程·第1卷 力学》（中文第5版）",
+          "section": "§5 质点系的拉格朗日函数（含习题 2 滑移摆原题！）",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 23,
+          "highlightNote": "PDF P.23–25 完整给出水平滑移摆与双摆的拉格朗日量；§41（P.152）精炼推导劳斯函数消元。",
+          "previewClips": [
+            {
+              "page": 23,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 24,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 192
+        },
+        {
+          "id": "zpy-m1-goldstein-s26",
+          "bookTitle": "H. Goldstein《Classical Mechanics》",
+          "section": "§2.6 Conservation Theorems (P.74) & §8.2–8.3 Cyclic Coords / Routhian (P.362–368)",
+          "pdfUrl": "materials/textbooks/goldstein-classical-mechanics.pdf",
+          "docFile": "goldstein-classical-mechanics.pdf",
+          "pageNum": 74,
+          "highlightNote": "系统证明循环坐标共轭动量守恒与 Routh 约化流程，是分析力学消元标准工具书。",
+          "previewClips": [
+            {
+              "page": 74,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 75,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 665
+        },
+        {
+          "id": "zpy-m1-tong-s24",
+          "bookTitle": "David Tong《Classical Dynamics》",
+          "section": "§2.4 Noether & Cyclic Coords (P.29) & §2.5 Pendulum Applications (P.32–36)",
+          "pdfUrl": "materials/mit-ocw/David_Tong_Classical_Dynamics.pdf",
+          "docFile": "David_Tong_Classical_Dynamics.pdf",
+          "pageNum": 29,
+          "highlightNote": "从连续对称性与诺特定理统一理解循环坐标，并精讲旋转圆环珠、双摆、球面摆有效势能。",
+          "previewClips": [
+            {
+              "page": 34,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 35,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 139
+        }
+      ],
+      "exercises": [
+        {
+          "id": "zpy-ex-morin-5-p-16",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 5 Lagrangian Method",
+          "number": "Ch.5 Problem 16",
+          "title": "Problem 5.16 · Pendulum with a free support **",
+          "reason": "【滑移摆同源题】Morin Problem 5.16 (Pendulum with a free support)：自由滑动支点单摆完整拉格朗日求解",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 221,
+          "clips": [
+            {
+              "page": 221,
+              "y0": 0.107,
+              "y1": 0.295,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-ex-morin-5-p-4",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 5 Lagrangian Method",
+          "number": "Ch.5 Problem 4",
+          "title": "Problem 5.4 · Pendulum with an oscillating support **",
+          "reason": "Morin Problem 5.4 (Pendulum with oscillating support)：含时驱动悬点单摆拉格朗日方程（附全解）",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 218,
+          "clips": [
+            {
+              "page": 218,
+              "y0": 0.663,
+              "y1": 0.753,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "solutionPage": 225,
+          "solutionLabel": "Morin 原书官方详解（第 225 页起）",
+          "solutionClips": [
+            {
+              "page": 225,
+              "y0": 0.262,
+              "y1": 0.897,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 226,
+              "y0": 0.098,
+              "y1": 0.894,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 227,
+              "y0": 0.098,
+              "y1": 0.9,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 228,
+              "y0": 0.098,
+              "y1": 0.701,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "totalPages": 623,
+          "solutionTotalPages": 623
+        },
+        {
+          "id": "zpy-ex-morin-5-p-5",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 5 Lagrangian Method",
+          "number": "Ch.5 Problem 5",
+          "title": "Problem 5.5 · Inverted pendulum ****",
+          "reason": "Morin Problem 5.5 (Inverted pendulum)：倒立摆稳定性与微振动分析",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 218,
+          "clips": [
+            {
+              "page": 218,
+              "y0": 0.755,
+              "y1": 0.927,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 219,
+              "y0": 0.098,
+              "y1": 0.192,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-ex-landau-vol1-s5-p23",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
+          "chapterTitle": "第一章 运动方程",
+          "number": "§5 习题",
+          "title": "§5 习题 · 习 题 试求下面在均匀重力场（重力加速度为 g) 中各系统的拉格朗日函数． 习题1 平面",
+          "reason": "朗道 §5 习题：平面双摆与水平滑移摆拉格朗日函数（附原书题解）",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 23,
+          "clips": [
+            {
+              "page": 23,
+              "y0": 0.221,
+              "y1": 0.931,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 24,
+          "solutionLabel": "朗道原书题解（第 24 页）",
+          "solutionClips": [
+            {
+              "page": 24,
+              "y0": 0.107,
+              "y1": 0.932,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 25,
+              "y0": 0.095,
+              "y1": 0.323,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        },
+        {
+          "id": "zpy-ex-landau-vol1-s41-p153",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
+          "chapterTitle": "第七章 正则方程",
+          "number": "§41 习题",
+          "title": "§41 习题 · 习题 习题 试消去循环坐标少，求在外力场U （cp,0 ）中对称陀螺的罗斯函数，其 中心",
+          "reason": "朗道 §41 习题：劳斯函数消去对称陀螺循环坐标（附原书题解）",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 153,
+          "clips": [
+            {
+              "page": 153,
+              "y0": 0.615,
+              "y1": 0.695,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 153,
+          "solutionLabel": "朗道原书题解（第 153 页）",
+          "solutionClips": [
+            {
+              "page": 153,
+              "y0": 0.697,
+              "y1": 0.934,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 154,
+              "y0": 0.095,
+              "y1": 0.929,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 155,
+              "y0": 0.095,
+              "y1": 0.933,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        },
+        {
+          "id": "zpy-ex-hit-tm-8e-vol2-ch01-1",
+          "bookId": "hit-tm-8e-vol2",
+          "bookTitle": "哈工大《理论力学（II）》第8版 专题思考题与习题（附书末答案）",
+          "chapterTitle": "第一章 分析力学基础",
+          "number": "思考题 & 习题",
+          "title": "第一章 分析力学基础 · 思考题 & 习题（原书 P.27–33）",
+          "reason": "哈工大《理论力学 II》第 1 章分析力学基础课后原题（附书末答案）",
+          "pdfPath": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "page": 49,
+          "clips": [
+            {
+              "page": 49,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 50,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 51,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 52,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 53,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 54,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 55,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "solutionPage": 194,
+          "solutionLabel": "书末原版习题答案（原书 P.172–173）",
+          "solutionClips": [
+            {
+              "page": 194,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 195,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 210,
+          "solutionTotalPages": 210
+        }
+      ]
+    },
+    {
+      "id": "cm-instant-center",
+      "code": "02",
+      "shortTitle": "质心系等效 / 瞬心法",
+      "sidebarHint": "几何秒杀 · 10秒验算",
+      "title": "2. 质心系等效法 / 瞬心法（几何直觉最强、秒杀专用）",
+      "badge": "几何直觉最强 · 秒杀验算",
+      "tone": "success",
+      "summary": "利用质心运动守恒与速度瞬心几何关系，一步读出等效转动惯量 I_eff = μ l²、圆锥摆共轴半径及椭圆轨迹曲率，10 秒完成考场秒杀与极限验算。",
+      "derivationMarkdown": "### 核心定位：几何直觉最强 · 10 秒心算与极限秒杀验算\n\n当系统在某方向合外力为零（如滑移摆水平方向无外力）或具有旋转轴对称性时，**质心系等效法 / 速度瞬心法**可以完全跳过繁琐代数，直接从几何比例写出等效转动惯量与圆锥摆角频率，是考场**第（1）（2）问秒杀验算**与**第（4）问椭圆曲率求张力**的制胜法宝。\n\n#### 1. 质心水平静止锁定两体位移反比\n因水平合外力 $\\sum F_x = 0$ 且系统从静止出发，系统质心 $C$ 的水平坐标 $X_C$ 恒定不变。设 $x_M, x_m$ 相对质心竖直线的水平坐标，则：\n$$M x_M + m x_m = 0, \\qquad x_m - x_M = l\\sin\\theta$$\n立即给出任意倾角 $\\theta$ 下的精确水平坐标（**对大角度也完全精确！**）：\n$$x_M = -\\frac{m}{M+m}l\\sin\\theta, \\qquad x_m = \\frac{M}{M+m}l\\sin\\theta$$\n\n#### 2. 秒杀第（1）问：微振动等效转动惯量 $I_{\\text{eff}}$\n在 $\\theta \\ll 1$ 时，$M$ 仅沿水平线做速度 $v_M = \\frac{m}{M+m}l\\dot{\\theta}$ 的平动，$m$ 在最低点切向亦水平、速度 $v_m = \\frac{M}{M+m}l\\dot{\\theta}$。两体相当于绕杆上**瞬时静止点 $P$**（距 $M$ 为 $r_M = \\frac{m}{M+m}l$、距 $m$ 为 $r_m = \\frac{M}{M+m}l$）作刚体定轴摆动！\n$$T \\approx \\frac{1}{2}M(r_M\\dot{\\theta})^2 + \\frac{1}{2}m(r_m\\dot{\\theta})^2 = \\frac{1}{2}\\underbrace{\\left(\\frac{Mm}{M+m}l^2\\right)}_{I_{\\text{eff}} = \\mu l^2}\\dot{\\theta}^2, \\qquad V \\approx \\frac{1}{2}mgl\\,\\theta^2$$\n一步读出：\n$$\\omega_0 = \\sqrt{\\frac{mgl}{\\mu l^2}} = \\sqrt{\\frac{m}{\\mu}\\frac{g}{l}} = \\sqrt{\\frac{M+m}{M}\\frac{g}{l}}$$\n（注意其中 $\\mu = \\dfrac{Mm}{M+m}$ 正是两体约化质量 Reduced Mass！）\n\n#### 3. 秒杀第（2）问：滑移圆锥摆任意倾角 $\\theta$ 频率\n在水平 $x\\text{--}y$ 面自由滑移的圆锥摆中，两质点绕通过质心 $C$ 的竖直轴作同角速度 $\\omega$ 的共轴圆周运动，半径恰为：\n$$r_M = \\frac{m}{M+m}l\\sin\\theta, \\qquad r_m = \\frac{M}{M+m}l\\sin\\theta$$\n对摆球 $m$ 写竖直平衡与向心力方程：$T\\cos\\theta = mg$，$T\\sin\\theta = m\\omega^2 r_m = \\mu\\omega^2 l\\sin\\theta$，相除立得：\n$$\\omega(\\theta) = \\sqrt{\\frac{mg}{\\mu l\\cos\\theta}} = \\sqrt{\\frac{M+m}{M}\\frac{g}{l\\cos\\theta}}$$\n当 $\\theta \\to 0$ 时 $\\cos\\theta \\to 1$，精确回归 $\\omega_0$！\n\n#### 4. 秒杀第（4）问：摆球 $m$ 的精确椭圆轨迹与曲率半径\n由 $x_m = a\\sin\\theta$（$a = \\dfrac{M}{M+m}l$）与 $z_m = -l\\cos\\theta$（$b = l$）消去 $\\theta$，立见摆球 $m$ 在实验室系中沿**精确椭圆**运动：\n$$\\frac{x_m^2}{a^2} + \\frac{z_m^2}{b^2} = 1, \\qquad a = \\frac{M}{M+m}l, \\quad b = l$$\n套用题目 Hint 给出的椭圆顶点曲率半径公式：\n- 在 $\\theta = \\frac{\\pi}{2}$（$x_m = a, z_m = 0$）：速度竖直向下，能量守恒得 $v_m^2 = 2gl$，水平曲率半径 $\\rho = \\dfrac{b^2}{a} = \\dfrac{M+m}{M}l$，水平向心加速度恰由杆张力提供：$T(\\pi/2) = \\dfrac{m v_m^2}{\\rho} = \\dfrac{2M}{M+m}mg$！\n- 在 $\\theta = \\pi$ 初始释放瞬间：$\\dot{\\theta}=0, \\ddot{\\theta}=0$，滑块与摆球瞬时加速度均为零，故 $T(\\pi) = -mg$（压力 $mg$ 托住摆球）！\n",
+      "textbookRefs": [
+        {
+          "id": "zpy-m2-hit1-ch8-10",
+          "bookTitle": "哈工大《理论力学（I·第8版）》",
+          "section": "第 8 章 刚体平面运动与速度瞬心 (P.231) & 第 10 章 质心运动守恒定律 (P.281)",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 281,
+          "highlightNote": "周培源竞赛高频核心：P.231 速度瞬心法与 P.281 质心运动守恒联用是秒解无外力耦合系统的利器。",
+          "previewClips": [
+            {
+              "page": 281,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 282,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 448
+        },
+        {
+          "id": "zpy-m2-morin-s46",
+          "bookTitle": "David Morin《Classical Mechanics（附习题全解）》",
+          "section": "§4.6 The CM Frame & Kinetic Energy Decomposition (P.141–145)",
+          "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
+          "docFile": "morin-classical-mechanics.pdf",
+          "pageNum": 141,
+          "highlightNote": "详尽推导质心系动能分解定理 T = T_CM + T_rel 与两体约化技巧，例题极具启发。",
+          "previewClips": [
+            {
+              "page": 141,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 142,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-m2-landau-s8-13",
+          "bookTitle": "朗道《理论物理学教程·第1卷 力学》（中文第5版）",
+          "section": "§8 质心 (P.29) & §13 折合质量 (P.42)",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 42,
+          "highlightNote": "简洁明快导出约化质量 μ = m₁m₂/(m₁+m₂) 与两体运动彻底分离。",
+          "previewClips": [
+            {
+              "page": 42,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 43,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 192
+        },
+        {
+          "id": "zpy-m2-feynman-ch19",
+          "bookTitle": "Feynman《物理学讲义 第1卷：力学、辐射与热》",
+          "section": "Ch.19 Center of Mass; Moment of Inertia (P.346)",
+          "pdfUrl": "materials/textbooks/feynman-lectures-vol1.pdf",
+          "docFile": "feynman-lectures-vol1.pdf",
+          "pageNum": 346,
+          "highlightNote": "费曼以直观几何图像阐明质心与等效转动惯量，适合快速建立瞬心摆动直觉。",
+          "previewClips": [
+            {
+              "page": 346,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 347,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 968
+        },
+        {
+          "id": "zpy-m2-gao-ch2",
+          "bookTitle": "高云峰等《力学小问题及全国大学生力学竞赛试题》",
+          "section": "第 2 章 运动学瞬心小问题 (P.35) & 第 3 章 动力学守恒小问题 (P.68)",
+          "pdfUrl": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+          "docFile": "gao-yunfeng-mechanics-puzzles-comp.pdf",
+          "pageNum": 68,
+          "highlightNote": "精选《力学与实践》经典质心守恒与瞬心妙解小问题（含题后完整详答）。",
+          "previewClips": [
+            {
+              "page": 68,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 69,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 241
+        }
+      ],
+      "exercises": [
+        {
+          "id": "zpy-ex-landau-vol1-s13-p43",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
+          "chapterTitle": "第三章 运动方程的积分",
+          "number": "§13 习题",
+          "title": "§13 习题 · 习题 习题 质点系由一个质量为M 的质点和n 个质量同为m 的质点组成．试 消去质心运动",
+          "reason": "朗道 §13 习题：M + n 个质点体系消去质心运动（附原书题解）",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 43,
+          "clips": [
+            {
+              "page": 43,
+              "y0": 0.21,
+              "y1": 0.287,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 43,
+          "solutionLabel": "朗道原书题解（第 43 页）",
+          "solutionClips": [
+            {
+              "page": 43,
+              "y0": 0.289,
+              "y1": 0.937,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 44,
+              "y0": 0.095,
+              "y1": 0.937,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 45,
+              "y0": 0.095,
+              "y1": 0.933,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        },
+        {
+          "id": "zpy-ex-landau-vol1-s8-p31",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
+          "chapterTitle": "第二章 守恒定律",
+          "number": "§8 习题",
+          "title": "§8 习题 · 习题 习题 求相对两个不同惯性参考系的作用量之间的变换关系 解：拉格朗日函数等于动能和势",
+          "reason": "朗道 §8 习题：惯性系变换与质心系作用量（附原书题解）",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 31,
+          "clips": [
+            {
+              "page": 31,
+              "y0": 0.116,
+              "y1": 0.174,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 31,
+          "solutionLabel": "朗道原书题解（第 31 页）",
+          "solutionClips": [
+            {
+              "page": 31,
+              "y0": 0.176,
+              "y1": 0.93,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 32,
+              "y0": 0.095,
+              "y1": 0.937,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 33,
+              "y0": 0.095,
+              "y1": 0.635,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        },
+        {
+          "id": "zpy-ex-hit-tm-8e-vol1-ch08-8",
+          "bookId": "hit-tm-8e-vol1",
+          "bookTitle": "哈工大《理论力学（I）》第8版 原书思考题与习题（附书末答案）",
+          "chapterTitle": "第八章 刚体的平面运动",
+          "number": "思考题 & 习题",
+          "title": "第八章 刚体的平面运动 · 思考题 & 习题（原书 P.234–245）",
+          "reason": "哈工大《理论力学 I》第 8 章刚体平面运动与速度瞬心课后题（附答案）",
+          "pdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "page": 255,
+          "clips": [
+            {
+              "page": 255,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 256,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 257,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 258,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 259,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 260,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 261,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 262,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 263,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 264,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 265,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 266,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "solutionPage": 423,
+          "solutionLabel": "书末原版习题答案（原书 P.402–404）",
+          "solutionClips": [
+            {
+              "page": 423,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 424,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 425,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 448,
+          "solutionTotalPages": 448
+        },
+        {
+          "id": "zpy-ex-hit-tm-8e-vol1-ch10-10",
+          "bookId": "hit-tm-8e-vol1",
+          "bookTitle": "哈工大《理论力学（I）》第8版 原书思考题与习题（附书末答案）",
+          "chapterTitle": "第十章 动量定理",
+          "number": "思考题 & 习题",
+          "title": "第十章 动量定理 · 思考题 & 习题（原书 P.270–275）",
+          "reason": "哈工大《理论力学 I》第 10 章动量定理与质心运动守恒课后题（附答案）",
+          "pdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "page": 291,
+          "clips": [
+            {
+              "page": 291,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 292,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 293,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 294,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 295,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 296,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "solutionPage": 426,
+          "solutionLabel": "书末原版习题答案（原书 P.405–406）",
+          "solutionClips": [
+            {
+              "page": 426,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 427,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 448,
+          "solutionTotalPages": 448
+        },
+        {
+          "id": "zpy-ex-gao-ch03-set-1",
+          "bookId": "gao-yunfeng-puzzles",
+          "bookTitle": "高云峰等《力学小问题及全国大学生力学竞赛试题》（含180题详解+第1–4届真题）",
+          "chapterTitle": "第3章 动力学部分（理论力学小问题）",
+          "number": "第3章 动力学部分 · 第 1 组（原书 P.62–64）",
+          "title": "第3章 动力学部分（理论力学小问题） · 题组 1/14（原书 P.62–64，含题后详解）",
+          "reason": "高云峰《力学小问题》第 3 章动力学守恒精选小问题（含题后完整详解）",
+          "pdfPath": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+          "page": 68,
+          "clips": [
+            {
+              "page": 68,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            },
+            {
+              "page": 69,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            },
+            {
+              "page": 70,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": "原书采用「题后直附完整详解」版式（上方 P.62–64 正文已含完整推导过程）",
+          "solutionClips": null,
+          "totalPages": 241
+        }
+      ]
+    },
+    {
+      "id": "newton-constraints",
+      "code": "03",
+      "shortTitle": "牛顿第二定律与约束反力",
+      "sidebarHint": "张力/临界角 · 乘子法",
+      "title": "3. 牛顿第二定律与达朗贝尔/乘子法（直求杆张力、脱离角与支座反力）",
+      "badge": "约束反力 / 张力直求",
+      "tone": "warn",
+      "summary": "遇到求特定瞬间的杆张力 T、脱离临界角 θ* 或滑轨法向反力 N 时，牛顿-欧拉定律（切/法向分解 + 能量守恒）、达朗贝尔动静法与拉格朗日乘子法是最直接的武器。",
+      "derivationMarkdown": "### 核心定位：直求杆张力 $T$、法向支持力 $N$ 与临界脱离角\n\n拉格朗日广义坐标法故意消除了理想约束反力；因此一旦题目要求求解**具体瞬间的杆张力 $T$、脱离角 $\\theta^*$ 或导轨压力 $N$**（如 2026 半决赛第 1 题的第 3、4 问），最清晰可靠的工具反而是 **牛顿第二定律（切向/法向分解 + 能量守恒）** 或 **第一类拉格朗日乘子法**。\n\n#### 1. 滑移摆平面运动的完整牛顿方程组\n取杆张力 $T$ 沿杆指向滑块 $M$ 为正（$T>0$ 拉力，$T<0$ 压力），导轨竖直向上支持力为 $N$：\n- **对滑块 $M$（水平方向）：**\n$$M\\ddot{x} = T\\sin\\theta$$\n- **对摆球 $m$（水平与竖直方向）：**\n$$m\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(x + l\\sin\\theta) = -T\\sin\\theta$$\n$$m\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(-l\\cos\\theta) = T\\cos\\theta - mg$$\n\n#### 2. 小角微振动线性化（$\\theta \\ll 1$）\n利用 $\\sin\\theta \\approx \\theta$、$\\cos\\theta \\approx 1$ 并忽略二阶小量 $\\dot{\\theta}^2$：\n1. 竖直方程退化为 $0 \\approx T - mg \\implies T \\approx mg$。\n2. 前两式相加验证水平质心静止：$M\\ddot{x} + m(\\ddot{x} + l\\ddot{\\theta}) = 0 \\implies \\ddot{x} = -\\dfrac{m}{M+m}l\\ddot{\\theta}$。\n3. 代入滑块方程 $M\\left(-\\dfrac{m}{M+m}l\\ddot{\\theta}\\right) = mg\\theta$，化简得：\n$$\\ddot{\\theta} + \\frac{M+m}{M}\\frac{g}{l}\\theta = 0 \\implies \\omega_0 = \\sqrt{\\frac{M+m}{M}\\frac{g}{l}}$$\n\n#### 3. 强项实战：第（3）问 $M \\to \\infty$ 倒立摆张力为零点\n当 $M \\to \\infty$ 时滑块静止（$x \\equiv 0$），摆球沿半径 $l$ 的圆弧从 $\\theta = \\pi$ 静止下落。\n- **能量守恒**：$\\dfrac{1}{2}ml^2\\dot{\\theta}^2 = mgl(1 + \\cos\\theta) \\implies l\\dot{\\theta}^2 = 2g(1+\\cos\\theta)$。\n- **沿杆径向牛顿第二定律**（指向支点为正）：\n$$T + mg\\cos\\theta = ml\\dot{\\theta}^2 = 2mg(1+\\cos\\theta) \\implies T(\\theta) = mg(2 + 3\\cos\\theta)$$\n令 $T(\\theta^*) = 0$，立即解得张力由压转拉的临界角：\n$$\\cos\\theta^* = -\\frac{2}{3} \\qquad \\left(\\theta^* = \\arccos\\!\\left(-\\frac{2}{3}\\right) \\approx 131.8^\\circ\\right)$$\n\n#### 4. 升级衔接：拉格朗日乘子法求约束反力\n若同时需要任意大角与多自由度下的约束力，可保留冗余坐标 $(x, x_m, z_m)$ 并引入约束 $f(x,x_m,z_m) = (x_m - x)^2 + z_m^2 - l^2 = 0$ 与拉格朗日乘子 $\\lambda$：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot{q}_k} - \\frac{\\partial L}{\\partial q_k} = \\lambda \\frac{\\partial f}{\\partial q_k}$$\n由广义约束力 $Q_k^{(c)} = \\lambda \\frac{\\partial f}{\\partial q_k}$ 直接读出杆张力大小 $T = 2\\lambda l$，兼具分析力学的无漏项优势与牛顿力学的显式内力输出。\n\n> **局限性提醒**：一旦进入大角多体非定常耦合（如双摆滑移系统），直接用牛顿法展开 $\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(x + l_1\\sin\\theta_1 + l_2\\sin\\theta_2)$ 极易漏掉科氏/向心交叉项，此时务必先用拉格朗日法求运动方程，再用牛顿法或乘子法回代求张力。\n",
+      "textbookRefs": [
+        {
+          "id": "zpy-m3-hit1-ch11-13",
+          "bookTitle": "哈工大《理论力学（I·第8版）》",
+          "section": "第 11 章 动量矩定理与平面动力学 (P.297) & 第 13 章 达朗贝尔原理 (P.376)",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 376,
+          "highlightNote": "周培源考场求动约束反力的标准范式：惯性力简化 + 动静法联立平衡方程。",
+          "previewClips": [
+            {
+              "page": 376,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 377,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 448
+        },
+        {
+          "id": "zpy-m3-gaoxian-s115",
+          "bookTitle": "中山大学高显《经典力学》",
+          "section": "拉格朗日乘子法求约束反力 (P.115–128) & 达朗贝尔原理 (P.129–133)",
+          "pdfUrl": "materials/textbooks/sysu-gao-xian-cm.pdf",
+          "docFile": "sysu-gao-xian-cm.pdf",
+          "pageNum": 115,
+          "highlightNote": "中文教材中对「拉格朗日乘子法求脱离角与约束内力」讲解最细致全面的章节，强烈推荐精读！",
+          "previewClips": [
+            {
+              "page": 115,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 116,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 373
+        },
+        {
+          "id": "zpy-m3-morin-s53",
+          "bookTitle": "David Morin《Classical Mechanics（附习题全解）》",
+          "section": "§2.2 F=ma Free-Body Diagrams (P.49) & §5.3 Forces of Constraint (P.199)",
+          "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
+          "docFile": "morin-classical-mechanics.pdf",
+          "pageNum": 199,
+          "highlightNote": "手把手演示如何在拉格朗日框架中释放约束、引入乘子 λ 直接求法向力与脱离点。",
+          "previewClips": [
+            {
+              "page": 199,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 200,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-m3-goldstein-s24",
+          "bookTitle": "H. Goldstein《Classical Mechanics》",
+          "section": "§2.4 Extending Hamilton's Principle to Constraints & Multipliers (P.64–70)",
+          "pdfUrl": "materials/textbooks/goldstein-classical-mechanics.pdf",
+          "docFile": "goldstein-classical-mechanics.pdf",
+          "pageNum": 64,
+          "highlightNote": "完整推导非完整/完整约束拉格朗日乘子方程及滚球脱离斜面的经典求法。",
+          "previewClips": [
+            {
+              "page": 64,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 65,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 665
+        }
+      ],
+      "exercises": [
+        {
+          "id": "zpy-ex-morin-5-p-7",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 5 Lagrangian Method",
+          "number": "Ch.5 Problem 7",
+          "title": "Problem 5.7 · Normal force from a plane **",
+          "reason": "【约束反力精解】Morin Problem 5.7 (Normal force from a plane)：约束反力牛顿法与乘子法双解（附全解）",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 219,
+          "clips": [
+            {
+              "page": 219,
+              "y0": 0.399,
+              "y1": 0.505,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "solutionPage": 229,
+          "solutionLabel": "Morin 原书官方详解（第 229 页起）",
+          "solutionClips": [
+            {
+              "page": 229,
+              "y0": 0.588,
+              "y1": 0.889,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 230,
+              "y0": 0.098,
+              "y1": 0.469,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "totalPages": 623,
+          "solutionTotalPages": 623
+        },
+        {
+          "id": "zpy-ex-morin-3-p-2",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 3 Oscillations",
+          "number": "Ch.3 Problem 2",
+          "title": "Problem 3.2 · Average tension **",
+          "reason": "Morin Problem 3.2 (Average tension)：单摆摆动过程中的精确张力表达式与均值（附全解）",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 111,
+          "clips": [
+            {
+              "page": 111,
+              "y0": 0.295,
+              "y1": 0.406,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "solutionPage": 113,
+          "solutionLabel": "Morin 原书官方详解（第 113 页起）",
+          "solutionClips": [
+            {
+              "page": 113,
+              "y0": 0.39,
+              "y1": 0.9,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "totalPages": 623,
+          "solutionTotalPages": 623
+        },
+        {
+          "id": "zpy-ex-goldstein-2-13",
+          "bookId": "goldstein-cm",
+          "bookTitle": "Goldstein《经典力学》3e",
+          "chapterTitle": "Ch. 2 Variational Principles andLagrange’s Equations",
+          "number": "Exercise 2.13",
+          "title": "Exercise 2.13 · A heavy particle is placed at the top of a vertical ho",
+          "reason": "Goldstein Exercise 2.13：质点沿光滑圆环滑落的脱离临界角（直接对应倒立摆张力零点）",
+          "pdfPath": "materials/textbooks/goldstein-classical-mechanics.pdf",
+          "page": 85,
+          "clips": [
+            {
+              "page": 85,
+              "y0": 0.362,
+              "y1": 0.419,
+              "x0": 0.222,
+              "x1": 0.927
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 665
+        },
+        {
+          "id": "zpy-ex-hit-tm-8e-vol1-ch13-13",
+          "bookId": "hit-tm-8e-vol1",
+          "bookTitle": "哈工大《理论力学（I）》第8版 原书思考题与习题（附书末答案）",
+          "chapterTitle": "第十三章 达朗贝尔原理",
+          "number": "思考题 & 习题",
+          "title": "第十三章 达朗贝尔原理 · 思考题 & 习题（原书 P.368–374）",
+          "reason": "哈工大《理论力学 I》第 13 章达朗贝尔原理求动反力课后题（附答案）",
+          "pdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "page": 389,
+          "clips": [
+            {
+              "page": 389,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 390,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 391,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 392,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 393,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 394,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 395,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "solutionPage": 430,
+          "solutionLabel": "书末原版习题答案（原书 P.409–410）",
+          "solutionClips": [
+            {
+              "page": 430,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 431,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 448,
+          "solutionTotalPages": 448
+        },
+        {
+          "id": "zpy-ex-gao-comp-1st-tm",
+          "bookId": "gao-yunfeng-puzzles",
+          "bookTitle": "高云峰等《力学小问题及全国大学生力学竞赛试题》（含180题详解+第1–4届真题）",
+          "chapterTitle": "第3篇 第1–4届全国大学生力学竞赛试题及官方答案（1988–2000）",
+          "number": "1988 年第 1 届全国青年力学竞赛 · 理论力学试题（原书 P.200–202）",
+          "title": "1988 年第 1 届全国青年力学竞赛 · 理论力学试题（原书 P.200–202 · 附官方答案 P.203–204）",
+          "reason": "1988 年第 1 届全国青年力学竞赛理论力学真题（含滑动约束动力学方程与官方答案）",
+          "pdfPath": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+          "page": 206,
+          "clips": [
+            {
+              "page": 206,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            },
+            {
+              "page": 207,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            },
+            {
+              "page": 208,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/gao-yunfeng-mechanics-puzzles-comp.pdf",
+          "solutionPage": 209,
+          "solutionLabel": "官方参考答案（原书 P.203–204 / PDF 第 209 页起）",
+          "solutionClips": [
+            {
+              "page": 209,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            },
+            {
+              "page": 210,
+              "y0": 0.035,
+              "y1": 0.965,
+              "x0": 0.035,
+              "x1": 0.965
+            }
+          ],
+          "totalPages": 241,
+          "solutionTotalPages": 241
+        }
+      ]
+    },
+    {
+      "id": "hamilton-normal-modes",
+      "code": "04",
+      "shortTitle": "哈密顿正则 / 简正矩阵法",
+      "sidebarHint": "det(K-ω²M)=0 · 零频模态",
+      "title": "4. 哈密顿正则方程 / 简正坐标矩阵法（3+ 自由度微振动通解）",
+      "badge": "3+ 自由度通解 · 本征值矩阵",
+      "tone": "info",
+      "summary": "多自由度耦合系统直接写出质量矩阵 M 与劲度矩阵 K，解久期方程 det(K − ω²M) = 0 一次性导出全部本征频率（含质心零频模态），并衔接哈密顿正则框架。",
+      "derivationMarkdown": "### 核心定位：3 个以上自由度微振动通解与相空间正则架构\n\n当系统推广到**滑移双摆、多耦合振子或线性三原子分子**（3 个及以上自由度）时，手工消元变得笨拙且容易漏掉简并/零频模态。此时必须切换到理论力学最系统的双框架：**小振动广义本征值矩阵法（$\\mathbf{M}, \\mathbf{K}$ 久期方程）** 与 **哈密顿正则方程（Hamilton's Canonical Equations）**。\n\n#### 1. 平衡点二次型展开：写出质量矩阵 $\\mathbf{M}$ 与劲度矩阵 $\\mathbf{K}$\n在稳定平衡点 $q_i = 0$ 附近将拉格朗日量展开至二阶：\n$$L = \\frac{1}{2}\\sum_{i,j} M_{ij}\\dot{q}_i\\dot{q}_j - \\frac{1}{2}\\sum_{i,j} K_{ij}q_i q_j = \\frac{1}{2}\\dot{\\mathbf{q}}^{\\mathsf{T}}\\mathbf{M}\\dot{\\mathbf{q}} - \\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{K}\\mathbf{q}$$\n以 2026 半决赛第 1 题滑移摆为例，不预先消去 $x$，直接取 $\\mathbf{q} = (x, l\\theta)^{\\mathsf{T}}$，读出对称矩阵：\n$$\\mathbf{M} = \\begin{pmatrix} M+m & m \\\\ m & m \\end{pmatrix}, \\qquad \\mathbf{K} = \\begin{pmatrix} 0 & 0 \\\\ 0 & mg/l \\end{pmatrix}$$\n\n#### 2. 广义本征值久期方程自动吐出全部模态（含零频模态！）\n代入简谐试探解 $\\mathbf{q}(t) = \\mathbf{a}\\,e^{\\mathrm{i}\\omega t}$，得线性齐次方程 $(\\mathbf{K} - \\omega^2\\mathbf{M})\\mathbf{a} = \\mathbf{0}$，非平凡解条件为久期方程：\n$$\\det(\\mathbf{K} - \\omega^2\\mathbf{M}) = \\det\\begin{pmatrix} -\\omega^2(M+m) & -\\omega^2 m \\\\ -\\omega^2 m & \\frac{mg}{l} - \\omega^2 m \\end{pmatrix} = 0$$\n展开行列式：\n$$-\\omega^2\\left[(M+m)\\left(\\frac{mg}{l} - \\omega^2 m\\right) - \\omega^2 m^2\\right] = -\\omega^2 m\\left[\\frac{(M+m)g}{l} - M\\omega^2\\right] = 0$$\n自动解出两个物理本征模态：\n1. **零频平动模态** $\\omega_1^2 = 0$，本征矢 $\\mathbf{a}^{(1)} = (1, 0)^{\\mathsf{T}}$：对应整个系统以常速水平匀速平移（无恢复力，连续平移对称性的直接体现！）。\n2. **内部耦合振动模态** $\\omega_2^2 = \\dfrac{M+m}{M}\\dfrac{g}{l}$，本征矢 $\\mathbf{a}^{(2)} \\propto (-m, M+m)^{\\mathsf{T}}$：满足 $M x + m(x + l\\theta) = 0$，**自动保证了质心水平静止**！\n\n#### 3. 简正坐标同时对角化与自由度解耦\n由于 $\\mathbf{M}$ 正定对称、$\\mathbf{K}$ 实对称，存在模态矩阵 $\\mathbf{C}$ 使得 $\\mathbf{C}^{\\mathsf{T}}\\mathbf{M}\\mathbf{C} = \\mathbf{I}$ 且 $\\mathbf{C}^{\\mathsf{T}}\\mathbf{K}\\mathbf{C} = \\operatorname{diag}(\\omega_1^2, \\omega_2^2, \\dots)$。定义简正坐标 $\\mathbf{Q} = \\mathbf{C}^{-1}\\mathbf{q}$，系统彻底退耦为一组独立谐振子：\n$$L = \\frac{1}{2}\\sum_\\alpha \\left(\\dot{Q}_\\alpha^2 - \\omega_\\alpha^2 Q_\\alpha^2\\right) \\implies \\ddot{Q}_\\alpha + \\omega_\\alpha^2 Q_\\alpha = 0$$\n\n#### 4. 哈密顿正则框架（Legendre 变换与循环坐标）\n引入共轭动量 $p_i = \\dfrac{\\partial L}{\\partial \\dot{q}_i}$ 并做勒让德变换 $H(q, p) = \\sum_i p_i\\dot{q}_i - L$：\n$$\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}$$\n对滑移摆求出 $\\mathbf{M}^{-1} = \\frac{1}{Mm}\\begin{pmatrix} m & -m \\\\ -m & M+m \\end{pmatrix}$，立刻得到精确（含大角）哈密顿量：\n$$H(x,\\theta,p_x,p_\\theta) = \\frac{m l^2 p_x^2 - 2ml\\cos\\theta\\,p_x p_\\theta + (M+m)p_\\theta^2}{2ml^2\\left(M + m\\sin^2\\theta\\right)} - mgl\\cos\\theta$$\n由此 $\\dot{p}_x = -\\dfrac{\\partial H}{\\partial x} = 0 \\implies p_x = \\text{const}$ 一目了然，在 $p_x=0$ 子空间中 $H$ 直接退化为单自由度相空间流，方便衔接正则变换、作用-角变量与量子化！\n",
+      "textbookRefs": [
+        {
+          "id": "zpy-m4-liuchuan-s61",
+          "bookTitle": "北京大学刘川《理论力学》（LaTeX 精排）",
+          "section": "小振动与多自由度简正模式 (P.61–68) & 哈密顿正则方程 (P.95–102)",
+          "pdfUrl": "materials/textbooks/pku-liu-chuan-tm.pdf",
+          "docFile": "pku-liu-chuan-tm.pdf",
+          "pageNum": 63,
+          "highlightNote": "北大物理学院精排讲义：P.63 清晰写出广义本征值矩阵与简正坐标正交性，P.96 精讲哈密顿正则方程。",
+          "previewClips": [
+            {
+              "page": 63,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 64,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 141
+        },
+        {
+          "id": "zpy-m4-hit2-s48",
+          "bookTitle": "哈工大《理论力学（II·第8版）》",
+          "section": "第 4 章 机械振动基础 (P.90) & §4-8 两自由度系统振动主振型 (P.124)",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 124,
+          "highlightNote": "对应周培源工科力学体系的多自由度振动矩阵与主坐标求解范式。",
+          "previewClips": [
+            {
+              "page": 124,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 125,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 210
+        },
+        {
+          "id": "zpy-m4-landau-s23",
+          "bookTitle": "朗道《理论物理学教程·第1卷 力学》（中文第5版）",
+          "section": "§23 多自由度系统振动 (P.81–86) & §40 哈密顿方程 (P.149)",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 81,
+          "highlightNote": "经典广义本征值特征行列式与 §24 零频平动模态处理，P.149 接轨哈密顿正则方程。",
+          "previewClips": [
+            {
+              "page": 81,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 82,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 192
+        },
+        {
+          "id": "zpy-m4-morin-s35",
+          "bookTitle": "David Morin《Classical Mechanics（附习题全解）》",
+          "section": "§3.5 Coupled Oscillators & Normal Modes (P.102–107)",
+          "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
+          "docFile": "morin-classical-mechanics.pdf",
+          "pageNum": 102,
+          "highlightNote": "以矩阵本征值逐步拆解弹簧耦合振子与简正模态，非常适合从 2 自由度跃迁到 N 自由度。",
+          "previewClips": [
+            {
+              "page": 102,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 103,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-m4-gaoxian-s171",
+          "bookTitle": "中山大学高显《经典力学》",
+          "section": "小振动与简正坐标 (P.171–183) & 哈密顿正则方程 (P.238–248)",
+          "pdfUrl": "materials/textbooks/sysu-gao-xian-cm.pdf",
+          "docFile": "sysu-gao-xian-cm.pdf",
+          "pageNum": 171,
+          "highlightNote": "中文详细讲授自由振动久期方程、零频模与哈密顿相空间正则结构。",
+          "previewClips": [
+            {
+              "page": 171,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 172,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 373
+        },
+        {
+          "id": "zpy-m4-chentong-s117",
+          "bookTitle": "陈童《经典力学新讲》",
+          "section": "第 7 章 小振动 (P.117) & 第 5 章 哈密顿力学 (P.79)",
+          "pdfUrl": "materials/textbooks/chen-tong-cm-lectures.pdf",
+          "docFile": "chen-tong-cm-lectures.pdf",
+          "pageNum": 117,
+          "highlightNote": "简明现代视角讲解多自由度小振动几何与哈密顿正则变换。",
+          "previewClips": [
+            {
+              "page": 117,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 118,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 150
+        }
+      ],
+      "exercises": [
+        {
+          "id": "cm-zpy-landau-s23-p85",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《理论物理学教程·第1卷 力学》（中文第5版）",
+          "chapterTitle": "第五章 微振动 · §23 多自由度系统振动",
+          "number": "§23 习题 1–2（双自由度耦合与双摆微振动）",
+          "title": "朗道 §23 习题 1–2 · 直接对标滑移摆与双摆的广义本征值求解（PDF P.85–86）",
+          "reason": "两道经典耦合微振动范例，直接训练从二次型 L 列出 M、K 矩阵与久期方程。",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 85,
+          "clips": [
+            {
+              "page": 85,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 86,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 85,
+          "solutionLabel": "朗道原书题后自带解答（PDF 第 85–86 页）",
+          "solutionClips": [
+            {
+              "page": 85,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 86,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        },
+        {
+          "id": "zpy-ex-morin-5-p-15",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 5 Lagrangian Method",
+          "number": "Ch.5 Problem 15",
+          "title": "Problem 5.15 · Double pendulum **** Figure 5.20",
+          "reason": "Morin Problem 5.15 (Double pendulum)：双摆完整微振动矩阵本征频率与模态",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 220,
+          "clips": [
+            {
+              "page": 220,
+              "y0": 0.591,
+              "y1": 0.927,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 623
+        },
+        {
+          "id": "zpy-ex-morin-3-p-6",
+          "bookId": "morin-cm",
+          "bookTitle": "Morin《经典力学（附习题全解）》",
+          "chapterTitle": "Ch. 3 Oscillations",
+          "number": "Ch.3 Problem 6",
+          "title": "Problem 3.6 · Unequal masses **",
+          "reason": "Morin Problem 3.6 (Unequal masses coupled oscillators)：不等质量耦合振子简正模态（附全解）",
+          "pdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "page": 111,
+          "clips": [
+            {
+              "page": 111,
+              "y0": 0.736,
+              "y1": 0.9,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 112,
+              "y0": 0.098,
+              "y1": 0.207,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/morin-classical-mechanics.pdf",
+          "solutionPage": 115,
+          "solutionLabel": "Morin 原书官方详解（第 115 页起）",
+          "solutionClips": [
+            {
+              "page": 115,
+              "y0": 0.584,
+              "y1": 0.902,
+              "x0": 0.049,
+              "x1": 0.935
+            },
+            {
+              "page": 116,
+              "y0": 0.098,
+              "y1": 0.312,
+              "x0": 0.049,
+              "x1": 0.935
+            }
+          ],
+          "totalPages": 623,
+          "solutionTotalPages": 623
+        },
+        {
+          "id": "zpy-ex-goldstein-6-4",
+          "bookId": "goldstein-cm",
+          "bookTitle": "Goldstein《经典力学》3e",
+          "chapterTitle": "Ch. 6 Oscillations",
+          "number": "Exercise 6.4",
+          "title": "Exercise 6.4 · Obtain the normal modes of vibration for the double pe",
+          "reason": "Goldstein Exercise 6.4：平面双摆的本征频率与简正坐标",
+          "pdfPath": "materials/textbooks/goldstein-classical-mechanics.pdf",
+          "page": 291,
+          "clips": [
+            {
+              "page": 291,
+              "y0": 0.473,
+              "y1": 0.595,
+              "x0": 0.231,
+              "x1": 0.927
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 665
+        },
+        {
+          "id": "zpy-ex-goldstein-6-1",
+          "bookId": "goldstein-cm",
+          "bookTitle": "Goldstein《经典力学》3e",
+          "chapterTitle": "Ch. 6 Oscillations",
+          "number": "Derivation 6.1",
+          "title": "Derivation 6.1 · The problem of the linear triatomic molecule can be re",
+          "reason": "Goldstein Derivation 6.1：线性三原子分子零频平动模态与简正坐标",
+          "pdfPath": "materials/textbooks/goldstein-classical-mechanics.pdf",
+          "page": 291,
+          "clips": [
+            {
+              "page": 291,
+              "y0": 0.134,
+              "y1": 0.222,
+              "x0": 0.231,
+              "x1": 0.927
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null,
+          "totalPages": 665
+        },
+        {
+          "id": "zpy-ex-hit-tm-8e-vol2-ch04-4",
+          "bookId": "hit-tm-8e-vol2",
+          "bookTitle": "哈工大《理论力学（II）》第8版 专题思考题与习题（附书末答案）",
+          "chapterTitle": "第四章 机械振动基础",
+          "number": "思考题 & 习题",
+          "title": "第四章 机械振动基础 · 思考题 & 习题（原书 P.115–125）",
+          "reason": "哈工大《理论力学 II》第 4 章机械振动与两自由度系统课后原题（附答案）",
+          "pdfPath": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "page": 137,
+          "clips": [
+            {
+              "page": 137,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 138,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 139,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 140,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 141,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 142,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 143,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 144,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 145,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 146,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 147,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "solutionPage": 197,
+          "solutionLabel": "书末原版习题答案（原书 P.175–177）",
+          "solutionClips": [
+            {
+              "page": 197,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 198,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 199,
+              "y0": 0.04,
+              "y1": 0.955,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ],
+          "totalPages": 210,
+          "solutionTotalPages": 210
+        },
+        {
+          "id": "zpy-ex-landau-vol1-s40-p151",
+          "bookId": "landau-vol1",
+          "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
+          "chapterTitle": "第七章 正则方程",
+          "number": "§40 习题",
+          "title": "§40 习题 · 习题 习题 1 试求在笛卡儿坐标、柱坐标和球坐标下一个质点的哈密顿函数． 答案：在笛卡儿",
+          "reason": "朗道 §40 习题：构造哈密顿函数与正则方程（附原书题解）",
+          "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "page": 151,
+          "clips": [
+            {
+              "page": 151,
+              "y0": 0.474,
+              "y1": 0.761,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "hasSolution": true,
+          "solutionPdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "solutionPage": 151,
+          "solutionLabel": "朗道原书题解（第 151 页）",
+          "solutionClips": [
+            {
+              "page": 151,
+              "y0": 0.763,
+              "y1": 0.936,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 152,
+              "y0": 0.095,
+              "y1": 0.937,
+              "x0": 0.094,
+              "x1": 0.909
+            },
+            {
+              "page": 153,
+              "y0": 0.095,
+              "y1": 0.613,
+              "x0": 0.094,
+              "x1": 0.909
+            }
+          ],
+          "totalPages": 192,
+          "solutionTotalPages": 192
+        }
+      ]
+    }
+  ]
+}

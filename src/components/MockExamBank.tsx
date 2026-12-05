@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Compass,
   Download,
   Eye,
   FileText,
@@ -39,6 +40,7 @@ import {
 import type {
   Chapter,
   ContextDrawerTarget,
+  CoreMethodsDataset,
   MockExamDataset,
   MockPaper,
   MockPaperSubmission,
@@ -51,6 +53,7 @@ import { formatSrsStatus, isSrsDue } from '../utils/srsStore';
 import type { ResumeState } from '../utils/resumeStore';
 import { expandSearchQuery, scoreSmartText } from '../utils/smartSearch';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
+import { fetchJsonCached } from '../utils/corpusCache';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
@@ -67,6 +70,9 @@ const SymbolicMathInput = lazy(() =>
 );
 const TextbookExerciseBank = lazy(() =>
   import('./TextbookExerciseBank').then((m) => ({ default: m.TextbookExerciseBank })),
+);
+const CoreMethodsPanel = lazy(() =>
+  import('./CoreMethodsPanel').then((m) => ({ default: m.CoreMethodsPanel })),
 );
 import {
   EmptyState,
@@ -478,6 +484,36 @@ export function MockExamBank({
   const [methodPickMap, setMethodPickMap] = useState<Record<string, string>>({});
   const [openLabMap, setOpenLabMap] = useState<Record<string, boolean>>({});
   const [symbolicOpenMap, setSymbolicOpenMap] = useState<Record<string, boolean>>({});
+  const [coreMethodsData, setCoreMethodsData] = useState<CoreMethodsDataset | null>(null);
+  const [activeMethodId, setActiveMethodId] = useState<string | null>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('method') || null;
+    } catch {
+      return null;
+    }
+  });
+  const quizMainTopRef = useRef<HTMLDivElement | null>(null);
+  const prevDeckKeyRef = useRef<string>(`${bankTab}:${selectedPaperId}`);
+
+  useEffect(() => {
+    const curKey = `${bankTab}:${selectedPaperId}`;
+    if (prevDeckKeyRef.current !== curKey) {
+      prevDeckKeyRef.current = curKey;
+      setActiveMethodId(null);
+    }
+  }, [bankTab, selectedPaperId]);
+
+  useEffect(() => {
+    let alive = true;
+    fetchJsonCached<CoreMethodsDataset>('core-methods', 'core-methods.json')
+      .then((d) => {
+        if (alive && d?.methods?.length) setCoreMethodsData(d);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const calibrationBuckets = useMemo(
     () => computeCalibrationBuckets(confidenceLog),
@@ -698,9 +734,19 @@ export function MockExamBank({
     return () => window.clearInterval(id);
   }, [quizRuleMode, timerRunning]);
 
-  // Keyboard shortcuts: A-D / 1-4 to pick option, Left/Right to navigate questions
+  // Keyboard shortcuts: A-D / 1-4 to pick option, Left/Right to navigate questions, Esc to return from Core Methods
   useEffect(() => {
-    if (bankTab === 'browse' || bankTab === 'exercises' || !currentQ) return;
+    if (bankTab === 'browse' || bankTab === 'exercises') return;
+    if (activeMethodId) {
+      const onEsc = (e: KeyboardEvent) => {
+        if (e.key === 'Escape' && !document.querySelector('[role="dialog"][aria-modal="true"]')) {
+          setActiveMethodId(null);
+        }
+      };
+      window.addEventListener('keydown', onEsc);
+      return () => window.removeEventListener('keydown', onEsc);
+    }
+    if (!currentQ) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -770,6 +816,7 @@ export function MockExamBank({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
+    activeMethodId,
     bankTab,
     currentQ,
     currentShuffled,
@@ -1056,6 +1103,7 @@ export function MockExamBank({
                 className={cls}
                 onClick={() => {
                   setCurIndex(idx);
+                  setActiveMethodId(null);
                   onSelectCell?.();
                 }}
                 aria-label={`第 ${idx + 1} 题（${q.type}，${statusLabel}）`}
@@ -1114,6 +1162,97 @@ export function MockExamBank({
             <Play size={14} aria-hidden="true" />
             <span>开第 {currentRound + 1} 轮重刷</span>
           </button>
+        </div>
+      </div>
+    );
+  };
+
+  const openCoreMethod = (methodId: string, onAfterPick?: () => void) => {
+    setActiveMethodId(methodId);
+    onAfterPick?.();
+    window.setTimeout(() => {
+      quizMainTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  };
+
+  const jumpToAnchorQuestion = (onAfterPick?: () => void) => {
+    if (coreMethodsData?.anchorPaperId != null) {
+      setBankTab('paper');
+      setOnlyObjective(false);
+      setSelectedPaperId(coreMethodsData.anchorPaperId);
+      setCurIndex(coreMethodsData.anchorQuestionIndex ?? 0);
+    }
+    setActiveMethodId(null);
+    onAfterPick?.();
+  };
+
+  const renderMethodRailCard = (onAfterPick?: () => void) => {
+    if (!coreMethodsData || coreMethodsData.methods.length === 0) return null;
+    const isOnAnchor = Boolean(
+      coreMethodsData.anchorQuestionId && currentQ?.id === coreMethodsData.anchorQuestionId,
+    );
+    return (
+      <div className="sheet-card method-rail-card" role="region" aria-label={coreMethodsData.sidebarTitle}>
+        <div className="sheet-card__head">
+          <div>
+            <strong>{coreMethodsData.sidebarTitle}</strong>
+            <span className="sheet-card__sub">{coreMethodsData.sidebarSubtitle}</span>
+          </div>
+          <span className="badge badge--accent num">{coreMethodsData.methods.length} 通法</span>
+        </div>
+
+        <div className="method-rail-list">
+          {coreMethodsData.methods.map((m) => {
+            const isActive = activeMethodId === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={isActive ? 'method-rail-btn method-rail-btn--active' : 'method-rail-btn'}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => openCoreMethod(m.id, onAfterPick)}
+                title={`${m.title}（${m.textbookRefs.length} 处教材精确页 · ${m.exercises.length} 道配套习题）`}
+              >
+                <span className="method-rail-btn__code num">{m.code}</span>
+                <span className="method-rail-btn__body">
+                  <span className="method-rail-btn__title">{m.shortTitle}</span>
+                  <span className="method-rail-btn__hint">
+                    {m.sidebarHint} · {m.textbookRefs.length}书/{m.exercises.length}题
+                  </span>
+                </span>
+                <ArrowRight size={13} className="method-rail-btn__arrow" aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="sheet-actions">
+          {activeMethodId ? (
+            <button
+              type="button"
+              className="btn btn--primary btn--full btn--sm"
+              onClick={() => {
+                setActiveMethodId(null);
+                onAfterPick?.();
+              }}
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>返回当前题目（第 {safeIndex + 1} 题）</span>
+            </button>
+          ) : coreMethodsData.anchorPaperId != null && !isOnAnchor ? (
+            <button
+              type="button"
+              className="btn btn--secondary btn--full btn--sm"
+              onClick={() => jumpToAnchorQuestion(onAfterPick)}
+            >
+              <Compass size={14} aria-hidden="true" />
+              <span>直达 {coreMethodsData.anchorQuestionLabel}</span>
+            </button>
+          ) : (
+            <div className="method-rail-footnote">
+              点击上方任一方法在主面板深度查阅原书精确页与习题，随时可一键切回当前题。
+            </div>
+          )}
         </div>
       </div>
     );
@@ -1848,8 +1987,34 @@ export function MockExamBank({
               }
             />
           ) : (
-            <div className="quiz-layout">
-              {currentQ && (
+            <div className="quiz-layout" ref={quizMainTopRef}>
+              {activeMethodId && coreMethodsData ? (
+                <section className="quiz-main" aria-label={coreMethodsData.title}>
+                  <Suspense fallback={<SkeletonCards count={2} label="正在载入核心方法专题与本地教材索引…" />}>
+                    <CoreMethodsPanel
+                      dataset={coreMethodsData}
+                      activeMethodId={activeMethodId}
+                      onSelectMethod={(id) => openCoreMethod(id)}
+                      onReturnToQuestion={() => setActiveMethodId(null)}
+                      currentQuestionLabel={`${activeDeckInfo.title.slice(0, 18)} · 第 ${safeIndex + 1} 题`}
+                      onJumpAnchorQuestion={
+                        coreMethodsData.anchorPaperId != null
+                          ? () => jumpToAnchorQuestion()
+                          : undefined
+                      }
+                      isOnAnchorQuestion={Boolean(
+                        coreMethodsData.anchorQuestionId &&
+                          currentQ?.id === coreMethodsData.anchorQuestionId,
+                      )}
+                      onOpenPdf={onOpenPdf}
+                      onOpenExerciseBank={() => {
+                        setActiveMethodId(null);
+                        setBankTab('exercises');
+                      }}
+                    />
+                  </Suspense>
+                </section>
+              ) : currentQ ? (
                 <section className="quiz-main" aria-label="当前刷题作答区">
                   {/* Question Meta Header */}
                   <header className="quiz-card-head">
@@ -2537,11 +2702,12 @@ export function MockExamBank({
                     </button>
                   </footer>
                 </section>
-              )}
+              ) : null}
 
               {/* Desktop Sticky Right Rail */}
-              <aside className="quiz-rail desktop-only-rail" aria-label="本轮题号答题卡">
+              <aside className="quiz-rail desktop-only-rail" aria-label="本轮题号答题卡与核心方法导航">
                 {renderAnswerSheet()}
+                {renderMethodRailCard()}
               </aside>
 
               {/* Mobile Sticky Bottom Bar + Sheet */}
@@ -2583,6 +2749,9 @@ export function MockExamBank({
                 onClose={() => setMobileSheetOpen(false)}
               >
                 {renderAnswerSheet(() => setMobileSheetOpen(false))}
+                <div style={{ marginTop: 12 }}>
+                  {renderMethodRailCard(() => setMobileSheetOpen(false))}
+                </div>
               </MobileSheet>
             </div>
           )}
