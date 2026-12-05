@@ -9,6 +9,7 @@ function safeRenderKatex(expr: string, displayMode: boolean): string {
       throwOnError: false,
       displayMode,
       strict: 'ignore',
+      minRuleThickness: 0.075,
     });
   } catch {
     return expr;

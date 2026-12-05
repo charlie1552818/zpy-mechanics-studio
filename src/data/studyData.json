@@ -758,7 +758,33 @@
         "oneSentenceCore": "Reuleaux 三角纯滚动瞬心半径恒为 $L$，结合虚位移原理秒杀多体驱动偶。",
         "keyConditions": "纯滚动无滑 + 理想光滑接触 + 结果保留两位小数",
         "whyTriggered": "瞬时速度中心与圆心轨迹几何"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第8章 刚体的平面运动与瞬心",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第14章 虚位移原理",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 396,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第11章 动量矩定理与平面动力学",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "totalPages": 448
+        }
+      ]
     },
     {
       "id": "zpy-w-14-1",
@@ -841,7 +867,33 @@
         "oneSentenceCore": "多跨静定结构严格遵循「附属 $\\to$ 基本」拆分，二力杆与中间铰弯矩为零是最快突破口。",
         "keyConditions": "注意正负号约定与整体平衡复验",
         "whyTriggered": "基本部分与附属部分传力顺序"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第2章 平面力系与组合梁平衡",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第4章 摩擦、摩擦角与自锁",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "第4章 弯曲内力与弯矩图",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 111,
+          "totalPages": 414
+        }
+      ]
     },
     {
       "id": "zpy-w-14-2",
@@ -924,7 +976,33 @@
         "oneSentenceCore": "保守单自由度机构「拉格朗日方程 + 势能二阶导判稳 + 瑞利商出频率」一套连招拿满分。",
         "keyConditions": "切勿漏写重力势能项或弹性势能初始预伸长",
         "whyTriggered": "角位移线性比例约束"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "topic": "§1-5 第二类拉格朗日方程",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "totalPages": 210
+        },
+        {
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "topic": "§1-3 保守系平衡与稳定性",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 28,
+          "totalPages": 210
+        },
+        {
+          "bookTitle": "朗道《力学（第1卷·中文5版）》",
+          "topic": "第5章 微振动与多自由度振动",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 73,
+          "totalPages": 192
+        }
+      ]
     },
     {
       "id": "zpy-w-14-6",
@@ -1007,7 +1085,33 @@
         "oneSentenceCore": "锥形轮对半径差产生天然几何回复力矩，先拿稳运动学 Klingel 方程，再推进蠕滑动力学。",
         "keyConditions": "提高题分步得分，即使时间紧张也要把几何与纯滚波长写全",
         "whyTriggered": "滚动半径线性变化 $r_{L,R} = r_0 \\pm \\gamma y$"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "topic": "第5章 刚体定点运动与陀螺仪",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 148,
+          "totalPages": 210
+        },
+        {
+          "bookTitle": "朗道《力学（第1卷·中文5版）》",
+          "topic": "§36–38 欧拉方程与刚体接触",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 131,
+          "totalPages": 192
+        },
+        {
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "topic": "第4章 机械振动基础",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 90,
+          "totalPages": 210
+        }
+      ]
     },
     {
       "id": "zpy-w-13-1",
@@ -1090,7 +1194,33 @@
         "oneSentenceCore": "非光滑接触问题一律遵循「假设状态 $\\to$ 求解约束力 $\\to$ 校验摩擦不等式」闭环。",
         "keyConditions": "高云峰老师点评强调：漏检验接触脱离 $N\\ge 0$ 或摩擦超限是最大失分点",
         "whyTriggered": "分阶段假设—检验逻辑"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "topic": "第3章 碰撞与恢复因数",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "totalPages": 210
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第11章 动量矩定理与平面动力学",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第12章 动能定理",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 331,
+          "totalPages": 448
+        }
+      ]
     },
     {
       "id": "zpy-w-14-mm",
@@ -1173,7 +1303,33 @@
         "oneSentenceCore": "空间折杆核心两件事：扭转角 $\\varphi$ 乘以悬臂长 $a$ 产生的附加位移 + 圆截面弯扭相当弯矩。",
         "keyConditions": "孙训方第 6 版重点例题母题",
         "whyTriggered": "弯矩 + 扭矩同步产生"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "第6章 简单超静定问题",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 198,
+          "totalPages": 414
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "§8-4 扭转与弯曲组合变形",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 291,
+          "totalPages": 414
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "§7-6 强度理论与相当应力",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 248,
+          "totalPages": 414
+        }
+      ]
     },
     {
       "id": "zpy-w-15-nonlin",
@@ -1256,7 +1412,33 @@
         "oneSentenceCore": "高难度竞赛题最爱考「打破小变形/线弹性假设」，回归几何-物理-静力三方程即可降维打击。",
         "keyConditions": "2026《力学与实践》最新考情方向",
         "whyTriggered": "精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "朗道《弹性理论（第7卷·中文5版）》",
+          "topic": "§17–19 细杆弯曲与大挠度平衡方程",
+          "pdfUrl": "materials/textbooks/landau-vol7-elasticity-cn.pdf",
+          "docFile": "landau-vol7-elasticity-cn.pdf",
+          "pageNum": 86,
+          "totalPages": 231
+        },
+        {
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "topic": "第4章 压杆稳定进一步研究与纵横弯曲",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 113,
+          "totalPages": 222
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "第5章 梁的弯曲位移与叠加法",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "totalPages": 414
+        }
+      ]
     },
     {
       "id": "zpy-w-08-1",
@@ -1339,7 +1521,33 @@
         "oneSentenceCore": "光滑可动曲面分离瞬间 $N=0$ 同步导致底座 $a_e=0$，是清华周培源命题的经典巧思！",
         "keyConditions": "可与第 8 届 12 页官方详答 PDF 对照",
         "whyTriggered": "法向支反力 $N = 0$"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第10章 动量定理与质心运动",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 281,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第12章 动能定理",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 331,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "朗道《力学（第1卷·中文5版）》",
+          "topic": "第2章 守恒定律与质心",
+          "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
+          "docFile": "landau-vol1-mechanics-cn.pdf",
+          "pageNum": 26,
+          "totalPages": 192
+        }
+      ]
     },
     {
       "id": "zpy-w-07-1",
@@ -1422,7 +1630,33 @@
         "oneSentenceCore": "动静结合经典题：动力学求 $N(\\varphi)$ + 静力学对底座边缘点取矩定翻倾临界。",
         "keyConditions": "与本地第 7 届官方答案 PDF 完全一致",
         "whyTriggered": "对杯壁产生径向压力 $N = 3 m_2 g\\cos\\varphi$"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第2章 平面力系与组合梁平衡",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第12章 动能定理",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 331,
+          "totalPages": 448
+        },
+        {
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "topic": "第10章 动量定理与质心运动",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 281,
+          "totalPages": 448
+        }
+      ]
     },
     {
       "id": "zpy-w-11-mm",
@@ -1505,7 +1739,33 @@
         "oneSentenceCore": "非标准约束压杆一律用四阶屈曲方程 + 边界行列式为零，并用极限情况自检。",
         "keyConditions": "高频压轴材料力学模型",
         "whyTriggered": "不可硬套常见 4 种 $\\mu$ 值"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "第9章 压杆稳定与欧拉临界力",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "totalPages": 414
+        },
+        {
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "topic": "第4章 压杆稳定进一步研究与纵横弯曲",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 113,
+          "totalPages": 222
+        },
+        {
+          "bookTitle": "刘鸿文《材料力学6版》笔记题解",
+          "topic": "第9章 压杆稳定",
+          "pdfUrl": "materials/textbooks/liu-hongwen-mm-6e-notes.pdf",
+          "docFile": "liu-hongwen-mm-6e-notes.pdf",
+          "pageNum": 538,
+          "totalPages": 914
+        }
+      ]
     },
     {
       "id": "zpy-w-12-en",
@@ -1588,7 +1848,33 @@
         "oneSentenceCore": "超静定刚架与曲杆：「先对称降阶，直杆图乘、曲杆卡氏」，稳准快拿满分。",
         "keyConditions": "第 12/13/14 届高频核心方法",
         "whyTriggered": "对称+反对称荷载叠加分解"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "topic": "§3-3/3-4 卡氏定理与超静定系统",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "totalPages": 222
+        },
+        {
+          "bookTitle": "结构力学教程指南",
+          "topic": "§4-5 莫尔图乘法",
+          "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
+          "docFile": "structural-mechanics-guide.pdf",
+          "pageNum": 35,
+          "totalPages": 85
+        },
+        {
+          "bookTitle": "结构力学教程指南",
+          "topic": "第5章 超静定力法",
+          "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
+          "docFile": "structural-mechanics-guide.pdf",
+          "pageNum": 43,
+          "totalPages": 85
+        }
+      ]
     },
     {
       "id": "zpy-w-15-exp",
@@ -1663,15 +1949,41 @@
           "locationLabel": "CH6 核心破题点",
           "corpusId": "tb-core-16",
           "searchPrefix": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广",
-          "note": "「0° 测弯、±45° 测扭、相邻相减温补消耦」是基础力学实验与个人赛实验题的黄金通解。"
+          "note": "「0° 测弯、$\\pm 45^\\circ$ 测扭、相邻相减温补消耦」是基础力学实验与个人赛实验题的黄金通解。"
         }
       ],
       "examReadyAnswer": "完整实验方案：① 测弯：$0^\\circ$ 上下母线半/全桥；② 测扭：$\\pm 45^\\circ$ 对称半/全桥；③ 给出电桥读数 $\\varepsilon_{\\text{读}} = \\varepsilon_1-\\varepsilon_2+\\varepsilon_3-\\varepsilon_4$ 换算 $M, T$ 公式与线性回归步骤。",
       "closingRecap": {
-        "oneSentenceCore": "「0° 测弯、±45° 测扭、相邻相减温补消耦」是基础力学实验与个人赛实验题的黄金通解。",
+        "oneSentenceCore": "「0° 测弯、$\\pm 45^\\circ$ 测扭、相邻相减温补消耦」是基础力学实验与个人赛实验题的黄金通解。",
         "keyConditions": "直接对应官方《基础力学实验竞赛大纲》",
         "whyTriggered": "利用方向与正负对称性分离信号"
-      }
+      },
+      "textbookRefs": [
+        {
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "topic": "第5章 应变分析与电阻应变计法",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 137,
+          "totalPages": 222
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "§8-4 扭转与弯曲组合变形",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 291,
+          "totalPages": 414
+        },
+        {
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "topic": "第7章 应力状态与莫尔圆",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "totalPages": 414
+        }
+      ]
     }
   ]
 }

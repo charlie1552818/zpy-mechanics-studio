@@ -24,11 +24,11 @@ function renderInlineToHtml(text) {
     const tok = m[0];
     if (tok.startsWith('$$') && tok.endsWith('$$')) {
       const expr = tok.slice(2, -2).trim();
-      const html = katex.renderToString(expr, { displayMode: true, throwOnError: false, strict: false });
+      const html = katex.renderToString(expr, { displayMode: true, throwOnError: false, strict: false, minRuleThickness: 0.075 });
       out += `<span class="katex-display-wrap">${html}</span>`;
     } else if (tok.startsWith('$') && tok.endsWith('$')) {
       const expr = tok.slice(1, -1).trim();
-      const html = katex.renderToString(expr, { displayMode: false, throwOnError: false, strict: false });
+      const html = katex.renderToString(expr, { displayMode: false, throwOnError: false, strict: false, minRuleThickness: 0.075 });
       out += `<span class="katex-inline-wrap">${html}</span>`;
     } else if (tok.startsWith('**') && tok.endsWith('**')) {
       out += `<strong>${renderInlineToHtml(tok.slice(2, -2))}</strong>`;

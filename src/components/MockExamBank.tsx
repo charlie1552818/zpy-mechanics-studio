@@ -1959,6 +1959,43 @@ export function MockExamBank({
                     );
                   })()}
 
+                  {/* Curated Core Textbook Direct Page-Jump Strip */}
+                  {(currentQ.textbookRefs?.length ?? 0) > 0 && (
+                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起始页">
+                      <div className="textbook-ref-strip__head">
+                        <BookOpen size={14} aria-hidden="true" />
+                        <span>对应核心教材精读</span>
+                        <span className="textbook-ref-strip__hint">· 点击直达原书对应章节起始页</span>
+                      </div>
+                      <div className="textbook-ref-strip__list">
+                        {currentQ.textbookRefs!.map((ref, idx) => (
+                          <button
+                            key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
+                            type="button"
+                            className="textbook-ref-btn"
+                            title={`打开 ${ref.bookTitle}（${ref.topic}），定位到第 ${ref.pageNum} 页`}
+                            onClick={() =>
+                              onOpenPdf({
+                                kind: 'pdf',
+                                pdfUrl: ref.pdfUrl,
+                                title: ref.bookTitle,
+                                subtitle: `${ref.topic} · ${ref.docFile}`,
+                                pageNum: ref.pageNum,
+                                totalPages: ref.totalPages,
+                              })
+                            }
+                          >
+                            <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
+                            <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                            <span className="textbook-ref-btn__page">
+                              P{ref.pageNum}/{ref.totalPages}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Source Chips & Deep Walkthrough Link */}
                   {(currentQ.sourcePdf ||
                     (currentQ.pptAnchors?.length ?? 0) > 0 ||
@@ -2310,6 +2347,40 @@ export function MockExamBank({
                   <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
                     <RichExamContent markdown={q.answerMarkdown} />
                   </div>
+                  {(q.textbookRefs?.length ?? 0) > 0 && (
+                    <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起始页">
+                      <div className="textbook-ref-strip__head">
+                        <BookOpen size={14} aria-hidden="true" />
+                        <span>对应核心教材精读</span>
+                        <span className="textbook-ref-strip__hint">· 一键跳页</span>
+                      </div>
+                      <div className="textbook-ref-strip__list">
+                        {q.textbookRefs!.map((ref, idx) => (
+                          <button
+                            key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
+                            type="button"
+                            className="textbook-ref-btn"
+                            onClick={() =>
+                              onOpenPdf({
+                                kind: 'pdf',
+                                pdfUrl: ref.pdfUrl,
+                                title: ref.bookTitle,
+                                subtitle: `${ref.topic} · ${ref.docFile}`,
+                                pageNum: ref.pageNum,
+                                totalPages: ref.totalPages,
+                              })
+                            }
+                          >
+                            <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
+                            <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                            <span className="textbook-ref-btn__page">
+                              P{ref.pageNum}/{ref.totalPages}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

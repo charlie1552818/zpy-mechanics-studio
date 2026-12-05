@@ -142,5 +142,9 @@
   <path d="M 72.54 229.93 A 7.22 7.22 0 0 0 83.54 221.53 A 7.98 7.98 0 0 1 72.54 229.93 Z" fill="#C1D4DF" opacity="0.72"/>
   <ellipse cx="75.48" cy="222.87" rx="2.02" ry="1.18" transform="rotate(-35 75.48 222.87)" fill="#FFFFFF" opacity="0.88"/>
   <text x="78.00" y="304.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">10 个小球 P₀~P₉</text>
-  <text x="78.00" y="322.00" text-anchor="middle" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="400" font-size="12" fill="#6B655B">eᵢ = √(i/9)</text>
+  <g fill="#6B655B">
+    <text x="47.00" y="322.00" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12.5">e<tspan dy="3" font-size="9" font-style="normal">i</tspan><tspan dy="-3" font-style="normal"> =</tspan></text>
+    <path d="M 76.0 317.5 L 78.2 317.5 L 80.6 322.8 L 84.2 310.2 L 106.5 310.2" fill="none" stroke="#6B655B" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="95.00" y="322.00" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12">i<tspan font-style="normal">/9</tspan></text>
+  </g>
 </svg>

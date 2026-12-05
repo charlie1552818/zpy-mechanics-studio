@@ -476,7 +476,7 @@ const RAW = {
     "lxsj-15th-exam.pdf": {
       "pdfUrl": "materials/lxsj/lxsj-15th-exam.pdf",
       "totalSlides": 3,
-      "displayName": "第15届（2025）个人赛试题（国防科大·力"
+      "displayName": "第15届（2025）个人赛试题（国防科大）"
     },
     "lxsj-15th-nudt-reform.pdf": {
       "pdfUrl": "materials/lxsj/lxsj-15th-nudt-reform.pdf",

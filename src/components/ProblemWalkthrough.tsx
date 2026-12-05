@@ -21,7 +21,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import type { Chapter, Problem, UserAnnotationState } from '../types';
+import type { Chapter, ContextDrawerTarget, Problem, UserAnnotationState } from '../types';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LocatorBar, VerbatimCitationBlock } from './VerbatimLocatorBar';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
@@ -63,6 +63,7 @@ interface Props {
   onPracticeReset: (pid: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
+  onOpenPdf: (target: Extract<ContextDrawerTarget, { kind: 'pdf' }>) => void;
 }
 
 type TypeFilter = 'all' | 'mcq' | 'short_answer' | 'calculation' | 'comprehensive';
@@ -99,6 +100,7 @@ export function ProblemWalkthrough({
   onPracticeReset,
   onOpenContext,
   onOpenPptRef,
+  onOpenPdf,
 }: Props) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -168,37 +170,85 @@ export function ProblemWalkthrough({
 
   const renderDirectLocateBar = (prob: Problem) => {
     const pptChips = parsePptRefChips(prob.pptRef, prob.chapterId);
-    const tbLocators = prob.triggers.slice(0, 2).map((t) => t.locator);
-    if (pptChips.length === 0 && tbLocators.length === 0) return null;
+    const seenCorpus = new Set<string>();
+    const tbLocators = prob.triggers
+      .map((t) => t.locator)
+      .filter((loc) => {
+        if (seenCorpus.has(loc.corpusId)) return false;
+        seenCorpus.add(loc.corpusId);
+        return true;
+      })
+      .slice(0, 2);
+    const tbRefs = prob.textbookRefs ?? [];
+    if (pptChips.length === 0 && tbLocators.length === 0 && tbRefs.length === 0) return null;
 
     return (
-      <div className="source-chip-row" aria-label="本题直达 PPT 与教材定位">
-        <span className="source-chip-row__label">直达原件：</span>
-        {pptChips.map((chip) => (
-          <button
-            key={`${chip.docFile}-${chip.slideNum}`}
-            type="button"
-            className="source-chip"
-            onClick={() => onOpenPptRef(chip.docFile, chip.slideNum)}
-          >
-            <Presentation size={13} aria-hidden="true" />
-            <span>PPT {chip.label}</span>
-          </button>
-        ))}
-        {tbLocators.map((loc, idx) => (
-          <button
-            key={`${loc.corpusId}-${idx}`}
-            type="button"
-            className="source-chip source-chip--muted"
-            onClick={() => onOpenContext(loc.corpusId)}
-          >
-            <BookOpen size={13} aria-hidden="true" />
-            <span>
-              教材 {loc.section || loc.chapter} {loc.page}
-            </span>
-          </button>
-        ))}
-      </div>
+      <>
+        {tbRefs.length > 0 && (
+          <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起始页">
+            <div className="textbook-ref-strip__head">
+              <BookOpen size={14} aria-hidden="true" />
+              <span>对应核心教材精读</span>
+              <span className="textbook-ref-strip__hint">· 点击直达原书对应章节起始页</span>
+            </div>
+            <div className="textbook-ref-strip__list">
+              {tbRefs.map((ref, idx) => (
+                <button
+                  key={`${ref.pdfUrl}-${ref.pageNum}-${idx}`}
+                  type="button"
+                  className="textbook-ref-btn"
+                  title={`打开 ${ref.bookTitle}（${ref.topic}），定位到第 ${ref.pageNum} 页`}
+                  onClick={() =>
+                    onOpenPdf({
+                      kind: 'pdf',
+                      pdfUrl: ref.pdfUrl,
+                      title: ref.bookTitle,
+                      subtitle: `${ref.topic} · ${ref.docFile}`,
+                      pageNum: ref.pageNum,
+                      totalPages: ref.totalPages,
+                    })
+                  }
+                >
+                  <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
+                  <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                  <span className="textbook-ref-btn__page">
+                    P{ref.pageNum}/{ref.totalPages}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {(pptChips.length > 0 || tbLocators.length > 0) && (
+          <div className="source-chip-row" aria-label="本题直达原卷与教材摘录">
+            <span className="source-chip-row__label">直达原件：</span>
+            {pptChips.map((chip) => (
+              <button
+                key={`${chip.docFile}-${chip.slideNum}`}
+                type="button"
+                className="source-chip"
+                onClick={() => onOpenPptRef(chip.docFile, chip.slideNum)}
+              >
+                <Presentation size={13} aria-hidden="true" />
+                <span>原卷 {chip.label}</span>
+              </button>
+            ))}
+            {tbLocators.map((loc, idx) => (
+              <button
+                key={`${loc.corpusId}-${idx}`}
+                type="button"
+                className="source-chip source-chip--muted"
+                onClick={() => onOpenContext(loc.corpusId)}
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>
+                  摘录 {loc.section || loc.chapter} {loc.page}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </>
     );
   };
 
@@ -745,9 +795,9 @@ export function ProblemWalkthrough({
                           {activeProblem.triggers.map((t, idx) => (
                             <div key={idx} className="trigger-card">
                               <div className="trigger-pair">
-                                <span className="trigger-pair__cue">「{t.stemClause}」</span>
+                                <span className="trigger-pair__cue">「<RichInline text={t.stemClause} />」</span>
                                 <ArrowRight size={13} className="trigger-pair__arrow" aria-hidden="true" />
-                                <span className="badge badge--accent">{t.knowledgePoint}</span>
+                                <span className="badge badge--accent"><RichInline text={t.knowledgePoint} /></span>
                               </div>
                               <p className="trigger-card__why">
                                 <RichInline text={t.why} />
@@ -789,7 +839,7 @@ export function ProblemWalkthrough({
                                       opt.isCorrect ? 'badge badge--success' : 'badge badge--error'
                                     }
                                   >
-                                    {opt.isCorrect ? '正确 ✓' : '排除 ✕'} · {opt.examReadyVerdict}
+                                    {opt.isCorrect ? '正确 ✓' : '排除 ✕'} · <RichInline text={opt.examReadyVerdict} />
                                   </span>
                                 </header>
                                 <p className="elim-card__body">
@@ -936,7 +986,7 @@ export function ProblemWalkthrough({
                                         ? '教材原话'
                                         : st.kind === 'ppt_priority'
                                           ? 'PPT 核心'
-                                          : st.derivedFromDefinition ?? '严格推导'}
+                                          : <RichInline text={st.derivedFromDefinition ?? '严格推导'} />}
                                     </span>
                                   </header>
                                   <div className="step-card__body">

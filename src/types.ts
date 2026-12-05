@@ -86,6 +86,15 @@ export interface AnnotationBundleItem {
   note: string;
 }
 
+export interface TextbookRefLink {
+  bookTitle: string;
+  topic: string;
+  pdfUrl: string;
+  docFile: string;
+  pageNum: number;
+  totalPages: number;
+}
+
 export interface Problem {
   id: string;
   chapterId: string;
@@ -102,6 +111,7 @@ export interface Problem {
   steps: WalkthroughStep[];
   annotationBundle: AnnotationBundleItem[];
   examReadyAnswer: string;
+  textbookRefs?: TextbookRefLink[];
   closingRecap: {
     oneSentenceCore: string;
     keyConditions: string;
@@ -216,6 +226,7 @@ export interface MockQuestion {
   diagramType?: DiagramType;
   sourceLabel?: string;
   sourcePdf?: MockQuestionSourcePdf | null;
+  textbookRefs?: TextbookRefLink[];
   isRealExam?: boolean;
   freq: number;
   appearsInPapers: number[];

@@ -1648,6 +1648,7 @@ export default function App() {
                   onPracticeReset={handlePracticeReset}
                   onOpenContext={handleOpenContext}
                   onOpenPptRef={handleOpenPptRef}
+                  onOpenPdf={handleOpenPdf}
                 />
               ) : (
                 <SkeletonCards count={4} label="正在载入经典真题精讲…" />
