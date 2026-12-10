@@ -2,6 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import katex from 'katex';
 import { BookOpen, Check, Copy } from 'lucide-react';
 import type { TextbookLocator, VerbatimCitation } from '../types';
+import { tokenizeAutoMath } from '../utils/autoMath';
 
 function safeRenderKatex(expr: string, displayMode: boolean): string {
   try {
@@ -9,15 +10,36 @@ function safeRenderKatex(expr: string, displayMode: boolean): string {
       throwOnError: false,
       displayMode,
       strict: 'ignore',
-      minRuleThickness: 0.075,
+      minRuleThickness: 0.085,
     });
   } catch {
     return expr;
   }
 }
 
+function renderAutoRuns(segment: string) {
+  const parts = tokenizeAutoMath(segment);
+  if (parts.length === 0) return segment;
+  if (parts.length === 1 && parts[0].kind === 'text') return segment;
+  return (
+    <>
+      {parts.map((p, idx) =>
+        p.kind === 'text' ? (
+          <Fragment key={idx}>{p.val}</Fragment>
+        ) : (
+          <span
+            key={idx}
+            className="katex-inline-wrap katex-inline-wrap--auto"
+            dangerouslySetInnerHTML={{ __html: safeRenderKatex(p.val, false) }}
+          />
+        ),
+      )}
+    </>
+  );
+}
+
 function renderPlainWithHighlight(segment: string, highlight?: string) {
-  if (!highlight || !highlight.trim()) return segment;
+  if (!highlight || !highlight.trim()) return renderAutoRuns(segment);
   const q = highlight.trim();
   const lowerSeg = segment.toLowerCase();
   const lowerQ = q.toLowerCase();
@@ -31,15 +53,15 @@ function renderPlainWithHighlight(segment: string, highlight?: string) {
     pos = lowerSeg.indexOf(lowerQ, cursor);
   }
   if (cursor < segment.length) parts.push(segment.slice(cursor));
-  if (parts.length === 1 && typeof parts[0] === 'string') return segment;
+  if (parts.length === 1 && typeof parts[0] === 'string') return renderAutoRuns(segment);
   return (
     <>
       {parts.map((p, idx) =>
         typeof p === 'string' ? (
-          <Fragment key={idx}>{p}</Fragment>
+          <Fragment key={idx}>{renderAutoRuns(p)}</Fragment>
         ) : (
           <mark key={idx} className="verbatim-mark">
-            {p.mark}
+            {renderAutoRuns(p.mark)}
           </mark>
         ),
       )}
@@ -50,7 +72,6 @@ function renderPlainWithHighlight(segment: string, highlight?: string) {
 function cleanSnippetRaw(text: string, stripBoxDrawing: boolean): string {
   let out = text;
   if (stripBoxDrawing) {
-    // Clean Word table box-drawing borders (│ ─ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ┃ ━ ═) into tidy separators
     out = out
       .replace(/[┌┐└┘├┤┬┴┼─━═]{2,}/g, ' ')
       .replace(/\s*[│┃║]\s*/g, ' · ')
@@ -63,9 +84,8 @@ function cleanSnippetRaw(text: string, stripBoxDrawing: boolean): string {
 
 /**
  * Renders verbatim textbook quotes and search snippets cleanly:
- * - Parses $$...$$, $...$, `code`, **bold**, and bare LaTeX expressions (\times, \le, \text{...}, \frac{...}{...}) via KaTeX
- * - Cleans Word box-drawing border artifacts when requested
- * - Highlights search or key phrases with a marker-style <mark className="verbatim-mark">
+ * - Parses ==highlight==, $$...$$, \[...\], $...$, \(...\), `code`, **bold**, bare LaTeX, and auto-math numbers/variables via KaTeX
+ * - Highlights search or key phrases with warm amber fluorescent <mark className="verbatim-mark"> (Jiangxi Zhuokai)
  */
 export function HighlightedText({
   text,
@@ -76,45 +96,69 @@ export function HighlightedText({
   highlight?: string;
   cleanBoxDrawing?: boolean;
 }) {
-  const tokens = useMemo(() => {
+  const prepared = useMemo(() => {
     const cleaned = cleanSnippetRaw(text, cleanBoxDrawing);
+    if (!highlight || !highlight.trim()) return cleaned;
+    const target = highlight.trim();
+    const idx = cleaned.toLowerCase().indexOf(target.toLowerCase());
+    if (idx !== -1 && target.includes('$')) {
+      return `${cleaned.slice(0, idx)}==${cleaned.slice(idx, idx + target.length)}==${cleaned.slice(idx + target.length)}`;
+    }
+    return cleaned;
+  }, [text, highlight, cleanBoxDrawing]);
+
+  const tokens = useMemo(() => {
     const out: Array<
       | { kind: 'text'; val: string }
+      | { kind: 'mark'; val: string }
       | { kind: 'math'; val: string; display: boolean }
       | { kind: 'code'; val: string }
       | { kind: 'bold'; val: string }
     > = [];
 
     const re =
-      /\$\$([^$]+)\$\$|\$([^$\n]+)\$|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(\\(?:frac\{[^{}]+\}\{[^{}]+\}|(?:text|mathrm|operatorname|mathbf)\{[^{}]+\}|(?:times|cdot|le|leq|ge|geq|neq|ne|approx|pm|infty|dots|cdots|ldots|to|rightarrow|leftarrow|Rightarrow|in|notin|subset|cup|cap|lfloor|rfloor|lceil|rceil|log_2|log|sum|prod)\b))/g;
+      /==([^\n]+?)==|\$\$([^$]+)\$\$|\\\[([\s\S]+?)\\\]|\$([^$\n]+)\$|\\\(([^\n]+?)\\\)|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(\\(?:frac\{[^{}]+\}\{[^{}]+\}|(?:text|mathrm|operatorname|mathbf)\{[^{}]+\}|(?:times|cdot|le|leq|ge|geq|neq|ne|approx|pm|infty|dots|cdots|ldots|to|rightarrow|leftarrow|Rightarrow|in|notin|subset|cup|cap|lfloor|rfloor|lceil|rceil|log_2|log|sum|prod)\b))/g;
     let last = 0;
     let m: RegExpExecArray | null;
-    while ((m = re.exec(cleaned)) !== null) {
+    while ((m = re.exec(prepared)) !== null) {
       if (m.index > last) {
-        out.push({ kind: 'text', val: cleaned.slice(last, m.index) });
+        out.push({ kind: 'text', val: prepared.slice(last, m.index) });
       }
       if (m[1] !== undefined) {
-        out.push({ kind: 'math', val: m[1], display: true });
+        out.push({ kind: 'mark', val: m[1] });
       } else if (m[2] !== undefined) {
-        out.push({ kind: 'math', val: m[2], display: false });
+        out.push({ kind: 'math', val: m[2], display: true });
       } else if (m[3] !== undefined) {
-        out.push({ kind: 'code', val: m[3] });
+        out.push({ kind: 'math', val: m[3], display: true });
       } else if (m[4] !== undefined) {
-        out.push({ kind: 'bold', val: m[4] });
+        out.push({ kind: 'math', val: m[4], display: false });
       } else if (m[5] !== undefined) {
         out.push({ kind: 'math', val: m[5], display: false });
+      } else if (m[6] !== undefined) {
+        out.push({ kind: 'code', val: m[6] });
+      } else if (m[7] !== undefined) {
+        out.push({ kind: 'bold', val: m[7] });
+      } else if (m[8] !== undefined) {
+        out.push({ kind: 'math', val: m[8], display: false });
       }
       last = re.lastIndex;
     }
-    if (last < cleaned.length) {
-      out.push({ kind: 'text', val: cleaned.slice(last) });
+    if (last < prepared.length) {
+      out.push({ kind: 'text', val: prepared.slice(last) });
     }
     return out;
-  }, [text, cleanBoxDrawing]);
+  }, [prepared]);
 
   return (
     <>
       {tokens.map((tok, i) => {
+        if (tok.kind === 'mark') {
+          return (
+            <mark key={i} className="verbatim-mark">
+              <HighlightedText text={tok.val} />
+            </mark>
+          );
+        }
         if (tok.kind === 'math') {
           return (
             <span

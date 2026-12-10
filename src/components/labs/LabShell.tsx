@@ -75,7 +75,9 @@ export function LabShell({
             <span className="badge badge--accent badge--xs">{moduleTag}</span>
             <span className="badge badge--xs">先预测 → 拖拽实验 → 解释差异</span>
           </div>
-          <h4 className="lab-card__title">{title}</h4>
+          <h4 className="lab-card__title">
+            <RichInline text={title} />
+          </h4>
           <p className="lab-card__sub">
             <RichInline text={subtitle} />
           </p>
@@ -178,7 +180,9 @@ export function LabShell({
 
         <div className="lab-stage__state" aria-live="polite">
           <span className="lab-stage__state-dot" aria-hidden="true" />
-          <span>{stateSummary}</span>
+          <span>
+            <RichInline text={stateSummary} />
+          </span>
         </div>
 
         <div className="lab-controls">{controls}</div>

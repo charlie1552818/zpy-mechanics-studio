@@ -240,10 +240,10 @@ export const STUDY_INDEX: StudyIndex = {
     {
       "id": "kc-ch6-2",
       "chapterId": "ch6",
-      "title": "自由落体冲击动荷系数 K_d 与缓冲柔度优化",
+      "title": "自由落体冲击动荷系数 $K_d$ 与缓冲柔度优化",
       "syllabusTag": "A类专题·动载荷",
       "anchorCount": 1,
-      "searchText": "自由落体冲击动荷系数 K_d 与缓冲柔度优化 A类专题·动载荷 自由落体冲击动荷系数 $K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$，突然加载（$h=0$）时 $K_d = 2$ 串联缓冲弹簧增大总静位移 $\\Delta_{st} = \\Delta_{\\text{梁}} + \\Delta_{\\text{弹}}$，显著降低最大动应力 水平匀速冲击无重力势能项，回归能量守恒 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2 \\Rightarr"
+      "searchText": "自由落体冲击动荷系数 $K_d$ 与缓冲柔度优化 A类专题·动载荷 自由落体冲击动荷系数 $K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$，突然加载（$h=0$）时 $K_d = 2$ 串联缓冲弹簧增大总静位移 $\\Delta_{st} = \\Delta_{\\text{梁}} + \\Delta_{\\text{弹}}$，显著降低最大动应力 水平匀速冲击无重力势能项，回归能量守恒 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2 \\Righta"
     },
     {
       "id": "kc-ch6-3",

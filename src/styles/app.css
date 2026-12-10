@@ -89,6 +89,13 @@
   height: 100%;
   gap: var(--space-1);
   min-width: 0;
+  flex: 0 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.primary-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .primary-tab {
@@ -96,7 +103,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 0;
   background: transparent;
   color: var(--color-text-2);
@@ -104,6 +111,7 @@
   font-weight: 500;
   line-height: 1.45;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
@@ -4266,7 +4274,33 @@
 /* =====================================================================
  * Responsive Breakpoints (1180 / 1024 / 768 / 640 / 375)
  * ===================================================================== */
-@media (max-width: 1180px) {
+@media (max-width: 1400px) {
+  .topbar__inner {
+    gap: var(--space-2);
+  }
+  .brand__name {
+    font-size: 15px;
+  }
+  .primary-tab {
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 13.5px;
+  }
+  .topbar-search-btn {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .topbar-search-btn .kbd-hint {
+    display: none;
+  }
+  .progress-widget {
+    padding: 0 9px 0 7px;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 1220px) {
   .primary-tab__full {
     display: none;
   }
@@ -4274,13 +4308,29 @@
     display: inline;
   }
   .primary-tab {
-    padding: 0 10px;
+    padding: 0 9px;
   }
   .topbar-search-btn__label {
     display: none;
   }
   .module-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .brand__name {
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .progress-widget__sep,
+  .progress-widget__acc {
+    display: none;
+  }
+  .srs-due-pill {
+    padding: 0 7px;
+    font-size: 11.5px;
   }
 }
 
@@ -6316,4 +6366,342 @@
   color: var(--color-success);
   background: var(--color-success-soft);
   border: 1px solid var(--color-success-border);
+}
+
+/* =====================================================================
+ * v22: PingFang + JiangxiZhuokai Highlights, High-Distinction KaTeX &
+ *      Reference-Grade Dual-Column Textbook Folio Cards
+ * ===================================================================== */
+
+/* 1. Warm Amber Fluorescent Highlight Mark (JiangxiZhuokai + Orange Underline) */
+.verbatim-mark {
+  font-family: var(--font-highlight);
+  font-size: 1.07em;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  background: var(--color-textbook-mark);
+  color: var(--color-textbook-mark-ink);
+  padding: 1px 5px 2px;
+  border-bottom: 2px solid var(--color-textbook-mark-line);
+  border-radius: 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 2. Option A JiangxiZhuokai Emphasis Surfaces (Margin Notes, Pitfalls, Key Conclusions) */
+.margin-note-body,
+.key-highlight-text,
+.callout--warning .callout__body,
+.high-conf-alert,
+.blueprint-pitfall,
+.rich-exam__quote {
+  font-family: var(--font-highlight);
+  font-size: 1.04rem;
+  line-height: 1.78;
+  letter-spacing: 0.012em;
+}
+.role-card--answer strong,
+.role-card--guide strong,
+.lab-predict__fb strong {
+  font-family: var(--font-highlight);
+  font-weight: 600;
+  letter-spacing: 0.012em;
+}
+
+/* Always protect KaTeX math typography inside JiangxiZhuokai highlight contexts */
+.verbatim-mark .katex,
+.margin-note-body .katex,
+.key-highlight-text .katex,
+.callout .katex,
+.high-conf-alert .katex,
+.rich-exam__quote .katex,
+strong .katex {
+  font-family: KaTeX_Main, "STIX Two Text", serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-math-ink);
+}
+
+/* 3. High-Distinction KaTeX Typography & Formula Readability */
+.katex-inline-wrap {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline: 0.13em;
+  color: var(--color-math-ink);
+}
+.katex-inline-wrap .katex {
+  font-size: 1.08em;
+  line-height: 1.25;
+}
+.katex-inline-wrap--auto {
+  margin-inline: 0.09em;
+}
+.katex-inline-wrap--auto .katex {
+  font-size: 1.05em;
+}
+.katex-display-wrap,
+.katex-block-wrap {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--color-math-block-bg);
+  border: 1px solid var(--color-math-block-border);
+  border-left: 3px solid var(--color-textbook-mark-line);
+  color: var(--color-math-ink);
+}
+.katex-display-wrap .katex,
+.katex-block-wrap .katex {
+  font-size: 1.15em;
+}
+.katex .sqrt > .root {
+  margin-left: 0.25em;
+}
+
+/* 4. Dual-Column Side-by-Side Textbook Folio Card (Matching Reference Layout) */
+.solution-folio-section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.solution-folio-section__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-13);
+  font-weight: 700;
+  color: var(--color-warning);
+  letter-spacing: 0.01em;
+}
+.folio-quote-card {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-textbook-bg);
+  border: 1px solid var(--color-textbook-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.folio-quote-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--color-textbook-border);
+}
+.folio-quote-card__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.folio-page-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-textbook-border);
+}
+.folio-star-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9A5508;
+  background: #FEF3D1;
+  border: 1px solid #DF9E38;
+}
+[data-theme='dark'] .folio-star-tag {
+  color: #FCD34D;
+  background: rgba(217, 119, 6, 0.22);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+.folio-read-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success-border);
+}
+.folio-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.folio-copy-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+.folio-quote-card__body {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+.folio-quote-card__foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.folio-locator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  color: var(--color-text-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-textbook-border);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.folio-locator-pill:hover {
+  border-color: var(--color-textbook-mark-line);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+.folio-locator-pill--static {
+  cursor: default;
+}
+.folio-locator-pill__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.folio-locator-pill__chev {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.folio-note-card {
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.folio-note-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.folio-note-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.folio-note-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.folio-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-text-2);
+  cursor: pointer;
+  user-select: none;
+}
+.folio-check-label input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-success);
+  cursor: pointer;
+}
+.folio-check-label--checked {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.folio-note-card__editor {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.folio-textarea {
+  background: var(--color-surface);
+  font-size: 13px;
+  min-height: 60px;
+}
+.folio-note-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.folio-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.folio-next-btn:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+/* 5. Mindmap Inline KaTeX Node Rendering */
+.mindmap-katex-node {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  line-height: 1.2;
+  color: #1E1B18;
+}
+.mindmap-katex-node .katex {
+  font-size: 1.02em;
+  color: #1E1B18 !important;
 }

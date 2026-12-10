@@ -837,9 +837,11 @@ export function KnowledgeFramework({
                 aria-pressed={isSel}
                 onClick={() => setActiveLabId(lab.id)}
               >
-                <span className="lab-launcher-btn__title">{lab.title}</span>
+                <span className="lab-launcher-btn__title">
+                  <RichInline text={lab.title} />
+                </span>
                 <span className="lab-launcher-btn__meta">
-                  {lab.moduleLabel} · 针对误区：{lab.misconception}
+                  {lab.moduleLabel} · 针对误区：<RichInline text={lab.misconception} />
                 </span>
               </button>
             );
@@ -1053,7 +1055,9 @@ export function KnowledgeFramework({
             style={tIdx > 0 ? { marginTop: 'var(--space-5)' } : undefined}
           >
             <div className="table-card__head">
-              <h3>{tbl.title}</h3>
+              <h3>
+                <RichInline text={tbl.title} />
+              </h3>
             </div>
             <div className="table-scroll">
               <table className="data-table">

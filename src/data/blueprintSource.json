@@ -91,7 +91,7 @@
       "冲击动荷系数：$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$（突加 $h=0\\Rightarrow K_d=2$）；电桥 $\\varepsilon_{\\text{读}}=\\varepsilon_1-\\varepsilon_2+\\varepsilon_3-\\varepsilon_4$",
       "对称结构：对称荷载 $\\Rightarrow Q=0$；反对称荷载 $\\Rightarrow N=0,\\; M=0$"
     ],
-    "examTraps": "图乘法中形心纵标 $y_C$ 必须取自**直线**弯矩图；实验电测「0° 测弯、±45° 测扭、相邻臂相减」可一举实现温补与解耦！",
+    "examTraps": "图乘法中形心纵标 $y_C$ 必须取自**直线**弯矩图；实验电测「0° 测弯、$\\pm$45° 测扭、相邻臂相减」可一举实现温补与解耦！",
     "pptFile": "lxsj-14th-team-review.pdf",
     "textbookDoc": "structural-mechanics-guide.pdf"
   }

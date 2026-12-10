@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import katex from 'katex';
 import {
   Download,
   Hand,
@@ -45,6 +46,44 @@ function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
+function decodeXmlAttr(s: string): string {
+  return s
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function escapeHtmlPlain(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderMindmapMixedLatex(src: string): string {
+  const re = /\$([^$\n]+)\$/g;
+  let out = '';
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) {
+    if (m.index > last) out += escapeHtmlPlain(src.slice(last, m.index));
+    try {
+      out += katex.renderToString(m[1].trim(), {
+        displayMode: false,
+        throwOnError: false,
+        strict: 'ignore',
+        minRuleThickness: 0.08,
+      });
+    } catch {
+      out += escapeHtmlPlain(m[1]);
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < src.length) out += escapeHtmlPlain(src.slice(last));
+  return out;
+}
+
 function parseSvgMarkup(raw: string): ParsedSvg | null {
   const openMatch = raw.match(/<svg\b[^>]*>/i);
   const closeIdx = raw.lastIndexOf('</svg>');
@@ -71,6 +110,27 @@ function parseSvgMarkup(raw: string): ParsedSvg | null {
   inner = inner.replace(
     /<rect\s+width=['"]100%['"]\s+height=['"]100%['"]([^>]*?)\/>/i,
     `<rect x='0' y='0' width='${w}' height='${h}'$1/>`,
+  );
+
+  // Upgrade <text ... data-latex="..."> nodes to crisp inline KaTeX foreignObject
+  inner = inner.replace(
+    /<text([^>]*?)data-latex="([^"]+)"([^>]*?)>[^<]*<\/text>/g,
+    (full, pre, latexAttr, post) => {
+      const attrs = `${pre} ${post}`;
+      const xM = attrs.match(/\bx=['"]([^'"]+)['"]/);
+      const yM = attrs.match(/\by=['"]([^'"]+)['"]/);
+      if (!xM || !yM) return full;
+      const x = parseFloat(xM[1]);
+      const y = parseFloat(yM[1]);
+      const fsM = attrs.match(/\bfont-size=['"]([^'"]+)['"]/);
+      const fs = fsM ? parseFloat(fsM[1]) : 12.8;
+      const fillM = attrs.match(/\bfill=['"]([^'"]+)['"]/);
+      const fill = fillM ? fillM[1] : '#1E1B18';
+      const html = renderMindmapMixedLatex(decodeXmlAttr(latexAttr));
+      const foY = (y - fs * 1.48).toFixed(1);
+      const foH = Math.max(30, Math.round(fs * 2.4));
+      return `<foreignObject x="${x}" y="${foY}" width="620" height="${foH}" style="overflow:visible;pointer-events:none;"><div xmlns="http://www.w3.org/1999/xhtml" class="mindmap-katex-node" style="font-size:${fs}px;color:${fill};">${html}</div></foreignObject>`;
+    },
   );
 
   return { w, h, inner };

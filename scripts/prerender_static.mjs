@@ -14,21 +14,69 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+function renderAutoPlainHtml(seg) {
+  // Upgrade standalone numbers / percentages / degrees / Greek symbols / single CJK-bounded variables via KaTeX
+  const protectedRe =
+    /\b(?:MIT|Ph|Ch|Sec|Vol|Fig|Eq|No|Part|Lec|P)\s*\.?\s*\d+(?:[.\-–—]\d+)?[A-Za-z]?\b|\b\d{4}-\d{1,2}-\d{1,2}\b|§\s*\d+/g;
+  const protectedRanges = [];
+  let pm;
+  while ((pm = protectedRe.exec(seg)) !== null) {
+    protectedRanges.push([pm.index, pm.index + pm[0].length]);
+  }
+  const isProt = (a, b) => protectedRanges.some(([ps, pe]) => a < pe && b > ps);
+
+  const numRe = /(?<![A-Za-z0-9_])[+-]?\d+(?:\.\d+)?(?:\s*%|°)?(?![A-Za-z0-9_])/g;
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = numRe.exec(seg)) !== null) {
+    const start = m.index;
+    const raw = m[0];
+    const end = start + raw.length;
+    if (isProt(start, end)) continue;
+    if (/^(?:19|20)\d{2}$/.test(raw) && /^[年届]/.test(seg.slice(end).trimStart())) continue;
+    if (start > last) out += escapeHtml(seg.slice(last, start));
+    const expr = raw.replace(/%/g, '\\%').replace(/°/g, '^\\circ');
+    const html = katex.renderToString(expr, {
+      displayMode: false,
+      throwOnError: false,
+      strict: 'ignore',
+      minRuleThickness: 0.085,
+    });
+    out += `<span class="katex-inline-wrap katex-inline-wrap--auto">${html}</span>`;
+    last = end;
+  }
+  if (last < seg.length) out += escapeHtml(seg.slice(last));
+  return out;
+}
+
 function renderInlineToHtml(text) {
-  const tokenRe = /(\$\$[^$]+\$\$|\$[^$\n]+\$|\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+  const tokenRe = /(==[^\n]+?==|\$\$[^$]+\$\$|\$[^$\n]+\$|\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
   let out = '';
   let last = 0;
   let m;
   while ((m = tokenRe.exec(text)) !== null) {
-    if (m.index > last) out += escapeHtml(text.slice(last, m.index));
+    if (m.index > last) out += renderAutoPlainHtml(text.slice(last, m.index));
     const tok = m[0];
-    if (tok.startsWith('$$') && tok.endsWith('$$')) {
+    if (tok.startsWith('==') && tok.endsWith('==')) {
+      out += `<mark class="verbatim-mark">${renderInlineToHtml(tok.slice(2, -2))}</mark>`;
+    } else if (tok.startsWith('$$') && tok.endsWith('$$')) {
       const expr = tok.slice(2, -2).trim();
-      const html = katex.renderToString(expr, { displayMode: true, throwOnError: false, strict: false, minRuleThickness: 0.075 });
+      const html = katex.renderToString(expr, {
+        displayMode: true,
+        throwOnError: false,
+        strict: 'ignore',
+        minRuleThickness: 0.085,
+      });
       out += `<span class="katex-display-wrap">${html}</span>`;
     } else if (tok.startsWith('$') && tok.endsWith('$')) {
       const expr = tok.slice(1, -1).trim();
-      const html = katex.renderToString(expr, { displayMode: false, throwOnError: false, strict: false, minRuleThickness: 0.075 });
+      const html = katex.renderToString(expr, {
+        displayMode: false,
+        throwOnError: false,
+        strict: 'ignore',
+        minRuleThickness: 0.085,
+      });
       out += `<span class="katex-inline-wrap">${html}</span>`;
     } else if (tok.startsWith('**') && tok.endsWith('**')) {
       out += `<strong>${renderInlineToHtml(tok.slice(2, -2))}</strong>`;
@@ -39,7 +87,7 @@ function renderInlineToHtml(text) {
     }
     last = m.index + tok.length;
   }
-  if (last < text.length) out += escapeHtml(text.slice(last));
+  if (last < text.length) out += renderAutoPlainHtml(text.slice(last));
   return out;
 }
 
@@ -73,7 +121,7 @@ export const RENDERED_CHAPTER_BLUEPRINTS: RenderedChapterBlueprint[] = ${JSON.st
 `;
 fs.writeFileSync(path.join(root, 'src', 'data', 'blueprintHtml.generated.ts'), bpOut, 'utf-8');
 
-// 2. Build lightweight ~3KB studyIndex so Home & App shell don't eagerly load full 226KB studyData.json
+// 2. Build lightweight studyIndex so Home & App shell don't eagerly load full studyData.json
 const studyData = JSON.parse(
   fs.readFileSync(path.join(root, 'src', 'data', 'studyData.json'), 'utf-8'),
 );

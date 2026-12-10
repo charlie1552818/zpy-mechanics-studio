@@ -229,9 +229,27 @@ export interface MockQuestion {
   sourceLabel?: string;
   sourcePdf?: MockQuestionSourcePdf | null;
   textbookRefs?: TextbookRefLink[];
+  verbatimFolios?: QuestionVerbatimFolio[];
   isRealExam?: boolean;
   freq: number;
   appearsInPapers: number[];
+}
+
+export interface QuestionVerbatimFolio {
+  id: string;
+  bookTitle: string;
+  section: string;
+  pageLabel: string;
+  badgeText?: string;
+  excerpt: string;
+  highlight: string;
+  marginNote: string;
+  pdfUrl: string;
+  docFile: string;
+  pageNum: number;
+  endPageNum: number;
+  totalPages: number;
+  corpusId?: string;
 }
 
 export type ContextDrawerTarget =

@@ -314,7 +314,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第一章 运动方程",
           "number": "§5 习题",
-          "title": "§5 习题 · 习 题 试求下面在均匀重力场（重力加速度为 g) 中各系统的拉格朗日函数． 习题1 平面",
+          "title": "§5 习题 · 习题 试求下面在均匀重力场（重力加速度为 g) 中各系统的拉格朗日函数． 习题1 平面",
           "reason": "朗道 §5 习题：平面双摆与水平滑移摆拉格朗日函数（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 23,
@@ -356,7 +356,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第七章 正则方程",
           "number": "§41 习题",
-          "title": "§41 习题 · 习题 习题 试消去循环坐标少，求在外力场U （cp,0 ）中对称陀螺的罗斯函数，其 中心",
+          "title": "§41 习题 · 习题 试消去循环坐标 $\u000barphi$，求在外力场$U(\theta)$中对称陀螺的罗斯函数，其 中心",
           "reason": "朗道 §41 习题：劳斯函数消去对称陀螺循环坐标（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 153,
@@ -493,7 +493,7 @@
       "title": "2. 质心系等效法 / 瞬心法（几何直觉最强、秒杀专用）",
       "badge": "几何直觉最强 · 秒杀验算",
       "tone": "success",
-      "summary": "利用质心运动守恒与速度瞬心几何关系，一步读出等效转动惯量 I_eff = μ l²、圆锥摆共轴半径及椭圆轨迹曲率，10 秒完成考场秒杀与极限验算。",
+      "summary": "利用质心运动守恒与速度瞬心几何关系，一步读出等效转动惯量 $I_{\\mathrm{eff}} = \\mu l^2$、圆锥摆共轴半径及椭圆轨迹曲率，10 秒完成考场秒杀与极限验算。",
       "derivationMarkdown": "### 核心定位：几何直觉最强 · 10 秒心算与极限秒杀验算\n\n当系统在某方向合外力为零（如滑移摆水平方向无外力）或具有旋转轴对称性时，**质心系等效法 / 速度瞬心法**可以完全跳过繁琐代数，直接从几何比例写出等效转动惯量与圆锥摆角频率，是考场**第（1）（2）问秒杀验算**与**第（4）问椭圆曲率求张力**的制胜法宝。\n\n#### 1. 质心水平静止锁定两体位移反比\n因水平合外力 $\\sum F_x = 0$ 且系统从静止出发，系统质心 $C$ 的水平坐标 $X_C$ 恒定不变。设 $x_M, x_m$ 相对质心竖直线的水平坐标，则：\n$$M x_M + m x_m = 0, \\qquad x_m - x_M = l\\sin\\theta$$\n立即给出任意倾角 $\\theta$ 下的精确水平坐标（**对大角度也完全精确！**）：\n$$x_M = -\\frac{m}{M+m}l\\sin\\theta, \\qquad x_m = \\frac{M}{M+m}l\\sin\\theta$$\n\n#### 2. 秒杀第（1）问：微振动等效转动惯量 $I_{\\text{eff}}$\n在 $\\theta \\ll 1$ 时，$M$ 仅沿水平线做速度 $v_M = \\frac{m}{M+m}l\\dot{\\theta}$ 的平动，$m$ 在最低点切向亦水平、速度 $v_m = \\frac{M}{M+m}l\\dot{\\theta}$。两体相当于绕杆上**瞬时静止点 $P$**（距 $M$ 为 $r_M = \\frac{m}{M+m}l$、距 $m$ 为 $r_m = \\frac{M}{M+m}l$）作刚体定轴摆动！\n$$T \\approx \\frac{1}{2}M(r_M\\dot{\\theta})^2 + \\frac{1}{2}m(r_m\\dot{\\theta})^2 = \\frac{1}{2}\\underbrace{\\left(\\frac{Mm}{M+m}l^2\\right)}_{I_{\\text{eff}} = \\mu l^2}\\dot{\\theta}^2, \\qquad V \\approx \\frac{1}{2}mgl\\,\\theta^2$$\n一步读出：\n$$\\omega_0 = \\sqrt{\\frac{mgl}{\\mu l^2}} = \\sqrt{\\frac{m}{\\mu}\\frac{g}{l}} = \\sqrt{\\frac{M+m}{M}\\frac{g}{l}}$$\n（注意其中 $\\mu = \\dfrac{Mm}{M+m}$ 正是两体约化质量 Reduced Mass！）\n\n#### 3. 秒杀第（2）问：滑移圆锥摆任意倾角 $\\theta$ 频率\n在水平 $x\\text{--}y$ 面自由滑移的圆锥摆中，两质点绕通过质心 $C$ 的竖直轴作同角速度 $\\omega$ 的共轴圆周运动，半径恰为：\n$$r_M = \\frac{m}{M+m}l\\sin\\theta, \\qquad r_m = \\frac{M}{M+m}l\\sin\\theta$$\n对摆球 $m$ 写竖直平衡与向心力方程：$T\\cos\\theta = mg$，$T\\sin\\theta = m\\omega^2 r_m = \\mu\\omega^2 l\\sin\\theta$，相除立得：\n$$\\omega(\\theta) = \\sqrt{\\frac{mg}{\\mu l\\cos\\theta}} = \\sqrt{\\frac{M+m}{M}\\frac{g}{l\\cos\\theta}}$$\n当 $\\theta \\to 0$ 时 $\\cos\\theta \\to 1$，精确回归 $\\omega_0$！\n\n#### 4. 秒杀第（4）问：摆球 $m$ 的精确椭圆轨迹与曲率半径\n由 $x_m = a\\sin\\theta$（$a = \\dfrac{M}{M+m}l$）与 $z_m = -l\\cos\\theta$（$b = l$）消去 $\\theta$，立见摆球 $m$ 在实验室系中沿**精确椭圆**运动：\n$$\\frac{x_m^2}{a^2} + \\frac{z_m^2}{b^2} = 1, \\qquad a = \\frac{M}{M+m}l, \\quad b = l$$\n套用题目 Hint 给出的椭圆顶点曲率半径公式：\n- 在 $\\theta = \\frac{\\pi}{2}$（$x_m = a, z_m = 0$）：速度竖直向下，能量守恒得 $v_m^2 = 2gl$，水平曲率半径 $\\rho = \\dfrac{b^2}{a} = \\dfrac{M+m}{M}l$，水平向心加速度恰由杆张力提供：$T(\\pi/2) = \\dfrac{m v_m^2}{\\rho} = \\dfrac{2M}{M+m}mg$！\n- 在 $\\theta = \\pi$ 初始释放瞬间：$\\dot{\\theta}=0, \\ddot{\\theta}=0$，滑块与摆球瞬时加速度均为零，故 $T(\\pi) = -mg$（压力 $mg$ 托住摆球）！\n",
       "textbookRefs": [
         {
@@ -557,7 +557,7 @@
           "pdfUrl": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "docFile": "landau-vol1-mechanics-cn.pdf",
           "pageNum": 42,
-          "highlightNote": "简洁明快导出约化质量 μ = m₁m₂/(m₁+m₂) 与两体运动彻底分离。",
+          "highlightNote": "简洁明快导出约化质量 $\\mu = \\dfrac{m_1 m_2}{m_1 + m_2}$ 与两体运动彻底分离。",
           "previewClips": [
             {
               "page": 42,
@@ -639,7 +639,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第三章 运动方程的积分",
           "number": "§13 习题",
-          "title": "§13 习题 · 习题 习题 质点系由一个质量为M 的质点和n 个质量同为m 的质点组成．试 消去质心运动",
+          "title": "§13 习题 · 习题 质点系由一个质量为M 的质点和n 个质量同为m 的质点组成．试 消去质心运动",
           "reason": "朗道 §13 习题：M + n 个质点体系消去质心运动（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 43,
@@ -688,7 +688,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第二章 守恒定律",
           "number": "§8 习题",
-          "title": "§8 习题 · 习题 习题 求相对两个不同惯性参考系的作用量之间的变换关系 解：拉格朗日函数等于动能和势",
+          "title": "§8 习题 · 两个不同惯性参考系之间作用量与拉格朗日函数的伽利略变换关系",
           "reason": "朗道 §8 习题：惯性系变换与质心系作用量（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 31,
@@ -984,7 +984,7 @@
       "title": "3. 牛顿第二定律与达朗贝尔/乘子法（直求杆张力、脱离角与支座反力）",
       "badge": "约束反力 / 张力直求",
       "tone": "warn",
-      "summary": "遇到求特定瞬间的杆张力 T、脱离临界角 θ* 或滑轨法向反力 N 时，牛顿-欧拉定律（切/法向分解 + 能量守恒）、达朗贝尔动静法与拉格朗日乘子法是最直接的武器。",
+      "summary": "遇到求特定瞬间的杆张力 $T$、脱离临界角 θ* 或滑轨法向反力 N 时，牛顿-欧拉定律（切/法向分解 + 能量守恒）、达朗贝尔动静法与拉格朗日乘子法是最直接的武器。",
       "derivationMarkdown": "### 核心定位：直求杆张力 $T$、法向支持力 $N$ 与临界脱离角\n\n拉格朗日广义坐标法故意消除了理想约束反力；因此一旦题目要求求解**具体瞬间的杆张力 $T$、脱离角 $\\theta^*$ 或导轨压力 $N$**（如 2026 半决赛第 1 题的第 3、4 问），最清晰可靠的工具反而是 **牛顿第二定律（切向/法向分解 + 能量守恒）** 或 **第一类拉格朗日乘子法**。\n\n#### 1. 滑移摆平面运动的完整牛顿方程组\n取杆张力 $T$ 沿杆指向滑块 $M$ 为正（$T>0$ 拉力，$T<0$ 压力），导轨竖直向上支持力为 $N$：\n- **对滑块 $M$（水平方向）：**\n$$M\\ddot{x} = T\\sin\\theta$$\n- **对摆球 $m$（水平与竖直方向）：**\n$$m\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(x + l\\sin\\theta) = -T\\sin\\theta$$\n$$m\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(-l\\cos\\theta) = T\\cos\\theta - mg$$\n\n#### 2. 小角微振动线性化（$\\theta \\ll 1$）\n利用 $\\sin\\theta \\approx \\theta$、$\\cos\\theta \\approx 1$ 并忽略二阶小量 $\\dot{\\theta}^2$：\n1. 竖直方程退化为 $0 \\approx T - mg \\implies T \\approx mg$。\n2. 前两式相加验证水平质心静止：$M\\ddot{x} + m(\\ddot{x} + l\\ddot{\\theta}) = 0 \\implies \\ddot{x} = -\\dfrac{m}{M+m}l\\ddot{\\theta}$。\n3. 代入滑块方程 $M\\left(-\\dfrac{m}{M+m}l\\ddot{\\theta}\\right) = mg\\theta$，化简得：\n$$\\ddot{\\theta} + \\frac{M+m}{M}\\frac{g}{l}\\theta = 0 \\implies \\omega_0 = \\sqrt{\\frac{M+m}{M}\\frac{g}{l}}$$\n\n#### 3. 强项实战：第（3）问 $M \\to \\infty$ 倒立摆张力为零点\n当 $M \\to \\infty$ 时滑块静止（$x \\equiv 0$），摆球沿半径 $l$ 的圆弧从 $\\theta = \\pi$ 静止下落。\n- **能量守恒**：$\\dfrac{1}{2}ml^2\\dot{\\theta}^2 = mgl(1 + \\cos\\theta) \\implies l\\dot{\\theta}^2 = 2g(1+\\cos\\theta)$。\n- **沿杆径向牛顿第二定律**（指向支点为正）：\n$$T + mg\\cos\\theta = ml\\dot{\\theta}^2 = 2mg(1+\\cos\\theta) \\implies T(\\theta) = mg(2 + 3\\cos\\theta)$$\n令 $T(\\theta^*) = 0$，立即解得张力由压转拉的临界角：\n$$\\cos\\theta^* = -\\frac{2}{3} \\qquad \\left(\\theta^* = \\arccos\\!\\left(-\\frac{2}{3}\\right) \\approx 131.8^\\circ\\right)$$\n\n#### 4. 升级衔接：拉格朗日乘子法求约束反力\n若同时需要任意大角与多自由度下的约束力，可保留冗余坐标 $(x, x_m, z_m)$ 并引入约束 $f(x,x_m,z_m) = (x_m - x)^2 + z_m^2 - l^2 = 0$ 与拉格朗日乘子 $\\lambda$：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot{q}_k} - \\frac{\\partial L}{\\partial q_k} = \\lambda \\frac{\\partial f}{\\partial q_k}$$\n由广义约束力 $Q_k^{(c)} = \\lambda \\frac{\\partial f}{\\partial q_k}$ 直接读出杆张力大小 $T = 2\\lambda l$，兼具分析力学的无漏项优势与牛顿力学的显式内力输出。\n\n> **局限性提醒**：一旦进入大角多体非定常耦合（如双摆滑移系统），直接用牛顿法展开 $\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}(x + l_1\\sin\\theta_1 + l_2\\sin\\theta_2)$ 极易漏掉科氏/向心交叉项，此时务必先用拉格朗日法求运动方程，再用牛顿法或乘子法回代求张力。\n",
       "textbookRefs": [
         {
@@ -1048,7 +1048,7 @@
           "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
           "docFile": "morin-classical-mechanics.pdf",
           "pageNum": 199,
-          "highlightNote": "手把手演示如何在拉格朗日框架中释放约束、引入乘子 λ 直接求法向力与脱离点。",
+          "highlightNote": "手把手演示如何在拉格朗日框架中释放约束、引入乘子 $\\lambda$ 直接求法向力与脱离点。",
           "previewClips": [
             {
               "page": 199,
@@ -1350,7 +1350,7 @@
       "title": "4. 哈密顿正则方程 / 简正坐标矩阵法（3+ 自由度微振动通解）",
       "badge": "3+ 自由度通解 · 本征值矩阵",
       "tone": "info",
-      "summary": "多自由度耦合系统直接写出质量矩阵 M 与劲度矩阵 K，解久期方程 det(K − ω²M) = 0 一次性导出全部本征频率（含质心零频模态），并衔接哈密顿正则框架。",
+      "summary": "多自由度耦合系统直接写出质量矩阵 M 与劲度矩阵 K，解久期方程 $\\det(\\mathbf{K} - \\omega^2 \\mathbf{M}) = 0$ 一次性导出全部本征频率（含质心零频模态），并衔接哈密顿正则框架。",
       "derivationMarkdown": "### 核心定位：3 个以上自由度微振动通解与相空间正则架构\n\n当系统推广到**滑移双摆、多耦合振子或线性三原子分子**（3 个及以上自由度）时，手工消元变得笨拙且容易漏掉简并/零频模态。此时必须切换到理论力学最系统的双框架：**小振动广义本征值矩阵法（$\\mathbf{M}, \\mathbf{K}$ 久期方程）** 与 **哈密顿正则方程（Hamilton's Canonical Equations）**。\n\n#### 1. 平衡点二次型展开：写出质量矩阵 $\\mathbf{M}$ 与劲度矩阵 $\\mathbf{K}$\n在稳定平衡点 $q_i = 0$ 附近将拉格朗日量展开至二阶：\n$$L = \\frac{1}{2}\\sum_{i,j} M_{ij}\\dot{q}_i\\dot{q}_j - \\frac{1}{2}\\sum_{i,j} K_{ij}q_i q_j = \\frac{1}{2}\\dot{\\mathbf{q}}^{\\mathsf{T}}\\mathbf{M}\\dot{\\mathbf{q}} - \\frac{1}{2}\\mathbf{q}^{\\mathsf{T}}\\mathbf{K}\\mathbf{q}$$\n以 2026 半决赛第 1 题滑移摆为例，不预先消去 $x$，直接取 $\\mathbf{q} = (x, l\\theta)^{\\mathsf{T}}$，读出对称矩阵：\n$$\\mathbf{M} = \\begin{pmatrix} M+m & m \\\\ m & m \\end{pmatrix}, \\qquad \\mathbf{K} = \\begin{pmatrix} 0 & 0 \\\\ 0 & mg/l \\end{pmatrix}$$\n\n#### 2. 广义本征值久期方程自动吐出全部模态（含零频模态！）\n代入简谐试探解 $\\mathbf{q}(t) = \\mathbf{a}\\,e^{\\mathrm{i}\\omega t}$，得线性齐次方程 $(\\mathbf{K} - \\omega^2\\mathbf{M})\\mathbf{a} = \\mathbf{0}$，非平凡解条件为久期方程：\n$$\\det(\\mathbf{K} - \\omega^2\\mathbf{M}) = \\det\\begin{pmatrix} -\\omega^2(M+m) & -\\omega^2 m \\\\ -\\omega^2 m & \\frac{mg}{l} - \\omega^2 m \\end{pmatrix} = 0$$\n展开行列式：\n$$-\\omega^2\\left[(M+m)\\left(\\frac{mg}{l} - \\omega^2 m\\right) - \\omega^2 m^2\\right] = -\\omega^2 m\\left[\\frac{(M+m)g}{l} - M\\omega^2\\right] = 0$$\n自动解出两个物理本征模态：\n1. **零频平动模态** $\\omega_1^2 = 0$，本征矢 $\\mathbf{a}^{(1)} = (1, 0)^{\\mathsf{T}}$：对应整个系统以常速水平匀速平移（无恢复力，连续平移对称性的直接体现！）。\n2. **内部耦合振动模态** $\\omega_2^2 = \\dfrac{M+m}{M}\\dfrac{g}{l}$，本征矢 $\\mathbf{a}^{(2)} \\propto (-m, M+m)^{\\mathsf{T}}$：满足 $M x + m(x + l\\theta) = 0$，**自动保证了质心水平静止**！\n\n#### 3. 简正坐标同时对角化与自由度解耦\n由于 $\\mathbf{M}$ 正定对称、$\\mathbf{K}$ 实对称，存在模态矩阵 $\\mathbf{C}$ 使得 $\\mathbf{C}^{\\mathsf{T}}\\mathbf{M}\\mathbf{C} = \\mathbf{I}$ 且 $\\mathbf{C}^{\\mathsf{T}}\\mathbf{K}\\mathbf{C} = \\operatorname{diag}(\\omega_1^2, \\omega_2^2, \\dots)$。定义简正坐标 $\\mathbf{Q} = \\mathbf{C}^{-1}\\mathbf{q}$，系统彻底退耦为一组独立谐振子：\n$$L = \\frac{1}{2}\\sum_\\alpha \\left(\\dot{Q}_\\alpha^2 - \\omega_\\alpha^2 Q_\\alpha^2\\right) \\implies \\ddot{Q}_\\alpha + \\omega_\\alpha^2 Q_\\alpha = 0$$\n\n#### 4. 哈密顿正则框架（Legendre 变换与循环坐标）\n引入共轭动量 $p_i = \\dfrac{\\partial L}{\\partial \\dot{q}_i}$ 并做勒让德变换 $H(q, p) = \\sum_i p_i\\dot{q}_i - L$：\n$$\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}$$\n对滑移摆求出 $\\mathbf{M}^{-1} = \\frac{1}{Mm}\\begin{pmatrix} m & -m \\\\ -m & M+m \\end{pmatrix}$，立刻得到精确（含大角）哈密顿量：\n$$H(x,\\theta,p_x,p_\\theta) = \\frac{m l^2 p_x^2 - 2ml\\cos\\theta\\,p_x p_\\theta + (M+m)p_\\theta^2}{2ml^2\\left(M + m\\sin^2\\theta\\right)} - mgl\\cos\\theta$$\n由此 $\\dot{p}_x = -\\dfrac{\\partial H}{\\partial x} = 0 \\implies p_x = \\text{const}$ 一目了然，在 $p_x=0$ 子空间中 $H$ 直接退化为单自由度相空间流，方便衔接正则变换、作用-角变量与量子化！\n",
       "textbookRefs": [
         {
@@ -1818,7 +1818,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第七章 正则方程",
           "number": "§40 习题",
-          "title": "§40 习题 · 习题 习题 1 试求在笛卡儿坐标、柱坐标和球坐标下一个质点的哈密顿函数． 答案：在笛卡儿",
+          "title": "§40 习题 · 求质点在笛卡儿坐标、柱坐标和球坐标下的哈密顿函数 $H$",
           "reason": "朗道 §40 习题：构造哈密顿函数与正则方程（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 151,

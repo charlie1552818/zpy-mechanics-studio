@@ -132,8 +132,12 @@ export function CoreMethodsPanel({
               {method.textbookRefs.length} 处原书精确页 · {method.exercises.length} 道配套习题
             </span>
           </div>
-          <h2 className="cm-panel__title">{method.title}</h2>
-          <p className="cm-panel__sub">{method.summary}</p>
+          <h2 className="cm-panel__title">
+            <RichInline text={method.title} />
+          </h2>
+          <p className="cm-panel__sub key-highlight-text">
+            <RichInline text={method.summary} />
+          </p>
         </div>
 
         {/* 4-Method Quick Switcher */}
@@ -176,7 +180,9 @@ export function CoreMethodsPanel({
           <div>
             <h3 className="cm-section__title">
               <Layers size={16} aria-hidden="true" />
-              <span>{dataset.selectionMatrix.title}</span>
+              <span>
+                <RichInline text={dataset.selectionMatrix.title} />
+              </span>
             </h3>
             <p className="cm-section__hint">
               根据自由度与待求量（频率 / 轨线 / 杆张力 / 零频模态）快速锁定最优求解路径
@@ -196,7 +202,9 @@ export function CoreMethodsPanel({
               <thead>
                 <tr>
                   {dataset.selectionMatrix.headers.map((h) => (
-                    <th key={h}>{h}</th>
+                    <th key={h}>
+                      <RichInline text={h} />
+                    </th>
                   ))}
                 </tr>
               </thead>
@@ -250,8 +258,12 @@ export function CoreMethodsPanel({
                       </span>
                       {isRead && <span className="badge badge--success">✓ 已读完</span>}
                     </div>
-                    <h4 className="cm-ref-card__sec">{ref.section}</h4>
-                    <p className="cm-ref-card__note">{ref.highlightNote}</p>
+                    <h4 className="cm-ref-card__sec">
+                      <RichInline text={ref.section} />
+                    </h4>
+                    <p className="cm-ref-card__note key-highlight-text">
+                      <RichInline text={ref.highlightNote} />
+                    </p>
                   </div>
 
                   <div className="cm-ref-card__actions">
@@ -344,9 +356,11 @@ export function CoreMethodsPanel({
                       )}
                     </div>
                     <h4 className="cm-ex-card__title">
-                      {ex.number} · {ex.title}
+                      <RichInline text={`${ex.number} · ${ex.title}`} />
                     </h4>
-                    <p className="cm-ex-card__reason">{ex.reason}</p>
+                    <p className="cm-ex-card__reason key-highlight-text">
+                      <RichInline text={ex.reason} />
+                    </p>
                   </div>
 
                   <div className="cm-ex-card__actions">

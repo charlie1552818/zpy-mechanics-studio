@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BookMarked,
   BookOpen,
   Check,
   CheckCircle2,
@@ -14,8 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import type { Chapter, KnowledgeCard, Problem, UserAnnotationState } from '../types';
-import { HighlightedText, LocatorBar } from './VerbatimLocatorBar';
-import { RichExamContent, RichInline } from './RichExamContent';
+import { RichInline } from './RichExamContent';
+import { TextbookFolioCard } from './TextbookFolioCard';
 import { PPT_PDF_MAP } from './ContextDrawer';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
@@ -364,7 +363,7 @@ export function KnowledgeStudio({
                   <div className="content-section__head">
                     <h3>交互实验探索</h3>
                     <span className="section-hint">
-                      易错纠正：{LAB_META_BY_ID[activeCard.diagramType].misconception}
+                      易错纠正：<RichInline text={LAB_META_BY_ID[activeCard.diagramType].misconception} />
                     </span>
                   </div>
                   <DiagramRenderer
@@ -387,91 +386,65 @@ export function KnowledgeStudio({
                     const isChecked = !!userState.checkedIds[noteKey];
                     const customNote = userState.customNotes[noteKey] ?? '';
                     const isSaved = savedNoteKey === noteKey || customNote.trim().length > 0;
+                    const pageTag = anc.page
+                      ? `${anc.page} · ¶${anc.paraIndex}`
+                      : `¶${anc.paraIndex}`;
+                    const locatorTitle = [anc.chapter, anc.section, anc.page]
+                      .filter(Boolean)
+                      .join(' · ');
+                    const hasPdf = Boolean(PPT_PDF_MAP[anc.docFile]);
+                    const nextAnchorKey =
+                      idx + 1 < activeCard.anchors.length
+                        ? `${activeCard.id}-a-${idx + 1}`
+                        : null;
+                    const nextCardObj =
+                      !nextAnchorKey && activeIndex + 1 < visibleCards.length
+                        ? visibleCards[activeIndex + 1]
+                        : null;
+
                     return (
-                      <article key={noteKey} className="folio-pair">
-                        <div className="role-card role-card--textbook folio-pair__quote">
-                          <div className="role-card__meta">
-                            <span className="badge badge--textbook">教材原文</span>
-                          </div>
-                          {anc.fullText.includes('$') ? (
-                            <div className="textbook-quote-body">
-                              <RichExamContent markdown={anc.fullText} />
-                            </div>
-                          ) : (
-                            <p className="textbook-quote-body">
-                              <HighlightedText text={anc.fullText} highlight={anc.highlight} />
-                            </p>
-                          )}
-                          <LocatorBar
-                            locator={anc}
-                            onOpenContext={(id) => onOpenContext(id, anc.highlight)}
-                          />
-                          {PPT_PDF_MAP[anc.docFile] && (
-                            <div style={{ marginTop: '8px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                              <button
-                                type="button"
-                                className="btn btn--secondary btn--xs"
-                                onClick={() => {
-                                  const m = String(anc.page || '').match(/\d+/);
-                                  const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
-                                  onOpenPptRef(anc.docFile, pg);
-                                }}
-                              >
-                                <BookOpen size={13} aria-hidden="true" />
-                                <span>翻阅原书 PDF（{anc.page || '第 1 页'}）</span>
-                              </button>
-                            </div>
-                          )}
-                        </div>
-
-                        <aside className="folio-pair__note" aria-label="考点速记与个人笔记">
-                          <div className="folio-pair__note-head">
-                            <span className="folio-pair__note-title">
-                              <BookMarked size={14} aria-hidden="true" />
-                              <span>考点速记</span>
-                            </span>
-                            <label className={isChecked ? 'check-pill check-pill--checked' : 'check-pill'}>
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => onToggleChecked(noteKey)}
-                              />
-                              <span className="check-pill__box" aria-hidden="true">
-                                {isChecked && <Check size={12} />}
-                              </span>
-                              <span>{isChecked ? '已掌握' : '标记掌握'}</span>
-                            </label>
-                          </div>
-
-                          <p className="margin-note-body">
-                            <RichInline text={anc.marginNote} />
-                          </p>
-
-                          <div className="note-editor">
-                            <label htmlFor={`note-${noteKey}`} className="visually-hidden">
-                              补充个人记忆口诀或错题笔记
-                            </label>
-                            <textarea
-                              id={`note-${noteKey}`}
-                              className="textarea"
-                              rows={3}
-                              placeholder="写下你的记忆口诀或易错提醒…"
-                              value={customNote}
-                              onChange={(e) => handleNoteChange(noteKey, e.target.value)}
-                            />
-                            <div className="note-editor__status">
-                              {isSaved ? (
-                                <span className="autosave-badge">
-                                  <Check size={12} aria-hidden="true" />
-                                  已自动保存到本机
-                                </span>
-                              ) : (
-                                <span className="autosave-hint">输入即自动保存到本机</span>
-                              )}
-                            </div>
-                          </div>
-                        </aside>
-                      </article>
+                      <TextbookFolioCard
+                        key={noteKey}
+                        folioId={noteKey}
+                        pageBadge={pageTag}
+                        starBadge="★ 必背核心"
+                        excerpt={anc.fullText}
+                        highlight={anc.highlight}
+                        locatorLabel={locatorTitle || anc.docFile}
+                        copyPrefix={anc.searchPrefix}
+                        marginNote={anc.marginNote}
+                        isChecked={isChecked}
+                        customNote={customNote}
+                        isSaved={isSaved}
+                        onToggleChecked={() => onToggleChecked(noteKey)}
+                        onUpdateNote={(val) => handleNoteChange(noteKey, val)}
+                        onOpenPdf={
+                          hasPdf
+                            ? () => {
+                                const m = String(anc.page || '').match(/\d+/);
+                                const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
+                                onOpenPptRef(anc.docFile, pg);
+                              }
+                            : undefined
+                        }
+                        onOpenContext={() => onOpenContext(anc.corpusId, anc.highlight)}
+                        onCheckAndNext={
+                          nextAnchorKey || nextCardObj
+                            ? () => {
+                                if (!isChecked) onToggleChecked(noteKey);
+                                if (nextAnchorKey) {
+                                  document
+                                    .getElementById(`folio-${nextAnchorKey}`)
+                                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                } else if (nextCardObj) {
+                                  onSelectCard(nextCardObj.id);
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }
+                              }
+                            : undefined
+                        }
+                        nextLabel={nextAnchorKey ? '勾完跳下一处' : '勾完跳下一张卡'}
+                      />
                     );
                   })}
                 </div>

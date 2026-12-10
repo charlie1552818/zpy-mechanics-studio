@@ -368,7 +368,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-virtual"
+      "diagramType": "zpy-virtual",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-15-q2",
@@ -428,7 +446,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q2-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第12章 动能定理",
+          "pageLabel": "P.331–375",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第12章 动能定理】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 331,
+          "endPageNum": 375,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-15-q3",
@@ -488,7 +524,25 @@
           "endPageNum": 155
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q3-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-15-q4",
@@ -548,7 +602,25 @@
           "endPageNum": 622
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q4-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第6章 动载荷与冲击动应力",
+          "pageLabel": "P.156–178",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · 第6章 动载荷与冲击动应力】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 156,
+          "endPageNum": 178,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-15-q5",
@@ -608,7 +680,25 @@
           "endPageNum": 111
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q5-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§4-8 两自由度系统振动",
+          "pageLabel": "P.124–139",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · §4-8 两自由度系统振动】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 124,
+          "endPageNum": 139,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-15-q6",
@@ -668,7 +758,25 @@
           "endPageNum": 375
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-15-q6-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-5 虚位移原理与单位力法",
+          "pageLabel": "P.91–112",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · §3-5 虚位移原理与单位力法】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 91,
+          "endPageNum": 112,
+          "totalPages": 222,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-14-q1",
@@ -728,7 +836,25 @@
           "endPageNum": 133
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-14-q2",
@@ -788,7 +914,25 @@
           "endPageNum": 111
         }
       ],
-      "diagramType": "zpy-modes"
+      "diagramType": "zpy-modes",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q2-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§1-5 第二类拉格朗日方程",
+          "pageLabel": "P.35–53",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《理论物理学教程·第 1 卷 力学》（中文第 5 版，P12 & P68）：完整理想约束体系由最小作用量原理 $\\delta\\int L(q,\\dot q,t)\\,\\mathrm{d}t = 0$ 导出第二类**拉格朗日方程** $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_j} - \\frac{\\partial L}{\\partial q_j} = Q_j$，自动消去全部理想约束反力。在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "highlight": "在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "marginNote": "【书旁必记 · §1-5 第二类拉格朗日方程】稳定平衡 $\\iff V''(q_0)>0$，固有频率 $\\omega_n=\\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "endPageNum": 53,
+          "totalPages": 210,
+          "corpusId": "tb-core-09"
+        }
+      ]
     },
     {
       "id": "zpy-14-q3",
@@ -848,7 +992,25 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q3-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§4-4/4-5 弯曲正应力与切应力",
+          "pageLabel": "P.134–170",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 8 章（P294）：塑性材料屈服按第三强度理论（最大切应力 $\\sigma_{r3} = \\sigma_1 - \\sigma_3$）或第四强度理论（形状改变比能 $\\sigma_{r4} = \\sqrt{\\frac{1}{2}[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2]}$）校核。对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "highlight": "对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "marginNote": "【书旁必记 · §4-4/4-5 弯曲正应力与切应力】圆轴弯扭 $M_{r3}=\\sqrt{M^2+T^2},\\; M_{r4}=\\sqrt{M^2+0.75T^2}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 134,
+          "endPageNum": 170,
+          "totalPages": 414,
+          "corpusId": "tb-core-14"
+        }
+      ]
     },
     {
       "id": "zpy-14-q4",
@@ -908,7 +1070,25 @@
           "endPageNum": 305
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q4-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-14-q5",
@@ -968,7 +1148,25 @@
           "endPageNum": 136
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q5-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-14-q6",
@@ -1028,7 +1226,25 @@
           "endPageNum": 147
         }
       ],
-      "diagramType": "zpy-modes"
+      "diagramType": "zpy-modes",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-14-q6-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第5章 刚体定点运动与陀螺仪",
+          "pageLabel": "P.148–180",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《理论物理学教程·第 1 卷 力学》（中文第 5 版，P12 & P68）：完整理想约束体系由最小作用量原理 $\\delta\\int L(q,\\dot q,t)\\,\\mathrm{d}t = 0$ 导出第二类**拉格朗日方程** $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_j} - \\frac{\\partial L}{\\partial q_j} = Q_j$，自动消去全部理想约束反力。在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "highlight": "在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "marginNote": "【书旁必记 · 第5章 刚体定点运动与陀螺仪】稳定平衡 $\\iff V''(q_0)>0$，固有频率 $\\omega_n=\\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 148,
+          "endPageNum": 180,
+          "totalPages": 210,
+          "corpusId": "tb-core-09"
+        }
+      ]
     },
     {
       "id": "zpy-13-q1",
@@ -1088,7 +1304,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-virtual"
+      "diagramType": "zpy-virtual",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-13-q2",
@@ -1148,7 +1382,25 @@
           "endPageNum": 375
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q2-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-13-q3",
@@ -1208,7 +1460,25 @@
           "endPageNum": 346
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q3-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第6章 简单超静定问题",
+          "pageLabel": "P.198–224",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第6章 简单超静定问题】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 198,
+          "endPageNum": 224,
+          "totalPages": 414,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-13-q4",
@@ -1268,7 +1538,25 @@
           "endPageNum": 179
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q4-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第3章 扭转与薄壁圆筒",
+          "pageLabel": "P.72–110",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第3章 扭转与薄壁圆筒】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 72,
+          "endPageNum": 110,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-13-q5",
@@ -1328,7 +1616,25 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q5-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第13章 达朗贝尔原理与惯性力",
+          "pageLabel": "P.376–395",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第13章 达朗贝尔原理与惯性力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 376,
+          "endPageNum": 395,
+          "totalPages": 448,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-13-q6",
@@ -1388,7 +1694,25 @@
           "endPageNum": 37
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q6-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第11章 动量矩定理与平面动力学",
+          "pageLabel": "P.297–330",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第11章 动量矩定理与平面动力学】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "endPageNum": 330,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-13-q7",
@@ -1448,7 +1772,25 @@
           "endPageNum": 851
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-13-q7-0",
+          "bookTitle": "朗道《弹性理论（第7卷·中文5版）》",
+          "section": "§15 薄壳形变与薄膜理论",
+          "pageLabel": "P.74–79",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · §15 薄壳形变与薄膜理论】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/landau-vol7-elasticity-cn.pdf",
+          "docFile": "landau-vol7-elasticity-cn.pdf",
+          "pageNum": 74,
+          "endPageNum": 79,
+          "totalPages": 231,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-12-q1",
@@ -1508,7 +1850,25 @@
           "endPageNum": 53
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-12-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-12-q2",
@@ -1568,7 +1928,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-12-q2-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§1-2 两种材料的组合梁",
+          "pageLabel": "P.23–33",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · §1-2 两种材料的组合梁】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 23,
+          "endPageNum": 33,
+          "totalPages": 222,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-12-q3",
@@ -1628,7 +2006,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-12-q3-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第5章 刚体定点运动与陀螺仪",
+          "pageLabel": "P.148–180",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第5章 刚体定点运动与陀螺仪】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 148,
+          "endPageNum": 180,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-12-q4",
@@ -1688,7 +2084,25 @@
           "endPageNum": 121
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-12-q4-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第2章 轴向拉伸与压缩",
+          "pageLabel": "P.23–71",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · 第2章 轴向拉伸与压缩】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 23,
+          "endPageNum": 71,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-12-q5",
@@ -1748,7 +2162,25 @@
           "endPageNum": 585
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-12-q5-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第4章 压杆稳定进一步研究与纵横弯曲",
+          "pageLabel": "P.113–136",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第4章 压杆稳定进一步研究与纵横弯曲】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 113,
+          "endPageNum": 136,
+          "totalPages": 222,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-11-q1",
@@ -1799,7 +2231,25 @@
           "endPageNum": 45
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第3章 空间力系",
+          "pageLabel": "P.98–134",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第3章 空间力系】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 98,
+          "endPageNum": 134,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-11-q2",
@@ -1859,7 +2309,25 @@
           "endPageNum": 268
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q2-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第11章 动量矩定理与平面动力学",
+          "pageLabel": "P.297–330",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第11章 动量矩定理与平面动力学】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "endPageNum": 330,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-11-q3",
@@ -1919,7 +2387,25 @@
           "endPageNum": 412
         }
       ],
-      "diagramType": "zpy-truss"
+      "diagramType": "zpy-truss",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q3-0",
+          "bookTitle": "结构力学教程指南",
+          "section": "第3章 静定桁架与内力分析",
+          "pageLabel": "P.10–24",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P108）：平面物系平衡分析遵循「**先附属部分、后基本部分**」的拆解原则——中间理想铰只传递力而不传递弯矩，先隔离附属梁解出铰约束力，再按作用与反作用定律反向加于基本部分。对于平面静定桁架，凡无载荷节点仅汇交两根不共线直杆时，两杆均为**零杆**；三杆节点若两杆共线且无外载，则第三杆必为零杆。",
+          "highlight": "平面物系平衡分析遵循「**先附属部分、后基本部分**」的拆解原则——中间理想铰只传递力而不传递弯矩，先隔离附属梁解出铰约束力，再按作用与反作用定律反向加于基本部分。",
+          "marginNote": "【书旁必记 · 第3章 静定桁架与内力分析】先附属后基本，零杆先删再算，中间铰 $M = 0$",
+          "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
+          "docFile": "structural-mechanics-guide.pdf",
+          "pageNum": 10,
+          "endPageNum": 24,
+          "totalPages": 85,
+          "corpusId": "tb-core-02"
+        }
+      ]
     },
     {
       "id": "zpy-11-q4",
@@ -1970,7 +2456,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q4-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-11-q5",
@@ -2030,7 +2534,25 @@
           "endPageNum": 268
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q5-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-11-q6",
@@ -2090,7 +2612,25 @@
           "endPageNum": 121
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q6-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第6章 简单超静定问题",
+          "pageLabel": "P.198–224",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · 第6章 简单超静定问题】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 198,
+          "endPageNum": 224,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-11-q7",
@@ -2150,7 +2690,25 @@
           "endPageNum": 42
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q7-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-11-q8",
@@ -2210,7 +2768,25 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q8-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-11-q9",
@@ -2270,7 +2846,25 @@
           "endPageNum": 585
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q9-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第9章 压杆稳定与欧拉临界力",
+          "pageLabel": "P.319–346",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第9章 压杆稳定与欧拉临界力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "endPageNum": 346,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-11-q10",
@@ -2330,7 +2924,25 @@
           "endPageNum": 64
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q10-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-11-q11",
@@ -2390,7 +3002,25 @@
           "endPageNum": 375
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q11-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-11-q12",
@@ -2450,7 +3080,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q12-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-11-q13",
@@ -2510,7 +3158,25 @@
           "endPageNum": 841
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q13-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§1-5 平面曲杆弯曲",
+          "pageLabel": "P.34–41",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · §1-5 平面曲杆弯曲】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 34,
+          "endPageNum": 41,
+          "totalPages": 222,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-11-q14",
@@ -2570,7 +3236,25 @@
           "endPageNum": 247
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-11-q14-0",
+          "bookTitle": "刘鸿文《材料力学6版》笔记题解",
+          "section": "第16章 厚壁圆筒与压力容器",
+          "pageLabel": "P.842–851",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第16章 厚壁圆筒与压力容器】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/liu-hongwen-mm-6e-notes.pdf",
+          "docFile": "liu-hongwen-mm-6e-notes.pdf",
+          "pageNum": 842,
+          "endPageNum": 851,
+          "totalPages": 914,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-10-q1",
@@ -2639,7 +3323,25 @@
           "endPageNum": 375
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-10-q1-0",
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "section": "第1题（30分）彩色标分官方详细解答与得分点",
+          "pageLabel": "P.1–4",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第1题（30分）彩色标分官方详细解答与得分点】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 1,
+          "endPageNum": 4,
+          "totalPages": 17,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-10-q2",
@@ -2708,7 +3410,25 @@
           "endPageNum": 412
         }
       ],
-      "diagramType": "zpy-virtual"
+      "diagramType": "zpy-virtual",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-10-q2-0",
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "section": "第2题（25分）彩色标分官方详细解答与得分点",
+          "pageLabel": "P.4–6",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第2题（25分）彩色标分官方详细解答与得分点】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 4,
+          "endPageNum": 6,
+          "totalPages": 17,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-10-q3",
@@ -2777,7 +3497,25 @@
           "endPageNum": 197
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-10-q3-0",
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "section": "第3题（30分）彩色标分官方详答（含电测 5 种方案）",
+          "pageLabel": "P.6–11",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · 第3题（30分）彩色标分官方详答（含电测 5 种方案）】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 6,
+          "endPageNum": 11,
+          "totalPages": 17,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-10-q4",
@@ -2846,7 +3584,25 @@
           "endPageNum": 155
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-10-q4-0",
+          "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
+          "section": "第4题（35分）彩色标分官方详答（含 4 种加固方案）",
+          "pageLabel": "P.11–17",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第4题（35分）彩色标分官方详答（含 4 种加固方案）】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
+          "docFile": "zpy-10th-2015-rubric-detailed.pdf",
+          "pageNum": 11,
+          "endPageNum": 17,
+          "totalPages": 17,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-09-q1",
@@ -2906,7 +3662,25 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-09-q1-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-09-q2",
@@ -2966,7 +3740,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-09-q2-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第9章 压杆稳定与欧拉临界力",
+          "pageLabel": "P.319–346",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第9章 压杆稳定与欧拉临界力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "endPageNum": 346,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-09-q3",
@@ -3026,7 +3818,25 @@
           "endPageNum": 34
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-09-q3-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-09-q4",
@@ -3086,7 +3896,25 @@
           "endPageNum": 305
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-09-q4-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第2章 塑性极限分析与塑性铰",
+          "pageLabel": "P.42–68",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · 第2章 塑性极限分析与塑性铰】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 42,
+          "endPageNum": 68,
+          "totalPages": 222,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-09-q5",
@@ -3146,7 +3974,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-09-q5-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-08-q1",
@@ -3206,7 +4052,25 @@
           "endPageNum": 37
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-08-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第10章 动量定理与质心运动",
+          "pageLabel": "P.281–296",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第10章 动量定理与质心运动】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 281,
+          "endPageNum": 296,
+          "totalPages": 448,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-08-q2",
@@ -3266,7 +4130,25 @@
           "endPageNum": 537
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-08-q2-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§8-4 扭转与弯曲组合变形",
+          "pageLabel": "P.291–305",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 8 章（P294）：塑性材料屈服按第三强度理论（最大切应力 $\\sigma_{r3} = \\sigma_1 - \\sigma_3$）或第四强度理论（形状改变比能 $\\sigma_{r4} = \\sqrt{\\frac{1}{2}[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2]}$）校核。对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "highlight": "对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "marginNote": "【书旁必记 · §8-4 扭转与弯曲组合变形】圆轴弯扭 $M_{r3}=\\sqrt{M^2+T^2},\\; M_{r4}=\\sqrt{M^2+0.75T^2}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 291,
+          "endPageNum": 305,
+          "totalPages": 414,
+          "corpusId": "tb-core-14"
+        }
+      ]
     },
     {
       "id": "zpy-08-q3",
@@ -3326,7 +4208,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-08-q3-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§1-2 两种材料的组合梁",
+          "pageLabel": "P.23–33",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · §1-2 两种材料的组合梁】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 23,
+          "endPageNum": 33,
+          "totalPages": 222,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-08-q4",
@@ -3377,7 +4277,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-08-q4-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-08-q5",
@@ -3437,7 +4355,25 @@
           "endPageNum": 148
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-08-q5-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "附录I 截面几何性质与主惯性矩",
+          "pageLabel": "P.347–374",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 附录I 截面几何性质与主惯性矩】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 347,
+          "endPageNum": 374,
+          "totalPages": 414,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-07-q1",
@@ -3497,7 +4433,25 @@
           "endPageNum": 296
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-07-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-07-q2",
@@ -3557,7 +4511,25 @@
           "endPageNum": 89
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-07-q2-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第11章 动量矩定理与平面动力学",
+          "pageLabel": "P.297–330",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第11章 动量矩定理与平面动力学】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "endPageNum": 330,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-07-q3",
@@ -3617,7 +4589,25 @@
           "endPageNum": 375
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-07-q3-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第6章 动载荷与冲击动应力",
+          "pageLabel": "P.156–178",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · 第6章 动载荷与冲击动应力】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 156,
+          "endPageNum": 178,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-07-q4",
@@ -3677,7 +4667,25 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-impact-factor"
+      "diagramType": "zpy-impact-factor",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-07-q4-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（II·第5版）》第 12 章（P138）：重物自高度 $h$ 自由下落冲击线弹性结构，由机械能守恒 $mg(h+\\Delta_d) = \\frac{1}{2}k\\Delta_d^2$ 导出**冲击动荷系数** $$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$$ 突然加载（$h=0$）时 $K_d = 2$；串联缓冲弹簧增大静位移 $\\Delta_{st}$ 可显著降低动应力。水平匀速冲击无重力势能变化，应改用 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2$。",
+          "highlight": "冲击动荷系数",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】自由落体 $K_d=1+\\sqrt{1+2h/\\Delta_{st}}$；水平冲击无势能项",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-17"
+        }
+      ]
     },
     {
       "id": "zpy-06-q1",
@@ -3737,7 +4745,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-06-q1-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-06-q2",
@@ -3797,7 +4823,25 @@
           "endPageNum": 68
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-06-q2-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§8-4 扭转与弯曲组合变形",
+          "pageLabel": "P.291–305",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 8 章（P294）：塑性材料屈服按第三强度理论（最大切应力 $\\sigma_{r3} = \\sigma_1 - \\sigma_3$）或第四强度理论（形状改变比能 $\\sigma_{r4} = \\sqrt{\\frac{1}{2}[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2]}$）校核。对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "highlight": "对圆截面弯扭组合轴（$W_p = 2W$），相当弯矩分别化简为 $M_{r3} = \\sqrt{M^2 + T^2}$ 与 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+          "marginNote": "【书旁必记 · §8-4 扭转与弯曲组合变形】圆轴弯扭 $M_{r3}=\\sqrt{M^2+T^2},\\; M_{r4}=\\sqrt{M^2+0.75T^2}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 291,
+          "endPageNum": 305,
+          "totalPages": 414,
+          "corpusId": "tb-core-14"
+        }
+      ]
     },
     {
       "id": "zpy-06-q3",
@@ -3857,7 +4901,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-06-q3-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-06-q4",
@@ -3917,7 +4979,25 @@
           "endPageNum": 154
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-06-q4-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第11章 动量矩定理与平面动力学",
+          "pageLabel": "P.297–330",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第11章 动量矩定理与平面动力学】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 297,
+          "endPageNum": 330,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q1",
@@ -3983,7 +5063,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q2",
@@ -4049,7 +5147,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q2-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q3",
@@ -4115,7 +5231,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q3-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q4",
@@ -4181,7 +5315,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q4-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q5",
@@ -4247,7 +5399,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-truss"
+      "diagramType": "zpy-truss",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q5-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P108）：平面物系平衡分析遵循「**先附属部分、后基本部分**」的拆解原则——中间理想铰只传递力而不传递弯矩，先隔离附属梁解出铰约束力，再按作用与反作用定律反向加于基本部分。对于平面静定桁架，凡无载荷节点仅汇交两根不共线直杆时，两杆均为**零杆**；三杆节点若两杆共线且无外载，则第三杆必为零杆。",
+          "highlight": "平面物系平衡分析遵循「**先附属部分、后基本部分**」的拆解原则——中间理想铰只传递力而不传递弯矩，先隔离附属梁解出铰约束力，再按作用与反作用定律反向加于基本部分。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】先附属后基本，零杆先删再算，中间铰 $M = 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-02"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q6",
@@ -4313,7 +5483,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q6-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q7",
@@ -4379,7 +5567,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q7-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q8",
@@ -4445,7 +5651,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q8-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q9",
@@ -4511,7 +5735,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-friction"
+      "diagramType": "zpy-friction",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q9-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 4 章（P124）：接触面静摩擦力仅满足不等式 $|F_s| \\le f_s F_N$，全反力与法线夹角不超过摩擦角 $\\varphi_m = \\arctan f_s$；当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。挠性柔索绕粗糙圆柱作临界滑动时满足**欧拉皮带公式** $T_2 = T_1 e^{f_s \\alpha}$（包角 $\\alpha$ 须取弧度）；滚阻系数为 $\\delta$ 的圆轮先滚后滑条件为 $\\delta/R < f_s$。",
+          "highlight": "当主动合力作用线落在**摩擦锥内**时体系发生几何自锁。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】先假设临界面，再验另一处 $|F_s|\\le f_s F_N$ 与 $F_N\\ge 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-03"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch1-q10",
@@ -4577,7 +5819,25 @@
           "endPageNum": 162
         }
       ],
-      "diagramType": "zpy-fbd"
+      "diagramType": "zpy-fbd",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch1-q10-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第2章 平面力系与组合梁平衡",
+          "pageLabel": "P.46–97",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 3 章（P76）：空间任意力系向任一点 $O$ 简化，得主矢 $\\mathbf{F}_R' = \\sum \\mathbf{F}_i$ 与主矩 $\\mathbf{M}_O = \\sum \\mathbf{r}_i \\times \\mathbf{F}_i$。当简化中心由 $O$ 移至 $O'$ 时，主矢不变，主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变化；因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。仅当 $I = 0$ 且 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 时，力系可合成为单一合力。",
+          "highlight": "因此标量积 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关，称为**空间力系第二不变量**。",
+          "marginNote": "【书旁必记 · 第2章 平面力系与组合梁平衡】三矩心不共线，空间力螺旋不变量 $I = \\mathbf{F}_R'\\cdot\\mathbf{M}_O$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 46,
+          "endPageNum": 97,
+          "totalPages": 448,
+          "corpusId": "tb-core-01"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q1",
@@ -4643,7 +5903,25 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-compound"
+      "diagramType": "zpy-compound",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 7 章（P206）：动点相对动系运动、动系作一般运动时，绝对速度满足 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$，绝对加速度满足**科里奥利定理**：$$\\mathbf{a}_a = \\mathbf{a}_e + \\mathbf{a}_r + \\mathbf{a}_c, \\qquad \\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$$ 只要牵连运动包含转动（$\\boldsymbol{\\omega}_e \\neq \\mathbf{0}$）且相对速度不平行于瞬时转轴，就必须计入科氏加速度。",
+          "highlight": "科氏加速度",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】牵连转动必查 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-04"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q2",
@@ -4709,7 +5987,25 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-compound"
+      "diagramType": "zpy-compound",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q2-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 7 章（P206）：动点相对动系运动、动系作一般运动时，绝对速度满足 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$，绝对加速度满足**科里奥利定理**：$$\\mathbf{a}_a = \\mathbf{a}_e + \\mathbf{a}_r + \\mathbf{a}_c, \\qquad \\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$$ 只要牵连运动包含转动（$\\boldsymbol{\\omega}_e \\neq \\mathbf{0}$）且相对速度不平行于瞬时转轴，就必须计入科氏加速度。",
+          "highlight": "科氏加速度",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】牵连转动必查 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-04"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q3",
@@ -4775,7 +6071,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q3-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q4",
@@ -4841,7 +6155,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q4-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q5",
@@ -4907,7 +6239,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q5-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q6",
@@ -4973,7 +6323,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q6-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q7",
@@ -5039,7 +6407,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q7-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q8",
@@ -5105,7 +6491,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-ic"
+      "diagramType": "zpy-ic",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q8-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 8 章（P240）：刚体作平面运动时，任一瞬时平面图形上存在唯一速度为零的点称为**瞬时速度中心** $P$，图形上任一点速度 $\\mathbf{v}_M = \\boldsymbol{\\omega} \\times \\overrightarrow{PM}$。无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "highlight": "无滑动纯滚动圆轮（或弧边圆弧段）与固定面的接触点即为速度瞬心 $v_P = 0$，但其**加速度并不为零**：圆轮接触点具有指向圆心的向心加速度 $a_P = \\omega^2 R$。",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】纯滚动接触点 $v_P=0$ 但 $a_{Pn}=\\omega^2 R\\ne 0$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-05"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q9",
@@ -5171,7 +6575,25 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-compound"
+      "diagramType": "zpy-compound",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q9-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 7 章（P206）：动点相对动系运动、动系作一般运动时，绝对速度满足 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$，绝对加速度满足**科里奥利定理**：$$\\mathbf{a}_a = \\mathbf{a}_e + \\mathbf{a}_r + \\mathbf{a}_c, \\qquad \\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$$ 只要牵连运动包含转动（$\\boldsymbol{\\omega}_e \\neq \\mathbf{0}$）且相对速度不平行于瞬时转轴，就必须计入科氏加速度。",
+          "highlight": "科氏加速度",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】牵连转动必查 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-04"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch2-q10",
@@ -5237,7 +6659,25 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-compound"
+      "diagramType": "zpy-compound",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch2-q10-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 7 章（P206）：动点相对动系运动、动系作一般运动时，绝对速度满足 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$，绝对加速度满足**科里奥利定理**：$$\\mathbf{a}_a = \\mathbf{a}_e + \\mathbf{a}_r + \\mathbf{a}_c, \\qquad \\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$$ 只要牵连运动包含转动（$\\boldsymbol{\\omega}_e \\neq \\mathbf{0}$）且相对速度不平行于瞬时转轴，就必须计入科氏加速度。",
+          "highlight": "科氏加速度",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】牵连转动必查 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-04"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q1",
@@ -5303,7 +6743,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q1-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q2",
@@ -5369,7 +6827,25 @@
           "endPageNum": 88
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q2-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q3",
@@ -5435,7 +6911,25 @@
           "endPageNum": 88
         }
       ],
-      "diagramType": "zpy-impact"
+      "diagramType": "zpy-impact",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q3-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "第3章 碰撞与恢复因数",
+          "pageLabel": "P.71–89",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 13–14 章（P415）：平面运动刚体的惯性力系向质心 $C$ 简化为惯性力 $\\mathbf{F}_I = -m\\mathbf{a}_C$ 与惯性力偶 $M_I = -J_C \\alpha$。在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；绕定轴 $O$ 转动刚体在支座不产生碰撞反冲力的**打击中心**距离为 $l_K = J_O / (m x_C)$。",
+          "highlight": "在瞬时碰撞中有限常力冲量忽略，由冲量定理、冲量矩定理与恢复系数 $e = (v_{2n}' - v_{1n}')/(v_{1n} - v_{2n})$ 求解；",
+          "marginNote": "【书旁必记 · 第3章 碰撞与恢复因数】碰撞用冲量/冲量矩 + 恢复系数 $e$，打击中心 $l_K = J_O/(mx_C)$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 71,
+          "endPageNum": 89,
+          "totalPages": 210,
+          "corpusId": "tb-core-08"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q4",
@@ -5510,7 +7004,25 @@
           "endPageNum": 25
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q4-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§1-5 第二类拉格朗日方程",
+          "pageLabel": "P.35–53",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · §1-5 第二类拉格朗日方程】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "endPageNum": 53,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q5",
@@ -5585,7 +7097,25 @@
           "endPageNum": 25
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q5-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§1-5 第二类拉格朗日方程",
+          "pageLabel": "P.35–53",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · §1-5 第二类拉格朗日方程】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "endPageNum": 53,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q6",
@@ -5660,7 +7190,25 @@
           "endPageNum": 25
         }
       ],
-      "diagramType": "zpy-virtual"
+      "diagramType": "zpy-virtual",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q6-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§1-5 第二类拉格朗日方程",
+          "pageLabel": "P.35–53",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《理论物理学教程·第 1 卷 力学》（中文第 5 版，P12 & P68）：完整理想约束体系由最小作用量原理 $\\delta\\int L(q,\\dot q,t)\\,\\mathrm{d}t = 0$ 导出第二类**拉格朗日方程** $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_j} - \\frac{\\partial L}{\\partial q_j} = Q_j$，自动消去全部理想约束反力。在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "highlight": "在稳定平衡位置 $q_0$（$V'(q_0)=0,\\; V''(q_0)>0$）附近展开动能与势能至二阶，得微振动固有频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$。",
+          "marginNote": "【书旁必记 · §1-5 第二类拉格朗日方程】稳定平衡 $\\iff V''(q_0)>0$，固有频率 $\\omega_n=\\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "endPageNum": 53,
+          "totalPages": 210,
+          "corpusId": "tb-core-09"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q7",
@@ -5726,7 +7274,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q7-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第8章 刚体的平面运动与瞬心",
+          "pageLabel": "P.231–268",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第8章 刚体的平面运动与瞬心】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 231,
+          "endPageNum": 268,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q8",
@@ -5792,7 +7358,25 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q8-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "§7-4 科氏加速度与转动牵连",
+          "pageLabel": "P.216–225",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · §7-4 科氏加速度与转动牵连】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 216,
+          "endPageNum": 225,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q9",
@@ -5867,7 +7451,25 @@
           "endPageNum": 25
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q9-0",
+          "bookTitle": "哈工大《理论力学（II·8版）》",
+          "section": "§1-5 第二类拉格朗日方程",
+          "pageLabel": "P.35–53",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · §1-5 第二类拉格朗日方程】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+          "docFile": "hit-tm-8e-vol2.pdf",
+          "pageNum": 35,
+          "endPageNum": 53,
+          "totalPages": 210,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch3-q10",
@@ -5933,7 +7535,25 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-phase"
+      "diagramType": "zpy-phase",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch3-q10-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第12章 动能定理",
+          "pageLabel": "P.331–375",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 $A$ 的相对动量矩定理为 $$\\frac{\\mathrm{d}\\mathbf{L}_A}{\\mathrm{d}t} + m(\\mathbf{r}_C - \\mathbf{r}_A) \\times \\mathbf{a}_A = \\sum \\mathbf{M}_A(\\mathbf{F}_i^{(e)})$$ 仅当 $A$ 为固定点、$A$ 与质心 $C$ 重合、或动点加速度 $\\mathbf{a}_A$ 平行于 $\\mathbf{r}_C - \\mathbf{r}_A$ 时，附加项才消失，才能直接套用 $J_A \\alpha = \\sum M_A$。",
+          "highlight": "质点系对任意动点 $A$ 的相对动量矩定理为",
+          "marginNote": "【书旁必记 · 第12章 动能定理】动点取矩必检 $m(\\mathbf{r}_C-\\mathbf{r}_A)\\times\\mathbf{a}_A$ 附加项",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 331,
+          "endPageNum": 375,
+          "totalPages": 448,
+          "corpusId": "tb-core-07"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q1",
@@ -5999,7 +7619,25 @@
           "endPageNum": 121
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q1-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第2章 轴向拉伸与压缩",
+          "pageLabel": "P.23–71",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · 第2章 轴向拉伸与压缩】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 23,
+          "endPageNum": 71,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q2",
@@ -6065,7 +7703,25 @@
           "endPageNum": 382
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q2-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 3 章（P96）与附录 I：等直圆轴扭转切应力 $\\tau = T\\rho/I_p$，单位长度扭转角 $\\theta = T/(GI_p)$；薄壁闭口截面承受扭矩 $T$ 时，剪力流沿周界恒定，切应力满足**布雷特（Bredt）公式** $\\tau = \\frac{T}{2A_0 t}$（$A_0$ 为中线所围面积）。截面惯性矩**平行移轴定理** $I_z = I_{z_c} + a^2 A$ 必须以形心轴 $z_c$ 为基准。",
+          "highlight": "截面惯性矩**平行移轴定理** $I_z = I_{z_c} + a^2 A$ 必须以形心轴 $z_c$ 为基准。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】闭口布雷特 $\\tau = T/(2A_0 t)$，移轴必经形心轴 $z_c$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-11"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q3",
@@ -6131,7 +7787,25 @@
           "endPageNum": 179
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q3-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第3章 扭转与薄壁圆筒",
+          "pageLabel": "P.72–110",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 3 章（P96）与附录 I：等直圆轴扭转切应力 $\\tau = T\\rho/I_p$，单位长度扭转角 $\\theta = T/(GI_p)$；薄壁闭口截面承受扭矩 $T$ 时，剪力流沿周界恒定，切应力满足**布雷特（Bredt）公式** $\\tau = \\frac{T}{2A_0 t}$（$A_0$ 为中线所围面积）。截面惯性矩**平行移轴定理** $I_z = I_{z_c} + a^2 A$ 必须以形心轴 $z_c$ 为基准。",
+          "highlight": "截面惯性矩**平行移轴定理** $I_z = I_{z_c} + a^2 A$ 必须以形心轴 $z_c$ 为基准。",
+          "marginNote": "【书旁必记 · 第3章 扭转与薄壁圆筒】闭口布雷特 $\\tau = T/(2A_0 t)$，移轴必经形心轴 $z_c$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 72,
+          "endPageNum": 110,
+          "totalPages": 414,
+          "corpusId": "tb-core-11"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q4",
@@ -6206,7 +7880,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q4-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§4-4/4-5 弯曲正应力与切应力",
+          "pageLabel": "P.134–170",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · §4-4/4-5 弯曲正应力与切应力】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 134,
+          "endPageNum": 170,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q5",
@@ -6272,7 +7964,25 @@
           "endPageNum": 179
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q5-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第3章 扭转与薄壁圆筒",
+          "pageLabel": "P.72–110",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · 第3章 扭转与薄壁圆筒】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 72,
+          "endPageNum": 110,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q6",
@@ -6338,7 +8048,25 @@
           "endPageNum": 97
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q6-0",
+          "bookTitle": "哈工大《理论力学（I·8版）》",
+          "section": "第4章 摩擦、摩擦角与自锁",
+          "pageLabel": "P.135–162",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第4章 摩擦、摩擦角与自锁】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+          "docFile": "hit-tm-8e-vol1.pdf",
+          "pageNum": 135,
+          "endPageNum": 162,
+          "totalPages": 448,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q7",
@@ -6413,7 +8141,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q7-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§4-4/4-5 弯曲正应力与切应力",
+          "pageLabel": "P.134–170",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · §4-4/4-5 弯曲正应力与切应力】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 134,
+          "endPageNum": 170,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q8",
@@ -6479,7 +8225,25 @@
           "endPageNum": 382
         }
       ],
-      "diagramType": "zpy-torsion-deflection"
+      "diagramType": "zpy-torsion-deflection",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q8-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q9",
@@ -6554,7 +8318,25 @@
           "endPageNum": 64
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q9-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第6章 简单超静定问题",
+          "pageLabel": "P.198–224",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 2 章（P48）：求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。在节点小变形下应采用「**以切代弧**」原则写出各杆伸长量投影关系 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$；两端完全固定等直杆升温 $\\Delta T$ 时的热应力为 $\\sigma_T = -E\\alpha\\Delta T$，与杆长和截面积无关。",
+          "highlight": "求解拉压超静定杆系必须联立**静力平衡方程、变形几何协调方程与胡克物理关系** $\\Delta l = NL/(EA)$。",
+          "marginNote": "【书旁必记 · 第6章 简单超静定问题】以切代弧投影列变形协调 $\\Delta l_i = u\\cos\\theta_i + v\\sin\\theta_i$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 198,
+          "endPageNum": 224,
+          "totalPages": 414,
+          "corpusId": "tb-core-10"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch4-q10",
@@ -6629,7 +8411,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-shear-moment",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch4-q10-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§4-4/4-5 弯曲正应力与切应力",
+          "pageLabel": "P.134–170",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学（第6版）》笔记与题解（P210）：梁的载荷、剪力与弯矩满足微分关系 $\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S(x)$。弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。在线弹性小变形下可分段叠加挠度与转角，切勿漏掉前段端点转角产生的刚体附加位移 $\\theta_A L_2$。",
+          "highlight": "弯曲正应力 $\\sigma = My/I_z$，矩形截面最大切应力 $\\tau_{\\max} = \\frac{3F_S}{2bh}$，圆截面为 $\\frac{4F_S}{3A}$。",
+          "marginNote": "【书旁必记 · §4-4/4-5 弯曲正应力与切应力】叠加法必检前段转角附加位移 $\\theta_A L_2$ 与扭转 $\\varphi a$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 134,
+          "endPageNum": 170,
+          "totalPages": 414,
+          "corpusId": "tb-core-12"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q1",
@@ -6704,7 +8504,25 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q1-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q2",
@@ -6779,7 +8597,25 @@
           "endPageNum": 346
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q2-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q3",
@@ -6854,7 +8690,25 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q3-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q4",
@@ -6929,7 +8783,25 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q4-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q5",
@@ -6995,7 +8867,25 @@
           "endPageNum": 121
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q5-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第2章 轴向拉伸与压缩",
+          "pageLabel": "P.23–71",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第2章 轴向拉伸与压缩】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 23,
+          "endPageNum": 71,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q6",
@@ -7070,7 +8960,25 @@
           "endPageNum": 585
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q6-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第9章 压杆稳定与欧拉临界力",
+          "pageLabel": "P.319–346",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第9章 压杆稳定与欧拉临界力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "endPageNum": 346,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q7",
@@ -7145,7 +9053,25 @@
           "endPageNum": 585
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q7-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第9章 压杆稳定与欧拉临界力",
+          "pageLabel": "P.319–346",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第9章 压杆稳定与欧拉临界力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "endPageNum": 346,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q8",
@@ -7220,7 +9146,25 @@
           "endPageNum": 346
         }
       ],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-mohr",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q8-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第7章 应力状态与莫尔圆",
+          "pageLabel": "P.225–247",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 $\\left(\\frac{\\sigma_x+\\sigma_y}{2}, 0\\right)$，半径 $R = \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$。空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；体积应变 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$。",
+          "highlight": "空间最大切应力必由全部三个主应力决定：$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$——当平面内两主应力同号时，必须补出 $\\sigma_3 = 0$ 再取三圆中最大者；",
+          "marginNote": "【书旁必记 · 第7章 应力状态与莫尔圆】两主应力同号必补 $\\sigma_3 = 0$ 画三圆算 $\\tau_{\\max}$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 225,
+          "endPageNum": 247,
+          "totalPages": 414,
+          "corpusId": "tb-core-13"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q9",
@@ -7295,7 +9239,25 @@
           "endPageNum": 585
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q9-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第9章 压杆稳定与欧拉临界力",
+          "pageLabel": "P.319–346",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第9章 压杆稳定与欧拉临界力】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 319,
+          "endPageNum": 346,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch5-q10",
@@ -7361,7 +9323,25 @@
           "endPageNum": 382
         }
       ],
-      "diagramType": "zpy-buckling"
+      "diagramType": "zpy-buckling",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch5-q10-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第5章 梁的弯曲位移与叠加法",
+          "pageLabel": "P.171–197",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据朗道《弹性理论》（中文第 5 版，P98）与孙训方《材料力学（II）》第 11 章：细长直杆（$\\lambda = \\mu l/i \\ge \\lambda_p$）轴压屈曲临界荷载满足**欧拉公式** $F_{\\text{cr}} = \\frac{\\pi^2 E I}{(\\mu l)^2}$；两主惯性平面约束不同时须分别比较柔度取 $\\lambda_{\\max}$。当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "highlight": "当出现大挠度（Elastica）或非线性本构时，须在变形后位形建立精确曲率方程 $EI\\frac{\\mathrm{d}^2\\theta}{\\mathrm{d}s^2} + F\\sin\\theta = 0$。",
+          "marginNote": "【书旁必记 · 第5章 梁的弯曲位移与叠加法】分平面比柔度取 $\\lambda_{\\max}$；大挠度用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 171,
+          "endPageNum": 197,
+          "totalPages": 414,
+          "corpusId": "tb-core-15"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q1",
@@ -7436,7 +9416,25 @@
           "endPageNum": 42
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q1-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q2",
@@ -7511,7 +9509,25 @@
           "endPageNum": 42
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q2-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q3",
@@ -7577,7 +9593,25 @@
           "endPageNum": 622
         }
       ],
-      "diagramType": "zpy-impact-factor"
+      "diagramType": "zpy-impact-factor",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q3-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第6章 动载荷与冲击动应力",
+          "pageLabel": "P.156–178",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（II·第5版）》第 12 章（P138）：重物自高度 $h$ 自由下落冲击线弹性结构，由机械能守恒 $mg(h+\\Delta_d) = \\frac{1}{2}k\\Delta_d^2$ 导出**冲击动荷系数** $$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$$ 突然加载（$h=0$）时 $K_d = 2$；串联缓冲弹簧增大静位移 $\\Delta_{st}$ 可显著降低动应力。水平匀速冲击无重力势能变化，应改用 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2$。",
+          "highlight": "冲击动荷系数",
+          "marginNote": "【书旁必记 · 第6章 动载荷与冲击动应力】自由落体 $K_d=1+\\sqrt{1+2h/\\Delta_{st}}$；水平冲击无势能项",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 156,
+          "endPageNum": 178,
+          "totalPages": 222,
+          "corpusId": "tb-core-17"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q4",
@@ -7643,7 +9677,25 @@
           "endPageNum": 622
         }
       ],
-      "diagramType": "zpy-impact-factor"
+      "diagramType": "zpy-impact-factor",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q4-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第6章 动载荷与冲击动应力",
+          "pageLabel": "P.156–178",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据孙训方《材料力学（II·第5版）》第 12 章（P138）：重物自高度 $h$ 自由下落冲击线弹性结构，由机械能守恒 $mg(h+\\Delta_d) = \\frac{1}{2}k\\Delta_d^2$ 导出**冲击动荷系数** $$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$$ 突然加载（$h=0$）时 $K_d = 2$；串联缓冲弹簧增大静位移 $\\Delta_{st}$ 可显著降低动应力。水平匀速冲击无重力势能变化，应改用 $\\frac{1}{2}mv^2 = \\frac{1}{2}k\\Delta_d^2$。",
+          "highlight": "冲击动荷系数",
+          "marginNote": "【书旁必记 · 第6章 动载荷与冲击动应力】自由落体 $K_d=1+\\sqrt{1+2h/\\Delta_{st}}$；水平冲击无势能项",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 156,
+          "endPageNum": 178,
+          "totalPages": 222,
+          "corpusId": "tb-core-17"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q5",
@@ -7709,7 +9761,25 @@
           "endPageNum": 247
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q5-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "第5章 应变分析与电阻应变计法",
+          "pageLabel": "P.137–155",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · 第5章 应变分析与电阻应变计法】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 137,
+          "endPageNum": 155,
+          "totalPages": 222,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q6",
@@ -7784,7 +9854,25 @@
           "endPageNum": 301
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q6-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "§4-4/4-5 弯曲正应力与切应力",
+          "pageLabel": "P.134–170",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · §4-4/4-5 弯曲正应力与切应力】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 134,
+          "endPageNum": 170,
+          "totalPages": 414,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q7",
@@ -7850,7 +9938,25 @@
           "endPageNum": 121
         }
       ],
-      "diagramType": "zpy-wheatstone"
+      "diagramType": "zpy-wheatstone",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q7-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第2章 轴向拉伸与压缩",
+          "pageLabel": "P.23–71",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据刘鸿文《材料力学》实验专题及第 15 届官方《基础力学实验竞赛大纲》：惠斯通等臂电桥小应变输出遵循「**相邻桥臂相减、相对桥臂相加**」律：$$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$$ 纯弯梁上下表面 $0^\\circ$ 贴片接相邻臂可实现温度自动补偿、消去轴力并将灵敏度放大 2 倍；测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "highlight": "测纯扭须在 $\\pm 45^\\circ$ 方向贴片接相邻臂。",
+          "marginNote": "【书旁必记 · 第2章 轴向拉伸与压缩】电桥相邻相减温补消耦，$0^\\circ$ 测弯、$\\pm 45^\\circ$ 测扭",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 23,
+          "endPageNum": 71,
+          "totalPages": 414,
+          "corpusId": "tb-core-18"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q8",
@@ -7925,7 +10031,25 @@
           "endPageNum": 64
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q8-0",
+          "bookTitle": "孙训方《材料力学（I·5版）》",
+          "section": "第6章 简单超静定问题",
+          "pageLabel": "P.198–224",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · 第6章 简单超静定问题】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+          "pageNum": 198,
+          "endPageNum": 224,
+          "totalPages": 414,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q9",
@@ -8000,7 +10124,25 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q9-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     },
     {
       "id": "zpy-drill-ch6-q10",
@@ -8075,7 +10217,25 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-castigliano"
+      "diagramType": "zpy-castigliano",
+      "verbatimFolios": [
+        {
+          "id": "vf-zpy-drill-ch6-q10-0",
+          "bookTitle": "孙训方《材料力学（II·5版）》",
+          "section": "§3-3/3-4 卡氏定理与超静定系统",
+          "pageLabel": "P.74–90",
+          "badgeText": "★ 必背核心",
+          "excerpt": "根据《结构力学核心知识点与考研精讲》（P42）与孙训方《材料力学（II）》：线弹性结构广义位移可由**卡氏第二定理** $\\delta_i = \\frac{\\partial U}{\\partial F_i}$ 或**莫尔积分图乘法** $\\Delta = \\sum \\frac{1}{EI} A \\cdot y_C$ 求解（要求等直杆且 $y_C$ 必须取自直线弯矩图！）。对称结构受对称荷载时对称轴剪力 $Q=0$；受反对称荷载时轴力 $N=0$、弯矩 $M=0$。",
+          "highlight": "对称结构受对称荷载时对称轴剪力 $Q=0$；",
+          "marginNote": "【书旁必记 · §3-3/3-4 卡氏定理与超静定系统】图乘 $y_C$ 必取自直线图，对称荷载先降阶",
+          "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol2.pdf",
+          "docFile": "sun-xunfang-mm-5e-vol2.pdf",
+          "pageNum": 74,
+          "endPageNum": 90,
+          "totalPages": 222,
+          "corpusId": "tb-core-16"
+        }
+      ]
     }
   ]
 }

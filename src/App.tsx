@@ -384,6 +384,8 @@ export default function App() {
           (el.tagName === 'INPUT' ||
             el.tagName === 'TEXTAREA' ||
             el.tagName === 'SELECT' ||
+            el.tagName === 'MATH-FIELD' ||
+            Boolean(el.closest?.('math-field')) ||
             el.isContentEditable)
         ) {
           return;

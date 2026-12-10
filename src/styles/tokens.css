@@ -1,3 +1,57 @@
+/* =====================================================================
+ * Local PingFang SC (macOS/iOS + Windows installed) & Self-Hosted JiangxiZhuokai
+ * ===================================================================== */
+@font-face {
+  font-family: "PingFang Local";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("PingFang SC Regular"),
+    local("PingFang SC"),
+    local("苹方 常规"),
+    local("苹方"),
+    local(".PingFang-SC-Regular"),
+    local(".萍方-简 正规体");
+}
+@font-face {
+  font-family: "PingFang Local";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("PingFang SC Medium"),
+    local("苹方 中等"),
+    local(".PingFang-SC-Medium"),
+    local(".萍方-简 中黑体"),
+    local("PingFang SC"),
+    local("苹方 常规");
+}
+@font-face {
+  font-family: "PingFang Local";
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("PingFang SC Semibold"),
+    local("PingFang SC Bold"),
+    local("苹方 粗体"),
+    local(".PingFang-SC-Semibold"),
+    local(".萍方-简 中粗体"),
+    local("苹方 中等");
+}
+@font-face {
+  font-family: "JiangxiZhuokai";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("江西拙楷"),
+    local("jiangxizhuokai Regular"),
+    local("jiangxizhuokai-Regular"),
+    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff");
+}
+
 :root {
   color-scheme: light;
 
@@ -47,10 +101,11 @@
   --text-title: var(--text-18);
   --text-lead: var(--text-15);
 
-  /* Fonts */
-  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-serif: "STIX Two Text", "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-  --font-exam: "STIX Two Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", Georgia, serif;
+  /* Fonts: PingFang for Chinese body, JiangxiZhuokai for highlight/emphasis, STIX/KaTeX for academic prose & math */
+  --font-sans: "Inter", "PingFang Local", "PingFang SC", "苹方", "苹方 常规", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "STIX Two Text", "PingFang Local", "PingFang SC", "苹方", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-exam: "STIX Two Text", "PingFang Local", "PingFang SC", "苹方", "苹方 常规", "Hiragino Sans GB", "Microsoft YaHei UI", Georgia, serif;
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai Regular", "Kaiti SC", "STKaiti", "楷体_GB2312", serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
@@ -88,10 +143,14 @@
   --color-info-border: #BDB199;
 
   /* Content-role surfaces */
-  --color-textbook-bg: #F3EBDA;
-  --color-textbook-border: #D2C09A;
-  --color-textbook-mark: #EBD490;
-  --color-textbook-mark-ink: #1B1A17;
+  --color-textbook-bg: #FAF5E7;
+  --color-textbook-border: #D9C8A2;
+  --color-textbook-mark: linear-gradient(180deg, rgba(251, 191, 36, 0.14) 0%, rgba(245, 158, 11, 0.36) 100%);
+  --color-textbook-mark-line: #D97706;
+  --color-textbook-mark-ink: #1C160B;
+  --color-math-ink: #0F172A;
+  --color-math-block-bg: rgba(244, 238, 224, 0.65);
+  --color-math-block-border: #D6C9AE;
   --color-viewer-canvas: #E4DCC9;
   --color-dot-grid: #CBC0AA;
   --color-scrim: rgba(27, 26, 23, 0.48);
@@ -195,8 +254,12 @@
 
   --color-textbook-bg: #272116;
   --color-textbook-border: #55472D;
-  --color-textbook-mark: rgba(223, 184, 110, 0.34);
-  --color-textbook-mark-ink: #FAF3E3;
+  --color-textbook-mark: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(217, 119, 6, 0.36) 100%);
+  --color-textbook-mark-line: #F59E0B;
+  --color-textbook-mark-ink: #FFF7E0;
+  --color-math-ink: #FAF5EA;
+  --color-math-block-bg: rgba(42, 37, 30, 0.72);
+  --color-math-block-border: #4A4235;
   --color-viewer-canvas: #1A1815;
   --color-dot-grid: #CFC6B4;
   --color-scrim: rgba(8, 7, 6, 0.72);

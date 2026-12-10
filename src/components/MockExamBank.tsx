@@ -60,7 +60,16 @@ import {
   makeRefReadKey,
   subscribeReadRefChanges,
 } from '../utils/refReadStore';
-import { RichExamContent, RichInline } from './RichExamContent';
+import {
+  loadFolioNotes,
+  markFolioChecked,
+  subscribeFolioNotes,
+  toggleFolioChecked,
+  updateFolioNote,
+} from '../utils/folioNoteStore';
+import type { FolioNoteState } from '../utils/folioNoteStore';
+import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
+import { TextbookFolioCard } from './TextbookFolioCard';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
 import {
@@ -492,6 +501,8 @@ export function MockExamBank({
   const [symbolicOpenMap, setSymbolicOpenMap] = useState<Record<string, boolean>>({});
   const [coreMethodsData, setCoreMethodsData] = useState<CoreMethodsDataset | null>(null);
   const [readRefKeys, setReadRefKeys] = useState<Record<string, number>>(() => loadReadRefKeys());
+  const [folioNotes, setFolioNotes] = useState<FolioNoteState>(() => loadFolioNotes());
+  const [savedFolioId, setSavedFolioId] = useState<string | null>(null);
   const [activeMethodId, setActiveMethodId] = useState<string | null>(() => {
     try {
       return new URLSearchParams(window.location.search).get('method') || null;
@@ -511,7 +522,12 @@ export function MockExamBank({
   }, [bankTab, selectedPaperId]);
 
   useEffect(() => {
-    return subscribeReadRefChanges(() => setReadRefKeys(loadReadRefKeys()));
+    const unsubRead = subscribeReadRefChanges(() => setReadRefKeys(loadReadRefKeys()));
+    const unsubFolio = subscribeFolioNotes(() => setFolioNotes(loadFolioNotes()));
+    return () => {
+      unsubRead();
+      unsubFolio();
+    };
   }, []);
 
   useEffect(() => {
@@ -766,6 +782,8 @@ export function MockExamBank({
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
+          target.tagName === 'MATH-FIELD' ||
+          Boolean(target.closest?.('math-field')) ||
           target.isContentEditable)
       ) {
         return;
@@ -1613,7 +1631,8 @@ export function MockExamBank({
                                   return (
                                     <div key={wid} className="sub-wrong-item">
                                       <span>
-                                        [{wq.id}] {wq.stemMarkdown.slice(0, 48)}…
+                                        [{wq.id}]{' '}
+                                        <RichInline text={stripMarkdownPlain(wq.stemMarkdown).slice(0, 56)} />…
                                       </span>
                                       <span className="badge badge--success">
                                         标答 {wq.answerKeys?.join('') ?? '见解析'}
@@ -2477,7 +2496,7 @@ export function MockExamBank({
                         <span>
                           <FlaskConical size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} aria-hidden="true" />
                           <strong>配套交互物理实验：</strong>
-                          {LAB_META_BY_ID[currentQ.diagramType].title}
+                          <RichInline text={LAB_META_BY_ID[currentQ.diagramType].title} />
                         </span>
                         <button
                           type="button"
@@ -2551,6 +2570,85 @@ export function MockExamBank({
                           )}
                         </div>
                         <RichExamContent markdown={currentQ.answerMarkdown} />
+                        {(currentQ.verbatimFolios?.length ?? 0) > 0 && (
+                          <div className="solution-folio-section" aria-label="解析对应教材原文高亮与书旁批注">
+                            <div className="solution-folio-section__head">
+                              <BookOpen size={14} aria-hidden="true" />
+                              <span>解析对应教材原文高亮 · 建议写在该段书旁</span>
+                            </div>
+                            <div className="folio-stack">
+                              {currentQ.verbatimFolios!.map((vf, vIdx) => {
+                                const endPg = vf.endPageNum >= vf.pageNum ? vf.endPageNum : vf.pageNum;
+                                const isRangeRead = Boolean(
+                                  readRefKeys[makeRefReadKey(vf.pdfUrl, vf.pageNum, endPg)],
+                                );
+                                const isChecked = Boolean(folioNotes.checked[vf.id]);
+                                const customNote = folioNotes.notes[vf.id] ?? '';
+                                const hasNextQ = curIndex + 1 < activeQuestions.length;
+                                const nextFolio = currentQ.verbatimFolios![vIdx + 1];
+                                return (
+                                  <TextbookFolioCard
+                                    key={vf.id}
+                                    folioId={vf.id}
+                                    pageBadge={vf.pageLabel}
+                                    starBadge={vf.badgeText || '★ 必背核心'}
+                                    isRangeRead={isRangeRead}
+                                    excerpt={vf.excerpt}
+                                    highlight={vf.highlight}
+                                    locatorLabel={`${vf.bookTitle} · ${vf.section} · ${vf.pageLabel}`}
+                                    marginNote={vf.marginNote}
+                                    isChecked={isChecked}
+                                    customNote={customNote}
+                                    isSaved={savedFolioId === vf.id || customNote.trim().length > 0}
+                                    onToggleChecked={() => setFolioNotes(toggleFolioChecked(vf.id))}
+                                    onUpdateNote={(val) => {
+                                      setFolioNotes(updateFolioNote(vf.id, val));
+                                      setSavedFolioId(vf.id);
+                                    }}
+                                    onOpenPdf={
+                                      vf.pdfUrl
+                                        ? () =>
+                                            onOpenPdf({
+                                              kind: 'pdf',
+                                              pdfUrl: vf.pdfUrl,
+                                              title: vf.bookTitle,
+                                              subtitle: `${vf.section} · 推荐 ${formatPageRange(vf.pageNum, endPg)}`,
+                                              pageNum: vf.pageNum,
+                                              sectionStartPage: vf.pageNum,
+                                              endPageNum: endPg,
+                                              totalPages: vf.totalPages,
+                                              downloadUrl: vf.pdfUrl,
+                                              downloadName: vf.docFile,
+                                            })
+                                        : undefined
+                                    }
+                                    onOpenContext={
+                                      vf.corpusId
+                                        ? () => onOpenContext(vf.corpusId!, vf.highlight)
+                                        : undefined
+                                    }
+                                    onCheckAndNext={
+                                      nextFolio || hasNextQ
+                                        ? () => {
+                                            setFolioNotes(markFolioChecked(vf.id));
+                                            if (nextFolio) {
+                                              document
+                                                .getElementById(`folio-${nextFolio.id}`)
+                                                ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                            } else if (hasNextQ) {
+                                              setCurIndex((i) => Math.min(activeQuestions.length - 1, i + 1));
+                                              quizMainTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                            }
+                                          }
+                                        : undefined
+                                    }
+                                    nextLabel={nextFolio ? '勾完跳下一处' : '勾完跳下一题'}
+                                  />
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     );
                   })()}
@@ -2590,7 +2688,9 @@ export function MockExamBank({
                               }
                             >
                               <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
-                              <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                              <span className="textbook-ref-btn__topic">
+                                <RichInline text={ref.topic} />
+                              </span>
                               <span className="textbook-ref-btn__page num">
                                 {formatPageRange(ref.pageNum, endPg)}
                                 <span className="textbook-ref-btn__tot">/{ref.totalPages}</span>
@@ -2957,6 +3057,67 @@ export function MockExamBank({
                   )}
                   <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
                     <RichExamContent markdown={q.answerMarkdown} />
+                    {(q.verbatimFolios?.length ?? 0) > 0 && (
+                      <div className="solution-folio-section" aria-label="解析对应教材原文高亮与书旁批注">
+                        <div className="solution-folio-section__head">
+                          <BookOpen size={14} aria-hidden="true" />
+                          <span>解析对应教材原文高亮 · 建议写在该段书旁</span>
+                        </div>
+                        <div className="folio-stack">
+                          {q.verbatimFolios!.map((vf) => {
+                            const endPg = vf.endPageNum >= vf.pageNum ? vf.endPageNum : vf.pageNum;
+                            const isRangeRead = Boolean(
+                              readRefKeys[makeRefReadKey(vf.pdfUrl, vf.pageNum, endPg)],
+                            );
+                            const isChecked = Boolean(folioNotes.checked[vf.id]);
+                            const customNote = folioNotes.notes[vf.id] ?? '';
+                            return (
+                              <TextbookFolioCard
+                                key={vf.id}
+                                folioId={`b-${vf.id}`}
+                                pageBadge={vf.pageLabel}
+                                starBadge={vf.badgeText || '★ 必背核心'}
+                                isRangeRead={isRangeRead}
+                                excerpt={vf.excerpt}
+                                highlight={vf.highlight}
+                                locatorLabel={`${vf.bookTitle} · ${vf.section} · ${vf.pageLabel}`}
+                                marginNote={vf.marginNote}
+                                isChecked={isChecked}
+                                customNote={customNote}
+                                isSaved={savedFolioId === vf.id || customNote.trim().length > 0}
+                                onToggleChecked={() => setFolioNotes(toggleFolioChecked(vf.id))}
+                                onUpdateNote={(val) => {
+                                  setFolioNotes(updateFolioNote(vf.id, val));
+                                  setSavedFolioId(vf.id);
+                                }}
+                                onOpenPdf={
+                                  vf.pdfUrl
+                                    ? () =>
+                                        onOpenPdf({
+                                          kind: 'pdf',
+                                          pdfUrl: vf.pdfUrl,
+                                          title: vf.bookTitle,
+                                          subtitle: `${vf.section} · 推荐 ${formatPageRange(vf.pageNum, endPg)}`,
+                                          pageNum: vf.pageNum,
+                                          sectionStartPage: vf.pageNum,
+                                          endPageNum: endPg,
+                                          totalPages: vf.totalPages,
+                                          downloadUrl: vf.pdfUrl,
+                                          downloadName: vf.docFile,
+                                        })
+                                    : undefined
+                                }
+                                onOpenContext={
+                                  vf.corpusId
+                                    ? () => onOpenContext(vf.corpusId!, vf.highlight)
+                                    : undefined
+                                }
+                              />
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   {(q.textbookRefs?.length ?? 0) > 0 && (
                     <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起止页码">
@@ -2990,7 +3151,9 @@ export function MockExamBank({
                               }
                             >
                               <span className="textbook-ref-btn__book">{ref.bookTitle}</span>
-                              <span className="textbook-ref-btn__topic">{ref.topic}</span>
+                              <span className="textbook-ref-btn__topic">
+                                <RichInline text={ref.topic} />
+                              </span>
                               <span className="textbook-ref-btn__page num">
                                 {formatPageRange(ref.pageNum, endPg)}
                                 <span className="textbook-ref-btn__tot">/{ref.totalPages}</span>

@@ -1,6 +1,7 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import katex from 'katex';
+import { tokenizeAutoMath } from '../utils/autoMath';
 
 let mermaidInitialized = false;
 
@@ -65,7 +66,7 @@ async function getMermaid() {
         secondaryColor: '#EAE4D6',
         tertiaryColor: '#F8F6F1',
         edgeLabelBackground: '#F8F6F1',
-        fontFamily: 'Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif',
+        fontFamily: '"PingFang SC", "苹方", "苹方 常规", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
         fontSize: '13px',
       },
     });
@@ -133,13 +134,13 @@ function MermaidDiagram({ code }: { code: string }) {
   );
 }
 
-function renderLatexHtml(expr: string, displayMode: boolean): string {
+export function renderLatexHtml(expr: string, displayMode: boolean): string {
   try {
     return katex.renderToString(expr.trim(), {
       throwOnError: false,
       displayMode,
       strict: 'ignore',
-      minRuleThickness: 0.075,
+      minRuleThickness: 0.085,
     });
   } catch {
     return expr;
@@ -148,67 +149,148 @@ function renderLatexHtml(expr: string, displayMode: boolean): string {
 
 export function stripMarkdownPlain(text: string): string {
   return text
+    .replace(/^#{1,6}\s+/gm, '')
     .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/==([^=\n]+)==/g, '$1')
     .replace(/\$\$([^$]+)\$\$/g, '$1')
     .replace(/\$([^$\n]+)\$/g, '$1')
+    .replace(/\\\[([\s\S]+?)\\\]/g, '$1')
+    .replace(/\\\(([^)\n]+)\\\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\\text\{([^}]+)\}/g, '$1')
     .replace(/\\times/g, '×')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
-export function RichInline({ text }: { text: string }) {
+function renderAutoMathRuns(segment: string, autoMath: boolean) {
+  if (!autoMath) return segment;
+  const parts = tokenizeAutoMath(segment);
+  if (parts.length === 0) return segment;
+  if (parts.length === 1 && parts[0].kind === 'text') return segment;
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.kind === 'text' ? (
+          <Fragment key={i}>{p.val}</Fragment>
+        ) : (
+          <span
+            key={i}
+            className="katex-inline-wrap katex-inline-wrap--auto"
+            dangerouslySetInnerHTML={{ __html: renderLatexHtml(p.val, false) }}
+          />
+        ),
+      )}
+    </>
+  );
+}
+
+/**
+ * Inject ==...== around exact occurrences of `highlight` outside math/code blocks
+ * so passages containing both KaTeX math and highlight phrases render amber <mark> cleanly.
+ */
+function applyHighlightDirective(source: string, highlight?: string): string {
+  if (!highlight || !highlight.trim()) return source;
+  const target = highlight.trim();
+  if (target.length < 2) return source;
+  // Direct exact match (even if the highlight itself includes $...$ math!)
+  const lowerSrc = source.toLowerCase();
+  const lowerTgt = target.toLowerCase();
+  const idx = lowerSrc.indexOf(lowerTgt);
+  if (idx !== -1) {
+    // Avoid wrapping if already inside ==...==
+    const before = source.slice(0, idx);
+    const matched = source.slice(idx, idx + target.length);
+    const after = source.slice(idx + target.length);
+    if (!before.endsWith('==') && !after.startsWith('==')) {
+      return `${before}==${matched}==${after}`;
+    }
+  }
+  return source;
+}
+
+export function RichInline({
+  text,
+  highlight,
+  autoMath = true,
+}: {
+  text: string;
+  highlight?: string;
+  autoMath?: boolean;
+}) {
+  const prepared = useMemo(
+    () => (highlight ? applyHighlightDirective(text, highlight) : text),
+    [text, highlight],
+  );
+
   const nodes = useMemo(() => {
     const out: Array<
       | { kind: 'text'; val: string }
+      | { kind: 'mark'; val: string }
       | { kind: 'bold'; val: string }
       | { kind: 'italic'; val: string }
       | { kind: 'code'; val: string }
       | { kind: 'math'; val: string; display: boolean }
     > = [];
-    const re = /\$\$([^$]+)\$\$|\$([^$\n]+)\$|\*\*([\s\S]+?)\*\*|`([^`\n]+)`|\*([^*\n]+)\*/g;
+    const re =
+      /==([^\n]+?)==|\$\$([^$]+)\$\$|\\\[([\s\S]+?)\\\]|\$([^$\n]+)\$|\\\(([^\n]+?)\\\)|\*\*([\s\S]+?)\*\*|`([^`\n]+)`|\*([^*\n]+)\*/g;
     let last = 0;
     let m: RegExpExecArray | null;
 
-    while ((m = re.exec(text)) !== null) {
+    while ((m = re.exec(prepared)) !== null) {
       if (m.index > last) {
-        out.push({ kind: 'text', val: text.slice(last, m.index) });
+        out.push({ kind: 'text', val: prepared.slice(last, m.index) });
       }
       if (m[1] !== undefined) {
-        out.push({ kind: 'math', val: m[1], display: true });
+        out.push({ kind: 'mark', val: m[1] });
       } else if (m[2] !== undefined) {
-        out.push({ kind: 'math', val: m[2], display: false });
+        out.push({ kind: 'math', val: m[2], display: true });
       } else if (m[3] !== undefined) {
-        out.push({ kind: 'bold', val: m[3] });
+        out.push({ kind: 'math', val: m[3], display: true });
       } else if (m[4] !== undefined) {
-        out.push({ kind: 'code', val: m[4] });
+        out.push({ kind: 'math', val: m[4], display: false });
       } else if (m[5] !== undefined) {
-        out.push({ kind: 'italic', val: m[5] });
+        out.push({ kind: 'math', val: m[5], display: false });
+      } else if (m[6] !== undefined) {
+        out.push({ kind: 'bold', val: m[6] });
+      } else if (m[7] !== undefined) {
+        out.push({ kind: 'code', val: m[7] });
+      } else if (m[8] !== undefined) {
+        out.push({ kind: 'italic', val: m[8] });
       }
       last = m.index + m[0].length;
     }
-    if (last < text.length) {
-      out.push({ kind: 'text', val: text.slice(last) });
+    if (last < prepared.length) {
+      out.push({ kind: 'text', val: prepared.slice(last) });
     }
     return out;
-  }, [text]);
+  }, [prepared]);
 
   return (
     <>
       {nodes.map((node, idx) => {
-        if (node.kind === 'text') return <span key={idx}>{node.val}</span>;
+        if (node.kind === 'text') {
+          return <Fragment key={idx}>{renderAutoMathRuns(node.val, autoMath)}</Fragment>;
+        }
+        if (node.kind === 'mark') {
+          return (
+            <mark key={idx} className="verbatim-mark">
+              <RichInline text={node.val} autoMath={autoMath} />
+            </mark>
+          );
+        }
         if (node.kind === 'bold') {
           return (
             <strong key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} autoMath={autoMath} />
             </strong>
           );
         }
         if (node.kind === 'italic') {
           return (
             <em key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} autoMath={autoMath} />
             </em>
           );
         }
@@ -234,7 +316,7 @@ export function RichInline({ text }: { text: string }) {
 type Block =
   | { kind: 'heading'; text: string }
   | { kind: 'mermaid'; code: string }
-  | { kind: 'mathblock'; expr: string }
+  | { kind: 'mathblock'; expr: string; trailing?: string }
   | { kind: 'image'; alt: string; src: string }
   | { kind: 'code'; lang: string; code: string }
   | { kind: 'table'; headers: string[]; rows: string[][] }
@@ -242,9 +324,52 @@ type Block =
   | { kind: 'quote'; lines: string[] }
   | { kind: 'para'; text: string };
 
+/** Math/code-aware Markdown table splitter: never splits on | inside $...$, \(...\), or `...` */
 function splitTableRow(line: string): string[] {
-  const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
-  return trimmed.split('|').map((cell) => cell.trim());
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
+
+  const cells: string[] = [];
+  let buf = '';
+  let inCode = false;
+  let inMathDollar = false;
+  let inMathParen = false;
+
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    const next = trimmed[i + 1];
+    if (ch === '\\' && next) {
+      if (!inCode && next === '(') inMathParen = true;
+      else if (!inCode && next === ')') inMathParen = false;
+      if (next === '|' && !inMathDollar && !inMathParen && !inCode) {
+        buf += '|';
+        i += 1;
+        continue;
+      }
+      buf += ch + next;
+      i += 1;
+      continue;
+    }
+    if (ch === '`' && !inMathDollar && !inMathParen) {
+      inCode = !inCode;
+      buf += ch;
+      continue;
+    }
+    if (ch === '$' && !inCode) {
+      inMathDollar = !inMathDollar;
+      buf += ch;
+      continue;
+    }
+    if (ch === '|' && !inCode && !inMathDollar && !inMathParen) {
+      cells.push(buf.trim());
+      buf = '';
+      continue;
+    }
+    buf += ch;
+  }
+  cells.push(buf.trim());
+  return cells;
 }
 
 function isTableSeparator(line: string): boolean {
@@ -285,10 +410,15 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Standalone display LaTeX block (single-line $$...$$ or multi-line $$\n...\n$$)
+    // Standalone display LaTeX block ($$...$$ with optional trailing punctuation, or multi-line $$\n...\n$$)
     if (trimmed.startsWith('$$')) {
-      if (trimmed.length > 4 && trimmed.endsWith('$$')) {
-        blocks.push({ kind: 'mathblock', expr: trimmed.slice(2, -2).trim() });
+      const singleMatch = trimmed.match(/^\$\$(.+?)\$\$([。，；：,.!?！？]*)$/);
+      if (singleMatch) {
+        blocks.push({
+          kind: 'mathblock',
+          expr: singleMatch[1].trim(),
+          trailing: singleMatch[2] || undefined,
+        });
         i += 1;
         continue;
       }
@@ -296,20 +426,54 @@ function parseBlocks(markdown: string): Block[] {
       const firstRest = trimmed.slice(2).trim();
       if (firstRest) mBuf.push(firstRest);
       i += 1;
-      while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+      while (i < lines.length && !/\$\$[。，；：,.!?！？]*$/.test(lines[i].trim())) {
+        mBuf.push(lines[i]);
+        i += 1;
+      }
+      let trailing: string | undefined;
+      if (i < lines.length) {
+        const endLine = lines[i].trim();
+        const endMatch = endLine.match(/^(.*?)\$\$([。，；：,.!?！？]*)$/);
+        if (endMatch) {
+          if (endMatch[1].trim()) mBuf.push(endMatch[1].trim());
+          if (endMatch[2]) trailing = endMatch[2];
+        }
+        i += 1;
+      }
+      blocks.push({ kind: 'mathblock', expr: mBuf.join('\n').trim(), trailing });
+      continue;
+    }
+
+    // Standalone \[ ... \] display math block
+    if (trimmed.startsWith('\\[')) {
+      const singleBracket = trimmed.match(/^\\\[(.+?)\\\]([。，；：,.!?！？]*)$/);
+      if (singleBracket) {
+        blocks.push({
+          kind: 'mathblock',
+          expr: singleBracket[1].trim(),
+          trailing: singleBracket[2] || undefined,
+        });
+        i += 1;
+        continue;
+      }
+      const mBuf: string[] = [];
+      const firstRest = trimmed.slice(2).trim();
+      if (firstRest) mBuf.push(firstRest);
+      i += 1;
+      while (i < lines.length && !/\\\][。，；：,.!?！？]*$/.test(lines[i].trim())) {
         mBuf.push(lines[i]);
         i += 1;
       }
       if (i < lines.length) {
-        const lastRest = lines[i].trim().slice(0, -2).trim();
-        if (lastRest) mBuf.push(lastRest);
+        const endMatch = lines[i].trim().match(/^(.*?)\\\]([。，；：,.!?！？]*)$/);
+        if (endMatch && endMatch[1].trim()) mBuf.push(endMatch[1].trim());
         i += 1;
       }
       blocks.push({ kind: 'mathblock', expr: mBuf.join('\n').trim() });
       continue;
     }
 
-    // Standalone markdown image ![alt](src) — supports empty alt and nested brackets in alt text
+    // Standalone markdown image ![alt](src)
     const imgMatch = trimmed.match(/^!\[(.*)\]\(([^()\s]+)\)$/);
     if (imgMatch) {
       blocks.push({ kind: 'image', alt: imgMatch[1].trim(), src: imgMatch[2].trim() });
@@ -325,7 +489,12 @@ function parseBlocks(markdown: string): Block[] {
     }
 
     // Markdown table
-    if (trimmed.startsWith('|') && i + 1 < lines.length && lines[i + 1].trim().startsWith('|') && isTableSeparator(lines[i + 1])) {
+    if (
+      trimmed.startsWith('|') &&
+      i + 1 < lines.length &&
+      lines[i + 1].trim().startsWith('|') &&
+      isTableSeparator(lines[i + 1])
+    ) {
       const headers = splitTableRow(trimmed);
       i += 2;
       const rows: string[][] = [];
@@ -362,7 +531,7 @@ function parseBlocks(markdown: string): Block[] {
       continue;
     }
 
-    // Normal paragraph (gather consecutive text lines)
+    // Normal paragraph
     const pLines: string[] = [line];
     i += 1;
     while (
@@ -370,6 +539,7 @@ function parseBlocks(markdown: string): Block[] {
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('```') &&
       !lines[i].trim().startsWith('$$') &&
+      !lines[i].trim().startsWith('\\[') &&
       !/^!\[(.*)\]\(([^()\s]+)\)$/.test(lines[i].trim()) &&
       !/^#{2,5}\s+/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith('|') &&
@@ -385,7 +555,13 @@ function parseBlocks(markdown: string): Block[] {
   return blocks;
 }
 
-export function RichExamContent({ markdown }: { markdown: string }) {
+export function RichExamContent({
+  markdown,
+  highlight,
+}: {
+  markdown: string;
+  highlight?: string;
+}) {
   const blocks = useMemo(() => parseBlocks(markdown), [markdown]);
 
   return (
@@ -394,7 +570,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
         if (block.kind === 'heading') {
           return (
             <h4 key={idx} className="rich-exam__subhead">
-              <RichInline text={block.text} />
+              <RichInline text={block.text} highlight={highlight} />
             </h4>
           );
         }
@@ -427,7 +603,11 @@ export function RichExamContent({ markdown }: { markdown: string }) {
                 className="rich-exam__img"
                 loading="lazy"
               />
-              {showCaption && <figcaption className="rich-exam__figcaption">{block.alt}</figcaption>}
+              {showCaption && (
+                <figcaption className="rich-exam__figcaption">
+                  <RichInline text={block.alt} />
+                </figcaption>
+              )}
             </figure>
           );
         }
@@ -442,7 +622,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
                   <tr>
                     {block.headers.map((h, hi) => (
                       <th key={hi}>
-                        <RichInline text={h} />
+                        <RichInline text={h} highlight={highlight} />
                       </th>
                     ))}
                   </tr>
@@ -452,7 +632,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
                     <tr key={ri}>
                       {block.headers.map((_, ci) => (
                         <td key={ci}>
-                          <RichInline text={row[ci] ?? ''} />
+                          <RichInline text={row[ci] ?? ''} highlight={highlight} />
                         </td>
                       ))}
                     </tr>
@@ -470,7 +650,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
                   key={ii}
                   className={item.indent > 0 ? 'rich-exam__li rich-exam__li--nested' : 'rich-exam__li'}
                 >
-                  <RichInline text={item.text} />
+                  <RichInline text={item.text} highlight={highlight} />
                 </li>
               ))}
             </ul>
@@ -481,7 +661,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
             <blockquote key={idx} className="rich-exam__quote">
               {block.lines.map((line, li) => (
                 <div key={li}>
-                  <RichInline text={line} />
+                  <RichInline text={line} highlight={highlight} />
                 </div>
               ))}
             </blockquote>
@@ -491,7 +671,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
           <p key={idx} className="rich-exam__para">
             {block.text.split('\n').map((seg, si, arr) => (
               <span key={si}>
-                <RichInline text={seg} />
+                <RichInline text={seg} highlight={highlight} />
                 {si < arr.length - 1 && <br />}
               </span>
             ))}
