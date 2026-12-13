@@ -252,6 +252,8 @@ export function tokenizeAutoMath(segment: string): AutoToken[] {
       const beforeNonSpace = segment.slice(0, start).trimEnd().slice(-1);
       const afterNonSpace = segment.slice(end).trimStart().slice(0, 1);
       if (!CJK_BOUNDARY.test(beforeNonSpace) && !CJK_BOUNDARY.test(afterNonSpace)) continue;
+      // Don't wrap Roman volume/part I right inside （I·第8版） or Part I / Vol I / QFT I
+      if (raw === 'I' && (/[（(《·\s]$/.test(beforeNonSpace) && /[·）)》]/.test(afterNonSpace))) continue;
       // Don't wrap choice option letters right after 选/项/答案/第
       if (/^[A-D]$/.test(raw) && /[选项答案第]$/.test(segment.slice(0, start).trimEnd())) continue;
     }

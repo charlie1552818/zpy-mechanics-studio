@@ -6,7 +6,10 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  CheckCheck,
   CheckCircle2,
+  FastForward,
+  Layers,
   ListFilter,
   Presentation,
   Search,
@@ -55,6 +58,15 @@ export function KnowledgeStudio({
   const [filterText, setFilterText] = useState('');
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [savedNoteKey, setSavedNoteKey] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'card' | 'sweep'>('card');
+  const [quickNotice, setQuickNotice] = useState<string | null>(null);
+
+  const showQuickNotice = (msg: string) => {
+    setQuickNotice(msg);
+    window.setTimeout(() => {
+      setQuickNotice((cur) => (cur === msg ? null : cur));
+    }, 2400);
+  };
 
   const visibleCards = useMemo(() => {
     return cards.filter((c) => {
@@ -110,6 +122,65 @@ export function KnowledgeStudio({
     problems.forEach((p) => m.set(p.id, p));
     return m;
   }, [problems]);
+
+  const { totalVisibleAnchors, doneVisibleAnchors, flatSweepAnchors } = useMemo(() => {
+    let total = 0;
+    let done = 0;
+    const flat: Array<{ card: KnowledgeCard; anchorIdx: number; key: string }> = [];
+    for (const c of visibleCards) {
+      total += c.anchors.length;
+      c.anchors.forEach((_, idx) => {
+        const key = `${c.id}-a-${idx}`;
+        if (userState.checkedIds[key]) done += 1;
+        flat.push({ card: c, anchorIdx: idx, key });
+      });
+    }
+    return { totalVisibleAnchors: total, doneVisibleAnchors: done, flatSweepAnchors: flat };
+  }, [visibleCards, userState.checkedIds]);
+
+  const activeCardUncheckedKeys = useMemo(() => {
+    if (!activeCard) return [] as string[];
+    return activeCard.anchors
+      .map((_, idx) => `${activeCard.id}-a-${idx}`)
+      .filter((k) => !userState.checkedIds[k]);
+  }, [activeCard, userState.checkedIds]);
+
+  const handleCheckAllOnCard = (card: KnowledgeCard) => {
+    const keys = card.anchors.map((_, idx) => `${card.id}-a-${idx}`);
+    const unchecked = keys.filter((k) => !userState.checkedIds[k]);
+    if (unchecked.length > 0) {
+      unchecked.forEach((k) => onToggleChecked(k));
+      showQuickNotice(`已一键勾选本卡 ${unchecked.length} 处教材原句定位`);
+    } else {
+      keys.forEach((k) => onToggleChecked(k));
+      showQuickNotice(`已取消本卡全部 ${keys.length} 处勾选`);
+    }
+  };
+
+  const handleJumpNextUnchecked = () => {
+    if (flatSweepAnchors.length === 0) return;
+    const ordered =
+      viewMode === 'card' && activeCard
+        ? (() => {
+            const startIdx = flatSweepAnchors.findIndex((item) => item.card.id === activeCard.id);
+            if (startIdx <= 0) return flatSweepAnchors;
+            return [...flatSweepAnchors.slice(startIdx), ...flatSweepAnchors.slice(0, startIdx)];
+          })()
+        : flatSweepAnchors;
+    const target = ordered.find((item) => !userState.checkedIds[item.key]);
+    if (!target) {
+      showQuickNotice(`当前筛选下全部 ${totalVisibleAnchors} 处原文定位已全部勾完！`);
+      return;
+    }
+    if (viewMode === 'card' && target.card.id !== activeCard?.id) {
+      onSelectCard(target.card.id);
+    }
+    window.setTimeout(() => {
+      document
+        .getElementById(`folio-${target.key}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 70);
+  };
 
   const handleNoteChange = (noteKey: string, val: string) => {
     onUpdateCustomNote(noteKey, val);
@@ -196,6 +267,13 @@ export function KnowledgeStudio({
                           aria-current={active ? 'true' : undefined}
                           onClick={() => {
                             onSelectCard(card.id);
+                            if (viewMode === 'sweep') {
+                              window.setTimeout(() => {
+                                document
+                                  .getElementById(`sweep-card-${card.id}`)
+                                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              }, 30);
+                            }
                             onPicked?.();
                           }}
                         >
@@ -260,7 +338,46 @@ export function KnowledgeStudio({
             </button>
           ))}
         </ScrollStrip>
+
+        <div className="toolbar-row__right">
+          <div className="segmented" role="group" aria-label="考点精读视图模式">
+            <button
+              type="button"
+              className="segmented__btn"
+              aria-pressed={viewMode === 'card'}
+              onClick={() => setViewMode('card')}
+            >
+              按卡精读（{visibleCards.length}）
+            </button>
+            <button
+              type="button"
+              className="segmented__btn"
+              aria-pressed={viewMode === 'sweep'}
+              onClick={() => setViewMode('sweep')}
+              title="按全书顺序把所有考点原句平铺展开，边勾边过零摩擦扫书"
+            >
+              全书逐页带过（{doneVisibleAnchors}/{totalVisibleAnchors}）
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={handleJumpNextUnchecked}
+            disabled={totalVisibleAnchors === 0}
+            title="自动定位到下一处尚未勾选掌握的教材原文"
+          >
+            <FastForward size={14} aria-hidden="true" />
+            <span>跳至下一处未勾</span>
+          </button>
+        </div>
       </div>
+
+      {quickNotice && (
+        <div className="sweep-notice" role="status">
+          <CheckCircle2 size={14} aria-hidden="true" />
+          <span>{quickNotice}</span>
+        </div>
+      )}
 
       <div className="two-pane">
         <aside className="sticky-rail desktop-only-rail" aria-label="考纲精读目录">
@@ -268,7 +385,173 @@ export function KnowledgeStudio({
         </aside>
 
         <section className="pane-main" aria-label="教材精读与旁批注区">
-          {!activeCard ? (
+          {viewMode === 'sweep' ? (
+            visibleCards.length === 0 ? (
+              <EmptyState
+                icon={<BookOpen size={24} />}
+                title="当前筛选下无教材原句"
+                description="试试切换全部章节或清空关键词搜索。"
+              />
+            ) : (
+              <div className="reading-flow">
+                <header className="detail-card-head sweep-header-card">
+                  <div className="detail-card-head__row">
+                    <div className="badge-row">
+                      <span className="badge badge--ink">
+                        <Layers size={12} aria-hidden="true" />
+                        全书逐页带过模式
+                      </span>
+                      <span className="badge badge--accent num">
+                        已勾 {doneVisibleAnchors} / {totalVisibleAnchors} 处（
+                        {totalVisibleAnchors > 0
+                          ? Math.round((doneVisibleAnchors / totalVisibleAnchors) * 100)
+                          : 0}
+                        %）
+                      </span>
+                    </div>
+                    <div className="btn-group">
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        onClick={handleJumpNextUnchecked}
+                      >
+                        <FastForward size={14} aria-hidden="true" />
+                        <span>跳至下一处未勾</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--sm"
+                        onClick={() => setViewMode('card')}
+                      >
+                        切回按卡精读
+                      </button>
+                    </div>
+                  </div>
+                  <div className="mini-progress mini-progress--md" style={{ marginTop: '10px' }} aria-hidden="true">
+                    <span
+                      className="mini-progress__fill"
+                      style={{
+                        width: `${
+                          totalVisibleAnchors > 0
+                            ? Math.round((doneVisibleAnchors / totalVisibleAnchors) * 100)
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+                </header>
+
+                {visibleCards.map((card) => {
+                  const cardDone = card.anchors.filter(
+                    (_, i) => Boolean(userState.checkedIds[`${card.id}-a-${i}`]),
+                  ).length;
+                  const cardAllDone = card.anchors.length > 0 && cardDone === card.anchors.length;
+                  return (
+                    <section
+                      key={card.id}
+                      id={`sweep-card-${card.id}`}
+                      className="content-section sweep-card-group"
+                      aria-label={card.title}
+                    >
+                      <div className="content-section__head sweep-card-group__head">
+                        <div className="badge-row">
+                          <span className="badge badge--accent">{card.syllabusTag}</span>
+                          <h3>
+                            <RichInline text={card.title} />
+                          </h3>
+                          <span className="badge num">
+                            {cardDone}/{card.anchors.length}
+                          </span>
+                        </div>
+                        <div className="btn-group">
+                          <button
+                            type="button"
+                            className={cardAllDone ? 'btn btn--success btn--xs' : 'btn btn--secondary btn--xs'}
+                            onClick={() => handleCheckAllOnCard(card)}
+                          >
+                            <CheckCheck size={13} aria-hidden="true" />
+                            <span>{cardAllDone ? '本卡已全勾' : '本卡一键全勾'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--ghost btn--xs"
+                            onClick={() => {
+                              onSelectCard(card.id);
+                              setViewMode('card');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                          >
+                            看考纲精讲与实验 →
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="folio-stack">
+                        {card.anchors.map((anc, idx) => {
+                          const noteKey = `${card.id}-a-${idx}`;
+                          const isChecked = !!userState.checkedIds[noteKey];
+                          const customNote = userState.customNotes[noteKey] ?? '';
+                          const isSaved = savedNoteKey === noteKey || customNote.trim().length > 0;
+                          const pageTag = anc.page
+                            ? `${anc.page} · ¶${anc.paraIndex}`
+                            : `¶${anc.paraIndex}`;
+                          const locatorTitle = [anc.chapter, anc.section, anc.page]
+                            .filter(Boolean)
+                            .join(' · ');
+                          const hasPdf = Boolean(PPT_PDF_MAP[anc.docFile]);
+                          const flatPos = flatSweepAnchors.findIndex((f) => f.key === noteKey);
+                          const nextFlat =
+                            flatPos >= 0 && flatPos + 1 < flatSweepAnchors.length
+                              ? flatSweepAnchors[flatPos + 1]
+                              : null;
+
+                          return (
+                            <TextbookFolioCard
+                              key={noteKey}
+                              folioId={noteKey}
+                              pageBadge={pageTag}
+                              starBadge="★ 必背核心"
+                              excerpt={anc.fullText}
+                              highlight={anc.highlight}
+                              locatorLabel={locatorTitle || anc.docFile}
+                              copyPrefix={anc.searchPrefix}
+                              marginNote={anc.marginNote}
+                              isChecked={isChecked}
+                              customNote={customNote}
+                              isSaved={isSaved}
+                              onToggleChecked={() => onToggleChecked(noteKey)}
+                              onUpdateNote={(val) => handleNoteChange(noteKey, val)}
+                              onOpenPdf={
+                                hasPdf
+                                  ? () => {
+                                      const m = String(anc.page || '').match(/\d+/);
+                                      const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
+                                      onOpenPptRef(anc.docFile, pg);
+                                    }
+                                  : undefined
+                              }
+                              onOpenContext={() => onOpenContext(anc.corpusId, anc.highlight)}
+                              onCheckAndNext={
+                                nextFlat
+                                  ? () => {
+                                      if (!isChecked) onToggleChecked(noteKey);
+                                      document
+                                        .getElementById(`folio-${nextFlat.key}`)
+                                        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    }
+                                  : undefined
+                              }
+                              nextLabel="勾完跳下一处"
+                            />
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            )
+          ) : !activeCard ? (
             <EmptyState
               icon={<BookOpen size={24} />}
               title="选择一组考点卡片开始精读"
@@ -283,6 +566,23 @@ export function KnowledgeStudio({
                     <span className="badge num">含 {activeCard.anchors.length} 处教材逐字定位</span>
                   </div>
                   <div className="btn-group">
+                    <button
+                      type="button"
+                      className={
+                        activeCardUncheckedKeys.length === 0 && activeCard.anchors.length > 0
+                          ? 'btn btn--success btn--sm'
+                          : 'btn btn--secondary btn--sm'
+                      }
+                      onClick={() => handleCheckAllOnCard(activeCard)}
+                      title="一次性勾选（或取消）本张考点卡的全部教材原句"
+                    >
+                      <CheckCheck size={14} aria-hidden="true" />
+                      <span>
+                        {activeCardUncheckedKeys.length === 0 && activeCard.anchors.length > 0
+                          ? '本卡已全勾'
+                          : `本卡一键全勾（余 ${activeCardUncheckedKeys.length}）`}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       className="btn btn--secondary btn--sm"

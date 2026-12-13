@@ -593,24 +593,27 @@ export function ProblemWalkthrough({
               className="segmented__btn"
               aria-pressed={studyMode === 'practice'}
               onClick={() => onChangeStudyMode('practice')}
+              title="先独立在演草区推导或作答，隐藏解析，提交后再核对"
             >
-              实战自测
+              沉浸演草
             </button>
             <button
               type="button"
               className="segmented__btn"
               aria-pressed={studyMode === 'guided'}
               onClick={() => onChangeStudyMode('guided')}
+              title="完整展开审题触发信号、分步精讲、教材原文与满分答案"
             >
-              完整精讲
+              老师带做
             </button>
             <button
               type="button"
               className="segmented__btn"
               aria-pressed={studyMode === 'blind'}
               onClick={() => onChangeStudyMode('blind')}
+              title="默认遮挡解答，按步骤逐条点击揭晓自检"
             >
-              盲测遮挡
+              自测步进
             </button>
           </div>
 
@@ -638,7 +641,7 @@ export function ProblemWalkthrough({
             <EmptyState
               icon={<ClipboardCheck size={24} />}
               title="请选择一道真题"
-              description="从左侧目录挑选真题，支持分步演练、实战自测与盲测遮挡。"
+              description="从左侧目录挑选真题，支持「沉浸演草」「老师带做」「自测步进」三态切换。"
             />
           ) : (
             <div className="reading-flow">
@@ -718,10 +721,10 @@ export function ProblemWalkthrough({
 
               {/* Practice Mode Interactive Area */}
               {studyMode === 'practice' && (
-                <section className="surface-card" aria-label="实战自测区">
+                <section className="surface-card" aria-label="沉浸演草区">
                   <div className="content-section__head">
                     <div className="badge-row">
-                      <h3>实战自测</h3>
+                      <h3>沉浸演草 · 独立作答</h3>
                       {activeProblem.type === 'mcq' && activeProblem.options && (
                         <span className="badge">
                           <Shuffle size={12} aria-hidden="true" />
@@ -1429,28 +1432,70 @@ export function ProblemWalkthrough({
                         </div>
 
                         {activeProblem.annotationBundle.length > 0 && (
-                          <div className="bundle-checklist">
-                            {activeProblem.annotationBundle.map((b) => {
-                              const checked = Boolean(userState.checkedIds[b.id]);
-                              return (
-                                <label
-                                  key={b.id}
-                                  className={checked ? 'check-pill check-pill--checked' : 'check-pill'}
-                                >
-                                  <input
-                                    type="checkbox"
-                                    checked={checked}
-                                    onChange={() => onToggleChecked(b.id)}
-                                  />
-                                  <span className="check-pill__box" aria-hidden="true">
-                                    {checked && <Check size={12} />}
-                                  </span>
-                                  <span>
-                                    [{b.sourceTag}] <RichInline text={b.note} />
-                                  </span>
-                                </label>
-                              );
-                            })}
+                          <div className="bundle-checklist-card">
+                            <div className="bundle-checklist-card__head">
+                              <div className="badge-row">
+                                <span className="badge badge--ink">教材旁批注合集</span>
+                                <span className="badge num">
+                                  已勾{' '}
+                                  {
+                                    activeProblem.annotationBundle.filter((b) =>
+                                      Boolean(userState.checkedIds[b.id]),
+                                    ).length
+                                  }
+                                  /{activeProblem.annotationBundle.length}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                className="btn btn--secondary btn--xs"
+                                onClick={() => {
+                                  const lines = [
+                                    `# ${activeProblem.title}（${activeProblem.sourceBadge}）· 教材旁批注合集`,
+                                    '',
+                                    ...activeProblem.annotationBundle.map(
+                                      (b, i) =>
+                                        `${i + 1}. [${userState.checkedIds[b.id] ? 'x' : ' '}] [${b.sourceTag}] ${b.note}`,
+                                    ),
+                                    '',
+                                    `- 一句话核心：${activeProblem.closingRecap.oneSentenceCore}`,
+                                    `- 防坑条件：${activeProblem.closingRecap.keyConditions}`,
+                                    `- 触发情景：${activeProblem.closingRecap.whyTriggered}`,
+                                  ];
+                                  handleCopyBlock('bundle', lines.join('\n'));
+                                }}
+                              >
+                                {copiedWhich === 'bundle' ? (
+                                  <Check size={13} aria-hidden="true" />
+                                ) : (
+                                  <Copy size={13} aria-hidden="true" />
+                                )}
+                                <span>{copiedWhich === 'bundle' ? '已复制全套批注' : '复制全套批注'}</span>
+                              </button>
+                            </div>
+                            <div className="bundle-checklist">
+                              {activeProblem.annotationBundle.map((b) => {
+                                const checked = Boolean(userState.checkedIds[b.id]);
+                                return (
+                                  <label
+                                    key={b.id}
+                                    className={checked ? 'check-pill check-pill--checked' : 'check-pill'}
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      onChange={() => onToggleChecked(b.id)}
+                                    />
+                                    <span className="check-pill__box" aria-hidden="true">
+                                      {checked && <Check size={12} />}
+                                    </span>
+                                    <span>
+                                      [{b.sourceTag}] <RichInline text={b.note} />
+                                    </span>
+                                  </label>
+                                );
+                              })}
+                            </div>
                           </div>
                         )}
                       </section>

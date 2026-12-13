@@ -372,6 +372,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q1-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -450,6 +451,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q2-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第12章 动能定理",
           "pageLabel": "P.331–375",
@@ -528,6 +530,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q3-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -606,6 +609,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q4-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第6章 动载荷与冲击动应力",
           "pageLabel": "P.156–178",
@@ -684,6 +688,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q5-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§4-8 两自由度系统振动",
           "pageLabel": "P.124–139",
@@ -762,6 +767,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q6-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-5 虚位移原理与单位力法",
           "pageLabel": "P.91–112",
@@ -840,6 +846,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q1-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -918,6 +925,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q2-0",
+          "anchorKey": "kc-ch3-3-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§1-5 第二类拉格朗日方程",
           "pageLabel": "P.35–53",
@@ -996,6 +1004,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q3-0",
+          "anchorKey": "kc-ch5-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§4-4/4-5 弯曲正应力与切应力",
           "pageLabel": "P.134–170",
@@ -1074,6 +1083,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q4-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -1152,6 +1162,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q5-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -1230,6 +1241,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q6-0",
+          "anchorKey": "kc-ch3-3-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第5章 刚体定点运动与陀螺仪",
           "pageLabel": "P.148–180",
@@ -1308,6 +1320,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q1-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -1386,6 +1399,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q2-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -1464,6 +1478,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q3-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第6章 简单超静定问题",
           "pageLabel": "P.198–224",
@@ -1542,6 +1557,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q4-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第3章 扭转与薄壁圆筒",
           "pageLabel": "P.72–110",
@@ -1620,6 +1636,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q5-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第13章 达朗贝尔原理与惯性力",
           "pageLabel": "P.376–395",
@@ -1698,6 +1715,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q6-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第11章 动量矩定理与平面动力学",
           "pageLabel": "P.297–330",
@@ -1776,6 +1794,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q7-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "朗道《弹性理论（第7卷·中文5版）》",
           "section": "§15 薄壳形变与薄膜理论",
           "pageLabel": "P.74–79",
@@ -1854,6 +1873,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q1-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -1932,6 +1952,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q2-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§1-2 两种材料的组合梁",
           "pageLabel": "P.23–33",
@@ -2010,6 +2031,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q3-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第5章 刚体定点运动与陀螺仪",
           "pageLabel": "P.148–180",
@@ -2088,6 +2110,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q4-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第2章 轴向拉伸与压缩",
           "pageLabel": "P.23–71",
@@ -2166,6 +2189,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q5-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第4章 压杆稳定进一步研究与纵横弯曲",
           "pageLabel": "P.113–136",
@@ -2235,6 +2259,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q1-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第3章 空间力系",
           "pageLabel": "P.98–134",
@@ -2313,6 +2338,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q2-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第11章 动量矩定理与平面动力学",
           "pageLabel": "P.297–330",
@@ -2391,6 +2417,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q3-0",
+          "anchorKey": "kc-ch1-2-a-0",
           "bookTitle": "结构力学教程指南",
           "section": "第3章 静定桁架与内力分析",
           "pageLabel": "P.10–24",
@@ -2460,6 +2487,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q4-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -2538,6 +2566,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q5-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -2616,6 +2645,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q6-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第6章 简单超静定问题",
           "pageLabel": "P.198–224",
@@ -2694,6 +2724,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q7-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -2772,6 +2803,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q8-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -2850,6 +2882,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q9-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第9章 压杆稳定与欧拉临界力",
           "pageLabel": "P.319–346",
@@ -2928,6 +2961,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q10-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -3006,6 +3040,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q11-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -3084,6 +3119,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q12-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -3162,6 +3198,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q13-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§1-5 平面曲杆弯曲",
           "pageLabel": "P.34–41",
@@ -3240,6 +3277,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q14-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "刘鸿文《材料力学6版》笔记题解",
           "section": "第16章 厚壁圆筒与压力容器",
           "pageLabel": "P.842–851",
@@ -3327,6 +3365,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-10-q1-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
           "section": "第1题（30分）彩色标分官方详细解答与得分点",
           "pageLabel": "P.1–4",
@@ -3414,6 +3453,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-10-q2-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
           "section": "第2题（25分）彩色标分官方详细解答与得分点",
           "pageLabel": "P.4–6",
@@ -3501,6 +3541,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-10-q3-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
           "section": "第3题（30分）彩色标分官方详答（含电测 5 种方案）",
           "pageLabel": "P.6–11",
@@ -3588,6 +3629,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-10-q4-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "山东科技大学《第十届官方彩色评分标准》",
           "section": "第4题（35分）彩色标分官方详答（含 4 种加固方案）",
           "pageLabel": "P.11–17",
@@ -3666,6 +3708,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q1-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -3744,6 +3787,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q2-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第9章 压杆稳定与欧拉临界力",
           "pageLabel": "P.319–346",
@@ -3822,6 +3866,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q3-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -3900,6 +3945,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q4-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第2章 塑性极限分析与塑性铰",
           "pageLabel": "P.42–68",
@@ -3978,6 +4024,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q5-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -4056,6 +4103,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q1-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第10章 动量定理与质心运动",
           "pageLabel": "P.281–296",
@@ -4134,6 +4182,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q2-0",
+          "anchorKey": "kc-ch5-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§8-4 扭转与弯曲组合变形",
           "pageLabel": "P.291–305",
@@ -4212,6 +4261,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q3-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§1-2 两种材料的组合梁",
           "pageLabel": "P.23–33",
@@ -4281,6 +4331,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q4-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -4359,6 +4410,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q5-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "附录I 截面几何性质与主惯性矩",
           "pageLabel": "P.347–374",
@@ -4437,6 +4489,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-07-q1-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -4515,6 +4568,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-07-q2-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第11章 动量矩定理与平面动力学",
           "pageLabel": "P.297–330",
@@ -4593,6 +4647,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-07-q3-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第6章 动载荷与冲击动应力",
           "pageLabel": "P.156–178",
@@ -4671,6 +4726,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-07-q4-0",
+          "anchorKey": "kc-ch6-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -4749,6 +4805,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-06-q1-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -4827,6 +4884,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-06-q2-0",
+          "anchorKey": "kc-ch5-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§8-4 扭转与弯曲组合变形",
           "pageLabel": "P.291–305",
@@ -4905,6 +4963,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-06-q3-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -4983,6 +5042,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-06-q4-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第11章 动量矩定理与平面动力学",
           "pageLabel": "P.297–330",
@@ -5067,6 +5127,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q1-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5151,6 +5212,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q2-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5235,6 +5297,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q3-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -5319,6 +5382,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q4-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -5403,6 +5467,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q5-0",
+          "anchorKey": "kc-ch1-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5487,6 +5552,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q6-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -5571,6 +5637,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q7-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5655,6 +5722,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q8-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5739,6 +5807,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q9-0",
+          "anchorKey": "kc-ch1-3-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5823,6 +5892,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch1-q10-0",
+          "anchorKey": "kc-ch1-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第2章 平面力系与组合梁平衡",
           "pageLabel": "P.46–97",
@@ -5907,6 +5977,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q1-0",
+          "anchorKey": "kc-ch2-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -5991,6 +6062,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q2-0",
+          "anchorKey": "kc-ch2-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -6075,6 +6147,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q3-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6159,6 +6232,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q4-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6243,6 +6317,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q5-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6327,6 +6402,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q6-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6411,6 +6487,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q7-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6495,6 +6572,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q8-0",
+          "anchorKey": "kc-ch2-2-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6579,6 +6657,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q9-0",
+          "anchorKey": "kc-ch2-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -6663,6 +6742,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q10-0",
+          "anchorKey": "kc-ch2-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -6747,6 +6827,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q1-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -6831,6 +6912,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q2-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -6915,6 +6997,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q3-0",
+          "anchorKey": "kc-ch3-2-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "第3章 碰撞与恢复因数",
           "pageLabel": "P.71–89",
@@ -7008,6 +7091,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q4-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§1-5 第二类拉格朗日方程",
           "pageLabel": "P.35–53",
@@ -7101,6 +7185,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q5-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§1-5 第二类拉格朗日方程",
           "pageLabel": "P.35–53",
@@ -7194,6 +7279,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q6-0",
+          "anchorKey": "kc-ch3-3-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§1-5 第二类拉格朗日方程",
           "pageLabel": "P.35–53",
@@ -7278,6 +7364,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q7-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第8章 刚体的平面运动与瞬心",
           "pageLabel": "P.231–268",
@@ -7362,6 +7449,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q8-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "§7-4 科氏加速度与转动牵连",
           "pageLabel": "P.216–225",
@@ -7455,6 +7543,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q9-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（II·8版）》",
           "section": "§1-5 第二类拉格朗日方程",
           "pageLabel": "P.35–53",
@@ -7539,6 +7628,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q10-0",
+          "anchorKey": "kc-ch3-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第12章 动能定理",
           "pageLabel": "P.331–375",
@@ -7623,6 +7713,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q1-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第2章 轴向拉伸与压缩",
           "pageLabel": "P.23–71",
@@ -7707,6 +7798,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q2-0",
+          "anchorKey": "kc-ch4-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -7791,6 +7883,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q3-0",
+          "anchorKey": "kc-ch4-2-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第3章 扭转与薄壁圆筒",
           "pageLabel": "P.72–110",
@@ -7884,6 +7977,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q4-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§4-4/4-5 弯曲正应力与切应力",
           "pageLabel": "P.134–170",
@@ -7968,6 +8062,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q5-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第3章 扭转与薄壁圆筒",
           "pageLabel": "P.72–110",
@@ -8052,6 +8147,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q6-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "哈工大《理论力学（I·8版）》",
           "section": "第4章 摩擦、摩擦角与自锁",
           "pageLabel": "P.135–162",
@@ -8145,6 +8241,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q7-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§4-4/4-5 弯曲正应力与切应力",
           "pageLabel": "P.134–170",
@@ -8229,6 +8326,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q8-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -8322,6 +8420,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q9-0",
+          "anchorKey": "kc-ch4-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第6章 简单超静定问题",
           "pageLabel": "P.198–224",
@@ -8415,6 +8514,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch4-q10-0",
+          "anchorKey": "kc-ch4-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§4-4/4-5 弯曲正应力与切应力",
           "pageLabel": "P.134–170",
@@ -8508,6 +8608,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q1-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -8601,6 +8702,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q2-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -8694,6 +8796,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q3-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -8787,6 +8890,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q4-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -8871,6 +8975,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q5-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第2章 轴向拉伸与压缩",
           "pageLabel": "P.23–71",
@@ -8964,6 +9069,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q6-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第9章 压杆稳定与欧拉临界力",
           "pageLabel": "P.319–346",
@@ -9057,6 +9163,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q7-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第9章 压杆稳定与欧拉临界力",
           "pageLabel": "P.319–346",
@@ -9150,6 +9257,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q8-0",
+          "anchorKey": "kc-ch5-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第7章 应力状态与莫尔圆",
           "pageLabel": "P.225–247",
@@ -9243,6 +9351,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q9-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第9章 压杆稳定与欧拉临界力",
           "pageLabel": "P.319–346",
@@ -9327,6 +9436,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q10-0",
+          "anchorKey": "kc-ch5-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第5章 梁的弯曲位移与叠加法",
           "pageLabel": "P.171–197",
@@ -9420,6 +9530,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q1-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -9513,6 +9624,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q2-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -9597,6 +9709,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q3-0",
+          "anchorKey": "kc-ch6-2-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第6章 动载荷与冲击动应力",
           "pageLabel": "P.156–178",
@@ -9681,6 +9794,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q4-0",
+          "anchorKey": "kc-ch6-2-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第6章 动载荷与冲击动应力",
           "pageLabel": "P.156–178",
@@ -9765,6 +9879,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q5-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "第5章 应变分析与电阻应变计法",
           "pageLabel": "P.137–155",
@@ -9858,6 +9973,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q6-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "§4-4/4-5 弯曲正应力与切应力",
           "pageLabel": "P.134–170",
@@ -9942,6 +10058,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q7-0",
+          "anchorKey": "kc-ch6-3-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第2章 轴向拉伸与压缩",
           "pageLabel": "P.23–71",
@@ -10035,6 +10152,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q8-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（I·5版）》",
           "section": "第6章 简单超静定问题",
           "pageLabel": "P.198–224",
@@ -10128,6 +10246,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q9-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",
@@ -10221,6 +10340,7 @@
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q10-0",
+          "anchorKey": "kc-ch6-1-a-0",
           "bookTitle": "孙训方《材料力学（II·5版）》",
           "section": "§3-3/3-4 卡氏定理与超静定系统",
           "pageLabel": "P.74–90",

@@ -237,6 +237,7 @@ export interface MockQuestion {
 
 export interface QuestionVerbatimFolio {
   id: string;
+  anchorKey?: string;
   bookTitle: string;
   section: string;
   pageLabel: string;

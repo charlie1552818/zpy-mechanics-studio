@@ -14,8 +14,10 @@ import {
   ClipboardCheck,
   Clock,
   Compass,
+  Copy,
   Download,
   Eye,
+  EyeOff,
   FileText,
   FlaskConical,
   Grid2x2,
@@ -30,6 +32,7 @@ import {
   Search,
   Send,
   Shuffle,
+  Sparkles,
   Star,
   Timer,
   TrendingUp,
@@ -47,6 +50,7 @@ import type {
   MockPracticeState,
   MockQuestion,
   MockQuestionType,
+  UserAnnotationState,
 } from '../types';
 import type { SrsStateMap } from '../utils/srsStore';
 import { formatSrsStatus, isSrsDue } from '../utils/srsStore';
@@ -70,6 +74,17 @@ import {
 import type { FolioNoteState } from '../utils/folioNoteStore';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
 import { TextbookFolioCard } from './TextbookFolioCard';
+import {
+  STRATEGY_META,
+  buildAiTutorPrompt,
+  buildReinforceBatch,
+  buildStandardExamMarkdown,
+  buildStandardExamSet,
+  buildWrongBookMarkdown,
+  downloadMarkdownFile,
+  isHighFreqQuestion,
+} from '../utils/examExport';
+import type { ReinforceEntry, StandardExamStrategy } from '../utils/examExport';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
 import {
@@ -101,7 +116,7 @@ import {
 } from './UiPrimitives';
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
-type BankTab = 'paper' | 'custom' | 'exercises' | 'srs' | 'wrong' | 'bookmark' | 'browse';
+type BankTab = 'paper' | 'custom' | 'standard' | 'exercises' | 'srs' | 'wrong' | 'bookmark' | 'browse';
 type QuizRuleMode = 'instant' | 'exam';
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 
@@ -390,6 +405,9 @@ interface MockExamBankProps {
   initialTab?: BankTab;
   initialJumpNonce?: number;
   practiceState: MockPracticeState;
+  userState?: UserAnnotationState;
+  onToggleAnchorChecked?: (key: string) => void;
+  onUpdateAnchorNote?: (key: string, note: string) => void;
   srsState: SrsStateMap;
   resumeState: ResumeState;
   onTrackQuizProgress: (paperId: number, paperTitle: string, questionIdx: number) => void;
@@ -447,6 +465,9 @@ export function MockExamBank({
   initialTab,
   initialJumpNonce,
   practiceState,
+  userState,
+  onToggleAnchorChecked,
+  onUpdateAnchorNote,
   srsState,
   resumeState,
   onTrackQuizProgress,
@@ -503,6 +524,20 @@ export function MockExamBank({
   const [readRefKeys, setReadRefKeys] = useState<Record<string, number>>(() => loadReadRefKeys());
   const [folioNotes, setFolioNotes] = useState<FolioNoteState>(() => loadFolioNotes());
   const [savedFolioId, setSavedFolioId] = useState<string | null>(null);
+  // Feature 1: Dynamic mistake reinforcement queue
+  const [reinforceQueue, setReinforceQueue] = useState<ReinforceEntry[]>([]);
+  const [lastReinforceMsg, setLastReinforceMsg] = useState<string | null>(null);
+  // Feature 3: Competition-standard exam generator
+  const [stdStrategy, setStdStrategy] = useState<StandardExamStrategy>('balanced');
+  const [stdExamNo, setStdExamNo] = useState<number>(101);
+  const [stdSessionIds, setStdSessionIds] = useState<string[]>([]);
+  // Feature 4 & 7: Single-question focused drill from browse + browse quick filters
+  const [singleDrillId, setSingleDrillId] = useState<string | null>(null);
+  const [browseOnlyDiagram, setBrowseOnlyDiagram] = useState<boolean>(false);
+  const [browseOnlyBookmarked, setBrowseOnlyBookmarked] = useState<boolean>(false);
+  const [browseOnlyWalkthrough, setBrowseOnlyWalkthrough] = useState<boolean>(false);
+  const [browseOnlyHighFreq, setBrowseOnlyHighFreq] = useState<boolean>(false);
+  const [browseOpenAnsMap, setBrowseOpenAnsMap] = useState<Record<string, boolean>>({});
   const [activeMethodId, setActiveMethodId] = useState<string | null>(() => {
     try {
       return new URLSearchParams(window.location.search).get('method') || null;
@@ -518,6 +553,8 @@ export function MockExamBank({
     if (prevDeckKeyRef.current !== curKey) {
       prevDeckKeyRef.current = curKey;
       setActiveMethodId(null);
+      setReinforceQueue([]);
+      setLastReinforceMsg(null);
     }
   }, [bankTab, selectedPaperId]);
 
@@ -576,6 +613,19 @@ export function MockExamBank({
     setToastMsg(msg);
     window.setTimeout(() => setToastMsg(null), 2200);
   };
+
+  // Auto-build default standard exam set when dataset loads
+  useEffect(() => {
+    if (!dataset || stdSessionIds.length > 0) return;
+    const picked = buildStandardExamSet(dataset.questions, chapters, stdStrategy, practiceState);
+    if (picked.length > 0) {
+      setStdSessionIds(picked.map((q) => q.id));
+    }
+  }, [dataset, chapters, stdSessionIds.length, stdStrategy, practiceState]);
+
+  const isYauSite = /丘赛|丘成桐|数学物理/i.test(SITE_CONFIG.brandTitle);
+  const stdDurationLabel = isYauSite ? '2 小时（120 分钟）' : '3.5 小时（210 分钟）';
+  const stdTotalPts = isYauSite ? 120 : 100;
 
   // Auto-build default cross-module interleaved mixed drill as soon as dataset loads
   useEffect(() => {
@@ -679,6 +729,16 @@ export function MockExamBank({
         .filter((x): x is MockQuestion => Boolean(x));
       return { deckId: customSessionId, title: customSessionTitle, questions: qs };
     }
+    if (bankTab === 'standard') {
+      const qs = stdSessionIds
+        .map((id) => qById.get(id))
+        .filter((x): x is MockQuestion => Boolean(x));
+      return {
+        deckId: -(2000 + stdExamNo),
+        title: `考场标准模拟卷 #${stdExamNo}（${STRATEGY_META[stdStrategy].label}）`,
+        questions: qs,
+      };
+    }
     if (bankTab === 'srs') {
       return {
         deckId: -902,
@@ -706,15 +766,109 @@ export function MockExamBank({
     customSessionIds,
     customSessionId,
     customSessionTitle,
+    stdSessionIds,
+    stdExamNo,
+    stdStrategy,
     srsDueQuestions,
     wrongQuestions,
     bookmarkedQuestions,
   ]);
 
-  const activeQuestions = activeDeckInfo.questions;
+  const baseQuestions = activeDeckInfo.questions;
+  const singleDrillQuestion = useMemo(
+    () => (singleDrillId ? qById.get(singleDrillId) ?? null : null),
+    [singleDrillId, qById],
+  );
+  const activeQuestions = useMemo(
+    () =>
+      singleDrillQuestion
+        ? [singleDrillQuestion]
+        : [...baseQuestions, ...reinforceQueue.map((r) => r.question)],
+    [singleDrillQuestion, baseQuestions, reinforceQueue],
+  );
   const safeIndex = Math.max(0, Math.min(activeQuestions.length - 1, curIndex));
   const currentQ = activeQuestions[safeIndex] ?? null;
+  const currentReinforceEntry =
+    !singleDrillQuestion && safeIndex >= baseQuestions.length
+      ? reinforceQueue[safeIndex - baseQuestions.length] ?? null
+      : null;
   const currentRound = practiceState.paperRounds[activeDeckInfo.deckId] ?? 1;
+
+  const triggerReinforceFor = (missedQ: MockQuestion) => {
+    if (!dataset || singleDrillQuestion) return;
+    const chObj = chapters.find((c) => c.id === missedQ.chapterId);
+    const chTitle = chObj ? chObj.title.split('（')[0] : missedQ.chapterId;
+    const batch = buildReinforceBatch(missedQ, dataset.questions, reinforceQueue, chTitle);
+    if (batch.length === 0) return;
+    setReinforceQueue((prev) => [...prev, ...batch]);
+    setLastReinforceMsg(
+      `命中「${chTitle}」，末尾已追加 ${batch.length} 题（本题 3 遍重练 + 同考点关联变式交错混排，开新一轮自动清零）`,
+    );
+  };
+
+  const handleGenerateStandardExam = (nextStrategy?: StandardExamStrategy) => {
+    if (!dataset) return;
+    const strat = nextStrategy ?? stdStrategy;
+    const picked = buildStandardExamSet(dataset.questions, chapters, strat, practiceState);
+    const nextNo = stdExamNo + 1;
+    setStdStrategy(strat);
+    setStdExamNo(nextNo);
+    setStdSessionIds(picked.map((q) => q.id));
+    setReinforceQueue([]);
+    setLastReinforceMsg(null);
+    setSingleDrillId(null);
+    onStartNewRound(-(2000 + nextNo), picked.map((q) => q.dedupeKey));
+    setCurIndex(0);
+    setLastSubmission(null);
+    setShowAnswerMap({});
+    showToast(`已生成考场标准模拟卷 #${nextNo}（${STRATEGY_META[strat].label}）`);
+  };
+
+  const handleExportWrongMd = () => {
+    if (wrongQuestions.length === 0) {
+      showToast('当前错题本为空，无需导出');
+      return;
+    }
+    const md = buildWrongBookMarkdown(SITE_CONFIG.brandTitle, wrongQuestions, practiceState);
+    const slug = isYauSite ? 'yau' : 'zpy';
+    downloadMarkdownFile(`${slug}-wrong-questions-${new Date().toISOString().slice(0, 10)}.md`, md);
+    showToast(`已导出错题本 Markdown（共 ${wrongQuestions.length} 题）`);
+  };
+
+  const handleExportStandardExamMd = () => {
+    if (baseQuestions.length === 0) return;
+    const md = buildStandardExamMarkdown(
+      SITE_CONFIG.brandTitle,
+      stdExamNo,
+      STRATEGY_META[stdStrategy].label,
+      stdDurationLabel,
+      stdTotalPts,
+      baseQuestions,
+      true,
+    );
+    const slug = isYauSite ? 'yau' : 'zpy';
+    downloadMarkdownFile(`${slug}-standard-exam-${stdExamNo}.md`, md);
+    showToast(`已导出标准模拟卷 #${stdExamNo}（含参考解答 .md）`);
+  };
+
+  const handleCopyAiPrompt = async (q: MockQuestion) => {
+    const prompt = buildAiTutorPrompt(
+      SITE_CONFIG.brandTitle,
+      q,
+      practiceState.selfNotes[q.dedupeKey],
+    );
+    try {
+      await navigator.clipboard.writeText(prompt);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = prompt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast('已复制精讲提问词（含题干、教材页码与草稿），可直接粘贴给 AI 深挖');
+  };
 
   // Deterministic per-round + per-retry option shuffle (skips 判断题 & positional wording like 「以上都对」)
   const currentShuffled = useMemo(() => {
@@ -821,6 +975,7 @@ export function MockExamBank({
           const isMultiQ = currentQ.type === '多选题';
           if (!isMultiQ && quizRuleMode === 'instant' && currentQ.answerKeys?.length) {
             const isOk = currentQ.answerKeys.length === 1 && currentQ.answerKeys[0] === origKey;
+            if (!isOk) triggerReinforceFor(currentQ);
             setConfidenceLog(
               appendConfidenceLog({
                 key: currentQ.dedupeKey,
@@ -979,6 +1134,10 @@ export function MockExamBank({
     for (const item of dataset.questions) {
       if (browseChapter !== 'all' && item.chapterId !== browseChapter) continue;
       if (browseType !== 'all' && item.type !== browseType) continue;
+      if (browseOnlyDiagram && !item.hasDiagram && !item.diagramType) continue;
+      if (browseOnlyBookmarked && !practiceState.bookmarkedKeys[item.dedupeKey]) continue;
+      if (browseOnlyWalkthrough && !item.relatedProblemId) continue;
+      if (browseOnlyHighFreq && !isHighFreqQuestion(item)) continue;
       const sc = scoreSmartText(
         `${item.stemMarkdown} ${item.answerMarkdown} ${item.options.map((o) => o.text).join(' ')}`,
         browseExpanded,
@@ -988,7 +1147,17 @@ export function MockExamBank({
       else if (sc === 1) t1.push(item);
     }
     return [...t3, ...t2, ...t1];
-  }, [dataset, browseChapter, browseType, browseExpanded]);
+  }, [
+    dataset,
+    browseChapter,
+    browseType,
+    browseOnlyDiagram,
+    browseOnlyBookmarked,
+    browseOnlyWalkthrough,
+    browseOnlyHighFreq,
+    practiceState.bookmarkedKeys,
+    browseExpanded,
+  ]);
 
   const handleGenerateCustomQuiz = () => {
     if (!dataset) return;
@@ -1083,7 +1252,8 @@ export function MockExamBank({
           <div>
             <strong>答题卡</strong>
             <span className="sheet-card__sub num">
-              {activeQuestions.length} 题 · 第 {currentRound} 轮
+              {baseQuestions.length} 题
+              {reinforceQueue.length > 0 ? ` + ${reinforceQueue.length} 强化` : ''} · 第 {currentRound} 轮
             </span>
           </div>
           {dashboardStats.deckObjTotal > 0 && (
@@ -1108,7 +1278,7 @@ export function MockExamBank({
         )}
 
         <div className="sheet-grid">
-          {activeQuestions.map((q, idx) => {
+          {(singleDrillQuestion ? activeQuestions : baseQuestions).map((q, idx) => {
             const grade = getGradeResult(q, practiceState);
             const picked = (practiceState.selectedOptions[q.dedupeKey]?.length ?? 0) > 0;
             const rating = practiceState.selfRatings[q.dedupeKey];
@@ -1127,7 +1297,7 @@ export function MockExamBank({
 
             return (
               <button
-                key={q.id}
+                key={`${q.id}-${idx}`}
                 type="button"
                 className={cls}
                 onClick={() => {
@@ -1146,6 +1316,60 @@ export function MockExamBank({
             );
           })}
         </div>
+
+        {/* Dynamic Mistake Reinforcement Appended Grid (cn-exam-studio pattern) */}
+        {!singleDrillQuestion && reinforceQueue.length > 0 && (
+          <div className="reinforce-sheet" role="region" aria-label="错题强化追加题号">
+            <div className="reinforce-sheet__head">
+              <span className="reinforce-sheet__title">
+                错题强化追加 (+{reinforceQueue.length} 题)
+              </span>
+              <button
+                type="button"
+                className="btn btn--ghost btn--xs"
+                onClick={() => {
+                  setReinforceQueue([]);
+                  setLastReinforceMsg(null);
+                  if (safeIndex >= baseQuestions.length) {
+                    setCurIndex(Math.max(0, baseQuestions.length - 1));
+                  }
+                }}
+              >
+                清空
+              </button>
+            </div>
+            <div className="sheet-grid reinforce-sheet__grid">
+              {reinforceQueue.map((entry, rIdx) => {
+                const absIdx = baseQuestions.length + rIdx;
+                const isCur = absIdx === safeIndex;
+                const isRetry = entry.tag !== '关';
+                const cls = [
+                  'sheet-cell num reinforce-cell',
+                  isRetry ? 'reinforce-cell--retry' : 'reinforce-cell--rel',
+                  isCur ? 'sheet-cell--active' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return (
+                  <button
+                    key={entry.uid}
+                    type="button"
+                    className={cls}
+                    title={entry.reason}
+                    onClick={() => {
+                      setCurIndex(absIdx);
+                      setActiveMethodId(null);
+                      onSelectCell?.();
+                    }}
+                  >
+                    <span className="sheet-cell__num">{absIdx + 1}</span>
+                    <span className="reinforce-cell__tag">{entry.tag}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="sheet-legend" aria-label="答题卡状态图例">
           <span className="sheet-legend__item">
@@ -1180,8 +1404,10 @@ export function MockExamBank({
             onClick={() => {
               onStartNewRound(
                 activeDeckInfo.deckId,
-                activeQuestions.map((q) => q.dedupeKey),
+                baseQuestions.map((q) => q.dedupeKey),
               );
+              setReinforceQueue([]);
+              setLastReinforceMsg(null);
               setLastSubmission(null);
               setShowAnswerMap({});
               setCurIndex(0);
@@ -1246,7 +1472,7 @@ export function MockExamBank({
                 <span className="method-rail-btn__body">
                   <span className="method-rail-btn__title">{m.shortTitle}</span>
                   <span className="method-rail-btn__hint">
-                    {m.sidebarHint} · {m.textbookRefs.length}书/{m.exercises.length}题
+                    <RichInline text={m.sidebarHint} /> · {m.textbookRefs.length}书/{m.exercises.length}题
                   </span>
                 </span>
                 <ArrowRight size={13} className="method-rail-btn__arrow" aria-hidden="true" />
@@ -1337,6 +1563,15 @@ export function MockExamBank({
           >
             <TrendingUp size={14} aria-hidden="true" />
             <span>{showDashboard ? '收起曲线' : `正确率曲线（${dashboardStats.totalRounds}）`}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={handleExportWrongMd}
+            title="将当前错题本导出为可打印 Markdown（含解析与教材页码）"
+          >
+            <FileText size={14} aria-hidden="true" />
+            <span>导出错题 (.md)</span>
           </button>
           <button
             type="button"
@@ -1661,6 +1896,7 @@ export function MockExamBank({
           {(
             [
               ['custom', '交错混刷', null],
+              ['standard', '考场标准组卷', stdSessionIds.length || 6],
               ['paper', '按套卷刷题', dataset.papers.length],
               ['exercises', '教材课后习题', tbExerciseCount],
               ['srs', '今日复习', srsDueQuestions.length],
@@ -1677,6 +1913,7 @@ export function MockExamBank({
               aria-selected={bankTab === id}
               onClick={() => {
                 setBankTab(id);
+                setSingleDrillId(null);
                 if (id !== 'browse') {
                   setCurIndex(0);
                   setLastSubmission(null);
@@ -1710,6 +1947,56 @@ export function MockExamBank({
           </div>
         )}
       </div>
+
+      {/* Mode A-Std: Competition-Standard Full Exam Generator */}
+      {bankTab === 'standard' && (
+        <section className="surface-card standard-exam-card" aria-label="全真考场标准组卷">
+          <div className="content-section__head" style={{ flexWrap: 'wrap', gap: '10px' }}>
+            <div>
+              <div className="badge-row" style={{ marginBottom: '4px' }}>
+                <span className="badge badge--ink num">卷号 #{stdExamNo}</span>
+                <span className="badge badge--accent">
+                  建议时长 {stdDurationLabel} · 满分 {stdTotalPts} 分 · 全 {chapters.length} 模块覆盖
+                </span>
+              </div>
+              <p className="section-hint" style={{ margin: 0 }}>
+                {STRATEGY_META[stdStrategy].desc}
+              </p>
+            </div>
+            <div className="btn-group">
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={() => handleGenerateStandardExam()}
+              >
+                <Shuffle size={14} aria-hidden="true" />
+                <span>重新随机组一套</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={handleExportStandardExamMd}
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>导出 {stdTotalPts} 分试卷 (.md)</span>
+              </button>
+            </div>
+          </div>
+          <div className="btn-group" role="group" aria-label="标准组卷策略" style={{ marginTop: '10px', flexWrap: 'wrap' }}>
+            {(['balanced', 'highfreq', 'wrong_unseen'] as StandardExamStrategy[]).map((st) => (
+              <button
+                key={st}
+                type="button"
+                className={stdStrategy === st ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                aria-pressed={stdStrategy === st}
+                onClick={() => handleGenerateStandardExam(st)}
+              >
+                {STRATEGY_META[st].label}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Mode A: Searchable Grouped Paper Combobox */}
       {bankTab === 'paper' && (
@@ -1965,7 +2252,7 @@ export function MockExamBank({
       )}
 
       {/* Interactive Quiz Workbench */}
-      {bankTab !== 'browse' && bankTab !== 'exercises' && (
+      {((bankTab !== 'browse' && bankTab !== 'exercises') || Boolean(singleDrillQuestion)) && (
         <>
           {activeQuestions.length === 0 ? (
             <EmptyState
@@ -2046,10 +2333,79 @@ export function MockExamBank({
                 </section>
               ) : currentQ ? (
                 <section className="quiz-main" aria-label="当前刷题作答区">
+                  {/* Single-Question Focused Drill Return Bar */}
+                  {singleDrillQuestion && (
+                    <div className="reinforce-banner" role="status">
+                      <div className="reinforce-banner__main">
+                        <span className="badge badge--ink">单题精刷模式</span>
+                        <span>当前正在精刷来自全库检索的题目 [{singleDrillQuestion.id}]</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--xs"
+                        onClick={() => {
+                          setSingleDrillId(null);
+                          setBankTab('browse');
+                        }}
+                      >
+                        <ArrowLeft size={13} aria-hidden="true" />
+                        <span>返回全库检索</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Dynamic Mistake Reinforcement Banner (cn-exam-studio pattern) */}
+                  {!singleDrillQuestion && reinforceQueue.length > 0 && (
+                    <div className="reinforce-banner" role="status">
+                      <div className="reinforce-banner__main">
+                        <span className="badge badge--ink">
+                          <Sparkles size={11} aria-hidden="true" />
+                          错题强化已激活（动态交错巩固）
+                        </span>
+                        <span className="reinforce-banner__text">
+                          {lastReinforceMsg ??
+                            `末尾已追加 ${reinforceQueue.length} 道错题重练与关联变式题`}
+                        </span>
+                      </div>
+                      <div className="btn-group">
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--xs"
+                          onClick={() => {
+                            setCurIndex(baseQuestions.length);
+                            setActiveMethodId(null);
+                          }}
+                        >
+                          跳至强化区
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn--ghost btn--xs"
+                          onClick={() => {
+                            setReinforceQueue([]);
+                            setLastReinforceMsg(null);
+                            if (safeIndex >= baseQuestions.length) {
+                              setCurIndex(Math.max(0, baseQuestions.length - 1));
+                            }
+                          }}
+                        >
+                          清空追加
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Question Meta Header */}
                   <header className="quiz-card-head">
                     <div className="badge-row">
-                      <span className="badge badge--accent">{activeDeckInfo.title}</span>
+                      <span className="badge badge--accent">
+                        {singleDrillQuestion ? '单题精刷' : activeDeckInfo.title}
+                      </span>
+                      {currentReinforceEntry && (
+                        <span className="badge badge--warning">
+                          强化队列 · {currentReinforceEntry.tag}（{currentReinforceEntry.reason}）
+                        </span>
+                      )}
                       <span className="badge num">第 {currentRound} 轮</span>
                       <span className="badge">{currentQ.type}</span>
                       <span className="badge num">{currentQ.score}</span>
@@ -2246,6 +2602,7 @@ export function MockExamBank({
                                   const isOk =
                                     currentQ.answerKeys.length === 1 &&
                                     currentQ.answerKeys[0] === originalKey;
+                                  if (!isOk) triggerReinforceFor(currentQ);
                                   setConfidenceLog(
                                     appendConfidenceLog({
                                       key: currentQ.dedupeKey,
@@ -2351,6 +2708,7 @@ export function MockExamBank({
                             onClick={() => {
                               if (currentQ.answerKeys?.length) {
                                 const isOk = isExactMatch(sel, currentQ.answerKeys);
+                                if (!isOk) triggerReinforceFor(currentQ);
                                 setConfidenceLog(
                                   appendConfidenceLog({
                                     key: currentQ.dedupeKey,
@@ -2432,6 +2790,9 @@ export function MockExamBank({
                                     : 'chip chip--sm'
                                 }
                                 onClick={() => {
+                                  if (r === 'missed') {
+                                    triggerReinforceFor(currentQ);
+                                  }
                                   if (r === 'mastered' || r === 'missed') {
                                     setConfidenceLog(
                                       appendConfidenceLog({
@@ -2570,11 +2931,20 @@ export function MockExamBank({
                           )}
                         </div>
                         <RichExamContent markdown={currentQ.answerMarkdown} />
-                        {(currentQ.verbatimFolios?.length ?? 0) > 0 && (
+                        {(currentQ.verbatimFolios?.length ?? 0) > 0 && (() => {
+                          const syncedCount = currentQ.verbatimFolios!.filter((vf) =>
+                            vf.anchorKey && userState
+                              ? Boolean(userState.checkedIds[vf.anchorKey])
+                              : Boolean(folioNotes.checked[vf.id]),
+                          ).length;
+                          return (
                           <div className="solution-folio-section" aria-label="解析对应教材原文高亮与书旁批注">
                             <div className="solution-folio-section__head">
                               <BookOpen size={14} aria-hidden="true" />
-                              <span>解析对应教材原文高亮 · 建议写在该段书旁</span>
+                              <span>
+                                解析对应教材原文高亮 · 建议写在该段书旁 · 已勾书 {syncedCount}/
+                                {currentQ.verbatimFolios!.length}（勾选与个人笔记与「考点精读 / 我的旁批注本」实时同步）
+                              </span>
                             </div>
                             <div className="folio-stack">
                               {currentQ.verbatimFolios!.map((vf, vIdx) => {
@@ -2582,8 +2952,15 @@ export function MockExamBank({
                                 const isRangeRead = Boolean(
                                   readRefKeys[makeRefReadKey(vf.pdfUrl, vf.pageNum, endPg)],
                                 );
-                                const isChecked = Boolean(folioNotes.checked[vf.id]);
-                                const customNote = folioNotes.notes[vf.id] ?? '';
+                                const useSynced = Boolean(
+                                  vf.anchorKey && userState && onToggleAnchorChecked && onUpdateAnchorNote,
+                                );
+                                const isChecked = useSynced
+                                  ? Boolean(userState!.checkedIds[vf.anchorKey!])
+                                  : Boolean(folioNotes.checked[vf.id]);
+                                const customNote = useSynced
+                                  ? userState!.customNotes[vf.anchorKey!] ?? ''
+                                  : folioNotes.notes[vf.id] ?? '';
                                 const hasNextQ = curIndex + 1 < activeQuestions.length;
                                 const nextFolio = currentQ.verbatimFolios![vIdx + 1];
                                 return (
@@ -2600,9 +2977,13 @@ export function MockExamBank({
                                     isChecked={isChecked}
                                     customNote={customNote}
                                     isSaved={savedFolioId === vf.id || customNote.trim().length > 0}
-                                    onToggleChecked={() => setFolioNotes(toggleFolioChecked(vf.id))}
+                                    onToggleChecked={() => {
+                                      if (useSynced) onToggleAnchorChecked!(vf.anchorKey!);
+                                      else setFolioNotes(toggleFolioChecked(vf.id));
+                                    }}
                                     onUpdateNote={(val) => {
-                                      setFolioNotes(updateFolioNote(vf.id, val));
+                                      if (useSynced) onUpdateAnchorNote!(vf.anchorKey!, val);
+                                      else setFolioNotes(updateFolioNote(vf.id, val));
                                       setSavedFolioId(vf.id);
                                     }}
                                     onOpenPdf={
@@ -2630,7 +3011,11 @@ export function MockExamBank({
                                     onCheckAndNext={
                                       nextFolio || hasNextQ
                                         ? () => {
-                                            setFolioNotes(markFolioChecked(vf.id));
+                                            if (useSynced) {
+                                              if (!isChecked) onToggleAnchorChecked!(vf.anchorKey!);
+                                            } else {
+                                              setFolioNotes(markFolioChecked(vf.id));
+                                            }
                                             if (nextFolio) {
                                               document
                                                 .getElementById(`folio-${nextFolio.id}`)
@@ -2648,7 +3033,8 @@ export function MockExamBank({
                               })}
                             </div>
                           </div>
-                        )}
+                          );
+                        })()}
                       </div>
                     );
                   })()}
@@ -2703,71 +3089,75 @@ export function MockExamBank({
                     </div>
                   )}
 
-                  {/* Source Chips & Deep Walkthrough Link */}
-                  {(currentQ.sourcePdf ||
-                    (currentQ.pptAnchors?.length ?? 0) > 0 ||
-                    currentQ.anchors.length > 0 ||
-                    currentQ.relatedProblemId) && (
-                    <div className="source-chip-row">
-                      <span className="source-chip-row__label">溯源：</span>
-                      {currentQ.sourcePdf && (
-                        <button
-                          type="button"
-                          className="source-chip source-chip--muted"
-                          onClick={() =>
-                            onOpenPdf({
-                              kind: 'pdf',
-                              pdfUrl: currentQ.sourcePdf!.pdfUrl,
-                              title: currentQ.sourceLabel ?? currentQ.sourcePdf!.docFile,
-                              subtitle: currentQ.sourcePdf!.docFile,
-                              pageNum: currentQ.sourcePdf!.pageNum,
-                              totalPages: currentQ.sourcePdf!.totalPages,
-                            })
-                          }
-                        >
-                          <FileText size={13} aria-hidden="true" />
-                          <span>原卷 PDF P{currentQ.sourcePdf.pageNum}</span>
-                        </button>
-                      )}
-                      {currentQ.pptAnchors?.slice(0, 1).map((pa) => (
-                        <button
-                          key={pa.pptId}
-                          type="button"
-                          className="source-chip"
-                          onClick={() => onOpenPptRef(pa.docFile, pa.slideNum)}
-                        >
-                          <Presentation size={13} aria-hidden="true" />
-                          <span>
-                            PPT {pa.title.slice(0, 14)}（P{pa.slideNum}）
-                          </span>
-                        </button>
-                      ))}
-                      {currentQ.anchors.slice(0, 1).map((a) => (
-                        <button
-                          key={a.corpusId}
-                          type="button"
-                          className="source-chip source-chip--muted"
-                          onClick={() => onOpenContext(a.corpusId)}
-                        >
-                          <BookOpen size={13} aria-hidden="true" />
-                          <span>
-                            教材 {a.section.slice(0, 14)} {a.page}
-                          </span>
-                        </button>
-                      ))}
-                      {currentQ.relatedProblemId && (
-                        <button
-                          type="button"
-                          className="btn btn--secondary btn--xs"
-                          onClick={() => onJumpToDeepProblem(currentQ.relatedProblemId!)}
-                        >
-                          <ClipboardCheck size={13} aria-hidden="true" />
-                          <span>打开本题深度精讲</span>
-                          <ArrowUpRight size={13} aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                  )}
+                  {/* Source Chips, Deep Walkthrough Link & AI Tutor Prompt Copier */}
+                  <div className="source-chip-row">
+                    <span className="source-chip-row__label">溯源：</span>
+                    {currentQ.sourcePdf && (
+                      <button
+                        type="button"
+                        className="source-chip source-chip--muted"
+                        onClick={() =>
+                          onOpenPdf({
+                            kind: 'pdf',
+                            pdfUrl: currentQ.sourcePdf!.pdfUrl,
+                            title: currentQ.sourceLabel ?? currentQ.sourcePdf!.docFile,
+                            subtitle: currentQ.sourcePdf!.docFile,
+                            pageNum: currentQ.sourcePdf!.pageNum,
+                            totalPages: currentQ.sourcePdf!.totalPages,
+                          })
+                        }
+                      >
+                        <FileText size={13} aria-hidden="true" />
+                        <span>原卷 PDF P{currentQ.sourcePdf.pageNum}</span>
+                      </button>
+                    )}
+                    {currentQ.pptAnchors?.slice(0, 1).map((pa) => (
+                      <button
+                        key={pa.pptId}
+                        type="button"
+                        className="source-chip"
+                        onClick={() => onOpenPptRef(pa.docFile, pa.slideNum)}
+                      >
+                        <Presentation size={13} aria-hidden="true" />
+                        <span>
+                          PPT {pa.title.slice(0, 14)}（P{pa.slideNum}）
+                        </span>
+                      </button>
+                    ))}
+                    {currentQ.anchors.slice(0, 1).map((a) => (
+                      <button
+                        key={a.corpusId}
+                        type="button"
+                        className="source-chip source-chip--muted"
+                        onClick={() => onOpenContext(a.corpusId)}
+                      >
+                        <BookOpen size={13} aria-hidden="true" />
+                        <span>
+                          教材 {a.section.slice(0, 14)} {a.page}
+                        </span>
+                      </button>
+                    ))}
+                    {currentQ.relatedProblemId && (
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--xs"
+                        onClick={() => onJumpToDeepProblem(currentQ.relatedProblemId!)}
+                      >
+                        <ClipboardCheck size={13} aria-hidden="true" />
+                        <span>打开本题深度精讲</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="source-chip"
+                      onClick={() => void handleCopyAiPrompt(currentQ)}
+                      title="一键复制含题干、教材页码与草稿的结构化精讲提问词"
+                    >
+                      <Copy size={13} aria-hidden="true" />
+                      <span>复制精讲提问词</span>
+                    </button>
+                  </div>
 
                   {/* Per-question Attempt History */}
                   {(practiceState.attemptHistory[currentQ.dedupeKey]?.length ?? 0) > 0 && (
@@ -2881,7 +3271,7 @@ export function MockExamBank({
       )}
 
       {/* Mode E: Full Bank Search & Browse */}
-      {bankTab === 'browse' && (
+      {bankTab === 'browse' && !singleDrillQuestion && (
         <div className="browse-section">
           <div className="toolbar-row">
             <ScrollStrip role="group" ariaLabel="按章节筛选题库" className="toolbar-row__strip">
@@ -2959,6 +3349,54 @@ export function MockExamBank({
             </div>
           </div>
 
+          {/* Quick Special Filter Toggles (Feature 7) */}
+          <div className="btn-group" role="group" aria-label="快捷筛选条件" style={{ marginBottom: 'var(--space-3)', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className={browseOnlyDiagram ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+              aria-pressed={browseOnlyDiagram}
+              onClick={() => {
+                setBrowseOnlyDiagram((v) => !v);
+                setBrowsePage(1);
+              }}
+            >
+              仅含图 / 交互实验
+            </button>
+            <button
+              type="button"
+              className={browseOnlyBookmarked ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+              aria-pressed={browseOnlyBookmarked}
+              onClick={() => {
+                setBrowseOnlyBookmarked((v) => !v);
+                setBrowsePage(1);
+              }}
+            >
+              仅收藏（{bookmarkedQuestions.length}）
+            </button>
+            <button
+              type="button"
+              className={browseOnlyWalkthrough ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+              aria-pressed={browseOnlyWalkthrough}
+              onClick={() => {
+                setBrowseOnlyWalkthrough((v) => !v);
+                setBrowsePage(1);
+              }}
+            >
+              直连深度精讲
+            </button>
+            <button
+              type="button"
+              className={browseOnlyHighFreq ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+              aria-pressed={browseOnlyHighFreq}
+              onClick={() => {
+                setBrowseOnlyHighFreq((v) => !v);
+                setBrowsePage(1);
+              }}
+            >
+              高频母题
+            </button>
+          </div>
+
           {browseExpanded.availableAliases.length > 0 && (
             <div className="smart-alias-hint" style={{ marginBottom: 'var(--space-3)' }}>
               {browseExactOnly ? (
@@ -3026,6 +3464,10 @@ export function MockExamBank({
                     setBrowseChapter('all');
                     setBrowseType('all');
                     setBrowseQuery('');
+                    setBrowseOnlyDiagram(false);
+                    setBrowseOnlyBookmarked(false);
+                    setBrowseOnlyWalkthrough(false);
+                    setBrowseOnlyHighFreq(false);
                     setBrowsePage(1);
                   }}
                 >
@@ -3035,15 +3477,56 @@ export function MockExamBank({
             />
           ) : (
             <div className="result-stack">
-              {browseList.slice((browsePage - 1) * 20, browsePage * 20).map((q) => (
+              {browseList.slice((browsePage - 1) * 20, browsePage * 20).map((q) => {
+                const isAnsOpen = Boolean(browseOpenAnsMap[q.id]);
+                return (
                 <article key={q.id} className="result-card">
-                  <div className="badge-row">
-                    <span className="badge badge--accent num">{q.id}</span>
-                    <span className="badge">{q.type}</span>
-                    <span className="badge">{q.sourceLabel}</span>
-                    {q.answerKeys && (
-                      <span className="badge badge--success">标答 {q.answerKeys.join('')}</span>
-                    )}
+                  <div className="badge-row" style={{ justifyContent: 'space-between' }}>
+                    <div className="badge-row">
+                      <span className="badge badge--accent num">{q.id}</span>
+                      <span className="badge">{q.type}</span>
+                      <span className="badge">{q.sourceLabel}</span>
+                      {isHighFreqQuestion(q) && (
+                        <span className="badge badge--warning">★ 高频母题</span>
+                      )}
+                      {q.answerKeys && (
+                        <span className="badge badge--success">标答 {q.answerKeys.join('')}</span>
+                      )}
+                    </div>
+                    <div className="btn-group">
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--xs"
+                        onClick={() => {
+                          setSingleDrillId(q.id);
+                          setCurIndex(0);
+                          setActiveMethodId(null);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                      >
+                        <Play size={12} aria-hidden="true" />
+                        <span>单题刷本题</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--xs"
+                        onClick={() =>
+                          setBrowseOpenAnsMap((m) => ({ ...m, [q.id]: !m[q.id] }))
+                        }
+                      >
+                        {isAnsOpen ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
+                        <span>{isAnsOpen ? '收起解析' : '看答案与解析'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--ghost btn--xs"
+                        onClick={() => void handleCopyAiPrompt(q)}
+                        title="复制本题精讲提问词"
+                      >
+                        <Copy size={12} aria-hidden="true" />
+                        <span>提问词</span>
+                      </button>
+                    </div>
                   </div>
                   <RichExamContent markdown={q.stemMarkdown} />
                   {q.options.length > 0 && (
@@ -3055,13 +3538,14 @@ export function MockExamBank({
                       ))}
                     </div>
                   )}
+                  {isAnsOpen && (
                   <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
                     <RichExamContent markdown={q.answerMarkdown} />
                     {(q.verbatimFolios?.length ?? 0) > 0 && (
                       <div className="solution-folio-section" aria-label="解析对应教材原文高亮与书旁批注">
                         <div className="solution-folio-section__head">
                           <BookOpen size={14} aria-hidden="true" />
-                          <span>解析对应教材原文高亮 · 建议写在该段书旁</span>
+                          <span>解析对应教材原文高亮 · 建议写在该段书旁（与考点精读实时同步）</span>
                         </div>
                         <div className="folio-stack">
                           {q.verbatimFolios!.map((vf) => {
@@ -3069,8 +3553,15 @@ export function MockExamBank({
                             const isRangeRead = Boolean(
                               readRefKeys[makeRefReadKey(vf.pdfUrl, vf.pageNum, endPg)],
                             );
-                            const isChecked = Boolean(folioNotes.checked[vf.id]);
-                            const customNote = folioNotes.notes[vf.id] ?? '';
+                            const useSynced = Boolean(
+                              vf.anchorKey && userState && onToggleAnchorChecked && onUpdateAnchorNote,
+                            );
+                            const isChecked = useSynced
+                              ? Boolean(userState!.checkedIds[vf.anchorKey!])
+                              : Boolean(folioNotes.checked[vf.id]);
+                            const customNote = useSynced
+                              ? userState!.customNotes[vf.anchorKey!] ?? ''
+                              : folioNotes.notes[vf.id] ?? '';
                             return (
                               <TextbookFolioCard
                                 key={vf.id}
@@ -3085,9 +3576,13 @@ export function MockExamBank({
                                 isChecked={isChecked}
                                 customNote={customNote}
                                 isSaved={savedFolioId === vf.id || customNote.trim().length > 0}
-                                onToggleChecked={() => setFolioNotes(toggleFolioChecked(vf.id))}
+                                onToggleChecked={() => {
+                                  if (useSynced) onToggleAnchorChecked!(vf.anchorKey!);
+                                  else setFolioNotes(toggleFolioChecked(vf.id));
+                                }}
                                 onUpdateNote={(val) => {
-                                  setFolioNotes(updateFolioNote(vf.id, val));
+                                  if (useSynced) onUpdateAnchorNote!(vf.anchorKey!, val);
+                                  else setFolioNotes(updateFolioNote(vf.id, val));
                                   setSavedFolioId(vf.id);
                                 }}
                                 onOpenPdf={
@@ -3119,6 +3614,7 @@ export function MockExamBank({
                       </div>
                     )}
                   </div>
+                  )}
                   {(q.textbookRefs?.length ?? 0) > 0 && (
                     <div className="textbook-ref-strip" aria-label="本题对应核心教材与精准起止页码">
                       <div className="textbook-ref-strip__head">
@@ -3166,7 +3662,8 @@ export function MockExamBank({
                     </div>
                   )}
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

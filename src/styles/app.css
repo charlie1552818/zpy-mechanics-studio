@@ -6704,4 +6704,191 @@ strong .katex {
 .mindmap-katex-node .katex {
   font-size: 1.02em;
   color: #1E1B18 !important;
+  margin-inline: 0.16em;
+}
+
+/* =====================================================================
+ * v23: cn-exam-studio 1-7 UX Upgrades
+ * ===================================================================== */
+
+/* 1. Dynamic Mistake Reinforcement Banner & Single-Drill Return Bar */
+.reinforce-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  background: var(--color-textbook-bg);
+  border: 1.5px solid #D97706;
+  border-left: 4px solid #D97706;
+  box-shadow: var(--shadow-sm);
+}
+[data-theme='dark'] .reinforce-banner {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(245, 158, 11, 0.55);
+  border-left-color: #F59E0B;
+}
+.reinforce-banner__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.reinforce-banner__text {
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* 2. Dynamic Mistake Reinforcement Secondary Grid in Answer Sheet */
+.reinforce-sheet {
+  margin-top: var(--space-2);
+  padding: 10px;
+  border: 1.5px dashed #D97706;
+  background: rgba(245, 158, 11, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+[data-theme='dark'] .reinforce-sheet {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.12);
+}
+.reinforce-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.reinforce-sheet__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #B45309;
+  letter-spacing: 0.01em;
+}
+[data-theme='dark'] .reinforce-sheet__title {
+  color: #FCD34D;
+}
+.reinforce-sheet__grid {
+  margin-top: 0;
+}
+.reinforce-cell {
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 2px;
+  min-height: 40px;
+}
+.reinforce-cell--retry {
+  border-color: #D97706;
+  background: #FEF3C7;
+  color: #92400E;
+}
+[data-theme='dark'] .reinforce-cell--retry {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(217, 119, 6, 0.24);
+  color: #FDE68A;
+}
+.reinforce-cell--rel {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.08);
+  color: #1D4ED8;
+}
+[data-theme='dark'] .reinforce-cell--rel {
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(37, 99, 235, 0.2);
+  color: #BFDBFE;
+}
+.reinforce-cell.sheet-cell--active {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.reinforce-cell__tag {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.92;
+}
+
+/* 3. Competition-Standard Exam Card */
+.standard-exam-card {
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+/* 4. Personal Margin-Annotation Notebook (SubTab 4) */
+.notebook-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.notebook-card {
+  gap: var(--space-3);
+}
+.notebook-card__quote {
+  padding: 10px 14px;
+  background: var(--color-textbook-bg);
+  border: 1px solid var(--color-textbook-border);
+  border-left: 3px solid var(--color-textbook-mark-line);
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--color-text);
+}
+.notebook-card__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 5. KnowledgeStudio Full-Book Sweep & Quick-Check Notice */
+.sweep-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-13);
+  font-weight: 600;
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success-border);
+}
+.sweep-header-card {
+  border-left: 3px solid var(--color-accent);
+}
+.sweep-card-group {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border-strong);
+}
+.sweep-card-group__head {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 6. ProblemWalkthrough Annotation Bundle Copy Card */
+.bundle-checklist-card {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.bundle-checklist-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--color-border);
 }

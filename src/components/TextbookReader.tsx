@@ -50,6 +50,8 @@ interface Props {
   onRetryPptLoad: () => void;
   onRetryNotesLoad: () => void;
   onToggleChecked: (key: string) => void;
+  onUpdateCustomNote: (key: string, note: string) => void;
+  onJumpToCard: (cardId: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onOpenPdf: (target: PdfOpenTarget) => void;
@@ -80,6 +82,8 @@ export function TextbookReader({
   onRetryPptLoad,
   onRetryNotesLoad,
   onToggleChecked,
+  onUpdateCustomNote,
+  onJumpToCard,
   onOpenContext,
   onOpenPptRef,
   onOpenPdf,
@@ -94,6 +98,8 @@ export function TextbookReader({
   const [docFilter, setDocFilter] = useState(initialDocFilter ?? 'all');
   const [pptDocFilter, setPptDocFilter] = useState('all');
   const [pdfDocFilter, setPdfDocFilter] = useState('all');
+  const [noteFilter, setNoteFilter] = useState<'all' | 'withNote' | 'checked' | 'unchecked'>('all');
+  const [noteSearch, setNoteSearch] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const baseUrl = import.meta.env.BASE_URL;
@@ -196,13 +202,31 @@ export function TextbookReader({
   const pdfResults = useMemo(() => pdfResultsAll.slice(0, 80), [pdfResultsAll]);
 
   const allChecklist = useMemo(() => {
-    const items: Array<{ id: string; source: string; text: string; checked: boolean; custom: string }> = [];
+    const items: Array<{
+      id: string;
+      kind: 'card' | 'problem';
+      cardId?: string;
+      corpusId?: string;
+      source: string;
+      excerpt?: string;
+      highlight?: string;
+      page?: string;
+      text: string;
+      checked: boolean;
+      custom: string;
+    }> = [];
     cards.forEach((c) => {
       c.anchors.forEach((a, i) => {
         const id = `${c.id}-a-${i}`;
         items.push({
           id,
+          kind: 'card',
+          cardId: c.id,
+          corpusId: a.corpusId,
           source: `考纲卡 · ${c.title}`,
+          excerpt: a.fullText,
+          highlight: a.highlight,
+          page: a.page,
           text: a.marginNote,
           checked: Boolean(userState.checkedIds[id]),
           custom: userState.customNotes[id] ?? '',
@@ -213,6 +237,7 @@ export function TextbookReader({
       p.annotationBundle.forEach((b) => {
         items.push({
           id: b.id,
+          kind: 'problem',
           source: `真题精讲 · ${p.title}`,
           text: b.note,
           checked: Boolean(userState.checkedIds[b.id]),
@@ -222,6 +247,22 @@ export function TextbookReader({
     });
     return items;
   }, [cards, problems, userState]);
+
+  const filteredChecklist = useMemo(() => {
+    const q = noteSearch.trim().toLowerCase();
+    return allChecklist.filter((item) => {
+      if (noteFilter === 'withNote' && !item.custom.trim()) return false;
+      if (noteFilter === 'checked' && !item.checked) return false;
+      if (noteFilter === 'unchecked' && item.checked) return false;
+      if (!q) return true;
+      return (
+        item.source.toLowerCase().includes(q) ||
+        item.text.toLowerCase().includes(q) ||
+        (item.excerpt ?? '').toLowerCase().includes(q) ||
+        item.custom.toLowerCase().includes(q)
+      );
+    });
+  }, [allChecklist, noteFilter, noteSearch]);
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -375,7 +416,7 @@ export function TextbookReader({
             aria-selected={subTab === 'notes'}
             onClick={() => setSubTab('notes')}
           >
-            <span>我的批注打卡</span>
+            <span>我的旁批注本</span>
             <span className="underline-tab__count num">
               {allChecklist.filter((x) => x.checked).length}/{allChecklist.length}
             </span>
@@ -714,55 +755,148 @@ export function TextbookReader({
         </div>
       )}
 
-      {/* SubTab 4: Personal Annotation Checklist */}
+      {/* SubTab 4: Personal Margin-Annotation Notebook (Synced with 考点精读 & 刷题解析) */}
       {subTab === 'notes' && (
         <div className="result-stack">
-          <div className="results-summary-bar">
-            <span className="badge badge--accent num">
-              共 {allChecklist.length} 项打卡点 · 已掌握 {allChecklist.filter((i) => i.checked).length} 项
-            </span>
+          <div className="results-summary-bar" style={{ flexWrap: 'wrap', gap: '10px' }}>
+            <div className="badge-row">
+              <span className="badge badge--accent num">
+                共 {allChecklist.length} 处书旁批注 · 已勾 {allChecklist.filter((i) => i.checked).length} · 已写笔记{' '}
+                {allChecklist.filter((i) => i.custom.trim().length > 0).length}
+              </span>
+              <span className="badge badge--success">与「考点精读 / 刷题解析」实时双向同步</span>
+            </div>
             <div className="btn-group">
-              <button type="button" className="btn btn--secondary btn--sm" onClick={onExportNotesMd}>
+              <button type="button" className="btn btn--primary btn--sm" onClick={onExportNotesMd}>
                 <Download size={14} aria-hidden="true" />
-                <span>导出我的笔记（MD）</span>
+                <span>导出 Markdown 批注笔记</span>
               </button>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={onPrintNotes}>
+              <button type="button" className="btn btn--secondary btn--sm" onClick={onPrintNotes}>
                 <Printer size={14} aria-hidden="true" />
                 <span>打印笔记汇总</span>
               </button>
             </div>
           </div>
-          {allChecklist.map((item) => (
-            <article key={item.id} className="result-card">
-              <div className="badge-row" style={{ justifyContent: 'space-between' }}>
-                <span className="badge badge--accent">
-                  <RichInline text={item.source} />
-                </span>
-                <label className={item.checked ? 'check-pill check-pill--checked' : 'check-pill'}>
-                  <input
-                    type="checkbox"
-                    checked={item.checked}
-                    onChange={() => onToggleChecked(item.id)}
+
+          <div className="notebook-toolbar">
+            <div className="btn-group" role="group" aria-label="批注筛选">
+              {(
+                [
+                  ['all', `全部批注（${allChecklist.length}）`],
+                  ['withNote', `已写个人笔记（${allChecklist.filter((i) => i.custom.trim()).length}）`],
+                  ['checked', `已勾掌握（${allChecklist.filter((i) => i.checked).length}）`],
+                  ['unchecked', `未勾待补（${allChecklist.filter((i) => !i.checked).length}）`],
+                ] as const
+              ).map(([fid, label]) => (
+                <button
+                  key={fid}
+                  type="button"
+                  className={noteFilter === fid ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  aria-pressed={noteFilter === fid}
+                  onClick={() => setNoteFilter(fid)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="search-field" style={{ maxWidth: '280px', flex: '1 1 200px' }}>
+              <Search size={14} className="search-field__icon" aria-hidden="true" />
+              <input
+                type="search"
+                className="search-field__input"
+                placeholder="搜批注关键词或个人笔记…"
+                value={noteSearch}
+                onChange={(e) => setNoteSearch(e.target.value)}
+              />
+            </div>
+          </div>
+
+          {filteredChecklist.length === 0 ? (
+            <EmptyState
+              icon={<BookOpen size={22} />}
+              title="当前筛选下暂无书旁批注"
+              description="切换到「全部批注」或在刷题解析 / 考点精读中写下你的书旁笔记，这里会实时同步汇总。"
+              action={
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  onClick={() => {
+                    setNoteFilter('all');
+                    setNoteSearch('');
+                  }}
+                >
+                  显示全部批注
+                </button>
+              }
+            />
+          ) : (
+            filteredChecklist.map((item) => (
+              <article key={item.id} className="result-card notebook-card">
+                <div className="badge-row" style={{ justifyContent: 'space-between' }}>
+                  <div className="badge-row">
+                    <span className="badge badge--accent">
+                      <RichInline text={item.source} />
+                    </span>
+                    {item.page && <span className="badge num">{item.page}</span>}
+                  </div>
+                  <label className={item.checked ? 'check-pill check-pill--checked' : 'check-pill'}>
+                    <input
+                      type="checkbox"
+                      checked={item.checked}
+                      onChange={() => onToggleChecked(item.id)}
+                    />
+                    <span className="check-pill__box" aria-hidden="true">
+                      {item.checked && <Check size={12} />}
+                    </span>
+                    <span>{item.checked ? '已勾掌握' : '标记已勾'}</span>
+                  </label>
+                </div>
+
+                {item.excerpt && (
+                  <div className="notebook-card__quote">
+                    <HighlightedText text={item.excerpt} highlight={item.highlight} />
+                  </div>
+                )}
+
+                <p className="margin-note-body">
+                  <strong>书旁必记：</strong>
+                  <RichInline text={item.text} />
+                </p>
+
+                <div className="notebook-card__editor">
+                  <textarea
+                    className="textarea folio-textarea"
+                    rows={2}
+                    placeholder="补充个人书旁笔记或易错提醒（自动同步回考点精读与刷题解析）…"
+                    value={item.custom}
+                    onChange={(e) => onUpdateCustomNote(item.id, e.target.value)}
                   />
-                  <span className="check-pill__box" aria-hidden="true">
-                    {item.checked && <Check size={12} />}
-                  </span>
-                  <span>{item.checked ? '已掌握' : '待复习'}</span>
-                </label>
-              </div>
-              <p className="result-card__snippet">
-                <RichInline text={item.text} />
-              </p>
-              {item.custom && (
-                <div className="callout callout--warning">
-                  <div className="callout__body">
-                    <strong>我的笔记：</strong>
-                    {item.custom}
+                  <div className="result-card__actions">
+                    {item.cardId && (
+                      <button
+                        type="button"
+                        className="btn btn--secondary btn--xs"
+                        onClick={() => onJumpToCard(item.cardId!)}
+                      >
+                        <BookOpen size={13} aria-hidden="true" />
+                        <span>跳回考点精读</span>
+                      </button>
+                    )}
+                    {item.corpusId && (
+                      <button
+                        type="button"
+                        className="btn btn--ghost btn--xs"
+                        onClick={() => onOpenContext(item.corpusId!, item.highlight)}
+                      >
+                        <FileText size={13} aria-hidden="true" />
+                        <span>原书上下文</span>
+                      </button>
+                    )}
                   </div>
                 </div>
-              )}
-            </article>
-          ))}
+              </article>
+            ))
+          )}
         </div>
       )}
     </div>

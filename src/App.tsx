@@ -300,7 +300,7 @@ export default function App() {
   const [mockSeedPaperId, setMockSeedPaperId] = useState<number | undefined>(undefined);
   const [mockSeedQuestionIdx, setMockSeedQuestionIdx] = useState<number | undefined>(undefined);
   const [mockSeedTab, setMockSeedTab] = useState<
-    'paper' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
+    'paper' | 'custom' | 'standard' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
   >(undefined);
   const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
 
@@ -1694,6 +1694,9 @@ export default function App() {
                 initialTab={mockSeedTab}
                 initialJumpNonce={mockJumpNonce}
                 practiceState={mockPractice}
+                userState={userState}
+                onToggleAnchorChecked={handleToggleChecked}
+                onUpdateAnchorNote={handleUpdateCustomNote}
                 srsState={srsState}
                 resumeState={resumeState}
                 onTrackQuizProgress={handleTrackQuizProgress}
@@ -1738,6 +1741,8 @@ export default function App() {
                 onRetryPptLoad={fetchPptCorpus}
                 onRetryNotesLoad={fetchNotesCorpus}
                 onToggleChecked={handleToggleChecked}
+                onUpdateCustomNote={handleUpdateCustomNote}
+                onJumpToCard={handleJumpToCard}
                 onOpenContext={handleOpenContext}
                 onOpenPptRef={handleOpenPptRef}
                 onOpenPdf={handleOpenPdf}
