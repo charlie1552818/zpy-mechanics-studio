@@ -1134,7 +1134,7 @@ export function MockExamBank({
     for (const item of dataset.questions) {
       if (browseChapter !== 'all' && item.chapterId !== browseChapter) continue;
       if (browseType !== 'all' && item.type !== browseType) continue;
-      if (browseOnlyDiagram && !item.hasDiagram && !item.diagramType) continue;
+      if (browseOnlyDiagram && !item.hasDiagram) continue;
       if (browseOnlyBookmarked && !practiceState.bookmarkedKeys[item.dedupeKey]) continue;
       if (browseOnlyWalkthrough && !item.relatedProblemId) continue;
       if (browseOnlyHighFreq && !isHighFreqQuestion(item)) continue;
@@ -3360,7 +3360,7 @@ export function MockExamBank({
                 setBrowsePage(1);
               }}
             >
-              仅含图 / 交互实验
+              仅含原卷附图
             </button>
             <button
               type="button"
