@@ -1368,32 +1368,37 @@ export default function App() {
       />
 
       {backupReminder.due && (
-        <div className="backup-reminder-bar no-print" role="region" aria-label="学习进度备份提醒">
-          <div className="backup-reminder-bar__inner">
-            <span className="backup-reminder-bar__text">{backupReminder.reason}</span>
-            <div className="btn-group">
-              <button
-                type="button"
-                className="btn btn--primary btn--xs"
-                onClick={handleExportUnifiedBackup}
-              >
-                <Download size={13} aria-hidden="true" />
-                <span>备份进度</span>
-              </button>
-              <button
-                type="button"
-                className="btn btn--ghost btn--xs"
-                onClick={() =>
-                  setBackupMeta((prev) => ({
-                    ...prev,
-                    dismissedUntil: Date.now() + 3 * 24 * 60 * 60 * 1000,
-                  }))
-                }
-              >
-                3 天后提醒
-              </button>
-            </div>
-          </div>
+        <div
+          className={swWaitingWorker ? 'backup-pill backup-pill--above-toast no-print' : 'backup-pill no-print'}
+          role="region"
+          aria-label="学习进度备份提醒"
+          title={backupReminder.reason}
+        >
+          <span className="backup-pill__dot" aria-hidden="true" />
+          <span className="backup-pill__text num">{backupReminder.shortLabel}</span>
+          <button
+            type="button"
+            className="backup-pill__btn"
+            onClick={handleExportUnifiedBackup}
+            title={backupReminder.reason}
+          >
+            <Download size={12} aria-hidden="true" />
+            <span>备份</span>
+          </button>
+          <button
+            type="button"
+            className="backup-pill__close"
+            aria-label="3 天后再提醒"
+            title="3 天后再提醒"
+            onClick={() =>
+              setBackupMeta((prev) => ({
+                ...prev,
+                dismissedUntil: Date.now() + 3 * 24 * 60 * 60 * 1000,
+              }))
+            }
+          >
+            <X size={12} aria-hidden="true" />
+          </button>
         </div>
       )}
 

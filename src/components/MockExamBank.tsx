@@ -24,6 +24,7 @@ import {
   HelpCircle,
   History,
   Layers,
+  Link2,
   List,
   Pause,
   Play,
@@ -2478,6 +2479,75 @@ export function MockExamBank({
                       <span className="kbd-tip">快捷键：A–D / 1–4 作答 · ← / → 切题</span>
                     </div>
                     <RichExamContent markdown={currentQ.stemMarkdown} />
+
+                    {/* Inline Embedded Cross-Referenced Problem / Formula Context (v24) */}
+                    {currentQ.crossRefs && currentQ.crossRefs.length > 0 && (
+                      <div className="crossref-embed-box" role="region" aria-label="题面引用关联内容补全">
+                        <div className="crossref-embed-box__head">
+                          <div className="crossref-embed-box__title">
+                            <Link2 size={14} aria-hidden="true" />
+                            <strong>题面引用内容补全（{currentQ.crossRefs.length} 处）</strong>
+                            <span className="crossref-embed-box__sub">
+                              本题引用了其它题目/原书公式，已自动补全在题面内
+                            </span>
+                          </div>
+                        </div>
+                        <div className="crossref-embed-list">
+                          {currentQ.crossRefs.map((ref, idx) => (
+                            <div key={`${ref.label}-${idx}`} className="crossref-item">
+                              <div className="crossref-item__bar">
+                                <div className="crossref-item__toggle crossref-item__toggle--static">
+                                  <span className="badge badge--warning badge--xs">题面引用</span>
+                                  <strong className="crossref-item__label">{ref.label}</strong>
+                                  <span className="badge badge--xs num">原件 P.{ref.page}</span>
+                                </div>
+                                <div className="btn-group">
+                                  {ref.targetQuestionId && (
+                                    <button
+                                      type="button"
+                                      className="btn btn--ghost btn--xs"
+                                      onClick={() => {
+                                        setSingleDrillId(ref.targetQuestionId!);
+                                        setCurIndex(0);
+                                        setActiveMethodId(null);
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                      }}
+                                    >
+                                      <span>直达引用原题</span>
+                                      <ArrowUpRight size={12} aria-hidden="true" />
+                                    </button>
+                                  )}
+                                  {(ref.pdfPath || currentQ.sourcePdf?.pdfUrl) && (
+                                    <button
+                                      type="button"
+                                      className="btn btn--secondary btn--xs"
+                                      onClick={() =>
+                                        onOpenPdf({
+                                          kind: 'pdf',
+                                          pdfUrl: ref.pdfPath ?? currentQ.sourcePdf!.pdfUrl,
+                                          title: ref.label,
+                                          subtitle: `${currentQ.sourceLabel ?? currentQ.id} 题面引用`,
+                                          pageNum: ref.page,
+                                          totalPages: currentQ.sourcePdf?.totalPages,
+                                        })
+                                      }
+                                    >
+                                      <FileText size={12} aria-hidden="true" />
+                                      <span>原卷 P.{ref.page}</span>
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                              {ref.excerpt && (
+                                <div className="crossref-item__excerpt">
+                                  <RichExamContent markdown={ref.excerpt} />
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Errata Callout */}
@@ -3137,6 +3207,34 @@ export function MockExamBank({
                         </span>
                       </button>
                     ))}
+                    {currentQ.crossRefs?.map((ref, idx) => (
+                      <button
+                        key={`q-xref-${ref.label}-${idx}`}
+                        type="button"
+                        className="source-chip source-chip--crossref"
+                        title={`本题题面引用了「${ref.label}」，点击查看出处（P.${ref.page}）`}
+                        onClick={() => {
+                          if (ref.pdfPath || currentQ.sourcePdf?.pdfUrl) {
+                            onOpenPdf({
+                              kind: 'pdf',
+                              pdfUrl: ref.pdfPath ?? currentQ.sourcePdf!.pdfUrl,
+                              title: ref.label,
+                              subtitle: `${currentQ.sourceLabel ?? currentQ.id} 题面引用`,
+                              pageNum: ref.page,
+                              totalPages: currentQ.sourcePdf?.totalPages,
+                            });
+                          } else if (ref.targetQuestionId) {
+                            setSingleDrillId(ref.targetQuestionId);
+                            setCurIndex(0);
+                          }
+                        }}
+                      >
+                        <Link2 size={12} aria-hidden="true" />
+                        <span>
+                          引用 · {ref.label}（P.{ref.page}）
+                        </span>
+                      </button>
+                    ))}
                     {currentQ.relatedProblemId && (
                       <button
                         type="button"
@@ -3529,6 +3627,19 @@ export function MockExamBank({
                     </div>
                   </div>
                   <RichExamContent markdown={q.stemMarkdown} />
+                  {q.crossRefs && q.crossRefs.length > 0 && (
+                    <div className="crossref-embed-box crossref-embed-box--compact">
+                      {q.crossRefs.map((ref, idx) => (
+                        <div key={`b-xref-${idx}`} className="crossref-item__excerpt">
+                          <div className="badge-row" style={{ marginBottom: '4px' }}>
+                            <span className="badge badge--warning badge--xs">题面引用 · {ref.label}</span>
+                            <span className="badge badge--xs num">原件 P.{ref.page}</span>
+                          </div>
+                          {ref.excerpt && <RichExamContent markdown={ref.excerpt} />}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {q.options.length > 0 && (
                     <div className="browse-opts">
                       {q.options.map((o) => (

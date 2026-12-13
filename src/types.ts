@@ -230,6 +230,7 @@ export interface MockQuestion {
   sourcePdf?: MockQuestionSourcePdf | null;
   textbookRefs?: TextbookRefLink[];
   verbatimFolios?: QuestionVerbatimFolio[];
+  crossRefs?: ExerciseCrossRef[];
   isRealExam?: boolean;
   freq: number;
   appearsInPapers: number[];
@@ -409,6 +410,28 @@ export interface PdfClipSlice {
   x1?: number;
 }
 
+export type CrossRefKind =
+  | 'eq'
+  | 'problem'
+  | 'example'
+  | 'section'
+  | 'theorem'
+  | 'table'
+  | 'figure'
+  | 'question';
+
+export interface ExerciseCrossRef {
+  kind: CrossRefKind;
+  refText: string;
+  label: string;
+  page: number;
+  pdfPath?: string;
+  clips?: PdfClipSlice[];
+  excerpt?: string;
+  targetExerciseId?: string;
+  targetQuestionId?: string;
+}
+
 export interface TextbookExercise {
   id: string;
   bookId: string;
@@ -428,6 +451,7 @@ export interface TextbookExercise {
   solutionPage?: number | null;
   solutionLabel?: string | null;
   solutionClips?: PdfClipSlice[] | null;
+  crossRefs?: ExerciseCrossRef[];
 }
 
 export interface TextbookBookMeta {

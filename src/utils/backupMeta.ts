@@ -43,12 +43,15 @@ export function shouldRemindBackup(
   meta: BackupMetaState,
   hasAnyProgress: boolean,
   now = Date.now(),
-): { due: boolean; reason: string } {
-  if (!hasAnyProgress) return { due: false, reason: '' };
-  if (meta.dismissedUntil && now < meta.dismissedUntil) return { due: false, reason: '' };
+): { due: boolean; reason: string; shortLabel: string } {
+  if (!hasAnyProgress) return { due: false, reason: '', shortLabel: '' };
+  if (meta.dismissedUntil && now < meta.dismissedUntil) {
+    return { due: false, reason: '', shortLabel: '' };
+  }
   if (meta.answersSinceBackup >= 50) {
     return {
       due: true,
+      shortLabel: `新增 ${meta.answersSinceBackup} 次未备份`,
       reason: `距离上次备份已新增 ${meta.answersSinceBackup} 次作答/打卡，建议导出 JSON 备份以防浏览器清理缓存丢失进度。`,
     };
   }
@@ -57,10 +60,11 @@ export function shouldRemindBackup(
     const days = Math.floor((now - anchor) / DAY_MS);
     return {
       due: true,
+      shortLabel: `${days} 天未备份`,
       reason: `已有 ${days} 天未导出学习进度；本站与同域名课程共用浏览器存储，建议定期备份。`,
     };
   }
-  return { due: false, reason: '' };
+  return { due: false, reason: '', shortLabel: '' };
 }
 
 export interface ValidatedBackupPayload {

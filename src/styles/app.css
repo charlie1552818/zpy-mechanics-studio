@@ -6892,3 +6892,206 @@ strong .katex {
   padding-bottom: var(--space-2);
   border-bottom: 1px dashed var(--color-border);
 }
+
+/* =====================================================================
+ * v24: Compact Floating Backup Corner Pill & Cross-Reference Stem Box
+ * ===================================================================== */
+
+/* 1. Ultra-compact unobtrusive backup reminder corner pill (0px topbar space!) */
+.backup-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px 5px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 1;
+  max-width: calc(100vw - 32px);
+}
+.backup-pill--above-toast {
+  bottom: 68px;
+}
+.backup-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D97706;
+  flex-shrink: 0;
+}
+.backup-pill__text {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.backup-pill__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.backup-pill__btn:hover {
+  opacity: 0.88;
+}
+.backup-pill__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+.backup-pill__close:hover {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+@media (max-width: 768px) {
+  .backup-pill {
+    right: 10px;
+    bottom: 72px;
+  }
+  .backup-pill--above-toast {
+    bottom: 124px;
+  }
+}
+
+/* 2. Inline Cross-Referenced Formula / Problem / Example Box inside Question Stem */
+.crossref-embed-box {
+  margin-top: var(--space-3);
+  padding: 10px 12px;
+  background: var(--color-textbook-bg);
+  border: 1px solid var(--color-textbook-border);
+  border-left: 3.5px solid #D97706;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+[data-theme='dark'] .crossref-embed-box {
+  background: rgba(217, 119, 6, 0.09);
+  border-color: rgba(245, 158, 11, 0.35);
+  border-left-color: #F59E0B;
+}
+.crossref-embed-box--compact {
+  margin-top: var(--space-2);
+  padding: 8px 11px;
+}
+.crossref-embed-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.crossref-embed-box__title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #9A5508;
+}
+[data-theme='dark'] .crossref-embed-box__title {
+  color: #FCD34D;
+}
+.crossref-embed-box__sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-3);
+}
+.crossref-embed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.crossref-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.crossref-item__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.crossref-item__toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+.crossref-item__toggle--static {
+  cursor: default;
+}
+.crossref-item__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.crossref-item__body {
+  padding: 6px 8px;
+  background: #ffffff;
+}
+[data-theme='dark'] .crossref-item__body {
+  background: #1C1A17;
+}
+.crossref-item__excerpt {
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+/* 3. Cross-Reference Chip inside 溯源 Bar */
+.tb-ex-source-row {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+}
+.source-chip--crossref {
+  border-color: #DF9E38;
+  background: #FEF7E0;
+  color: #8A4B08;
+}
+.source-chip--crossref:hover {
+  border-color: #B45309;
+  background: #FDECC4;
+  color: #78350F;
+}
+[data-theme='dark'] .source-chip--crossref {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(217, 119, 6, 0.18);
+  color: #FCD34D;
+}
+[data-theme='dark'] .source-chip--crossref:hover {
+  border-color: rgba(245, 158, 11, 0.8);
+  background: rgba(217, 119, 6, 0.28);
+  color: #FEF3C7;
+}

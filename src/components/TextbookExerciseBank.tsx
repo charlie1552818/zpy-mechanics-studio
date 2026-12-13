@@ -3,16 +3,20 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Bookmark,
   BookOpen,
   Calculator,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   FileText,
   Filter,
   HelpCircle,
+  Link2,
   Search,
   Shuffle,
   Star,
@@ -24,6 +28,8 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import type {
   Chapter,
   ContextDrawerTarget,
+  CrossRefKind,
+  ExerciseCrossRef,
   TextbookExercise,
   TextbookExerciseDataset,
 } from '../types';
@@ -72,6 +78,17 @@ function saveProgress(state: ExProgressStore): void {
   }
 }
 
+const CROSSREF_KIND_TAG: Record<CrossRefKind, string> = {
+  eq: '引用公式',
+  problem: '关联前题',
+  example: '引用例题',
+  section: '引用章节',
+  theorem: '引用定理',
+  table: '原书附表',
+  figure: '跨页原图',
+  question: '关联原题',
+};
+
 function shortCellLabel(num: string, idx: number): string {
   const cleaned = num
     .replace(/^(?:Problem|Exercise|Derivation|习题|思考题)\s*/i, '')
@@ -100,12 +117,14 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
   const [selectedChapterId, setSelectedChapterId] = useState<string>('all');
   const [selectedModuleId, setSelectedModuleId] = useState<string>('all');
   const [onlyWithSol, setOnlyWithSol] = useState(false);
+  const [onlyWithRefs, setOnlyWithRefs] = useState(false);
   const [onlyReview, setOnlyReview] = useState(false);
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
   const [query, setQuery] = useState('');
 
   const [curIndex, setCurIndex] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
+  const [expandedRefMap, setExpandedRefMap] = useState<Record<string, boolean>>({});
   const [showDraft, setShowDraft] = useState(false);
   const [showSymbolic, setShowSymbolic] = useState(false);
   const [zoom, setZoom] = useState(1);
@@ -148,6 +167,11 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
     return dataset.books.find((b) => b.id === selectedBookId) ?? null;
   }, [dataset, selectedBookId]);
 
+  const totalWithRefs = useMemo(
+    () => (dataset ? dataset.exercises.filter((e) => (e.crossRefs?.length ?? 0) > 0).length : 0),
+    [dataset],
+  );
+
   const filteredExercises = useMemo(() => {
     if (!dataset) return [];
     const q = query.trim().toLowerCase();
@@ -156,6 +180,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
       if (selectedChapterId !== 'all' && ex.chapterId !== selectedChapterId) return false;
       if (selectedModuleId !== 'all' && ex.moduleId !== selectedModuleId) return false;
       if (onlyWithSol && !ex.hasSolution) return false;
+      if (onlyWithRefs && !(ex.crossRefs && ex.crossRefs.length > 0)) return false;
       if (onlyBookmarked && !progress.bookmarks[ex.id]) return false;
       if (onlyReview) {
         const r = progress.ratings[ex.id];
@@ -174,6 +199,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
     selectedChapterId,
     selectedModuleId,
     onlyWithSol,
+    onlyWithRefs,
     onlyBookmarked,
     onlyReview,
     query,
@@ -184,10 +210,57 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
   const safeIndex = Math.min(curIndex, Math.max(0, filteredExercises.length - 1));
   const activeEx: TextbookExercise | null = filteredExercises[safeIndex] ?? null;
 
-  // Reset solution visibility when switching exercise
+  // Reset solution visibility and auto-expand first 2 inline cross-references when switching exercise
   useEffect(() => {
     setShowSolution(false);
+    if (activeEx?.crossRefs && activeEx.crossRefs.length > 0) {
+      const init: Record<string, boolean> = {};
+      activeEx.crossRefs.forEach((_, idx) => {
+        init[`${activeEx.id}-ref-${idx}`] = idx < 2;
+      });
+      setExpandedRefMap(init);
+    } else {
+      setExpandedRefMap({});
+    }
   }, [activeEx?.id]);
+
+  const handleJumpToExerciseId = (targetId: string) => {
+    if (!dataset) return;
+    const inFiltered = filteredExercises.findIndex((e) => e.id === targetId);
+    if (inFiltered >= 0) {
+      setCurIndex(inFiltered);
+      cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const target = dataset.exercises.find((e) => e.id === targetId);
+    if (!target) return;
+    setSelectedBookId(target.bookId);
+    setSelectedChapterId('all');
+    setSelectedModuleId('all');
+    setOnlyWithSol(false);
+    setOnlyWithRefs(false);
+    setOnlyReview(false);
+    setOnlyBookmarked(false);
+    setQuery('');
+    const bookList = dataset.exercises.filter((e) => e.bookId === target.bookId);
+    const nextIdx = bookList.findIndex((e) => e.id === targetId);
+    setCurIndex(nextIdx >= 0 ? nextIdx : 0);
+    cardTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openCrossRefInPdf = (ex: TextbookExercise, ref: ExerciseCrossRef) => {
+    const pdfUrl = ref.pdfPath ?? ex.pdfPath;
+    onOpenPdf({
+      kind: 'pdf',
+      pdfUrl,
+      title: ex.bookTitle,
+      subtitle: `${ex.number} 题面引用 · ${ref.label}（P.${ref.page}）`,
+      pageNum: ref.page,
+      totalPages: bookMap.get(ex.bookId)?.totalPages,
+      downloadUrl: pdfUrl,
+      downloadName: pdfUrl.split('/').pop(),
+    });
+  };
 
   // Quietly prefetch next exercise's PDF page so pressing Next feels instant
   useEffect(() => {
@@ -461,6 +534,19 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
           >
             仅看含原书解答
           </button>
+          {totalWithRefs > 0 && (
+            <button
+              type="button"
+              className={onlyWithRefs ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+              onClick={() => {
+                setOnlyWithRefs((v) => !v);
+                setCurIndex(0);
+              }}
+              title="筛选题面引用了原书其它页公式、前题、例题或跨页配图的题目"
+            >
+              含书中公式/引用（{totalWithRefs}）
+            </button>
+          )}
           <button
             type="button"
             className={onlyReview ? 'chip chip--active chip--sm' : 'chip chip--sm'}
@@ -502,6 +588,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                 setSelectedChapterId('all');
                 setSelectedModuleId('all');
                 setOnlyWithSol(false);
+                setOnlyWithRefs(false);
                 setOnlyReview(false);
                 setOnlyBookmarked(false);
                 setQuery('');
@@ -590,6 +677,164 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                 clips={activeEx.clips}
                 zoom={zoom}
               />
+
+              {/* Inline Embedded Cross-Referenced Formulas / Problems / Examples / Figures */}
+              {activeEx.crossRefs && activeEx.crossRefs.length > 0 && (
+                <div className="crossref-embed-box" role="region" aria-label="题面引用的原书公式与关联内容">
+                  <div className="crossref-embed-box__head">
+                    <div className="crossref-embed-box__title">
+                      <Link2 size={14} aria-hidden="true" />
+                      <strong>题面引用原书内容补全（{activeEx.crossRefs.length} 处）</strong>
+                      <span className="crossref-embed-box__sub">
+                        已自动定位书中对应公式/前题/例题，无需翻页即可审题
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--xs"
+                      onClick={() => {
+                        const anyClosed = activeEx.crossRefs!.some(
+                          (_, idx) => !expandedRefMap[`${activeEx.id}-ref-${idx}`],
+                        );
+                        const next: Record<string, boolean> = {};
+                        activeEx.crossRefs!.forEach((_, idx) => {
+                          next[`${activeEx.id}-ref-${idx}`] = anyClosed;
+                        });
+                        setExpandedRefMap(next);
+                      }}
+                    >
+                      {activeEx.crossRefs.some(
+                        (_, idx) => !expandedRefMap[`${activeEx.id}-ref-${idx}`],
+                      )
+                        ? '全部展开'
+                        : '全部收起'}
+                    </button>
+                  </div>
+
+                  <div className="crossref-embed-list">
+                    {activeEx.crossRefs.map((ref, idx) => {
+                      const rk = `${activeEx.id}-ref-${idx}`;
+                      const isOpen = Boolean(expandedRefMap[rk]);
+                      return (
+                        <div key={`${ref.label}-${ref.page}-${idx}`} className="crossref-item">
+                          <div className="crossref-item__bar">
+                            <button
+                              type="button"
+                              className="crossref-item__toggle"
+                              aria-expanded={isOpen}
+                              onClick={() =>
+                                setExpandedRefMap((prev) => ({ ...prev, [rk]: !prev[rk] }))
+                              }
+                            >
+                              {isOpen ? (
+                                <ChevronUp size={14} aria-hidden="true" />
+                              ) : (
+                                <ChevronDown size={14} aria-hidden="true" />
+                              )}
+                              <span className="badge badge--warning badge--xs">
+                                {CROSSREF_KIND_TAG[ref.kind]}
+                              </span>
+                              <strong className="crossref-item__label">{ref.label}</strong>
+                              <span className="badge badge--xs num">原书 P.{ref.page}</span>
+                            </button>
+                            <div className="btn-group">
+                              {ref.targetExerciseId && (
+                                <button
+                                  type="button"
+                                  className="btn btn--ghost btn--xs"
+                                  onClick={() => handleJumpToExerciseId(ref.targetExerciseId!)}
+                                  title="直接跳转到该关联习题作答"
+                                >
+                                  <span>跳去刷此题</span>
+                                  <ArrowUpRight size={12} aria-hidden="true" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className="btn btn--secondary btn--xs"
+                                onClick={() => openCrossRefInPdf(activeEx, ref)}
+                              >
+                                <FileText size={12} aria-hidden="true" />
+                                <span>翻至 P.{ref.page}</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {isOpen && ref.clips && ref.clips.length > 0 && (
+                            <div className="crossref-item__body">
+                              <PdfRegionClip
+                                pdfUrl={`${baseUrl}${ref.pdfPath ?? activeEx.pdfPath}`}
+                                clips={ref.clips}
+                                zoom={Math.min(1.15, zoom)}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Provenance / 溯源 Strip (Original Page + Solution + All Cross-Referenced Equations/Content) */}
+              <div className="source-chip-row tb-ex-source-row" aria-label="本题溯源与书中引用定位">
+                <span className="source-chip-row__label">溯源：</span>
+                <button
+                  type="button"
+                  className="source-chip source-chip--muted"
+                  onClick={() =>
+                    onOpenPdf({
+                      kind: 'pdf',
+                      pdfUrl: activeEx.pdfPath,
+                      title: activeEx.bookTitle,
+                      subtitle: `${activeEx.chapterTitle} · ${activeEx.number}`,
+                      pageNum: activeEx.page,
+                      totalPages: bookMap.get(activeEx.bookId)?.totalPages,
+                      downloadUrl: activeEx.pdfPath,
+                      downloadName: activeEx.pdfPath.split('/').pop(),
+                    })
+                  }
+                >
+                  <BookOpen size={13} aria-hidden="true" />
+                  <span>
+                    原书 {activeEx.bookTitle.slice(0, 14)} · P.{activeEx.page}
+                  </span>
+                </button>
+                {activeEx.hasSolution && activeEx.solutionPdfPath && activeEx.solutionPage && (
+                  <button
+                    type="button"
+                    className="source-chip"
+                    onClick={() =>
+                      onOpenPdf({
+                        kind: 'pdf',
+                        pdfUrl: activeEx.solutionPdfPath!,
+                        title: `${activeEx.bookTitle} · 解答`,
+                        subtitle: activeEx.solutionLabel ?? activeEx.number,
+                        pageNum: activeEx.solutionPage!,
+                        downloadUrl: activeEx.solutionPdfPath ?? undefined,
+                        downloadName: activeEx.solutionPdfPath?.split('/').pop(),
+                      })
+                    }
+                  >
+                    <FileText size={13} aria-hidden="true" />
+                    <span>原书解答 P.{activeEx.solutionPage}</span>
+                  </button>
+                )}
+                {activeEx.crossRefs?.map((ref, idx) => (
+                  <button
+                    key={`src-${ref.label}-${ref.page}-${idx}`}
+                    type="button"
+                    className="source-chip source-chip--crossref"
+                    title={`本题题面引用了「${ref.label}」，点击直接打开原书第 ${ref.page} 页核对`}
+                    onClick={() => openCrossRefInPdf(activeEx, ref)}
+                  >
+                    <Link2 size={12} aria-hidden="true" />
+                    <span>
+                      引用 · {ref.label}（P.{ref.page}）
+                    </span>
+                  </button>
+                ))}
+              </div>
 
               {/* Primary Action Row */}
               <div className="tb-ex-actions">
