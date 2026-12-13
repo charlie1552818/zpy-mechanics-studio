@@ -387,7 +387,8 @@
           "totalPages": 448,
           "corpusId": "tb-core-07"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-15-1"
     },
     {
       "id": "zpy-15-q2",
@@ -545,7 +546,8 @@
           "totalPages": 222,
           "corpusId": "tb-core-18"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-15-exp"
     },
     {
       "id": "zpy-15-q4",
@@ -861,7 +863,8 @@
           "totalPages": 448,
           "corpusId": "tb-core-03"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-14-1"
     },
     {
       "id": "zpy-14-q2",
@@ -940,7 +943,8 @@
           "totalPages": 210,
           "corpusId": "tb-core-09"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-14-2"
     },
     {
       "id": "zpy-14-q3",
@@ -1019,7 +1023,8 @@
           "totalPages": 414,
           "corpusId": "tb-core-14"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-14-mm"
     },
     {
       "id": "zpy-14-q4",
@@ -1256,7 +1261,8 @@
           "totalPages": 210,
           "corpusId": "tb-core-09"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-14-6"
     },
     {
       "id": "zpy-13-q1",
@@ -1414,7 +1420,8 @@
           "totalPages": 210,
           "corpusId": "tb-core-08"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-13-1"
     },
     {
       "id": "zpy-13-q3",
@@ -1967,7 +1974,8 @@
           "totalPages": 222,
           "corpusId": "tb-core-12"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-12-en"
     },
     {
       "id": "zpy-12-q3",
@@ -2897,7 +2905,8 @@
           "totalPages": 414,
           "corpusId": "tb-core-15"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-11-mm"
     },
     {
       "id": "zpy-11-q10",
@@ -4118,7 +4127,8 @@
           "totalPages": 448,
           "corpusId": "tb-core-08"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-08-1"
     },
     {
       "id": "zpy-08-q2",
@@ -4504,7 +4514,8 @@
           "totalPages": 448,
           "corpusId": "tb-core-07"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-07-1"
     },
     {
       "id": "zpy-07-q2",
@@ -9451,7 +9462,8 @@
           "totalPages": 414,
           "corpusId": "tb-core-15"
         }
-      ]
+      ],
+      "relatedProblemId": "zpy-w-15-nonlin"
     },
     {
       "id": "zpy-drill-ch6-q1",
