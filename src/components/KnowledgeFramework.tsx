@@ -25,8 +25,10 @@ import {
   Presentation,
   Printer,
   Search,
+  Target,
   Trash2,
   X,
+  Zap,
 } from 'lucide-react';
 import type {
   Chapter,
@@ -301,7 +303,8 @@ export function KnowledgeFramework({
       {/* Hero Panel */}
       <section className="hero-panel no-print" aria-label={`${SITE_CONFIG.courseName}备赛总览`}>
         <YauTrackHeroBar />
-        <div className="hero-panel__top">
+        <div className="hero-panel__top hero-panel__note">
+          <span className="hero-panel__tape" aria-hidden="true" />
           <div className="hero-panel__copy">
             <div className="hero-panel__eyebrow">
               <span className="badge badge--accent">{SITE_CONFIG.eyebrowBadge}</span>
@@ -349,7 +352,7 @@ export function KnowledgeFramework({
                 />
               </div>
             </div>
-            <h1 className="hero-panel__title">导图与资料总览</h1>
+            <h1 className="hero-panel__title">导图与资料<span className="hero-panel__hl">总览</span></h1>
             <p className="hero-panel__lead">
               {SITE_CONFIG.heroLead}
             </p>
@@ -578,6 +581,64 @@ export function KnowledgeFramework({
             打开检索 <ArrowRight size={14} aria-hidden="true" />
           </span>
         </a>
+      </section>
+
+
+      {/* Pre-Exam Blind-Recall Cram Banner (盲背速查) */}
+      <section className="cram-home-banner no-print" aria-label="考前盲背速查总库入口">
+        <div className="cram-home-banner__copy">
+          <div className="badge-row">
+            <span className="eyebrow">主动回忆 · 盲背自测</span>
+            <span className="badge badge--accent num">44 张核心公式与易错结论卡</span>
+          </div>
+          <h2 className="cram-home-banner__title">
+            盲背速查抽认卡：高频定理 · 符号规范 · 二级结论 · 考场避坑
+          </h2>
+          <p className="cram-home-banner__desc">
+            支持一键开启全部遮挡盲背、逐卡翻面校验、已掌握打卡与标星筛选，点击卡片底部还可直达对应考点精读卡与权威教材 PDF 原页。
+          </p>
+        </div>
+        <div className="cram-home-banner__actions">
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => onSwitchView('cram')}
+          >
+            <Zap size={14} aria-hidden="true" />
+            <span>进入盲背速查</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => onSwitchView('topics')}
+          >
+            <Target size={14} aria-hidden="true" />
+            <span>8 大交互挖空专题</span>
+          </button>
+        </div>
+      </section>
+
+      {/* Weighted Derivation & Proof Cloze Banner (挖空专题) */}
+      <section className="ft-home-banner no-print" aria-label="交互推导挖空专题入口">
+        <div className="ft-home-banner__copy">
+          <span className="eyebrow">权重分级 · 核心推导挖空</span>
+          <h2 className="ft-home-banner__title">
+            8 大高权重推导与证明挖空专题 · 点击空格即时揭晓与掌握打卡
+          </h2>
+          <p className="ft-home-banner__desc">
+            按竞赛真题分值权重拆解核心证明链路与关键公式跃迁，把被动看解析改成主动填空自测，并直接串联到对应真题精讲与教材原页。
+          </p>
+        </div>
+        <div className="ft-home-banner__actions">
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => onSwitchView('topics')}
+          >
+            <Target size={14} aria-hidden="true" />
+            <span>开始挖空演练</span>
+          </button>
+        </div>
       </section>
 
       {/* Quick Start Shortcuts + Resource Links */}

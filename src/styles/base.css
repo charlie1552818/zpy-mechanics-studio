@@ -11,7 +11,7 @@ body {
 
 html {
   scrollbar-color: var(--color-border-strong) var(--color-canvas);
-  scroll-padding-top: 84px;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -23,7 +23,7 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  caret-color: var(--color-accent);
+  caret-color: var(--color-focus);
 }
 
 html.theme-switching,
@@ -35,11 +35,11 @@ html.theme-switching *::after {
 
 ::selection {
   background: var(--color-accent-soft);
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -53,7 +53,7 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   letter-spacing: var(--tracking-display);
   line-height: 1.35;
   overflow-wrap: break-word;
@@ -69,6 +69,11 @@ h1 {
 h2 {
   font-size: var(--text-20);
   font-weight: 700;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
 }
 
 h3 {
@@ -140,9 +145,58 @@ td.num {
   white-space: nowrap;
 }
 
+/* Default (Light & Dark paper UI): decorative Suncoast elements stay invisible */
+.hero-panel__tape {
+  display: none;
+}
+
+/* 3-mode UI switcher button (Base styling for Light & Dark paper themes) */
+.theme-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.theme-cycle-btn:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-strong);
+}
+
 @media (max-width: 768px) {
   :root {
     --gutter: 16px;
+  }
+  .theme-cycle-btn {
+    height: 34px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .theme-cycle-btn__label {
+    display: none;
+  }
+  .theme-cycle-btn {
+    width: 34px;
+    padding: 0;
   }
 }
 

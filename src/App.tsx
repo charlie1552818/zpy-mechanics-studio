@@ -2,6 +2,10 @@ import { SITE_CONFIG } from './data/siteConfig';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Waves,
+  Sun,
+  Moon,
+  CloudMoon,
   ClipboardCheck,
   Download,
   FileText,
@@ -34,11 +38,13 @@ import { SkeletonCards, ToastNotice, UsageTipPopover } from './components/UiPrim
 import { WeChatNoticeBanner } from './components/WeChatNoticeBanner';
 import { ExamCountdownPopover } from './components/ExamCountdownWidget';
 import {
-  ThemeSwitcherPopover,
-  detectInitialThemePref,
-  resolveEffectiveTheme,
-} from './components/ThemeSwitcherPopover';
-import type { ResolvedTheme, ThemePref } from './components/ThemeSwitcherPopover';
+  THEME_CYCLE,
+  THEME_META,
+  cycleThemeManually,
+  loadEffectiveTheme,
+  type EffectiveThemeResult,
+  type ThemeMode,
+} from './utils/themeSchedule';
 import { YauTrackPopoverButton } from './components/YauTrackSwitcher';
 import { fetchJsonCached } from './utils/corpusCache';
 import { applySrsOutcome, isSrsDue, loadSrsState, saveSrsState } from './utils/srsStore';
@@ -92,7 +98,6 @@ const ShortcutsHelpModal = lazy(() =>
 
 const STORAGE_KEY = `${SITE_CONFIG.appId}-annotations-v1`;
 const MOCK_STORAGE_KEY = `${SITE_CONFIG.appId}-quiz-v1`;
-const THEME_STORAGE_KEY = `${SITE_CONFIG.appId}-theme-v1`;
 
 type WorkspaceView = 'framework' | 'knowledge' | 'topics' | 'cram' | 'problems' | 'mockbank' | 'reader';
 
@@ -342,8 +347,8 @@ export default function App() {
   const [mockError, setMockError] = useState<string | null>(null);
 
   const [drawerTarget, setDrawerTarget] = useState<ContextDrawerTarget | null>(null);
-  const [themePref, setThemePref] = useState<ThemePref>(() => detectInitialThemePref(THEME_STORAGE_KEY));
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveEffectiveTheme(detectInitialThemePref(THEME_STORAGE_KEY)));
+  const [themeState, setThemeState] = useState<EffectiveThemeResult>(() => loadEffectiveTheme());
+  const theme: ThemeMode = themeState.theme;
   const [scrolled, setScrolled] = useState(false);
   const [readerFocusNonce, setReaderFocusNonce] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -352,37 +357,77 @@ export default function App() {
   const inWeChat = useMemo(() => isWeChatBrowser(), []);
   const [wechatDismissed, setWechatDismissed] = useState(false);
 
-  // 4-theme Beijing-time sync
+  // Sync data-theme + meta theme-color across all 4 ds-exam-studio UI modes
   useEffect(() => {
-    const sync = () => {
-      const eff = resolveEffectiveTheme(themePref);
-      setResolvedTheme(eff);
-      document.documentElement.setAttribute('data-theme', eff);
-    };
-    sync();
-    if (themePref !== 'auto') return;
-    const timer = window.setInterval(sync, 5 * 60 * 1000);
-    return () => window.clearInterval(timer);
-  }, [themePref]);
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', THEME_META[theme].themeColor);
+    }
+  }, [theme]);
 
-  const handleChangeThemePref = useCallback((nextPref: ThemePref) => {
+  // Automatic Beijing-time (UTC+8) UI schedule watcher (every 20s + on tab visibility return)
+  useEffect(() => {
+    const syncByBeijingClock = () => {
+      const next = loadEffectiveTheme();
+      setThemeState((prev) => {
+        if (prev.theme !== next.theme) {
+          const root = document.documentElement;
+          root.classList.add('theme-switching');
+          root.setAttribute('data-theme', next.theme);
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              root.classList.remove('theme-switching');
+            });
+          });
+          setGlobalToast(
+            `北京时间 ${next.scheduled.timeLabel}（${next.scheduled.slotLabel}），已自动切换至：${THEME_META[next.theme].label}`,
+          );
+          window.setTimeout(() => setGlobalToast(null), 3000);
+          return next;
+        }
+        if (
+          prev.isManual !== next.isManual ||
+          prev.scheduled.slotKey !== next.scheduled.slotKey ||
+          prev.scheduled.timeLabel !== next.scheduled.timeLabel
+        ) {
+          return next;
+        }
+        return prev;
+      });
+    };
+
+    const timerId = window.setInterval(syncByBeijingClock, 20000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncByBeijingClock();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timerId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    setThemePref(nextPref);
-    const eff = resolveEffectiveTheme(nextPref);
-    setResolvedTheme(eff);
-    root.setAttribute('data-theme', eff);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextPref);
-    } catch {
-      // Ignore storage write errors
-    }
+    const next = cycleThemeManually(themeState.theme);
+    root.setAttribute('data-theme', next.theme);
+    setThemeState(next);
+    setGlobalToast(
+      next.isManual
+        ? `已手动切换至：${THEME_META[next.theme].label}（当前时段内有效，下一北京时间时段自动恢复）`
+        : `已恢复当前北京时间自动主题：${THEME_META[next.theme].label}`,
+    );
+    window.setTimeout(() => setGlobalToast(null), 2600);
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
       });
     });
-  }, []);
+  }, [themeState.theme]);
 
   // Scroll state
   useEffect(() => {
@@ -1526,7 +1571,36 @@ export default function App() {
               <Keyboard size={16} aria-hidden="true" />
             </button>
 
-            <ThemeSwitcherPopover pref={themePref} resolved={resolvedTheme} onChangePref={handleChangeThemePref} />
+            {(() => {
+              const nextTheme =
+                THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+              const sch = themeState.scheduled;
+              const modeHint = themeState.isManual
+                ? `手动覆盖中（当前北京时间 ${sch.timeLabel} · ${sch.slotLabel}）`
+                : `按北京时间 ${sch.timeLabel} 自动生效（${sch.slotLabel}）`;
+              const pairHint = `今日白天随机：上午${THEME_META[sch.amTheme].short} / 下午${THEME_META[sch.pmTheme].short} · 午休海岸夜 · 夜晚直角黑夜`;
+              const fullTitle = `当前：${THEME_META[theme].label} · ${modeHint} · ${pairHint} · 点击切换至「${THEME_META[nextTheme].short}」`;
+              return (
+                <button
+                  type="button"
+                  className="theme-cycle-btn"
+                  onClick={handleToggleTheme}
+                  aria-label={fullTitle}
+                  title={fullTitle}
+                >
+                  {theme === 'suncoast' ? (
+                    <Waves size={16} aria-hidden="true" />
+                  ) : theme === 'suncoast-dark' ? (
+                    <CloudMoon size={16} aria-hidden="true" />
+                  ) : theme === 'light' ? (
+                    <Sun size={16} aria-hidden="true" />
+                  ) : (
+                    <Moon size={16} aria-hidden="true" />
+                  )}
+                  <span className="theme-cycle-btn__label">{THEME_META[theme].short}</span>
+                </button>
+              );
+            })()}
           </div>
         </div>
       </header>
