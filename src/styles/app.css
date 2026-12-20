@@ -7095,3 +7095,142 @@ strong .katex {
   background: rgba(217, 119, 6, 0.28);
   color: #FEF3C7;
 }
+
+/* =====================================================================
+ * Competition Cross-Site Switcher (Hero Bar + Compact Brand Popover)
+ * ===================================================================== */
+.yau-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+  padding: 7px 11px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+.yau-track-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-2);
+  white-space: nowrap;
+}
+.yau-track-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.yau-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.yau-track-pill:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  background: var(--color-textbook-bg);
+}
+.yau-track-pill--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.yau-track-pill--active:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.yau-track-pill--sister {
+  border-style: dashed;
+}
+.brand-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.yau-track-pop-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.yau-track-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+.yau-track-pop-btn:hover,
+.yau-track-pop-btn[aria-expanded='true'] {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  background: var(--color-surface-2);
+}
+.yau-track-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.yau-track-pop__head {
+  padding: 4px 8px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-3);
+  letter-spacing: 0.02em;
+}
+.yau-track-pop__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  font-size: 13px;
+  color: var(--color-text);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.yau-track-pop__item:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border);
+}
+.yau-track-pop__item--active {
+  background: var(--color-textbook-bg);
+  border-color: var(--color-textbook-border);
+  font-weight: 700;
+}
+.yau-track-pop__sub {
+  font-size: 11px;
+  color: var(--color-text-3);
+}
+.yau-track-pop__sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--color-border);
+}
