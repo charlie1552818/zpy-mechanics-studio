@@ -16,14 +16,14 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('zpy-mechanics-studio-theme-v1');
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
+          var k = 'zpy-mechanics-studio-theme-v1';
+          var p = localStorage.getItem(k) || 'auto';
+          var t = p;
+          if (p === 'auto' || (p !== 'light' && p !== 'coast' && p !== 'coast-night' && p !== 'dark')) {
+            var h = (new Date().getUTCHours() + 8) % 24;
+            t = h >= 6 && h < 15 ? 'light' : h >= 15 && h < 18 ? 'coast' : h >= 18 && h < 22 ? 'coast-night' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
       })();
     </script>

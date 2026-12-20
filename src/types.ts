@@ -541,3 +541,69 @@ export interface CoreMethodsDataset {
   };
   methods: CoreMethodItem[];
 }
+
+export interface CramCategory {
+  id: string;
+  label: string;
+  description?: string;
+}
+
+export interface CramItem {
+  id: string;
+  categoryId: string;
+  chapterId: string;
+  tier: 'S' | 'A';
+  title: string;
+  prompt: string;
+  answerMarkdown: string;
+  pitfall?: string;
+  tags?: string[];
+  cardId?: string;
+  textbookRef?: TextbookRefLink;
+}
+
+export interface CramBankDataset {
+  version: string;
+  siteId: string;
+  title: string;
+  subtitle: string;
+  categories: CramCategory[];
+  items: CramItem[];
+}
+
+export interface TopicWeightGroup {
+  id: string;
+  label: string;
+  weightLabel: string;
+}
+
+export interface ClozeBlock {
+  id: string;
+  badge: string;
+  title: string;
+  lines: string[];
+  takeaway?: string;
+}
+
+export interface ClozeTopic {
+  id: string;
+  weightGroupId: string;
+  weightBadge: string;
+  isCore?: boolean;
+  title: string;
+  summary: string;
+  relatedProblemId?: string;
+  relatedCardId?: string;
+  textbookRef?: TextbookRefLink;
+  blocks: ClozeBlock[];
+}
+
+export interface TopicClozeDataset {
+  version: string;
+  siteId: string;
+  title: string;
+  subtitle: string;
+  coreFocusLabel: string;
+  weightGroups: TopicWeightGroup[];
+  topics: ClozeTopic[];
+}

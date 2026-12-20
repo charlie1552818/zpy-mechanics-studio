@@ -106,7 +106,7 @@ interface KnowledgeFrameworkProps {
   onRetryManifest: () => void;
   onClearResume: () => void;
   onExportNotesMd: () => void;
-  onSwitchView: (view: 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
+  onSwitchView: (view: 'framework' | 'knowledge' | 'topics' | 'cram' | 'problems' | 'mockbank' | 'reader') => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
   onJumpToChapterCards: (chapterId: string) => void;
@@ -660,6 +660,13 @@ export function KnowledgeFramework({
           downloadName={activeMap.file}
           title={activeMap.label}
           subtitle={activeMap.caption}
+          onSelectNode={(target) => {
+            if (target.cardId) {
+              onJumpToCard(target.cardId);
+            } else if (target.chapterId) {
+              onJumpToChapterCards(target.chapterId);
+            }
+          }}
         />
 
         <div className="mindmap-caption">

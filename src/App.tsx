@@ -7,12 +7,12 @@ import {
   FileText,
   Keyboard,
   Layers,
-  Moon,
   Network,
   RefreshCw,
   Search,
-  Sun,
+  Target,
   X,
+  Zap,
 } from 'lucide-react';
 import { STUDY_INDEX } from './data/studyIndex.generated';
 import type {
@@ -33,6 +33,12 @@ import type {
 import { SkeletonCards, ToastNotice, UsageTipPopover } from './components/UiPrimitives';
 import { WeChatNoticeBanner } from './components/WeChatNoticeBanner';
 import { ExamCountdownPopover } from './components/ExamCountdownWidget';
+import {
+  ThemeSwitcherPopover,
+  detectInitialThemePref,
+  resolveEffectiveTheme,
+} from './components/ThemeSwitcherPopover';
+import type { ResolvedTheme, ThemePref } from './components/ThemeSwitcherPopover';
 import { YauTrackPopoverButton } from './components/YauTrackSwitcher';
 import { fetchJsonCached } from './utils/corpusCache';
 import { applySrsOutcome, isSrsDue, loadSrsState, saveSrsState } from './utils/srsStore';
@@ -59,6 +65,12 @@ const KnowledgeFramework = lazy(() =>
 const KnowledgeStudio = lazy(() =>
   import('./components/KnowledgeStudio').then((m) => ({ default: m.KnowledgeStudio })),
 );
+const TopicClozeStudio = lazy(() =>
+  import('./components/TopicClozeStudio').then((m) => ({ default: m.TopicClozeStudio })),
+);
+const CramBlindStudio = lazy(() =>
+  import('./components/CramBlindStudio').then((m) => ({ default: m.CramBlindStudio })),
+);
 const ProblemWalkthrough = lazy(() =>
   import('./components/ProblemWalkthrough').then((m) => ({ default: m.ProblemWalkthrough })),
 );
@@ -82,21 +94,8 @@ const STORAGE_KEY = `${SITE_CONFIG.appId}-annotations-v1`;
 const MOCK_STORAGE_KEY = `${SITE_CONFIG.appId}-quiz-v1`;
 const THEME_STORAGE_KEY = `${SITE_CONFIG.appId}-theme-v1`;
 
-type WorkspaceView = 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
-type ThemeMode = 'light' | 'dark';
+type WorkspaceView = 'framework' | 'knowledge' | 'topics' | 'cram' | 'problems' | 'mockbank' | 'reader';
 
-function detectInitialTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Ignore storage read errors
-  }
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
-}
 
 const NAV_ITEMS: Array<{
   id: WorkspaceView;
@@ -118,6 +117,20 @@ const NAV_ITEMS: Array<{
     shortLabel: '考点',
     title: SITE_CONFIG.navTooltips.knowledge,
     icon: BookOpen,
+  },
+  {
+    id: 'topics',
+    label: '挖空专题',
+    shortLabel: '专题',
+    title: '按考纲分值权重分组的交互推导与证明挖空专题',
+    icon: Target,
+  },
+  {
+    id: 'cram',
+    label: '盲背速查',
+    shortLabel: '速背',
+    title: '高频二级结论、符号陷阱与大题套路盲背抽认卡',
+    icon: Zap,
   },
   {
     id: 'problems',
@@ -148,6 +161,8 @@ function readUrlParams() {
   const view: WorkspaceView =
     rawView === 'framework' ||
     rawView === 'knowledge' ||
+    rawView === 'topics' ||
+    rawView === 'cram' ||
     rawView === 'problems' ||
     rawView === 'mockbank' ||
     rawView === 'reader'
@@ -327,7 +342,8 @@ export default function App() {
   const [mockError, setMockError] = useState<string | null>(null);
 
   const [drawerTarget, setDrawerTarget] = useState<ContextDrawerTarget | null>(null);
-  const [theme, setTheme] = useState<ThemeMode>(() => detectInitialTheme());
+  const [themePref, setThemePref] = useState<ThemePref>(() => detectInitialThemePref(THEME_STORAGE_KEY));
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveEffectiveTheme(detectInitialThemePref(THEME_STORAGE_KEY)));
   const [scrolled, setScrolled] = useState(false);
   const [readerFocusNonce, setReaderFocusNonce] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -336,24 +352,31 @@ export default function App() {
   const inWeChat = useMemo(() => isWeChatBrowser(), []);
   const [wechatDismissed, setWechatDismissed] = useState(false);
 
-  // Theme sync
+  // 4-theme Beijing-time sync
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+    const sync = () => {
+      const eff = resolveEffectiveTheme(themePref);
+      setResolvedTheme(eff);
+      document.documentElement.setAttribute('data-theme', eff);
+    };
+    sync();
+    if (themePref !== 'auto') return;
+    const timer = window.setInterval(sync, 5 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, [themePref]);
 
-  const handleToggleTheme = useCallback(() => {
+  const handleChangeThemePref = useCallback((nextPref: ThemePref) => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
+    setThemePref(nextPref);
+    const eff = resolveEffectiveTheme(nextPref);
+    setResolvedTheme(eff);
+    root.setAttribute('data-theme', eff);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextPref);
+    } catch {
+      // Ignore storage write errors
+    }
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
@@ -1503,19 +1526,7 @@ export default function App() {
               <Keyboard size={16} aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={handleToggleTheme}
-              aria-label={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-              title={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-            >
-              {theme === 'dark' ? (
-                <Sun size={17} aria-hidden="true" />
-              ) : (
-                <Moon size={17} aria-hidden="true" />
-              )}
-            </button>
+            <ThemeSwitcherPopover pref={themePref} resolved={resolvedTheme} onChangePref={handleChangeThemePref} />
           </div>
         </div>
       </header>
@@ -1663,6 +1674,22 @@ export default function App() {
               ) : (
                 <SkeletonCards count={4} label="正在载入考纲精读卡片…" />
               ))}
+
+            {activeView === 'topics' && (
+              <TopicClozeStudio
+                onJumpToProblem={handleJumpToProblem}
+                onJumpToCard={handleJumpToCard}
+                onOpenPdf={handleOpenPdf}
+              />
+            )}
+
+            {activeView === 'cram' && (
+              <CramBlindStudio
+                chapters={STUDY_INDEX.chapters}
+                onJumpToCard={handleJumpToCard}
+                onOpenPdf={handleOpenPdf}
+              />
+            )}
 
             {activeView === 'problems' &&
               (fullStudyData ? (

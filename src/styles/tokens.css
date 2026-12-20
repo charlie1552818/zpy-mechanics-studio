@@ -278,3 +278,125 @@
   --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.38);
   --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.72), 0 6px 16px rgba(0, 0, 0, 0.48);
 }
+
+:root[data-theme="coast"] {
+  color-scheme: light;
+
+  /* Crisp Coastal Salt & Deep Navy Ink — Coast Daylight */
+  --color-canvas: #E4EEF3;
+  --color-surface: #F6FAFC;
+  --color-surface-2: #DCE8EF;
+  --color-surface-3: #CFE0EA;
+  --color-surface-translucent: rgba(246, 250, 252, 0.96);
+  --color-border: #B8CDD9;
+  --color-border-strong: #7B9EB3;
+  --color-text: #102433;
+  --color-text-2: #314B5E;
+  --color-text-3: #516D82;
+
+  --color-accent: #0E5A7A;
+  --color-accent-hover: #0A4660;
+  --color-accent-pressed: #073549;
+  --color-accent-soft: #D3E6F0;
+  --color-on-accent: #F6FAFC;
+
+  --color-success: #1D6346;
+  --color-success-soft: #DFF1E8;
+  --color-success-border: #9CCAB4;
+  --color-error: #A6362B;
+  --color-error-soft: #F6E6E4;
+  --color-error-border: #DBB2AC;
+  --color-warning: #845414;
+  --color-warning-soft: #F6ECD8;
+  --color-warning-border: #D8BE8F;
+  --color-info: #0E5A7A;
+  --color-info-soft: #DCEBF3;
+  --color-info-border: #9AC0D4;
+
+  --color-textbook-bg: #EEF6FA;
+  --color-textbook-border: #A9C7D8;
+  --color-textbook-mark: linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, rgba(2, 132, 199, 0.28) 100%);
+  --color-textbook-mark-line: #0284C7;
+  --color-textbook-mark-ink: #0C2538;
+  --color-math-ink: #0B1F2E;
+  --color-math-block-bg: rgba(226, 238, 245, 0.72);
+  --color-math-block-border: #B5CBD8;
+  --color-viewer-canvas: #DAE6EE;
+  --color-dot-grid: #B2C7D4;
+  --color-scrim: rgba(16, 36, 51, 0.48);
+
+  --color-ft-pdf-bg: #F6E6E4;
+  --color-ft-pdf-ink: #A6362B;
+  --color-ft-ppt-bg: #F6ECD8;
+  --color-ft-ppt-ink: #845414;
+  --color-ft-docx-bg: #D5E7F1;
+  --color-ft-docx-ink: #0E5A7A;
+  --color-ft-img-bg: #DFF1E8;
+  --color-ft-img-ink: #1D6346;
+
+  --shadow-sm: 0 1px 3px rgba(16, 36, 51, 0.08), 0 1px 1px rgba(16, 36, 51, 0.04);
+  --shadow-card: 0 3px 9px rgba(16, 36, 51, 0.09), 0 1px 2px rgba(16, 36, 51, 0.05);
+  --shadow-md: 0 8px 20px rgba(16, 36, 51, 0.13), 0 2px 5px rgba(16, 36, 51, 0.07);
+  --shadow-lg: 0 18px 40px rgba(16, 36, 51, 0.20), 0 4px 12px rgba(16, 36, 51, 0.10);
+}
+
+:root[data-theme="coast-night"] {
+  color-scheme: dark;
+
+  /* Deep Oceanic Twilight Indigo — Coast Night */
+  --color-canvas: #0C1622;
+  --color-surface: #132233;
+  --color-surface-2: #1A2D42;
+  --color-surface-3: #223952;
+  --color-surface-translucent: rgba(19, 34, 51, 0.94);
+  --color-border: #2B4562;
+  --color-border-strong: #46698F;
+  --color-text: #E6F0F8;
+  --color-text-2: #B7CCE0;
+  --color-text-3: #8FAAC4;
+
+  --color-accent: #7CC4F0;
+  --color-accent-hover: #9AD3F5;
+  --color-accent-pressed: #5EB4E8;
+  --color-accent-soft: rgba(124, 196, 240, 0.14);
+  --color-on-accent: #0B1622;
+
+  --color-success: #6FD1A3;
+  --color-success-soft: rgba(111, 209, 163, 0.13);
+  --color-success-border: rgba(111, 209, 163, 0.32);
+  --color-error: #EF8C84;
+  --color-error-soft: rgba(239, 140, 132, 0.13);
+  --color-error-border: rgba(239, 140, 132, 0.32);
+  --color-warning: #E8C073;
+  --color-warning-soft: rgba(232, 192, 115, 0.13);
+  --color-warning-border: rgba(232, 192, 115, 0.32);
+  --color-info: #9AD3F5;
+  --color-info-soft: rgba(124, 196, 240, 0.14);
+  --color-info-border: rgba(124, 196, 240, 0.32);
+
+  --color-textbook-bg: #15283C;
+  --color-textbook-border: #335578;
+  --color-textbook-mark: linear-gradient(180deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.34) 100%);
+  --color-textbook-mark-line: #38BDF8;
+  --color-textbook-mark-ink: #ECF8FF;
+  --color-math-ink: #EEF6FC;
+  --color-math-block-bg: rgba(24, 42, 62, 0.78);
+  --color-math-block-border: #32506E;
+  --color-viewer-canvas: #101D2C;
+  --color-dot-grid: #3A5673;
+  --color-scrim: rgba(4, 9, 16, 0.74);
+
+  --color-ft-pdf-bg: rgba(239, 140, 132, 0.14);
+  --color-ft-pdf-ink: #F5ABA5;
+  --color-ft-ppt-bg: rgba(232, 192, 115, 0.14);
+  --color-ft-ppt-ink: #F1D292;
+  --color-ft-docx-bg: rgba(124, 196, 240, 0.14);
+  --color-ft-docx-ink: #A9D9F7;
+  --color-ft-img-bg: rgba(111, 209, 163, 0.14);
+  --color-ft-img-ink: #8CDDB6;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.44);
+  --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.50), 0 1px 3px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.60), 0 2px 6px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.74), 0 6px 16px rgba(0, 0, 0, 0.48);
+}

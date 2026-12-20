@@ -19,37 +19,37 @@
 <path d="M 550.2 443.0 C 590.6 443.0, 599.6 485.0, 640.0 485.0" fill="none" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
 <rect x="46" y="270.0" width="268.8" height="62" rx="12" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="180.4" y="307.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFFDF9">模块 3 · 动力学与分析力学</text>
-<rect x="406" y="139.0" width="115.7" height="40" rx="9" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.7"/>
-<text x="421" y="164.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">三大普遍定理</text>
-<rect x="640" y="100.0" width="280.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="406" y="139.0" width="115.7" height="40" rx="9" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="三大普遍定理"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="三大普遍定理" x="421" y="164.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">三大普遍定理</text>
+<rect x="640" y="100.0" width="280.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="质心运动定理 &amp; 变质量/分离瞬时临界条件"/>
 <circle cx="651" cy="117.0" r="3.2" fill="#1E40AF"/>
-<text x="661" y="121.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">质心运动定理 &amp; 变质量/分离瞬时临界条件</text>
-<rect x="640" y="142.0" width="319.0" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="质心运动定理 &amp; 变质量/分离瞬时临界条件" x="661" y="121.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">质心运动定理 &amp; 变质量/分离瞬时临界条件</text>
+<rect x="640" y="142.0" width="319.0" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="对定轴/质心/瞬心的动量矩定理（注意附加项！）"/>
 <circle cx="651" cy="159.0" r="3.2" fill="#1E40AF"/>
-<text x="661" y="163.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">对定轴/质心/瞬心的动量矩定理（注意附加项！）</text>
-<rect x="640" y="184.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="对定轴/质心/瞬心的动量矩定理（注意附加项！）" x="661" y="163.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">对定轴/质心/瞬心的动量矩定理（注意附加项！）</text>
+<rect x="640" y="184.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="动能定理与功率方程：微分形式直推角加速度"/>
 <circle cx="651" cy="201.0" r="3.2" fill="#1E40AF"/>
-<text x="661" y="205.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">动能定理与功率方程：微分形式直推角加速度</text>
-<rect x="406" y="281.0" width="130.0" height="40" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7"/>
-<text x="421" y="306.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0F766E">达朗贝尔与碰撞</text>
-<rect x="640" y="242.0" width="336.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="动能定理与功率方程：微分形式直推角加速度" x="661" y="205.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">动能定理与功率方程：微分形式直推角加速度</text>
+<rect x="406" y="281.0" width="130.0" height="40" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="达朗贝尔与碰撞"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="达朗贝尔与碰撞" x="421" y="306.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0F766E">达朗贝尔与碰撞</text>
+<rect x="640" y="242.0" width="336.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="刚体惯性力系简化：-ma_C 与 -J_C α 动反力计算"/>
 <circle cx="651" cy="259.0" r="3.2" fill="#0F766E"/>
-<text x="661" y="263.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="刚体惯性力系简化：$-m\mathbf{a}_C$ 与 $-J_C\alpha$ 动反力计算">刚体惯性力系简化：-ma_C 与 -J_C α 动反力计算</text>
-<rect x="640" y="284.0" width="366.1" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="刚体惯性力系简化：-ma_C 与 -J_C α 动反力计算" x="661" y="263.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="刚体惯性力系简化：$-m\mathbf{a}_C$ 与 $-J_C\alpha$ 动反力计算">刚体惯性力系简化：-ma_C 与 -J_C α 动反力计算</text>
+<rect x="640" y="284.0" width="366.1" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="碰撞冲量矩定理、恢复系数 e 与打击中心（无撞击支座）"/>
 <circle cx="651" cy="301.0" r="3.2" fill="#0F766E"/>
-<text x="661" y="305.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">碰撞冲量矩定理、恢复系数 e 与打击中心（无撞击支座）</text>
-<rect x="640" y="326.0" width="238.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="碰撞冲量矩定理、恢复系数 e 与打击中心（无撞击支座）" x="661" y="305.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">碰撞冲量矩定理、恢复系数 e 与打击中心（无撞击支座）</text>
+<rect x="640" y="326.0" width="238.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="动能损失计算与非光滑接触分离判据"/>
 <circle cx="651" cy="343.0" r="3.2" fill="#0F766E"/>
-<text x="661" y="347.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">动能损失计算与非光滑接触分离判据</text>
-<rect x="406" y="423.0" width="144.2" height="40" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
-<text x="421" y="448.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#B45309">分析力学与微振动</text>
-<rect x="640" y="384.0" width="258.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="动能损失计算与非光滑接触分离判据" x="661" y="347.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">动能损失计算与非光滑接触分离判据</text>
+<rect x="406" y="423.0" width="144.2" height="40" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="分析力学与微振动"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="分析力学与微振动" x="421" y="448.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#B45309">分析力学与微振动</text>
+<rect x="640" y="384.0" width="258.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="虚位移原理求广义平衡力/未知约束反力"/>
 <circle cx="651" cy="401.0" r="3.2" fill="#B45309"/>
-<text x="661" y="405.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">虚位移原理求广义平衡力/未知约束反力</text>
-<rect x="640" y="426.0" width="375.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="虚位移原理求广义平衡力/未知约束反力" x="661" y="405.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">虚位移原理求广义平衡力/未知约束反力</text>
+<rect x="640" y="426.0" width="375.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="第二类拉格朗日方程 d/dt(∂L/∂q̇) - ∂L/∂q = Q_j"/>
 <circle cx="651" cy="443.0" r="3.2" fill="#B45309"/>
-<text x="661" y="447.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="第二类拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}(\frac{\partial L}{\partial \dot{q}_j}) - \frac{\partial L}{\partial q_j} = Q_j$">第二类拉格朗日方程 d/dt(∂L/∂q̇) - ∂L/∂q = Q_j</text>
-<rect x="640" y="468.0" width="408.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="第二类拉格朗日方程 d/dt(∂L/∂q̇) - ∂L/∂q = Q_j" x="661" y="447.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="第二类拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}(\frac{\partial L}{\partial \dot{q}_j}) - \frac{\partial L}{\partial q_j} = Q_j$">第二类拉格朗日方程 d/dt(∂L/∂q̇) - ∂L/∂q = Q_j</text>
+<rect x="640" y="468.0" width="408.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="平衡位置线性化、固有频率 ω_n 与稳定性判别（第14届第2题）"/>
 <circle cx="651" cy="485.0" r="3.2" fill="#B45309"/>
-<text x="661" y="489.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="平衡位置线性化、固有频率 $\omega_n$ 与稳定性判别（第 $14$ 届第 $2$ 题）">平衡位置线性化、固有频率 ω_n 与稳定性判别（第14届第2题）</text>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="平衡位置线性化、固有频率 ω_n 与稳定性判别（第14届第2题）" x="661" y="489.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18" data-latex="平衡位置线性化、固有频率 $\omega_n$ 与稳定性判别（第 $14$ 届第 $2$ 题）">平衡位置线性化、固有频率 ω_n 与稳定性判别（第14届第2题）</text>
 </svg>

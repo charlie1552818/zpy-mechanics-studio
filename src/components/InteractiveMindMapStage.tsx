@@ -11,12 +11,19 @@ import {
   ZoomOut,
 } from 'lucide-react';
 
+export interface MindMapNodeTarget {
+  cardId?: string;
+  chapterId?: string;
+  label: string;
+}
+
 interface Props {
   src: string;
   alt: string;
   downloadName: string;
   title: string;
   subtitle?: string;
+  onSelectNode?: (target: MindMapNodeTarget) => void;
 }
 
 interface ParsedSvg {
@@ -126,10 +133,18 @@ function parseSvgMarkup(raw: string): ParsedSvg | null {
       const fs = fsM ? parseFloat(fsM[1]) : 12.8;
       const fillM = attrs.match(/\bfill=['"]([^'"]+)['"]/);
       const fill = fillM ? fillM[1] : '#1E1B18';
+      const cardM = attrs.match(/\bdata-card-id=['"]([^'"]+)['"]/);
+      const chM = attrs.match(/\bdata-chapter-id=['"]([^'"]+)['"]/);
+      const lblM = attrs.match(/\bdata-node-label=['"]([^'"]+)['"]/);
+      const extraData =
+        (cardM ? ` data-card-id="${cardM[1]}"` : '') +
+        (chM ? ` data-chapter-id="${chM[1]}"` : '') +
+        (lblM ? ` data-node-label="${lblM[1]}"` : '');
+      const hasLink = Boolean(cardM || chM);
       const html = renderMindmapMixedLatex(decodeXmlAttr(latexAttr));
       const foY = (y - fs * 1.48).toFixed(1);
       const foH = Math.max(30, Math.round(fs * 2.4));
-      return `<foreignObject x="${x}" y="${foY}" width="620" height="${foH}" style="overflow:visible;pointer-events:none;"><div xmlns="http://www.w3.org/1999/xhtml" class="mindmap-katex-node" style="font-size:${fs}px;color:${fill};">${html}</div></foreignObject>`;
+      return `<foreignObject x="${x}" y="${foY}" width="620" height="${foH}"${extraData} style="overflow:visible;pointer-events:${hasLink ? 'auto;cursor:pointer;' : 'none;'}"><div xmlns="http://www.w3.org/1999/xhtml" class="mindmap-katex-node" style="font-size:${fs}px;color:${fill};">${html}</div></foreignObject>`;
     },
   );
 
@@ -163,7 +178,14 @@ const SvgArtworkLayer = memo(function SvgArtworkLayer({ inner }: { inner: string
   return <g dangerouslySetInnerHTML={html} />;
 });
 
-export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitle }: Props) {
+export function InteractiveMindMapStage({
+  src,
+  alt,
+  downloadName,
+  title,
+  subtitle,
+  onSelectNode,
+}: Props) {
   const [svgData, setSvgData] = useState<ParsedSvg | null>(() => svgCache.get(src) ?? null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ w: 0, h: 0 });
@@ -189,6 +211,7 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
     pointerId: number;
     startX: number;
     startY: number;
+    movedPx: number;
     origVb: ViewBox;
     unitsPerPxX: number;
     unitsPerPxY: number;
@@ -197,6 +220,7 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
     pointerId: -1,
     startX: 0,
     startY: 0,
+    movedPx: 0,
     origVb: { x: 0, y: 0, w: 1137.6, h: 720 },
     unitsPerPxX: 1,
     unitsPerPxY: 1,
@@ -422,6 +446,7 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
+      movedPx: 0,
       origVb: { ...cur },
       unitsPerPxX: rect.width > 0 ? cur.w / rect.width : 1,
       unitsPerPxY: rect.height > 0 ? cur.h / rect.height : 1,
@@ -456,8 +481,11 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
     }
 
     if (!dragRef.current.active || dragRef.current.pointerId !== e.pointerId) return;
-    const dxSvg = (e.clientX - dragRef.current.startX) * dragRef.current.unitsPerPxX;
-    const dySvg = (e.clientY - dragRef.current.startY) * dragRef.current.unitsPerPxY;
+    const rawDx = e.clientX - dragRef.current.startX;
+    const rawDy = e.clientY - dragRef.current.startY;
+    dragRef.current.movedPx = Math.max(dragRef.current.movedPx, Math.hypot(rawDx, rawDy));
+    const dxSvg = rawDx * dragRef.current.unitsPerPxX;
+    const dySvg = rawDy * dragRef.current.unitsPerPxY;
     setVb({
       ...dragRef.current.origVb,
       x: dragRef.current.origVb.x - dxSvg,
@@ -466,6 +494,11 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
   };
 
   const handlePointerUpOrCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    const wasTap =
+      e.type === 'pointerup' &&
+      dragRef.current.active &&
+      dragRef.current.pointerId === e.pointerId &&
+      dragRef.current.movedPx < 6;
     pointersRef.current.delete(e.pointerId);
     if (pointersRef.current.size < 2) {
       pinchRef.current = null;
@@ -473,6 +506,18 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
     if (dragRef.current.pointerId === e.pointerId) {
       dragRef.current.active = false;
       setIsDragging(false);
+    }
+    if (wasTap && onSelectNode) {
+      const hitEl = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-card-id],[data-chapter-id]');
+      if (hitEl) {
+        const cardId = hitEl.getAttribute('data-card-id') || undefined;
+        const chapterId = hitEl.getAttribute('data-chapter-id') || undefined;
+        const label = hitEl.getAttribute('data-node-label') || hitEl.textContent?.trim() || '知识点';
+        if (cardId || chapterId) {
+          setIsFullscreen(false);
+          onSelectNode({ cardId, chapterId, label });
+        }
+      }
     }
   };
 
@@ -623,8 +668,8 @@ export function InteractiveMindMapStage({ src, alt, downloadName, title, subtitl
         <Hand size={12} />
         <span>
           {wheelZoomEnabled || isFullscreen
-            ? '原生 SVG 矢量渲染（60%–800% 无损清晰）· 滚轮缩放 · 拖拽平移 · 双击放大'
-            : '原生 SVG 矢量渲染 · 拖拽平移 · 双击放大 · Ctrl+滚轮缩放'}
+            ? '原生 SVG 矢量渲染（60%–800% 无损清晰）· 点击节点直达考点卡 · 滚轮缩放 · 拖拽平移'
+            : '原生 SVG 矢量渲染 · 点击节点直达考点卡 · 拖拽平移 · Ctrl+滚轮缩放'}
         </span>
       </div>
     </div>
