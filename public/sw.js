@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'zpy-mechanics-studio-shell-v27';
-const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v27';
+const SHELL_CACHE = 'zpy-mechanics-studio-shell-v28';
+const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v28';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;
@@ -12,11 +12,12 @@ const PRECACHE_URLS = [
 ];
 
 self.addEventListener('install', (event) => {
-  // Prompt-type update: precache new shell, then wait until user clicks 「发现新版本 · 点击刷新」
+  // Activate fresh deploys immediately so returning tabs never stay pinned on stale UI shells
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => undefined)),
+      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => undefined))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -56,10 +57,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with cached shell fallback for offline use
+  // Navigation requests: revalidate against GitHub Pages bypassing 10-min browser HTTP cache
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req, { cache: 'no-cache' }))
         .then((res) => {
           const copy = res.clone();
           caches.open(SHELL_CACHE).then((c) => c.put(BASE + 'index.html', copy)).catch(() => undefined);
@@ -70,11 +71,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // JSON datasets: network-first so returning browsers never poison IndexedDB with stale JSON
+  // JSON datasets: network-first with no-cache so returning browsers get fresh banks
   if (/\.json$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then((cache) =>
-        fetch(req)
+        fetch(new Request(req, { cache: 'no-cache' }))
           .then((res) => {
             if (res && res.ok && res.status === 200) {
               cache.put(req, res.clone()).then(() => trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES));
@@ -87,7 +88,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static JS/CSS/fonts/SVGs/PNGs: stale-while-revalidate (skip PDFs so 206 Range streaming stays native)
+  // Static hashed JS/CSS/fonts/SVGs/PNGs: stale-while-revalidate (skip PDFs so 206 Range stays native)
   const isCacheableAsset =
     /\.(?:js|css|woff2?|ttf|svg|png|webmanifest|wasm|wav)$/i.test(url.pathname);
   if (!isCacheableAsset) return;

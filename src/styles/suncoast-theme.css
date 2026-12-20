@@ -1832,3 +1832,47 @@
   background: #232744;
   border-color: #3b4270;
 }
+
+
+/* v28 Suncoast & Suncoast-Dark narrow desktop / side-pane (<= 960px) */
+@media (max-width: 960px) {
+  :root[data-theme^='suncoast'] {
+    --banner-height: 66px;
+  }
+  :root[data-theme^='suncoast'] .topbar {
+    padding: 8px 10px 2px;
+  }
+  :root[data-theme^='suncoast'] .topbar__inner {
+    min-height: 50px;
+    padding: 5px 10px;
+    gap: 6px;
+    border-radius: 18px;
+  }
+  :root[data-theme^='suncoast'] .topbar__actions {
+    gap: 6px;
+  }
+  :root[data-theme^='suncoast'] .topbar-search-btn,
+  :root[data-theme^='suncoast'] .progress-widget,
+  :root[data-theme^='suncoast'] .theme-cycle-btn {
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 12px;
+  }
+  :root[data-theme^='suncoast'] .brand__mark {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  :root[data-theme^='suncoast'] .brand__name {
+    font-size: 15px;
+  }
+  :root[data-theme^='suncoast'] .mobile-bottom-nav {
+    border-top: 2px solid var(--color-border);
+    background: var(--color-surface-translucent);
+  }
+  :root[data-theme^='suncoast'] .mobile-bottom-nav__btn[aria-selected='true'] {
+    color: var(--sc-deep);
+    font-weight: 700;
+  }
+}

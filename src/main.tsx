@@ -26,16 +26,21 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 // Prompt-type PWA Service Worker update notification (never silently strands users on stale bundles)
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
     let refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) return;
+      if (!hadController || refreshing) return;
       refreshing = true;
       window.location.reload();
     });
 
     navigator.serviceWorker
-      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+      .register(`${import.meta.env.BASE_URL}sw.js`, {
+        scope: import.meta.env.BASE_URL,
+        updateViaCache: 'none',
+      })
       .then((reg) => {
+        reg.update().catch(() => undefined);
         const notifyUpdate = (waitingWorker: ServiceWorker) => {
           window.dispatchEvent(
             new CustomEvent('ds-sw-update', { detail: { worker: waitingWorker } }),
