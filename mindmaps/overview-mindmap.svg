@@ -31,70 +31,70 @@
 <path d="M 694.2 869.0 C 734.6 869.0, 743.6 911.0, 784.0 911.0" fill="none" stroke="#0369A1" stroke-width="1.4" stroke-opacity="0.48"/>
 <rect x="46" y="483.0" width="317.4" height="62" rx="12" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="204.7" y="520.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#FFFDF9">全国周培源大学生力学竞赛全景图谱</text>
-<rect x="455" y="139.0" width="167.8" height="40" rx="9" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.7"/>
-<text x="470" y="164.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">1. 静力学与平衡系统</text>
-<rect x="784" y="100.0" width="232.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="455" y="139.0" width="167.8" height="40" rx="9" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="1. 静力学与平衡系统"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="1. 静力学与平衡系统" x="470" y="164.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">1. 静力学与平衡系统</text>
+<rect x="784" y="100.0" width="232.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="平面/空间任意力系简化与平衡方程"/>
 <circle cx="795" cy="117.0" r="3.2" fill="#1E40AF"/>
-<text x="805" y="121.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">平面/空间任意力系简化与平衡方程</text>
-<rect x="784" y="142.0" width="224.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="平面/空间任意力系简化与平衡方程" x="805" y="121.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">平面/空间任意力系简化与平衡方程</text>
+<rect x="784" y="142.0" width="224.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="物系拆分、组合梁与静定桁架内力"/>
 <circle cx="795" cy="159.0" r="3.2" fill="#1E40AF"/>
-<text x="805" y="163.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">物系拆分、组合梁与静定桁架内力</text>
-<rect x="784" y="184.0" width="245.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="物系拆分、组合梁与静定桁架内力" x="805" y="163.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">物系拆分、组合梁与静定桁架内力</text>
+<rect x="784" y="184.0" width="245.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="滑动/滚动摩擦、临界自锁与倾覆判据"/>
 <circle cx="795" cy="201.0" r="3.2" fill="#1E40AF"/>
-<text x="805" y="205.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">滑动/滚动摩擦、临界自锁与倾覆判据</text>
-<rect x="455" y="281.0" width="167.8" height="40" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7"/>
-<text x="470" y="306.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0F766E">2. 运动学与复合运动</text>
-<rect x="784" y="242.0" width="252.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="滑动/滚动摩擦、临界自锁与倾覆判据" x="805" y="205.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">滑动/滚动摩擦、临界自锁与倾覆判据</text>
+<rect x="455" y="281.0" width="167.8" height="40" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="2. 运动学与复合运动"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="2. 运动学与复合运动" x="470" y="306.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0F766E">2. 运动学与复合运动</text>
+<rect x="784" y="242.0" width="252.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="点的合成运动：牵连/相对/科氏加速度"/>
 <circle cx="795" cy="259.0" r="3.2" fill="#0F766E"/>
-<text x="805" y="263.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">点的合成运动：牵连/相对/科氏加速度</text>
-<rect x="784" y="284.0" width="304.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="点的合成运动：牵连/相对/科氏加速度" x="805" y="263.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">点的合成运动：牵连/相对/科氏加速度</text>
+<rect x="784" y="284.0" width="304.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="刚体平面运动：基点法、速度瞬心与加速度瞬心"/>
 <circle cx="795" cy="301.0" r="3.2" fill="#0F766E"/>
-<text x="805" y="305.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">刚体平面运动：基点法、速度瞬心与加速度瞬心</text>
-<rect x="784" y="326.0" width="277.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="刚体平面运动：基点法、速度瞬心与加速度瞬心" x="805" y="305.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">刚体平面运动：基点法、速度瞬心与加速度瞬心</text>
+<rect x="784" y="326.0" width="277.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="空间刚体定点运动、欧拉角与轮对接触运动"/>
 <circle cx="795" cy="343.0" r="3.2" fill="#0F766E"/>
-<text x="805" y="347.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">空间刚体定点运动、欧拉角与轮对接触运动</text>
-<rect x="455" y="423.0" width="167.8" height="40" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
-<text x="470" y="448.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#B45309">3. 动力学与分析力学</text>
-<rect x="784" y="384.0" width="305.8" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="空间刚体定点运动、欧拉角与轮对接触运动" x="805" y="347.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">空间刚体定点运动、欧拉角与轮对接触运动</text>
+<rect x="455" y="423.0" width="167.8" height="40" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="3. 动力学与分析力学"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="3. 动力学与分析力学" x="470" y="448.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#B45309">3. 动力学与分析力学</text>
+<rect x="784" y="384.0" width="305.8" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="三大普遍定理（动量/动量矩/动能）与惯性张量"/>
 <circle cx="795" cy="401.0" r="3.2" fill="#B45309"/>
-<text x="805" y="405.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">三大普遍定理（动量/动量矩/动能）与惯性张量</text>
-<rect x="784" y="426.0" width="277.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="三大普遍定理（动量/动量矩/动能）与惯性张量" x="805" y="405.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">三大普遍定理（动量/动量矩/动能）与惯性张量</text>
+<rect x="784" y="426.0" width="277.9" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="达朗贝尔动静法、碰撞恢复系数与打击中心"/>
 <circle cx="795" cy="443.0" r="3.2" fill="#B45309"/>
-<text x="805" y="447.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">达朗贝尔动静法、碰撞恢复系数与打击中心</text>
-<rect x="784" y="468.0" width="338.3" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="达朗贝尔动静法、碰撞恢复系数与打击中心" x="805" y="447.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">达朗贝尔动静法、碰撞恢复系数与打击中心</text>
+<rect x="784" y="468.0" width="338.3" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="虚位移原理、第一/二类拉格朗日方程与微振动稳定性"/>
 <circle cx="795" cy="485.0" r="3.2" fill="#B45309"/>
-<text x="805" y="489.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">虚位移原理、第一/二类拉格朗日方程与微振动稳定性</text>
-<rect x="455" y="565.0" width="167.8" height="40" rx="9" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.7"/>
-<text x="470" y="590.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#6D28D9">4. 材料力学基本变形</text>
-<rect x="784" y="526.0" width="258.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="虚位移原理、第一/二类拉格朗日方程与微振动稳定性" x="805" y="489.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">虚位移原理、第一/二类拉格朗日方程与微振动稳定性</text>
+<rect x="455" y="565.0" width="167.8" height="40" rx="9" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="4. 材料力学基本变形"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="4. 材料力学基本变形" x="470" y="590.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#6D28D9">4. 材料力学基本变形</text>
+<rect x="784" y="526.0" width="258.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="轴向拉压、温度/装配应力与拉压超静定"/>
 <circle cx="795" cy="543.0" r="3.2" fill="#6D28D9"/>
-<text x="805" y="547.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">轴向拉压、温度/装配应力与拉压超静定</text>
-<rect x="784" y="568.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="轴向拉压、温度/装配应力与拉压超静定" x="805" y="547.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">轴向拉压、温度/装配应力与拉压超静定</text>
+<rect x="784" y="568.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="圆轴与薄壁截面扭转、剪应力互等与极惯性矩"/>
 <circle cx="795" cy="585.0" r="3.2" fill="#6D28D9"/>
-<text x="805" y="589.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">圆轴与薄壁截面扭转、剪应力互等与极惯性矩</text>
-<rect x="784" y="610.0" width="313.0" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="圆轴与薄壁截面扭转、剪应力互等与极惯性矩" x="805" y="589.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">圆轴与薄壁截面扭转、剪应力互等与极惯性矩</text>
+<rect x="784" y="610.0" width="313.0" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="梁剪力/弯矩图、正/切应力与挠曲线积分/叠加法"/>
 <circle cx="795" cy="627.0" r="3.2" fill="#6D28D9"/>
-<text x="805" y="631.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">梁剪力/弯矩图、正/切应力与挠曲线积分/叠加法</text>
-<rect x="455" y="707.0" width="224.9" height="40" rx="9" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.7"/>
-<text x="470" y="732.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#BE123C">5. 应力状态、组合变形与稳定</text>
-<rect x="784" y="668.0" width="264.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="梁剪力/弯矩图、正/切应力与挠曲线积分/叠加法" x="805" y="631.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">梁剪力/弯矩图、正/切应力与挠曲线积分/叠加法</text>
+<rect x="455" y="707.0" width="224.9" height="40" rx="9" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-1" data-node-label="5. 应力状态、组合变形与稳定"/>
+<text class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-1" data-node-label="5. 应力状态、组合变形与稳定" x="470" y="732.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#BE123C">5. 应力状态、组合变形与稳定</text>
+<rect x="784" y="668.0" width="264.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-1" data-node-label="平面应力莫尔圆、主应力与四大强度理论"/>
 <circle cx="795" cy="685.0" r="3.2" fill="#BE123C"/>
-<text x="805" y="689.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">平面应力莫尔圆、主应力与四大强度理论</text>
-<rect x="784" y="710.0" width="264.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-1" data-node-label="平面应力莫尔圆、主应力与四大强度理论" x="805" y="689.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">平面应力莫尔圆、主应力与四大强度理论</text>
+<rect x="784" y="710.0" width="264.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-2" data-node-label="拉弯、弯扭、斜弯曲与偏心压缩组合变形"/>
 <circle cx="795" cy="727.0" r="3.2" fill="#BE123C"/>
-<text x="805" y="731.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">拉弯、弯扭、斜弯曲与偏心压缩组合变形</text>
-<rect x="784" y="752.0" width="311.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-2" data-node-label="拉弯、弯扭、斜弯曲与偏心压缩组合变形" x="805" y="731.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">拉弯、弯扭、斜弯曲与偏心压缩组合变形</text>
+<rect x="784" y="752.0" width="311.7" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-3" data-node-label="细长压杆欧拉临界力、大挠度与几何/物理非线性"/>
 <circle cx="795" cy="769.0" r="3.2" fill="#BE123C"/>
-<text x="805" y="773.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">细长压杆欧拉临界力、大挠度与几何/物理非线性</text>
-<rect x="455" y="849.0" width="239.2" height="40" rx="9" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7"/>
-<text x="470" y="874.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0369A1">6. 能量法、动载荷与团体赛实验</text>
-<rect x="784" y="810.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch5" data-card-id="kc-ch5-3" data-node-label="细长压杆欧拉临界力、大挠度与几何/物理非线性" x="805" y="773.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">细长压杆欧拉临界力、大挠度与几何/物理非线性</text>
+<rect x="455" y="849.0" width="239.2" height="40" rx="9" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.7" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="6. 能量法、动载荷与团体赛实验"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="6. 能量法、动载荷与团体赛实验" x="470" y="874.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#0369A1">6. 能量法、动载荷与团体赛实验</text>
+<rect x="784" y="810.0" width="291.2" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="应变能、卡氏定理、单位载荷莫尔积分与力法"/>
 <circle cx="795" cy="827.0" r="3.2" fill="#0369A1"/>
-<text x="805" y="831.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">应变能、卡氏定理、单位载荷莫尔积分与力法</text>
-<rect x="784" y="852.0" width="251.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="应变能、卡氏定理、单位载荷莫尔积分与力法" x="805" y="831.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">应变能、卡氏定理、单位载荷莫尔积分与力法</text>
+<rect x="784" y="852.0" width="251.4" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="冲击载荷动荷系数与交变应力疲劳校核"/>
 <circle cx="795" cy="869.0" r="3.2" fill="#0369A1"/>
-<text x="805" y="873.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">冲击载荷动荷系数与交变应力疲劳校核</text>
-<rect x="784" y="894.0" width="351.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="冲击载荷动荷系数与交变应力疲劳校核" x="805" y="873.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">冲击载荷动荷系数与交变应力疲劳校核</text>
+<rect x="784" y="894.0" width="351.5" height="34" rx="7" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="电阻应变电测电桥、弹性模量测定与理论设计/空间轨道"/>
 <circle cx="795" cy="911.0" r="3.2" fill="#0369A1"/>
-<text x="805" y="915.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">电阻应变电测电桥、弹性模量测定与理论设计/空间轨道</text>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="电阻应变电测电桥、弹性模量测定与理论设计/空间轨道" x="805" y="915.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.8" fill="#1E1B18">电阻应变电测电桥、弹性模量测定与理论设计/空间轨道</text>
 </svg>

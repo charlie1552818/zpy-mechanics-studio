@@ -1,0 +1,444 @@
+{
+  "version": "2026-12-20-v26",
+  "siteId": "zpy-mechanics-studio",
+  "title": "周培源力学 · 考纲权重交互挖空专题",
+  "subtitle": "按全国周培源力学竞赛真题权重分为材料力学与能量法、动力学与分析力学、静力学运动学与实验三大板块，共 8 大专题 87 处关键推导交互挖空，全部绑定站内真题精讲与教材原页。",
+  "coreFocusLabel": "聚焦材力与动力学 80% 核心重心",
+  "weightGroups": [
+    {
+      "id": "mat-energy",
+      "label": "材料力学与能量法",
+      "weightLabel": "约 48%"
+    },
+    {
+      "id": "dyn-ana",
+      "label": "动力学与分析力学",
+      "weightLabel": "约 32%"
+    },
+    {
+      "id": "stat-kin",
+      "label": "静力学、运动学与实验",
+      "weightLabel": "约 20%"
+    }
+  ],
+  "topics": [
+    {
+      "id": "cloze-beam-graphmul",
+      "weightGroupId": "mat-energy",
+      "weightBadge": "约 18% · 必考大题",
+      "isCore": true,
+      "title": "梁的剪力弯矩微分关系与超静定图乘法",
+      "summary": "从载荷集度与内力微分关系出发，贯通静定梁叠加法、莫尔图乘法面积形心与对称刚架力法降阶求解。",
+      "relatedProblemId": "zpy-w-12-en",
+      "relatedCardId": "kc-ch6-1",
+      "textbookRef": {
+        "bookTitle": "《结构力学核心知识点与考研精讲》",
+        "topic": "§4-5/第5章 莫尔图乘法与超静定力法",
+        "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
+        "docFile": "structural-mechanics-guide.pdf",
+        "pageNum": 35,
+        "endPageNum": 52,
+        "totalPages": 85
+      },
+      "blocks": [
+        {
+          "id": "blk-diff",
+          "badge": "内力规律",
+          "title": "剪力弯矩微分关系与截面突变规则",
+          "lines": [
+            "取 $x$ 轴向右、分布载荷 $q(x)$ 向上为正，中国材料力学剪力与弯矩满足一阶与二阶微分关系 {{$\\frac{\\mathrm{d}F_S}{\\mathrm{d}x} = q(x),\\; \\frac{\\mathrm{d}M}{\\mathrm{d}x} = F_S$||剪力弯矩一阶微分关系}}，合并得 {{$\\frac{\\mathrm{d}^2 M}{\\mathrm{d}x^2} = q(x)$||弯矩二阶微分方程}}。",
+            "在集中力 $F$ 作用截面处，剪力图发生等于 $F$ 的突跳而弯矩图出现 {{尖点折角且保持连续||集中力对弯矩图几何特征}}；在集中力偶 $M_0$ 作用截面处，剪力图保持连续而弯矩图发生 {{等于 $M_0$ 的竖向突跳||集中力偶对弯矩图特征}}。",
+            "两截面间的弯矩增量严格等于该段剪力图面积 $\\Delta M = \\int_{x_1}^{x_2} F_S\\,\\mathrm{d}x$，凡剪力穿零截面 $F_S = 0$ 均对应弯矩图的 {{局部极值截面||剪力为零对应弯矩特征}}。"
+          ],
+          "takeaway": "若题目中均布载荷 $q$ 向下标注为正值，则 $\\mathrm{d}F_S / \\mathrm{d}x = -q$、$\\mathrm{d}^2 M / \\mathrm{d}x^2 = -q < 0$，但 $\\mathrm{d}M / \\mathrm{d}x = F_S$ 恒不改变正负号。"
+        },
+        {
+          "id": "blk-graphmul",
+          "badge": "图乘速算",
+          "title": "莫尔积分、标准抛物线与静定梁挠度",
+          "lines": [
+            "等刚度直杆段在至少一侧单位弯矩图 $\\bar{M}$ 为直线时，莫尔积分化为图乘法公式 {{$\\Delta = \\sum \\frac{A y_C}{EI}$||莫尔图乘法核心公式}}，其中 $A$ 为曲线弯矩图面积，$y_C$ 为其形心正下方在 {{直线单位图 $\\bar{M}$ 上的竖标值||形心对应竖标取值位置}}。",
+            "对于顶点处切线水平的标准二次抛物线，其面积与形心距顶点的水平距离分别为 {{$A = \\frac{1}{3}lh,\\; x_C = \\frac{3}{4}l$||标准二次抛物线面积与形心}}；简支梁受满跨均布载荷 $q$ 形成的对称抛物线拱，其跨中矢高与面积为 {{$f = \\frac{ql^2}{8},\\; A = \\frac{2}{3}lf$||简支均布抛物线拱矢高与面积}}。",
+            "用图乘法或叠加法秒算长度为 $l$ 的悬臂梁自由端受集中力 $F$ 时的挠度与转角，得 {{$w_B = \\frac{Fl^3}{3EI},\\; \\theta_B = \\frac{Fl^2}{2EI}$||悬臂梁自由端集中力挠度与转角}}。"
+          ],
+          "takeaway": "直线图形出现折点、截面刚度 $EI$ 突变或杆件转折处都必须分段独立图乘，不可跨折点合算整段面积。"
+        },
+        {
+          "id": "blk-force",
+          "badge": "超静定力法",
+          "title": "对称性降阶与力法正则方程",
+          "lines": [
+            "沿对称轴切开对称刚架，在对称外载作用下对称轴截面上的反对称多余力即剪力必满足 {{$X_a = F_S = 0$||对称载荷下对称轴零内力}}；在反对称外载作用下，对称轴截面上为零的两个对称内力为 {{$N = 0$ 与 $M = 0$||反对称载荷下对称轴零内力}}。",
+            "一次超静定结构的力法变形协调正则方程为 {{$\\delta_{11} X_1 + \\Delta_{1P} = 0$||一次超静定正则方程}}，求得 $X_1$ 后由 {{$M = M_P + X_1 \\bar{M}_1$||最终弯矩图叠加式}} 合成最终弯矩图，并用 $\\int \\frac{M \\bar{M}_1}{EI}\\,\\mathrm{d}s = 0$ 完成校核。"
+          ],
+          "takeaway": "对称降阶能将 3 次超静定封闭刚架拆成仅含 1 个或 2 个未知数的独立子问题，考场可节省一半以上计算时间。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-mohr-strength",
+      "weightGroupId": "mat-energy",
+      "weightBadge": "约 16% · 必考大题",
+      "isCore": true,
+      "title": "莫尔圆主应力与第三/四强度理论校核",
+      "summary": "精准掌握中国材料力学莫尔圆符号约定、三维补零判别、广义胡克定律与圆轴弯扭组合强度校核。",
+      "relatedProblemId": "zpy-w-14-mm",
+      "relatedCardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "孙训方《材料力学（I·第5版）》",
+        "topic": "第7–8章 莫尔圆、强度理论与弯扭组合",
+        "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+        "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+        "pageNum": 225,
+        "endPageNum": 305,
+        "totalPages": 414
+      },
+      "blocks": [
+        {
+          "id": "blk-mohr",
+          "badge": "莫尔圆几何",
+          "title": "平面应力莫尔圆圆心、半径与倍角旋转",
+          "lines": [
+            "按切应力顺时针为正、纵轴 $\\tau$ 向上为正约定，平面应力莫尔圆圆心横坐标与半径分别为 {{$\\sigma_0 = \\frac{\\sigma_x + \\sigma_y}{2},\\; R = \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_x^2}$||莫尔圆圆心与半径公式}}。",
+            "单元体斜截面外法线自 $x$ 轴逆时针转过 $\\alpha$ 时，莫尔圆上对应半径同向旋转倍角 {{$2\\alpha$||莫尔圆旋转倍角}}，主平面方位角满足 {{$\\tan 2\\alpha_0 = -\\frac{2\\tau_x}{\\sigma_x - \\sigma_y}$||顺正约定下主平面方位角公式}}。",
+            "各向同性线弹性体在三向主应力下，广义胡克定律给出的第一主应变与体积应变表达式分别为 {{$\\varepsilon_1 = \\frac{1}{E}[\\sigma_1 - \\nu(\\sigma_2 + \\sigma_3)]$||三向广义胡克第一主应变}} 与 {{$\\theta = \\frac{1 - 2\\nu}{E}(\\sigma_1 + \\sigma_2 + \\sigma_3)$||三向体积应变公式}}。"
+          ],
+          "takeaway": "莫尔圆上直径两端点永远对应互相垂直的两个物理截面，两点纵坐标必然大小相等、正负相反。"
+        },
+        {
+          "id": "blk-3dcircle",
+          "badge": "三维补零",
+          "title": "空间主应力排序与绝对最大切应力",
+          "lines": [
+            "算出平面应力单元体的面内两主应力后，必须补充垂直于平面方向的主应力 {{$\\sigma_z = 0$||平面应力必补第三主应力}}，再按代数值重排为 $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$。",
+            "三维应力莫尔三圆中，最外侧大圆半径给出单元体空间绝对最大切应力 {{$\\tau_{\\max} = \\frac{\\sigma_1 - \\sigma_3}{2}$||空间绝对最大切应力公式}}；对薄壁内压圆筒 $\\sigma_\\theta = \\frac{pR}{t},\\; \\sigma_z = \\frac{pR}{2t}$，空间绝对最大切应力等于 {{$\\tau_{\\max} = \\frac{pR}{2t}$||薄壁内压圆筒绝对最大切应力}} 而不是 $\\frac{pR}{4t}$。"
+          ],
+          "takeaway": "只要面内两个主应力同正或同负，绝对最大切应力一定落在与自由表面成 $45^\\circ$ 的空间斜截面上。"
+        },
+        {
+          "id": "blk-strength",
+          "badge": "弯扭强度",
+          "title": "第三、第四强度理论与圆轴弯扭当量弯矩",
+          "lines": [
+            "第三强度理论与第四强度理论的三向相当应力分别为 {{$\\sigma_{r3} = \\sigma_1 - \\sigma_3$||第三强度理论三向相当应力}} 与 {{$\\sigma_{r4} = \\sqrt{\\frac{1}{2}[(\\sigma_1-\\sigma_2)^2 + (\\sigma_2-\\sigma_3)^2 + (\\sigma_3-\\sigma_1)^2]}$||第四强度理论三向相当应力}}。",
+            "圆截面轴受合成弯矩 $M = \\sqrt{M_y^2 + M_z^2}$ 与扭矩 $T$ 作用，因 $W_p = 2W_z$，按第三和第四强度理论得到的当量弯矩分别为 {{$M_{r3} = \\sqrt{M^2 + T^2}$||第三强度理论当量弯矩}} 与 {{$M_{r4} = \\sqrt{M^2 + 0.75 T^2}$||第四强度理论当量弯矩}}。"
+          ],
+          "takeaway": "当量弯矩简化式仅适用于圆截面或空心圆截面；若叠加轴向拉压或为矩形截面，必须先求危险点 $\\sigma, \\tau$ 再直接代入 $\\sqrt{\\sigma^2 + 4\\tau^2}$ 或 $\\sqrt{\\sigma^2 + 3\\tau^2}$。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-buckling-impact",
+      "weightGroupId": "mat-energy",
+      "weightBadge": "约 14% · 压轴常客",
+      "isCore": true,
+      "title": "欧拉压杆临界力与冲击动荷系数",
+      "summary": "攻克细长压杆多平面失稳判定、柔度分区界限以及自由落体冲击动荷系数和缓冲柔度设计。",
+      "relatedProblemId": "zpy-w-11-mm",
+      "relatedCardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "孙训方《材料力学（I·第5版）》",
+        "topic": "第9章 压杆稳定与欧拉临界力",
+        "pdfUrl": "materials/textbooks/sun-xunfang-mm-5e-vol1.pdf",
+        "docFile": "sun-xunfang-mm-5e-vol1.pdf",
+        "pageNum": 319,
+        "endPageNum": 346,
+        "totalPages": 414
+      },
+      "blocks": [
+        {
+          "id": "blk-euler",
+          "badge": "欧拉屈曲",
+          "title": "欧拉临界力、四种长度因数与柔度判据",
+          "lines": [
+            "细长中心压杆的欧拉临界压力公式为 {{$F_{\\text{cr} } = \\frac{\\pi^2 E I_{\\min} }{(\\mu l)^2}$||欧拉临界力公式}}，按两端铰支、一端固定一端自由、一端固定一端铰支、两端固定顺序，长度因数依次为 {{$\\mu = 1,\\; 2,\\; 0.7,\\; 0.5$||四种经典端部约束长度因数}}。",
+            "引入截面最小回转半径 $i_{\\min} = \\sqrt{I_{\\min}/A}$，定义压杆柔度 {{$\\lambda = \\frac{\\mu l}{i_{\\min} }$||压杆柔度定义式}}，欧拉临界应力写作 $\\sigma_{\\text{cr}} = \\frac{\\pi^2 E}{\\lambda^2}$。",
+            "欧拉公式成立要求压杆失稳时处于比例极限以内即 $\\sigma_{\\text{cr}} \\le \\sigma_p$，等价于大柔度界限条件 {{$\\lambda \\ge \\lambda_p = \\pi \\sqrt{\\frac{E}{\\sigma_p} }$||大柔度压杆比例极限判据}}；中柔度杆 $\\lambda_s \\le \\lambda < \\lambda_p$ 须改用经验直线公式 {{$\\sigma_{\\text{cr} } = a - b\\lambda$||中柔度压杆直线经验公式}}。"
+          ],
+          "takeaway": "高强度钢与普通低碳钢的弹性模量 $E$ 近似相等，更换高强钢不能提升大柔度压杆的欧拉临界压力。"
+        },
+        {
+          "id": "blk-twoplane",
+          "badge": "双平面判定",
+          "title": "两主惯性平面约束不同时的失稳裁决",
+          "lines": [
+            "当矩形或工字形压杆在 $xOy$ 与 $xOz$ 两主平面内的端部支承长度因数 $\\mu_y \\ne \\mu_z$ 时，必须分别计算两平面柔度 $\\lambda_y = \\frac{\\mu_y l}{i_y}$ 与 $\\lambda_z = \\frac{\\mu_z l}{i_z}$，实际失稳由 {{$\\lambda_{\\max} = \\max(\\lambda_y, \\lambda_z)$||双平面压杆控制柔度}} 所对应的平面率先发生。",
+            "为使等截面压杆在两个主平面内具备同等稳定性，理想截面应满足优化等稳条件 {{$\\frac{\\mu_y}{i_y} = \\frac{\\mu_z}{i_z}$||双平面等稳定性设计条件}}。"
+          ],
+          "takeaway": "一端固定一端铰支压杆的精确特征方程为 $\\tan(kl) = kl$，最小正根 $kl \\approx 4.493$ 给出 $\\mu = \\pi / 4.493 \\approx 0.699 \\approx 0.7$。"
+        },
+        {
+          "id": "blk-impact",
+          "badge": "冲击动载",
+          "title": "自由落体、突加与水平碰撞动荷系数",
+          "lines": [
+            "重物 $mg$ 自高度 $h$ 自由下落冲击线弹性结构，由机械能守恒推得自由落体冲击动荷系数为 {{$K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{\\text{st} } } }$||自由落体冲击动荷系数}}。",
+            "当重物紧贴接触面无初速突然释放即 $h = 0$ 时，突加载荷动荷系数等于 {{$K_d = 2$||突加载荷动荷系数数值}}；当质量为 $m$ 的物体以水平速度 $v_0$ 撞击结构时，动荷系数为 {{$K_d = \\sqrt{\\frac{v_0^2}{g\\Delta_{\\text{st} } } }$||水平碰撞动荷系数公式}}。",
+            "由于动应力满足 $\\sigma_d = K_d \\sigma_{\\text{st}}$，在受冲结构下方串联弹性缓冲垫增大静位移 $\\Delta_{\\text{st}}$，能够通过 {{增大系统柔度并大幅降低 $K_d$||缓冲减冲力学机理}} 显著减小最大冲击应力。"
+          ],
+          "takeaway": "计算串联弹簧缓冲后的 $\\Delta_{\\text{st}}$ 时，必须把弹性结构自身静位移与缓冲弹簧静压缩量相加。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-lagrange-vib",
+      "weightGroupId": "dyn-ana",
+      "weightBadge": "约 14% · 提高核心",
+      "isCore": true,
+      "title": "拉格朗日方程循环坐标与微振动频率",
+      "summary": "系统训练拉格朗日函数建式、循环坐标广义动量守恒、保守系势能判稳与多自由度特征频率矩阵解法。",
+      "relatedProblemId": "zpy-w-14-2",
+      "relatedCardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "哈工大《理论力学（II·第8版）》",
+        "topic": "§1-3/1-5/§4-8 拉格朗日方程与两自由度振动",
+        "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+        "docFile": "hit-tm-8e-vol2.pdf",
+        "pageNum": 28,
+        "endPageNum": 53,
+        "totalPages": 210
+      },
+      "blocks": [
+        {
+          "id": "blk-lagrange",
+          "badge": "分析力学",
+          "title": "第二类拉格朗日方程、循环坐标与广义能量",
+          "lines": [
+            "定义拉格朗日函数 $L = T - V$，存在非保守广义力 $Q_j^{\\text{nc}}$ 时第二类拉格朗日方程写为 {{$\\frac{\\mathrm{d} }{\\mathrm{d}t}\\left(\\frac{\\partial L}{\\partial \\dot{q}_j}\\right) - \\frac{\\partial L}{\\partial q_j} = Q_j^{\\text{nc} }$||第二类拉格朗日方程}}。",
+            "若某广义坐标 $q_k$ 不显含在 $L$ 中即 $\\frac{\\partial L}{\\partial q_k} = 0$ 且无对应非保守广义力，则 $q_k$ 称为循环坐标，立即导出 {{广义动量守恒 $p_k = \\frac{\\partial L}{\\partial \\dot{q}_k} = \\text{const}$||循环坐标守恒律}}。",
+            "当拉格朗日函数不显含时间 $\\frac{\\partial L}{\\partial t} = 0$ 时，无论约束是否定常，广义能量即雅可比积分守恒：{{$h = \\sum \\dot{q}_j \\frac{\\partial L}{\\partial \\dot{q}_j} - L = T_2 - T_0 + V = \\text{const}$||雅可比广义能量积分}}。"
+          ],
+          "takeaway": "非定常但匀速驱动的约束如匀速转动圆环满足 $\\partial L / \\partial t = 0$，此时守恒的是 $T_2 - T_0 + V$ 而不是 $T + V$。"
+        },
+        {
+          "id": "blk-stab",
+          "badge": "平衡与判稳",
+          "title": "保守系平衡位置与狄利克雷稳定判据",
+          "lines": [
+            "理想完整保守系统的平衡位置 $\\mathbf{q}_0$ 由势能驻值条件 {{$\\left.\\frac{\\partial V}{\\partial q_j}\\right|_{\\mathbf{q}_0} = 0$||保守系平衡位置方程}} 确定。",
+            "单自由度系统在平衡点 $q_0$ 处保持稳定的充分条件为 {{$V^{\\prime\\prime}(q_0) > 0$||单自由度势能稳定判据}}；若势能取严格极小值则平衡稳定，展开为 $T \\approx \\frac{1}{2}m_{\\text{eq}}\\dot{q}^2$ 与 $V \\approx \\frac{1}{2}k_{\\text{eq}}(q-q_0)^2$ 后得单自由度微振动圆频率 {{$\\omega_n = \\sqrt{\\frac{k_{\\text{eq} } }{m_{\\text{eq} } } }$||单自由度固有圆频率}}。"
+          ],
+          "takeaway": "若 $V''(q_0) = 0$，必须继续展开势能高阶导数，检查首个非零导数是否为偶数阶且大于零。"
+        },
+        {
+          "id": "blk-multidof",
+          "badge": "多自由度振动",
+          "title": "质量刚度矩阵与主振型正交性",
+          "lines": [
+            "在稳定平衡点 $\\mathbf{q}_0$ 处，利用质量矩阵 $M_{ij} = \\left.\\frac{\\partial^2 T}{\\partial \\dot{q}_i \\partial \\dot{q}_j}\\right|_{\\mathbf{q}_0}$ 与刚度矩阵 $K_{ij} = \\left.\\frac{\\partial^2 V}{\\partial q_i \\partial q_j}\\right|_{\\mathbf{q}_0}$ 写出线性化振动方程 {{$\\mathbf{M}\\ddot{\\mathbf{q} } + \\mathbf{K}\\mathbf{q} = \\mathbf{0}$||多自由度线性振动矩阵方程}}。",
+            "令 $\\mathbf{q}(t) = \\mathbf{u}\\cos(\\omega t + \\varphi)$，非零主振型存在条件导出广义特征值频率方程 {{$\\det(\\mathbf{K} - \\omega^2 \\mathbf{M}) = 0$||多自由度固有频率方程}}。",
+            "对应于不同固有频率 $\\omega_1 \\ne \\omega_2$ 的主振型 $\\mathbf{u}_1, \\mathbf{u}_2$ 满足加权正交条件 {{$\\mathbf{u}_1^\\mathsf{T} \\mathbf{M} \\mathbf{u}_2 = 0$ 与 $\\mathbf{u}_1^\\mathsf{T} \\mathbf{K} \\mathbf{u}_2 = 0$||主振型对质量与刚度矩阵正交性}}，并且判断多自由度平衡点稳定要求刚度矩阵 $\\mathbf{K}$ 满足 {{各阶顺序主子式全部大于零即正定||西尔维斯特正定判稳准则}}。"
+          ],
+          "takeaway": "检验手算主频率是否可靠的最快方式是核对韦达定理：特征根之和与特征根之积须满足 $\\det(\\mathbf{M}^{-1}\\mathbf{K}) = \\omega_1^2 \\omega_2^2$。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-impact-angmom",
+      "weightGroupId": "dyn-ana",
+      "weightBadge": "约 10% · 提高核心",
+      "isCore": true,
+      "title": "平面刚体碰撞打击中心与动量矩定理",
+      "summary": "清除动点动量矩附加项误区，掌握瞬时碰撞冲量定理、恢复因数、动能损失及定轴刚体打击中心计算。",
+      "relatedProblemId": "zpy-w-13-1",
+      "relatedCardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "哈工大《理论力学（II·第8版）》",
+        "topic": "第3章 刚体碰撞、恢复因数与撞击中心",
+        "pdfUrl": "materials/textbooks/hit-tm-8e-vol2.pdf",
+        "docFile": "hit-tm-8e-vol2.pdf",
+        "pageNum": 71,
+        "endPageNum": 89,
+        "totalPages": 210
+      },
+      "blocks": [
+        {
+          "id": "blk-angmom",
+          "badge": "动量矩防坑",
+          "title": "相对动点动量矩定理与附加项消去条件",
+          "lines": [
+            "平面运动刚体相对任意动点 $A$ 的动量矩定理完整表达式为 {{$J_A \\alpha + m(\\mathbf{r}_C - \\mathbf{r}_A)\\times \\mathbf{a}_A = \\sum M_A(\\mathbf{F}^{\\text{ext} })$||相对任意动点动量矩完整方程}}。",
+            "动点附加项 $m(\\mathbf{r}_C - \\mathbf{r}_A)\\times\\mathbf{a}_A$ 精确归零的四类特例为：$A$ 为固定点、$A$ 与质心 $C$ 重合、$\\mathbf{a}_A = \\mathbf{0}$，以及 {{$\\mathbf{a}_A$ 的作用线通过质心 $C$||附加项为零的第四类几何特例}}。",
+            "因此，均质圆轮纯滚动时可以对速度瞬心 $P$ 简写 $J_P \\alpha = \\sum M_P$，但对质心偏离几何中心的半圆盘或偏心轮，由于 {{$\\mathbf{a}_P$ 指向圆心而不是质心 $C$||偏心轮对瞬心附加项非零原因}}，不可省略附加项。"
+          ],
+          "takeaway": "考场拿不准动点加速度方向时，一律退回质心 $C$ 列写 $J_C \\alpha = \\sum M_C$，永远不会出现附加项错误。"
+        },
+        {
+          "id": "blk-collision",
+          "badge": "碰撞定理",
+          "title": "碰撞冲量方程、恢复因数与动能损失",
+          "lines": [
+            "碰撞瞬间忽略有限常力，平面刚体满足质心冲量定理 $m(\\mathbf{v}_C^{\\prime} - \\mathbf{v}_C) = \\sum \\mathbf{I}$ 与质心冲量矩定理 {{$J_C(\\omega^{\\prime} - \\omega) = \\sum M_C(\\mathbf{I})$||碰撞质心冲量矩定理}}。",
+            "在接触点公法线方向，牛顿恢复定律将碰前接近速度与碰后分离速度联系为 {{$e = -\\frac{v_{n2}^{\\prime} - v_{n1}^{\\prime} }{v_{n2} - v_{n1} }$||牛顿恢复因数定义式}}。",
+            "两质点对心正碰撞时，系统动能损失的显式公式为 {{$\\Delta T = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(1 - e^2)(v_1 - v_2)^2$||正碰撞系统动能损失公式}}，在完全非弹性碰撞 $e = 0$ 时动能损失达极大值，而在 {{$e = 1$ 完全弹性碰撞时 $\\Delta T = 0$||弹性碰撞动能守恒条件}}。"
+          ],
+          "takeaway": "对于刚体绕固定铰链发生的碰撞，对固定转轴 $O$ 列冲量矩定理 $J_O(\\omega' - \\omega) = \\sum M_O(\\mathbf{I})$ 可自动消去未知的铰链反冲量。"
+        },
+        {
+          "id": "blk-percussion",
+          "badge": "打击中心",
+          "title": "定轴刚体零支座反冲量打击中心",
+          "lines": [
+            "质量为 $m$、质心距转轴 $l_C$ 的定轴刚体受垂直于 $OC$ 的冲量作用，铰链切向反冲量归零要求碰撞点距转轴距离为 {{$l_K = \\frac{J_O}{m l_C} = l_C + \\frac{\\rho_C^2}{l_C}$||打击中心距转轴距离公式}}。",
+            "代入转动惯量速算可得：长为 $l$ 的均质细杆绕端点转动时打击中心在 {{$l_K = \\frac{2}{3}l$||均质细杆打击中心位置}}，半径为 $R$ 的均质圆盘绕边缘点转动时打击中心在 {{$l_K = \\frac{3}{2}R$||均质圆盘绕边缘打击中心位置}}。"
+          ],
+          "takeaway": "打击中心位置仅由刚体自身质量分布与转轴位置决定，与碰撞冲量的大小无关。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-virtual-work",
+      "weightGroupId": "dyn-ana",
+      "weightBadge": "约 8% · 速解利器",
+      "isCore": false,
+      "title": "虚位移原理与理想约束静平衡",
+      "summary": "利用冻结时间虚位移自动消去全部理想约束内力，一步求解复杂连杆、齿轮、滑轮机构平衡力与单一支座反力。",
+      "relatedProblemId": "zpy-w-15-1",
+      "relatedCardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "哈工大《理论力学（I·第8版）》",
+        "topic": "第14章 虚位移原理与理想约束静平衡",
+        "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+        "docFile": "hit-tm-8e-vol1.pdf",
+        "pageNum": 396,
+        "endPageNum": 412,
+        "totalPages": 448
+      },
+      "blocks": [
+        {
+          "id": "blk-ideal",
+          "badge": "原理基础",
+          "title": "理想约束判别与虚功平衡充要条件",
+          "lines": [
+            "虚位移 $\\delta\\mathbf{r}_i$ 是在 {{冻结时间 $\\delta t = 0$||虚位移时间条件}} 前提下约束允许的无限小位移；凡在任意虚位移上约束反力虚功之和满足 {{$\\sum \\mathbf{F}_{Ri} \\cdot \\delta\\mathbf{r}_i = 0$||理想约束数学定义}} 的约束称为理想约束。",
+            "具有理想双面约束的质点系保持静平衡的充要条件是全部主动力虚功之和为零，即 {{$\\sum \\mathbf{F}_i \\cdot \\delta\\mathbf{r}_i = 0$||虚位移原理主方程}}；无滑动纯滚动接触面上的静摩擦力在虚位移上做功为 {{零，属于理想约束力||纯滚动静摩擦力的虚功性质}}。"
+          ],
+          "takeaway": "一旦接触面存在相对滑动摩擦，滑动摩擦力做非零负虚功，必须将其作为主动外力显式写入虚功方程。"
+        },
+        {
+          "id": "blk-gencoord",
+          "badge": "解题技巧",
+          "title": "解析广义力法与解除约束求支座反力",
+          "lines": [
+            "对具有 $s$ 个自由度的完整系统，以广义坐标表示各受力点坐标后，平衡方程化为全部广义力同时归零：{{$Q_j = \\sum \\mathbf{F}_i \\cdot \\frac{\\partial \\mathbf{r}_i}{\\partial q_j} = 0$||广义力平衡条件}}。",
+            "若题目要求求解机构中某一特定支座反力或内杆轴力，标准步骤为 {{解除该待求约束并代之以未知主动力||虚位移法求约束反力的核心操作}}，给系统一个仅对应此解除方向的单自由度虚位移即可一步解出该反力。"
+          ],
+          "takeaway": "求多跨静定梁某一铰链反力时，解除该约束后仅让对应附属梁段产生刚体虚转动，比逐段列平衡方程快数倍。"
+        },
+        {
+          "id": "blk-dlag",
+          "badge": "动力学延伸",
+          "title": "达朗贝尔-拉格朗日原理与瞬心虚位移关系",
+          "lines": [
+            "将惯性力 $-m_i \\mathbf{a}_i$ 加入虚功方程，即得适用于动力学问题的普遍方程即达朗贝尔-拉格朗日原理：{{$\\sum (\\mathbf{F}_i - m_i \\mathbf{a}_i) \\cdot \\delta\\mathbf{r}_i = 0$||动力学普遍方程}}。",
+            "对于半径为 $R$ 的平面纯滚动轮系，利用瞬心运动学关系可直接写出轮心虚位移与转角虚位移之间的联动式 {{$\\delta x_C = R\\,\\delta\\theta$||纯滚动轮心与转角虚位移关系}}，而作用在接触点 $P$ 处的所有支座力因 {{$\\delta\\mathbf{r}_P = \\mathbf{0}$ 均不做虚功||接触点支座力虚功为零的原因}}。"
+          ],
+          "takeaway": "虚位移比值与瞬时可能速度比值严格相同，用速度瞬心求虚位移比值能极大降低繁琐三角微分出错率。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-friction-tipping",
+      "weightGroupId": "stat-kin",
+      "weightBadge": "约 10% · 基础必拿",
+      "isCore": false,
+      "title": "摩擦锥自锁与倾覆滑动临界判定",
+      "summary": "夯实库仑静摩擦不等式、摩擦锥自锁角、欧拉柔索公式、滚动摩阻与多体滑动倾覆双临界竞争逻辑。",
+      "relatedProblemId": "zpy-w-07-1",
+      "relatedCardId": "kc-ch1-3",
+      "textbookRef": {
+        "bookTitle": "哈工大《理论力学（I·第8版）》",
+        "topic": "第4章 摩擦、摩擦角、自锁与滚动摩阻",
+        "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+        "docFile": "hit-tm-8e-vol1.pdf",
+        "pageNum": 135,
+        "endPageNum": 162,
+        "totalPages": 448
+      },
+      "blocks": [
+        {
+          "id": "blk-cone",
+          "badge": "摩擦自锁",
+          "title": "库仑不等式、摩擦角与摩擦锥自锁条件",
+          "lines": [
+            "静平衡状态下静摩擦力仅满足不等式 {{$0 \\le |F_s| \\le \\mu_s F_N$||库仑静摩擦范围}}，仅在即将滑动临界时刻取等号；全反力与法线的最大夹角即摩擦角定义为 {{$\\varphi_m = \\arctan\\mu_s$||摩擦角公式}}。",
+            "当全部主动力合力的作用线与接触面法线夹角 $\\theta$ 满足 {{$\\theta \\le \\varphi_m$||摩擦锥自锁条件}} 时，无论主动力数值增至多大，物体恒保持静止自锁；由此直接推出粗糙斜面自锁倾角条件为 {{$\\beta \\le \\arctan\\mu_s$||斜面自锁最大倾角}}。"
+          ],
+          "takeaway": "画全反力 $\\mathbf{F}_R$ 处理三力汇交含摩擦平衡题，往往能把联立代数方程简化为正弦定理一步几何求解。"
+        },
+        {
+          "id": "blk-belt",
+          "badge": "柔索与滚阻",
+          "title": "欧拉柔索摩擦与滚动摩阻判别",
+          "lines": [
+            "柔性绳索绕粗糙固定圆柱包角为 $\\theta$ 弧度，即将向紧边 $T_2$ 滑动时紧边与松边拉力满足欧拉公式 {{$T_2 = T_1 \\mathrm{e}^{\\mu_s \\theta}$||欧拉柔索摩擦公式}}。",
+            "考虑接触微变形时，滚轮受到的滚动摩阻力偶满足不等式 {{$0 \\le M_r \\le \\delta F_N$||滚动摩阻力偶上限}}，其中 $\\delta$ 为具有长度量纲的滚动摩阻系数；圆轮在水平拉力作用下先滚动而不先打滑的条件是 {{$\\frac{\\delta}{R} < \\mu_s$||先滚动不打滑条件}}。"
+          ],
+          "takeaway": "注意量纲区别：滑动摩擦因数 $\\mu_s$ 无量纲，滚动摩阻系数 $\\delta$ 具有长度量纲（如 $\\mathrm{mm}$）。"
+        },
+        {
+          "id": "blk-compete",
+          "badge": "双临界竞争",
+          "title": "滑动临界与翻倾临界平行判别",
+          "lines": [
+            "判断粗糙平面上的物块或容器在外载增大时先滑动还是先翻倾，必须分别列写：滑动临界取 {{$F_s = \\mu_s F_N$ 解得临界外载 $P_{\\text{slip} }$||滑动临界方程}}，翻倾临界取 {{支反力集中于翻倾棱边并对其取矩为零解得 $P_{\\text{tip} }$||翻倾临界方程}}。",
+            "对比两临界值，系统实际最先发生的失稳模式对应于 {{$\\min(P_{\\text{slip} }, P_{\\text{tip} })$ 较小者||双临界竞争裁决法则}}。"
+          ],
+          "takeaway": "物体处于运动学过程如内部小球滑动诱发容器翻倾时，法向与切向支座反力必须包含内部物体的惯性反作用力。"
+        }
+      ]
+    },
+    {
+      "id": "cloze-coriolis-bridge",
+      "weightGroupId": "stat-kin",
+      "weightBadge": "约 10% · 综合高频",
+      "isCore": false,
+      "title": "复合运动科氏加速度与速度瞬心/电桥测应变",
+      "summary": "打通运动学两大核心工具（科氏加速度合成与纯滚动瞬心）以及实验力学核心（惠斯通电桥组桥解耦）。",
+      "relatedProblemId": "zpy-w-15-exp",
+      "relatedCardId": "kc-ch2-1",
+      "textbookRef": {
+        "bookTitle": "哈工大《理论力学（I·第8版）》",
+        "topic": "§7-4/第8章 科氏加速度与刚体平面运动瞬心",
+        "pdfUrl": "materials/textbooks/hit-tm-8e-vol1.pdf",
+        "docFile": "hit-tm-8e-vol1.pdf",
+        "pageNum": 212,
+        "endPageNum": 248,
+        "totalPages": 448
+      },
+      "blocks": [
+        {
+          "id": "blk-coriolis",
+          "badge": "复合运动",
+          "title": "速度加速度合成与科氏加速度精准定向",
+          "lines": [
+            "动点的绝对速度与绝对加速度合成定理分别为 $\\mathbf{v}_a = \\mathbf{v}_e + \\mathbf{v}_r$ 与 {{$\\mathbf{a}_a = \\mathbf{a}_e + \\mathbf{a}_r + \\mathbf{a}_c$||加速度合成定理}}，其中科氏加速度矢积定义为 {{$\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$||科氏加速度矢量式}}。",
+            "平面复合运动中，科氏加速度大小为 $a_c = 2\\omega_e v_r$，方向快捷判法是将相对速度 $\\mathbf{v}_r$ 沿 {{牵连角速度 $\\boldsymbol{\\omega}_e$ 的转向旋转 $90^\\circ$||平面科氏加速度定向口诀}}。",
+            "当牵连运动为变速定轴转动且相对轨迹为曲线时，牵连项与相对项均含法向分量：{{$a_e^n = \\omega_e^2 r$ 与 $a_r^n = \\frac{v_r^2}{\\rho_r}$||牵连与相对法向加速度公式}}，不可遗漏。"
+          ],
+          "takeaway": "求解滑块滑槽未知角加速度 $\\alpha_e$ 时，将完整加速度矢量式向垂直于滑槽切线的方向投影即可直接消去未知相对切向加速度 $a_r^\\tau$。"
+        },
+        {
+          "id": "blk-ic",
+          "badge": "速度瞬心",
+          "title": "平面运动瞬心速度关系与纯滚动接触点加速度",
+          "lines": [
+            "平面运动刚体在瞬时速度瞬心 $P$ 处满足 $\\mathbf{v}_P = \\mathbf{0}$，刚体上任意两点 $A, B$ 的速度大小之比等于 {{两点到速度瞬心 $P$ 的距离之比 $v_A / v_B = PA / PB$||瞬心速度比例法则}}。",
+            "半径为 $R$ 的圆轮沿水平固定直线纯滚动时，接触点 $P$ 的速度为零，但绝对加速度不为零，大小为 {{$a_P = \\omega^2 R$ 且竖直指向轮心 $C$||直线纯滚动瞬心加速度}}；在半径为 $R_0$ 的固定圆弧外侧纯滚动时，该值修正为 {{$a_P = \\frac{\\omega^2 R R_0}{R_0 + R}$||固定圆弧外滚接触点加速度}}。"
+          ],
+          "takeaway": "弧边等边三角形柱等非圆凸形刚体纯滚动时，几何接触点仍是瞬时速度瞬心，但质心轨迹由分段圆弧拼接而成，须分段确定曲率中心。"
+        },
+        {
+          "id": "blk-bridge",
+          "badge": "电桥电测",
+          "title": "惠斯通电桥加减律与弯扭解耦组桥",
+          "lines": [
+            "静态电阻应变仪遵循四桥臂加减公式 {{$\\varepsilon_{\\text{read} } = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$||惠斯通电桥读数加减律}}，将同温度场应变片接入相邻两臂可实现 {{自动温度补偿||相邻臂温度应变抵消效果}}。",
+            "为单测纯弯并消除轴向力，在矩形梁上下对称外缘贴 $0^\\circ$ 片接半桥相邻臂得读数 {{$\\varepsilon_{\\text{read} } = 2\\varepsilon_M$||纯弯半桥双工作片输出}}；为单测圆轴扭矩并彻底消除弯矩、轴力与温度，应沿 $\\pm 45^\\circ$ 方向贴 4 片组全桥，读数为 {{$\\varepsilon_{\\text{read} } = 4\\varepsilon_{45^\\circ} = 2\\gamma_{\\max}$||纯扭全桥读数与切应变关系}}。"
+          ],
+          "takeaway": "利用直角 $0^\\circ / 45^\\circ / 90^\\circ$ 应变花测定未知主方向平面应力场时，切应变必须用 $\\gamma_{xy} = 2\\varepsilon_{45^\\circ} - \\varepsilon_{0^\\circ} - \\varepsilon_{90^\\circ}$ 换算，切勿漏掉系数 $2$。"
+        }
+      ]
+    }
+  ]
+}
