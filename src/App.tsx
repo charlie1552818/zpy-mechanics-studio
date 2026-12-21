@@ -63,6 +63,9 @@ import {
 import type { BackupMetaState } from './utils/backupMeta';
 import { loadExamDate, saveExamDate } from './utils/examPlanStore';
 import { isWeChatBrowser } from './utils/wechat';
+import { captureIncomingCrossSiteReturn, clearStoredCrossSiteReturn } from './utils/crossSiteBridge';
+import type { CrossSiteReturnState } from './utils/crossSiteBridge';
+import { CrossSiteReturnBanner } from './components/CrossSiteBridgeUi';
 
 // Route-level & overlay code splitting for faster first load on mobile & mainland networks
 const KnowledgeFramework = lazy(() =>
@@ -179,7 +182,11 @@ function readUrlParams() {
   const rawMode = params.get('mode');
   const mode: 'practice' | 'guided' | 'blind' =
     rawMode === 'practice' || rawMode === 'blind' ? rawMode : 'guided';
-  return { view, chapter, card, problem, mode };
+  const rawPaper = params.get('paper');
+  const paper = rawPaper && /^\d+$/.test(rawPaper) ? Number(rawPaper) : undefined;
+  const rawQ = params.get('q');
+  const q = rawQ && /^\d+$/.test(rawQ) ? Number(rawQ) : undefined;
+  return { view, chapter, card, problem, mode, paper, q };
 }
 
 function loadUserState(): UserAnnotationState {
@@ -318,12 +325,15 @@ export default function App() {
   >(undefined);
   const [readerSeedDoc, setReaderSeedDoc] = useState<string | undefined>(undefined);
   const [mockSeedChapter, setMockSeedChapter] = useState<string | undefined>(undefined);
-  const [mockSeedPaperId, setMockSeedPaperId] = useState<number | undefined>(undefined);
-  const [mockSeedQuestionIdx, setMockSeedQuestionIdx] = useState<number | undefined>(undefined);
+  const [mockSeedPaperId, setMockSeedPaperId] = useState<number | undefined>(initial.paper);
+  const [mockSeedQuestionIdx, setMockSeedQuestionIdx] = useState<number | undefined>(initial.q);
   const [mockSeedTab, setMockSeedTab] = useState<
     'paper' | 'custom' | 'standard' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
-  >(undefined);
-  const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
+  >(initial.paper !== undefined ? 'paper' : undefined);
+  const [mockJumpNonce, setMockJumpNonce] = useState<number>(initial.paper !== undefined ? 1 : 0);
+  const [crossSiteReturn, setCrossSiteReturn] = useState<CrossSiteReturnState | null>(() =>
+    captureIncomingCrossSiteReturn(),
+  );
 
   // Lazy-loaded datasets (cached in IndexedDB)
   const [corpus, setCorpus] = useState<CorpusRecord[] | null>(null);
@@ -807,13 +817,17 @@ export default function App() {
       answerKeys: string[] | undefined,
       round: number,
       confidence?: ConfidenceLevel,
+      forceUnlock = false,
     ) => {
-      // Lock graded questions in the current round so clicking the right option cannot overwrite a wrong grade
-      if (mockPractice.submittedKeys[dedupeKey]) {
+      // Lock graded questions in the current round unless unlocked in Wrong-Book / SRS Redo mode
+      if (!forceUnlock && mockPractice.submittedKeys[dedupeKey]) {
         return;
       }
 
-      const curNow = mockPractice.selectedOptions[dedupeKey] ?? [];
+      const curNow =
+        forceUnlock && mockPractice.submittedKeys[dedupeKey]
+          ? []
+          : mockPractice.selectedOptions[dedupeKey] ?? [];
       const nextNow = isMulti
         ? curNow.includes(optionKey)
           ? curNow.filter((k) => k !== optionKey)
@@ -826,10 +840,13 @@ export default function App() {
           : undefined;
 
       setMockPractice((prev) => {
-        if (prev.submittedKeys[dedupeKey]) {
+        if (!forceUnlock && prev.submittedKeys[dedupeKey]) {
           return prev;
         }
-        const cur = prev.selectedOptions[dedupeKey] ?? [];
+        const cur =
+          forceUnlock && prev.submittedKeys[dedupeKey]
+            ? []
+            : prev.selectedOptions[dedupeKey] ?? [];
         const next = isMulti
           ? cur.includes(optionKey)
             ? cur.filter((k) => k !== optionKey)
@@ -885,8 +902,9 @@ export default function App() {
       answerKeys: string[] | undefined,
       round: number,
       confidence?: ConfidenceLevel,
+      forceUnlock = false,
     ) => {
-      if (mockPractice.submittedKeys[dedupeKey]) return;
+      if (!forceUnlock && mockPractice.submittedKeys[dedupeKey]) return;
       const selNow = mockPractice.selectedOptions[dedupeKey] ?? [];
       if (selNow.length === 0) return;
 
@@ -896,7 +914,7 @@ export default function App() {
           : undefined;
 
       setMockPractice((prev) => {
-        if (prev.submittedKeys[dedupeKey]) return prev;
+        if (!forceUnlock && prev.submittedKeys[dedupeKey]) return prev;
         const sel = prev.selectedOptions[dedupeKey] ?? [];
         if (sel.length === 0) return prev;
         const ok =
@@ -1606,6 +1624,13 @@ export default function App() {
       </header>
 
       <main id="main-workspace" className="workspace">
+        <CrossSiteReturnBanner
+          returnState={crossSiteReturn}
+          onDismiss={() => {
+            clearStoredCrossSiteReturn();
+            setCrossSiteReturn(null);
+          }}
+        />
         <div
           id={`panel-${activeView}`}
           role="tabpanel"

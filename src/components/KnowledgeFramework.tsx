@@ -48,6 +48,8 @@ import { LAB_CATALOG } from './labs/labCatalog';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { BilingualGlossaryModal } from './BilingualGlossaryModal';
 import { YauTrackHeroBar } from './YauTrackSwitcher';
+import { STUDIO_DIRECTORY, buildCrossSiteHref, buildCurrentOriginUrl } from '../utils/crossSiteBridge';
+import { getHomeCrossSiteOverview } from '../data/crossSiteLinks';
 
 /**
  * Splits a markdown/LaTeX cell at the first top-level `=` (depth 0 outside `{...}`)
@@ -1201,6 +1203,59 @@ export function KnowledgeFramework({
           </div>
         ))}
       </section>
+
+      {/* Cross-Site Support Overview Map (shown on MathPhys & ZPY) */}
+      {(() => {
+        const crossGroups = getHomeCrossSiteOverview();
+        if (crossGroups.length === 0) return null;
+        const homeOrigin = buildCurrentOriginUrl({ view: 'framework' });
+        return (
+          <section className="fw-section no-print" aria-label="跨方向丘赛知识与真题直接支撑">
+            <div className="fw-section__head">
+              <div>
+                <h2 className="fw-section__title">跨方向丘赛知识与真题支撑</h2>
+                <p className="fw-section__sub">
+                  汇总对当前备赛方向有直接定理或同型真题支撑的其他丘赛站点入口，跳过去看完可点顶部按钮一键返回。
+                </p>
+              </div>
+              <span className="badge badge--accent num">{crossGroups.length} 组跨站联动</span>
+            </div>
+            <div className="cross-overview-grid">
+              {crossGroups.map((grp) => {
+                const siteMeta = STUDIO_DIRECTORY[grp.targetSite];
+                return (
+                  <article key={grp.trackTitle} className="cross-overview-card">
+                    <div className="cross-overview-card__head">
+                      <h3 className="cross-overview-card__title">{grp.trackTitle}</h3>
+                      <span className={`badge badge--${siteMeta.tone} badge--xs`}>{siteMeta.shortName}</span>
+                    </div>
+                    <p className="cross-overview-card__summary">{grp.summary}</p>
+                    <div className="cross-overview-card__links">
+                      {grp.items.map((item, idx) => (
+                        <a
+                          key={`${item.targetId}-${idx}`}
+                          href={buildCrossSiteHref(item, `${SITE_CONFIG.brandTitle} · 导图总览`, homeOrigin)}
+                          className="cross-overview-link"
+                        >
+                          <div>
+                            <strong>
+                              <RichInline text={item.targetTitle} />
+                            </strong>
+                            <span className="cross-overview-link__meta">
+                              <RichInline text={item.whyHelpful} />
+                            </span>
+                          </div>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Section 4: Full Course Materials Center */}
       <section className="fw-section no-print" aria-label="全套课程资料档案库">

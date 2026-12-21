@@ -23,6 +23,9 @@ import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
+import { buildCurrentOriginUrl } from '../utils/crossSiteBridge';
+import { CrossSiteSupportPanel } from './CrossSiteBridgeUi';
+import { getCrossSiteLinksForCard } from '../data/crossSiteLinks';
 
 interface Props {
   chapters: Chapter[];
@@ -672,6 +675,16 @@ export function KnowledgeStudio({
                   />
                 </section>
               )}
+
+              {/* Cross-Site Direct Mathematical Support */}
+              <CrossSiteSupportPanel
+                items={getCrossSiteLinksForCard(activeCard.id, activeCard.chapterId)}
+                originLabel={activeCard.title}
+                originUrlOverride={buildCurrentOriginUrl({
+                  view: 'knowledge',
+                  card: activeCard.id,
+                })}
+              />
 
               {/* Section 2: Textbook Verbatim Side-by-Side */}
               <section className="content-section" aria-label="教材原文对照">

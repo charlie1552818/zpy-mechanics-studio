@@ -70,9 +70,10 @@ export function buildShuffledOptions<T>(
   retryNonce: number,
   sessionSalt: number,
   questionType?: string,
+  shuffleEnabled = true,
 ): ShuffledOptionResult<T> {
   const texts = items.map(getText);
-  const canShuffle = canShuffleOptionTexts(texts, questionType);
+  const canShuffle = shuffleEnabled && canShuffleOptionTexts(texts, questionType);
 
   let ordered = [...items];
   let isShuffled = false;

@@ -32,6 +32,9 @@ import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { formatPageRange, loadReadRefKeys, makeRefReadKey, subscribeReadRefChanges } from '../utils/refReadStore';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
+import { buildCurrentOriginUrl } from '../utils/crossSiteBridge';
+import { CrossSiteSupportPanel } from './CrossSiteBridgeUi';
+import { getCrossSiteLinksForProblem } from '../data/crossSiteLinks';
 import {
   FADING_LABELS,
   loadFadingState,
@@ -718,6 +721,16 @@ export function ProblemWalkthrough({
                 {renderDirectLocateBar(activeProblem)}
                 <DiagramRenderer type={activeProblem.diagramType} onJumpToExam={onSelectProblem} />
               </section>
+
+              <CrossSiteSupportPanel
+                items={getCrossSiteLinksForProblem(activeProblem.id, activeProblem.chapterId)}
+                originLabel={activeProblem.title}
+                originUrlOverride={buildCurrentOriginUrl({
+                  view: 'problems',
+                  problem: activeProblem.id,
+                  mode: studyMode,
+                })}
+              />
 
               {/* Practice Mode Interactive Area */}
               {studyMode === 'practice' && (
