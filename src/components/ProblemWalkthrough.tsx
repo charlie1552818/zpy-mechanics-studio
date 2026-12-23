@@ -1,10 +1,11 @@
 import { SITE_CONFIG } from '../data/siteConfig';
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Calculator,
+  Camera,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -31,7 +32,9 @@ import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamConte
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { formatPageRange, loadReadRefKeys, makeRefReadKey, subscribeReadRefChanges } from '../utils/refReadStore';
-import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
+import { EmptyState, MobileSheet, ScrollStrip, ToastNotice } from './UiPrimitives';
+import { captureQuestionToClipboard } from '../utils/questionScreenshot';
+import type { FallbackOptionItem, ScreenshotMetaBadge } from '../utils/questionScreenshot';
 import { buildCurrentOriginUrl } from '../utils/crossSiteBridge';
 import { CrossSiteSupportPanel } from './CrossSiteBridgeUi';
 import { getCrossSiteLinksForProblem } from '../data/crossSiteLinks';
@@ -196,6 +199,11 @@ export function ProblemWalkthrough({
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
   const [copiedWhich, setCopiedWhich] = useState<string | null>(null);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
+  const [shotBusy, setShotBusy] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const stemSectionRef = useRef<HTMLElement | null>(null);
+  const practiceOptionsRef = useRef<HTMLDivElement | null>(null);
 
   // Step-by-step walkthrough player state (guided mode + backward fading + predict-before-reveal + self-explanation)
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
@@ -299,6 +307,75 @@ export function ProblemWalkthrough({
     await copyText(text);
     setCopiedWhich(id);
     window.setTimeout(() => setCopiedWhich(null), 1800);
+  };
+
+  const handleScreenshotProblem = async (forceDownload = false) => {
+    if (!activeProblem || shotBusy) return;
+    setShotBusy(true);
+    const hasOptions = activeProblem.type === 'mcq' && Boolean(activeProblem.options?.length);
+    const pickedOrig = userState.problemMcqPicks[activeProblem.id];
+    let selectedDisplayLabels: string[] = [];
+    let fallbackOptions: FallbackOptionItem[] | undefined;
+
+    if (hasOptions && activeProblem.options) {
+      if (practiceOptionsRef.current) {
+        const shuffled = buildShuffledOptions(
+          activeProblem.options,
+          (o) => o.label,
+          (o) => o.optionText,
+          `prob:${activeProblem.id}`,
+          1,
+          retryNonceMap[activeProblem.id] ?? 0,
+          sessionSalt,
+          '单选题',
+        );
+        if (pickedOrig) {
+          selectedDisplayLabels = [shuffled.origToDisplay[pickedOrig] ?? pickedOrig];
+        }
+      } else {
+        fallbackOptions = activeProblem.options.map((o) => ({
+          label: o.label,
+          text: o.optionText,
+          isPicked: pickedOrig === o.label,
+        }));
+        if (pickedOrig) selectedDisplayLabels = [pickedOrig];
+      }
+    }
+
+    const draftText = !hasOptions ? userState.problemDrafts[activeProblem.id] ?? '' : '';
+    const r = !hasOptions ? userState.problemRatings[activeProblem.id] : undefined;
+    const selfRatingLabel =
+      r === 'mastered' ? '已掌握' : r === 'fuzzy' ? '有点模糊' : r === 'missed' ? '不会' : '';
+
+    const metaBadges: ScreenshotMetaBadge[] = [
+      { text: activeProblem.sourceBadge, tone: 'accent' },
+      { text: activeProblem.typeLabel },
+    ];
+
+    const res = await captureQuestionToClipboard({
+      stemSourceEl: stemSectionRef.current,
+      optionsSourceEl: hasOptions ? practiceOptionsRef.current : null,
+      fallbackOptions,
+      titleSourceEl: titleRef.current,
+      metaBadges,
+      hasOptions,
+      selectedDisplayLabels,
+      draftText,
+      selfRatingLabel,
+      footerCaption: `${SITE_CONFIG.brandTitle} · 真题精讲 · ${activeProblem.sourceBadge}`,
+      fallbackFilename: `${SITE_CONFIG.appId}-${activeProblem.id}.png`,
+      forceDownload,
+    });
+
+    setShotBusy(false);
+    if (res.ok) {
+      setCopiedWhich('screenshot');
+      window.setTimeout(() => {
+        setCopiedWhich((prev) => (prev === 'screenshot' ? null : prev));
+      }, 2200);
+    }
+    setToastMsg(res.message);
+    window.setTimeout(() => setToastMsg(null), 2600);
   };
 
   const renderDirectLocateBar = (prob: Problem) => {
@@ -696,25 +773,51 @@ export function ProblemWalkthrough({
                     </button>
                   </div>
                 </div>
-                <h2 className="detail-card-head__title">
+                <h2 className="detail-card-head__title" ref={titleRef}>
                   <RichInline text={activeProblem.title} />
                 </h2>
               </header>
 
               {/* Original Question Card (原题 role) */}
-              <section className="role-card role-card--question" aria-label="真题原题题面">
-                <div className="role-card__meta">
+              <section className="role-card role-card--question" aria-label="真题原题题面" ref={stemSectionRef}>
+                <div className="role-card__meta" data-screenshot-exclude="true">
                   <span className="badge badge--ink">原题</span>
-                  <button
-                    type="button"
-                    className="btn btn--ghost btn--xs"
-                    onClick={() =>
-                      handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
-                    }
-                  >
-                    {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
-                  </button>
+                  <div className="btn-group">
+                    <button
+                      type="button"
+                      className={
+                        copiedWhich === 'screenshot'
+                          ? 'btn btn--secondary btn--xs qshot-btn--copied'
+                          : 'btn btn--secondary btn--xs'
+                      }
+                      disabled={shotBusy}
+                      title="复制题目、选项与我的作答截图到剪贴板，不含解析；按住 Shift 点击可另存 PNG"
+                      onClick={(e) => void handleScreenshotProblem(e.shiftKey)}
+                    >
+                      {copiedWhich === 'screenshot' ? (
+                        <Check size={13} aria-hidden="true" />
+                      ) : (
+                        <Camera size={13} aria-hidden="true" />
+                      )}
+                      <span>
+                        {shotBusy
+                          ? '截图中…'
+                          : copiedWhich === 'screenshot'
+                            ? '已复制截图'
+                            : '复制截图'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--xs"
+                      onClick={() =>
+                        handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
+                      }
+                    >
+                      {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <RichExamContent markdown={activeProblem.stem} />
@@ -783,7 +886,7 @@ export function ProblemWalkthrough({
                     const pickedDisplay = picked ? shuffled.origToDisplay[picked] ?? picked : '';
 
                     return (
-                      <div className="option-list">
+                      <div className="option-list" ref={practiceOptionsRef}>
                         {shuffled.entries.map(({ item: opt, originalKey, displayKey }) => {
                           const isPicked = picked === originalKey;
                           let cls = 'option-card';
@@ -796,6 +899,7 @@ export function ProblemWalkthrough({
                               type="button"
                               className={cls}
                               disabled={isAnswered}
+                              data-user-picked={isPicked ? '1' : '0'}
                               onClick={() =>
                                 onPracticeMcqPick(activeProblem.id, originalKey, opt.isCorrect)
                               }
@@ -1528,6 +1632,7 @@ export function ProblemWalkthrough({
       >
         {renderSidebarBody(() => setMobileRailOpen(false))}
       </MobileSheet>
+      {toastMsg && <ToastNotice message={toastMsg} />}
     </div>
   );
 }

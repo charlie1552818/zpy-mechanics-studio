@@ -9,6 +9,7 @@ import {
   Bookmark,
   BookOpen,
   Calculator,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -107,6 +108,8 @@ import {
   loadConfidenceLog,
 } from '../utils/learningScience';
 import type { ConfidenceLevel, ConfidenceLogEntry } from '../utils/learningScience';
+import { captureQuestionToClipboard } from '../utils/questionScreenshot';
+import type { ScreenshotMetaBadge } from '../utils/questionScreenshot';
 
 const SymbolicMathInput = lazy(() =>
   import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
@@ -685,6 +688,12 @@ export function MockExamBank({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const quizAreaRef = useRef<HTMLDivElement | null>(null);
+  const stemCardRef = useRef<HTMLDivElement | null>(null);
+  const errataCardRef = useRef<HTMLDivElement | null>(null);
+  const optionListRef = useRef<HTMLDivElement | null>(null);
+  const symbolicLatexRef = useRef<Record<string, string>>({});
+  const [screenshotBusyKey, setScreenshotBusyKey] = useState<string | null>(null);
+  const [screenshotCopiedKey, setScreenshotCopiedKey] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -1445,6 +1454,132 @@ export function MockExamBank({
       document.body.removeChild(ta);
     }
     showToast('已复制精讲提问词，含题干、教材页码与草稿');
+  };
+
+  const handleScreenshotCurrentQuestion = async (forceDownload = false) => {
+    if (!currentQ || !currentSlot) return;
+    const busyId = currentSlot.uid;
+    if (screenshotBusyKey === busyId) return;
+    setScreenshotBusyKey(busyId);
+
+    const hasOptions = currentQ.options.length > 0 && Boolean(currentShuffled);
+    let selectedDisplayLabels: string[] = [];
+    let draftText = '';
+    let symbolicLatex = '';
+    let selfRatingLabel = '';
+
+    if (hasOptions && currentShuffled) {
+      const sel = isReinforceSlot
+        ? retryLocal?.selected ?? []
+        : isFreshRedoSlot && Boolean(practiceState.submittedKeys[currentQ.dedupeKey])
+          ? []
+          : practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
+      selectedDisplayLabels = sel.map((k) => currentShuffled.origToDisplay[k] ?? k).sort();
+    } else {
+      draftText = isReinforceSlot
+        ? retryLocal?.note ?? ''
+        : practiceState.selfNotes[currentQ.dedupeKey] ?? '';
+      const domMf = quizAreaRef.current?.querySelector('math-field') as
+        | (HTMLElement & { value?: string })
+        | null;
+      symbolicLatex = (domMf?.value ?? symbolicLatexRef.current[currentQ.dedupeKey] ?? '').trim();
+      const subjRating = isReinforceSlot
+        ? retryLocal?.rating
+        : isFreshRedoSlot
+          ? undefined
+          : practiceState.selfRatings[currentQ.dedupeKey];
+      if (subjRating === 'mastered') selfRatingLabel = '已掌握';
+      else if (subjRating === 'fuzzy') selfRatingLabel = '有点模糊';
+      else if (subjRating === 'missed') selfRatingLabel = '不会';
+    }
+
+    const metaBadges: ScreenshotMetaBadge[] = [
+      { text: singleDrillQuestion ? '单题精刷' : activeDeckInfo.title, tone: 'accent' },
+      { text: currentQ.type },
+    ];
+    if ((currentQ.answerKeys?.length ?? 0) > 1) {
+      metaBadges.push({ text: '多选', tone: 'accent' });
+    }
+    if (currentQ.score) {
+      metaBadges.push({ text: currentQ.score });
+    }
+    if (currentQ.sourceLabel) {
+      metaBadges.push({ text: currentQ.sourceLabel });
+    }
+
+    const res = await captureQuestionToClipboard({
+      stemSourceEl: stemCardRef.current,
+      optionsSourceEl: hasOptions ? optionListRef.current : null,
+      errataSourceEl: currentQ.errata ? errataCardRef.current : null,
+      metaBadges,
+      hasOptions,
+      selectedDisplayLabels,
+      draftText,
+      symbolicLatex,
+      selfRatingLabel,
+      footerCaption: `${SITE_CONFIG.brandTitle} · ${singleDrillQuestion ? currentQ.id : `${activeDeckInfo.title} · 第 ${safeIndex + 1}/${displaySlots.length} 题`}`,
+      fallbackFilename: `${SITE_CONFIG.appId}-${currentQ.id}.png`,
+      forceDownload,
+    });
+
+    setScreenshotBusyKey(null);
+    if (res.ok) {
+      setScreenshotCopiedKey(busyId);
+      window.setTimeout(() => {
+        setScreenshotCopiedKey((prev) => (prev === busyId ? null : prev));
+      }, 2200);
+    }
+    showToast(res.message);
+  };
+
+  const handleScreenshotBrowseQuestion = async (
+    q: MockQuestion,
+    cardEl: HTMLElement | null,
+    forceDownload = false,
+  ) => {
+    const busyId = `browse:${q.id}`;
+    if (screenshotBusyKey === busyId) return;
+    setScreenshotBusyKey(busyId);
+
+    const hasOptions = q.options.length > 0;
+    const savedSelected = hasOptions ? [...(practiceState.selectedOptions[q.dedupeKey] ?? [])].sort() : [];
+    const savedDraft = !hasOptions ? practiceState.selfNotes[q.dedupeKey] ?? '' : '';
+    const savedRating = !hasOptions ? practiceState.selfRatings[q.dedupeKey] : undefined;
+    const selfRatingLabel =
+      savedRating === 'mastered'
+        ? '已掌握'
+        : savedRating === 'fuzzy'
+          ? '有点模糊'
+          : savedRating === 'missed'
+            ? '不会'
+            : '';
+
+    const metaBadges: ScreenshotMetaBadge[] = [
+      { text: q.id, tone: 'accent' },
+      { text: q.type },
+    ];
+    if (q.sourceLabel) metaBadges.push({ text: q.sourceLabel });
+
+    const res = await captureQuestionToClipboard({
+      stemSourceEl: cardEl,
+      metaBadges,
+      hasOptions,
+      selectedDisplayLabels: savedSelected,
+      draftText: savedDraft,
+      selfRatingLabel,
+      footerCaption: `${SITE_CONFIG.brandTitle} · ${q.id}`,
+      fallbackFilename: `${SITE_CONFIG.appId}-${q.id}.png`,
+      forceDownload,
+    });
+
+    setScreenshotBusyKey(null);
+    if (res.ok) {
+      setScreenshotCopiedKey(busyId);
+      window.setTimeout(() => {
+        setScreenshotCopiedKey((prev) => (prev === busyId ? null : prev));
+      }, 2200);
+    }
+    showToast(res.message);
   };
 
   // Deterministic per-round + per-slot option shuffle (respects visible 「选项自动乱序」 switch)
@@ -3539,6 +3674,31 @@ export function MockExamBank({
                       <button
                         type="button"
                         className={
+                          screenshotCopiedKey === currentSlot.uid
+                            ? 'btn btn--secondary btn--xs qshot-btn--copied'
+                            : 'btn btn--secondary btn--xs'
+                        }
+                        disabled={screenshotBusyKey === currentSlot.uid}
+                        title="复制题目、选项与我的作答截图到剪贴板，不含解析；按住 Shift 点击可另存 PNG"
+                        aria-label="复制题目、选项与我的作答截图到剪贴板，不含解析"
+                        onClick={(e) => void handleScreenshotCurrentQuestion(e.shiftKey)}
+                      >
+                        {screenshotCopiedKey === currentSlot.uid ? (
+                          <Check size={14} aria-hidden="true" />
+                        ) : (
+                          <Camera size={14} aria-hidden="true" />
+                        )}
+                        <span>
+                          {screenshotBusyKey === currentSlot.uid
+                            ? '截图中…'
+                            : screenshotCopiedKey === currentSlot.uid
+                              ? '已复制截图'
+                              : '截图题目'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className={
                           practiceState.bookmarkedKeys[currentQ.dedupeKey]
                             ? 'icon-btn icon-btn--active'
                             : 'icon-btn'
@@ -3573,7 +3733,7 @@ export function MockExamBank({
                   </header>
 
                   {/* Original Stem Card */}
-                  <div className="role-card role-card--question">
+                  <div className="role-card role-card--question" ref={stemCardRef}>
                     <div className="role-card__meta">
                       <div className="badge-row">
                         <span className="badge badge--ink">
@@ -3664,7 +3824,7 @@ export function MockExamBank({
 
                   {/* Errata Callout */}
                   {currentQ.errata && (
-                    <div className="callout callout--warning">
+                    <div className="callout callout--warning" ref={errataCardRef}>
                       <AlertTriangle size={16} className="callout__icon" aria-hidden="true" />
                       <div className="callout__body">
                         <strong>{currentQ.errata.tag}：</strong>
@@ -3776,7 +3936,7 @@ export function MockExamBank({
                       .sort();
 
                     return (
-                      <div className="option-list" role="group" aria-label="题目选项">
+                      <div className="option-list" role="group" aria-label="题目选项" ref={optionListRef}>
                         {currentShuffled.entries.map(({ item: opt, originalKey, displayKey }) => {
                           const picked = sel.includes(originalKey);
                           const isKey = currentQ.answerKeys?.includes(originalKey) ?? false;
@@ -3793,6 +3953,7 @@ export function MockExamBank({
                               className={cls}
                               disabled={submitted}
                               aria-pressed={picked}
+                              data-user-picked={picked ? '1' : '0'}
                               onClick={() => handlePickOption(originalKey)}
                             >
                               <span className="option-card__bubble">{displayKey}</span>
@@ -3880,6 +4041,7 @@ export function MockExamBank({
                             className="btn btn--primary btn--sm"
                             style={{ alignSelf: 'flex-start' }}
                             disabled={sel.length === 0}
+                            data-screenshot-exclude="true"
                             onClick={handleSubmitMulti}
                           >
                             提交多选答案 · 已选 {selDisplayLabels.join('') || '无'}
@@ -4029,6 +4191,9 @@ export function MockExamBank({
                                   ? '输入最终解析式等号右侧后点击「符号等价验算」'
                                   : '支持本地 LaTeX 公式输入与草稿整理'
                               }
+                              onLatexChange={(val) => {
+                                symbolicLatexRef.current[currentQ.dedupeKey] = val;
+                              }}
                               onGraded={(ok) => {
                                 setConfidenceLog(
                                   appendConfidenceLog({
@@ -4752,7 +4917,7 @@ export function MockExamBank({
                 const isAnsOpen = Boolean(browseOpenAnsMap[q.id]);
                 return (
                   <article key={q.id} className="result-card">
-                    <div className="badge-row" style={{ justifyContent: 'space-between' }}>
+                    <div className="badge-row" style={{ justifyContent: 'space-between' }} data-screenshot-exclude="true">
                       <div className="badge-row">
                         <span className="badge badge--accent num">{q.id}</span>
                         <span className="badge">{q.type}</span>
@@ -4790,6 +4955,36 @@ export function MockExamBank({
                         </button>
                         <button
                           type="button"
+                          className={
+                            screenshotCopiedKey === `browse:${q.id}`
+                              ? 'btn btn--secondary btn--xs qshot-btn--copied'
+                              : 'btn btn--ghost btn--xs'
+                          }
+                          disabled={screenshotBusyKey === `browse:${q.id}`}
+                          onClick={(e) =>
+                            void handleScreenshotBrowseQuestion(
+                              q,
+                              e.currentTarget.closest('article'),
+                              e.shiftKey,
+                            )
+                          }
+                          title="复制题目、选项与已存作答截图到剪贴板，不含解析；按住 Shift 点击可另存 PNG"
+                        >
+                          {screenshotCopiedKey === `browse:${q.id}` ? (
+                            <Check size={12} aria-hidden="true" />
+                          ) : (
+                            <Camera size={12} aria-hidden="true" />
+                          )}
+                          <span>
+                            {screenshotBusyKey === `browse:${q.id}`
+                              ? '截图中…'
+                              : screenshotCopiedKey === `browse:${q.id}`
+                                ? '已复制'
+                                : '截图'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
                           className="btn btn--ghost btn--xs"
                           onClick={() => void handleCopyAiPrompt(q)}
                           title="复制精讲提问词"
@@ -4815,11 +5010,18 @@ export function MockExamBank({
                     )}
                     {q.options.length > 0 && (
                       <div className="browse-opts">
-                        {q.options.map((o) => (
-                          <span key={o.key} className="browse-opt-pill">
-                            <strong>{o.key}.</strong> <RichInline text={o.text} />
-                          </span>
-                        ))}
+                        {q.options.map((o) => {
+                          const savedPicked = (practiceState.selectedOptions[q.dedupeKey] ?? []).includes(o.key);
+                          return (
+                            <span
+                              key={o.key}
+                              className="browse-opt-pill"
+                              data-user-picked={savedPicked ? '1' : '0'}
+                            >
+                              <strong>{o.key}.</strong> <RichInline text={o.text} />
+                            </span>
+                          );
+                        })}
                       </div>
                     )}
                     {isAnsOpen && (

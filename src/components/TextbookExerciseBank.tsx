@@ -7,6 +7,7 @@ import {
   Bookmark,
   BookOpen,
   Calculator,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -35,7 +36,9 @@ import type {
 } from '../types';
 import { fetchJsonCached } from '../utils/corpusCache';
 import { PdfRegionClip, prefetchPdfPage } from './PdfRegionClip';
-import { EmptyState, SkeletonCards } from './UiPrimitives';
+import { EmptyState, SkeletonCards, ToastNotice } from './UiPrimitives';
+import { captureQuestionToClipboard } from '../utils/questionScreenshot';
+import type { ScreenshotMetaBadge } from '../utils/questionScreenshot';
 
 const SymbolicMathInput = lazy(() =>
   import('./SymbolicMathInput').then((m) => ({ default: m.SymbolicMathInput })),
@@ -129,6 +132,16 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
   const [showSymbolic, setShowSymbolic] = useState(false);
   const [zoom, setZoom] = useState(1);
   const cardTopRef = useRef<HTMLDivElement | null>(null);
+  const exCardRef = useRef<HTMLElement | null>(null);
+  const symbolicLatexRef = useRef<Record<string, string>>({});
+  const [shotBusy, setShotBusy] = useState(false);
+  const [shotCopiedId, setShotCopiedId] = useState<string | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    window.setTimeout(() => setToastMsg(null), 2600);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -362,6 +375,48 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
     if (filteredExercises.length <= 1) return;
     const nextIdx = Math.floor(Math.random() * filteredExercises.length);
     setCurIndex(nextIdx);
+  };
+
+  const handleScreenshotExercise = async (forceDownload = false) => {
+    if (!activeEx || shotBusy) return;
+    setShotBusy(true);
+    const exId = activeEx.id;
+    const draftText = progress.drafts[exId] ?? '';
+    const domMf = exCardRef.current?.querySelector('math-field') as
+      | (HTMLElement & { value?: string })
+      | null;
+    const symbolicLatex = (domMf?.value ?? symbolicLatexRef.current[exId] ?? '').trim();
+    const r = progress.ratings[exId];
+    const selfRatingLabel =
+      r === 'mastered' ? '已掌握' : r === 'fuzzy' ? '有点模糊' : r === 'missed' ? '不会' : '';
+
+    const metaBadges: ScreenshotMetaBadge[] = [
+      { text: `教材原题 · 第 ${safeIndex + 1}/${filteredExercises.length} 题`, tone: 'ink' },
+      { text: activeEx.bookTitle },
+      { text: activeEx.chapterTitle },
+      { text: `原书第 ${activeEx.page} 页` },
+    ];
+
+    const res = await captureQuestionToClipboard({
+      stemSourceEl: exCardRef.current,
+      metaBadges,
+      hasOptions: false,
+      draftText,
+      symbolicLatex,
+      selfRatingLabel,
+      footerCaption: `${SITE_CONFIG.brandTitle} · ${activeEx.bookTitle} · ${activeEx.number}`,
+      fallbackFilename: `${SITE_CONFIG.appId}-tb-${activeEx.id}.png`,
+      forceDownload,
+    });
+
+    setShotBusy(false);
+    if (res.ok) {
+      setShotCopiedId(exId);
+      window.setTimeout(() => {
+        setShotCopiedId((prev) => (prev === exId ? null : prev));
+      }, 2200);
+    }
+    showToast(res.message);
   };
 
   if (loading) {
@@ -602,8 +657,8 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
         <div className="mock-layout" ref={cardTopRef}>
           {/* Left: Problem & Solution Stage */}
           <div className="mock-main">
-            <article className="role-card role-card--question tb-ex-card">
-              <div className="role-card__meta tb-ex-card__meta">
+            <article className="role-card role-card--question tb-ex-card" ref={exCardRef}>
+              <div className="role-card__meta tb-ex-card__meta" data-screenshot-exclude="true">
                 <div className="badge-row">
                   <span className="badge badge--ink num">
                     教材原题 · 第 {safeIndex + 1}/{filteredExercises.length} 题
@@ -645,6 +700,26 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                   <button
                     type="button"
                     className={
+                      shotCopiedId === activeEx.id
+                        ? 'btn btn--secondary btn--xs qshot-btn--copied'
+                        : 'btn btn--secondary btn--xs'
+                    }
+                    disabled={shotBusy}
+                    title="复制教材习题原图与我的作答草稿截图到剪贴板，不含原书解答；按住 Shift 点击可另存 PNG"
+                    onClick={(e) => void handleScreenshotExercise(e.shiftKey)}
+                  >
+                    {shotCopiedId === activeEx.id ? (
+                      <Check size={13} aria-hidden="true" />
+                    ) : (
+                      <Camera size={13} aria-hidden="true" />
+                    )}
+                    <span>
+                      {shotBusy ? '截图中…' : shotCopiedId === activeEx.id ? '已复制截图' : '截图题目'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={
                       progress.bookmarks[activeEx.id]
                         ? 'btn btn--secondary btn--xs'
                         : 'btn btn--ghost btn--xs'
@@ -663,7 +738,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
 
               <div className="tb-ex-card__heading">
                 <h2 className="tb-ex-card__title">{activeEx.number}</h2>
-                <span className="tb-ex-card__page num">
+                <span className="tb-ex-card__page num" data-screenshot-exclude="true">
                   原书第 {activeEx.page} 页 · 快捷键 ← / → 切题
                   {activeEx.hasSolution && activeEx.solutionPdfPath && activeEx.solutionClips
                     ? ' · Space 展开解答'
@@ -944,7 +1019,12 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
               {showSymbolic && (
                 <div className="tb-ex-symbolic">
                   <Suspense fallback={<div className="section-hint">正在载入本地公式输入板…</div>}>
-                    <SymbolicMathInput expectedHint="自由验算模式：直接输入推导表达式（本地 MathLive + Compute Engine）" />
+                    <SymbolicMathInput
+                      expectedHint="自由验算模式：直接输入推导表达式（本地 MathLive + Compute Engine）"
+                      onLatexChange={(val) => {
+                        symbolicLatexRef.current[activeEx.id] = val;
+                      }}
+                    />
                   </Suspense>
                 </div>
               )}
@@ -1105,6 +1185,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
           </aside>
         </div>
       )}
+      {toastMsg && <ToastNotice message={toastMsg} />}
     </div>
   );
 }
