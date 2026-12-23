@@ -76,6 +76,203 @@ const EXCLUDE_SELECTORS = [
   '.btn-group[data-screenshot-actions="true"]',
 ];
 
+// Session-wide font asset cache so woff2 binaries are converted to data URLs at most once per tab
+const fontUrlDataCache = new Map<string, Promise<string | null>>();
+
+interface ParsedFontFaceEntry {
+  family: string;
+  weight: string;
+  style: string;
+  unicodeRange: string;
+  preferredUrl: string;
+  preferredFormat: string;
+}
+
+let parsedFontFacesCache: ParsedFontFaceEntry[] | null = null;
+
+function normalizeFamilyName(raw: string): string {
+  return raw.replace(/^['"]+|['"]+$/g, '').trim();
+}
+
+function pickSinglePreferredFontSrc(
+  srcValue: string,
+  baseUrl: string,
+): { url: string; format: string } | null {
+  const candidates: Array<{ url: string; format: string }> = [];
+  const re = /url\((['"]?)([^'")]+)\1\)(?:\s*format\((['"]?)([^'")]+)\3\))?/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(srcValue)) !== null) {
+    const rawUrl = m[2].trim();
+    if (!rawUrl) continue;
+    const isData = rawUrl.startsWith('data:');
+    let absUrl = rawUrl;
+    if (!isData) {
+      try {
+        absUrl = new URL(rawUrl, baseUrl).href;
+      } catch {
+        continue;
+      }
+    }
+    const fmt = (m[4] || '').toLowerCase();
+    const ext = isData ? '' : absUrl.split('?')[0].split('.').pop()?.toLowerCase() ?? '';
+    const format =
+      fmt ||
+      (rawUrl.includes('woff2') || ext === 'woff2'
+        ? 'woff2'
+        : rawUrl.includes('woff') || ext === 'woff'
+          ? 'woff'
+          : ext === 'ttf'
+            ? 'truetype'
+            : '');
+    candidates.push({ url: absUrl, format });
+  }
+  if (candidates.length === 0) return null;
+  // Strictly prefer a single compact woff2; fall back to woff only when no woff2 exists; never download .ttf alongside woff2
+  const woff2 = candidates.find((c) => c.format === 'woff2' || c.url.includes('.woff2'));
+  if (woff2) return { url: woff2.url, format: 'woff2' };
+  const woff = candidates.find((c) => c.format === 'woff' || c.url.includes('.woff'));
+  if (woff) return { url: woff.url, format: 'woff' };
+  return candidates[0];
+}
+
+function collectFontFaceEntries(): ParsedFontFaceEntry[] {
+  if (parsedFontFacesCache) return parsedFontFacesCache;
+  const entries: ParsedFontFaceEntry[] = [];
+  const seen = new Set<string>();
+
+  const walkRules = (rules: CSSRuleList, baseUrl: string) => {
+    for (let i = 0; i < rules.length; i += 1) {
+      const rule = rules[i];
+      if (rule instanceof CSSFontFaceRule) {
+        const famRaw = rule.style.getPropertyValue('font-family');
+        const family = normalizeFamilyName(famRaw);
+        // Skip the 98-slice display font ZCOOL KuaiLe (headings inside .qshot-stage use var(--font-sans))
+        if (!family || family === 'ZCOOL KuaiLe') continue;
+        const src = rule.style.getPropertyValue('src');
+        if (!src || !src.includes('url(')) continue;
+        const picked = pickSinglePreferredFontSrc(src, baseUrl);
+        if (!picked) continue;
+        const weight = rule.style.getPropertyValue('font-weight') || '400';
+        const style = rule.style.getPropertyValue('font-style') || 'normal';
+        const unicodeRange = rule.style.getPropertyValue('unicode-range') || '';
+        const key = `${family}|${weight}|${style}|${picked.url}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        entries.push({
+          family,
+          weight,
+          style,
+          unicodeRange,
+          preferredUrl: picked.url,
+          preferredFormat: picked.format,
+        });
+      } else if ('cssRules' in rule && (rule as CSSGroupingRule).cssRules) {
+        walkRules((rule as CSSGroupingRule).cssRules, baseUrl);
+      }
+    }
+  };
+
+  for (let i = 0; i < document.styleSheets.length; i += 1) {
+    const sheet = document.styleSheets[i];
+    try {
+      if (!sheet.cssRules?.length) continue;
+      walkRules(sheet.cssRules, sheet.href || document.baseURI);
+    } catch {
+      // Ignore cross-origin sheets if any exist
+    }
+  }
+
+  parsedFontFacesCache = entries;
+  return entries;
+}
+
+function fetchFontAsDataUrl(url: string): Promise<string | null> {
+  if (url.startsWith('data:')) return Promise.resolve(url);
+  const cached = fontUrlDataCache.get(url);
+  if (cached) return cached;
+
+  const promise = (async () => {
+    try {
+      const resp = await fetch(url, {
+        mode: 'same-origin',
+        credentials: 'same-origin',
+        cache: 'force-cache',
+      });
+      if (!resp.ok) return null;
+      const blob = await resp.blob();
+      return await new Promise<string | null>((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return null;
+    }
+  })();
+
+  fontUrlDataCache.set(url, promise);
+  return promise;
+}
+
+function collectUsedFontFamilies(stageEl: HTMLElement): Set<string> {
+  const used = new Set<string>();
+  const addFamiliesFromString = (ff: string) => {
+    for (const part of ff.split(',')) {
+      const clean = normalizeFamilyName(part);
+      if (clean && clean !== 'ZCOOL KuaiLe') used.add(clean);
+    }
+  };
+
+  // Sample root stage + key text/math nodes (fast, avoids walking thousands of identical spans)
+  addFamiliesFromString(window.getComputedStyle(stageEl).fontFamily);
+  const sampleNodes = stageEl.querySelectorAll(
+    'p, h1, h2, h3, strong, em, code, pre, .badge, .option-card__bubble, .option-card__text, .qshot-draft-text, .verbatim-mark, .katex, .katex span',
+  );
+  const limit = Math.min(sampleNodes.length, 600);
+  for (let i = 0; i < limit; i += 1) {
+    addFamiliesFromString(window.getComputedStyle(sampleNodes[i]).fontFamily);
+  }
+
+  // Also include any KaTeX font faces already loaded by the browser when math is present
+  if (stageEl.querySelector('.katex') && document.fonts) {
+    document.fonts.forEach((ff) => {
+      if (ff.status === 'loaded') {
+        const fam = normalizeFamilyName(ff.family);
+        if (fam.startsWith('KaTeX_')) used.add(fam);
+      }
+    });
+    used.add('KaTeX_Main');
+    used.add('KaTeX_Math');
+    used.add('KaTeX_Size1');
+    used.add('KaTeX_Size2');
+    used.add('KaTeX_Size3');
+    used.add('KaTeX_Size4');
+  }
+
+  return used;
+}
+
+async function buildFastEmbeddedFontCss(stageEl: HTMLElement): Promise<string> {
+  const allEntries = collectFontFaceEntries();
+  if (allEntries.length === 0) return '';
+  const usedFamilies = collectUsedFontFamilies(stageEl);
+  const needed = allEntries.filter((e) => usedFamilies.has(e.family));
+  if (needed.length === 0) return '';
+
+  const rules = await Promise.all(
+    needed.map(async (entry) => {
+      const dataUrl = await fetchFontAsDataUrl(entry.preferredUrl);
+      if (!dataUrl) return '';
+      const fmtPart = entry.preferredFormat ? ` format("${entry.preferredFormat}")` : '';
+      const rangePart = entry.unicodeRange ? ` unicode-range: ${entry.unicodeRange};` : '';
+      return `@font-face { font-family: "${entry.family}"; font-style: ${entry.style}; font-weight: ${entry.weight}; src: url("${dataUrl}")${fmtPart};${rangePart} }`;
+    }),
+  );
+
+  return rules.filter(Boolean).join('\n');
+}
+
 interface CanvasSnapshot {
   dataUrl: string;
   cssWidth: number;
@@ -99,14 +296,45 @@ function snapshotCanvases(root: HTMLElement): Array<CanvasSnapshot | null> {
   });
 }
 
+function snapshotLoadedImages(root: HTMLElement): Array<string | null> {
+  const imgs = Array.from(root.querySelectorAll('img'));
+  return imgs.map((img) => {
+    try {
+      if (!img.complete || img.naturalWidth === 0 || img.naturalHeight === 0) return null;
+      if (img.src.startsWith('data:')) return img.src;
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext('2d');
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0);
+      return c.toDataURL('image/png');
+    } catch {
+      return null;
+    }
+  });
+}
+
 function cloneSubtreeForScreenshot(source: HTMLElement): HTMLElement {
-  const snaps = snapshotCanvases(source);
+  const canvasSnaps = snapshotCanvases(source);
+  const imgSnaps = snapshotLoadedImages(source);
   const clone = source.cloneNode(true) as HTMLElement;
+
+  // Inline already-decoded images synchronously so modern-screenshot makes 0 extra network requests
+  const clonedImgs = Array.from(clone.querySelectorAll('img'));
+  clonedImgs.forEach((clonedImg, idx) => {
+    const dataUrl = imgSnaps[idx];
+    if (dataUrl) {
+      clonedImg.src = dataUrl;
+      clonedImg.removeAttribute('srcset');
+      clonedImg.loading = 'eager';
+    }
+  });
 
   // Replace cloned empty canvases with crisp PNG snapshots before filtering
   const clonedCanvases = Array.from(clone.querySelectorAll('canvas'));
   clonedCanvases.forEach((clonedCanvas, idx) => {
-    const snap = snaps[idx];
+    const snap = canvasSnaps[idx];
     if (!snap) return;
     const img = document.createElement('img');
     img.src = snap.dataUrl;
@@ -422,11 +650,15 @@ export async function captureQuestionToClipboard(
         await document.fonts.ready;
       }
       await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
-      const { domToBlob } = await import('modern-screenshot');
+      const [{ domToBlob }, embeddedFontCss] = await Promise.all([
+        import('modern-screenshot'),
+        buildFastEmbeddedFontCss(stageEl),
+      ]);
       const blob = await domToBlob(stageEl, {
         scale: 2,
         type: 'image/png',
         backgroundColor: bgColor,
+        font: embeddedFontCss ? { cssText: embeddedFontCss } : false,
         features: {
           copyScrollbar: false,
           removeControlCharacter: true,
