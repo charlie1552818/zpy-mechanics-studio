@@ -9619,6 +9619,16 @@ strong .katex {
 .qshot-stem .crossref-embed-box {
   margin-top: 12px;
 }
+.qshot-stage .crossref-item__bar {
+  display: block;
+  height: auto;
+}
+.qshot-stage .crossref-item__toggle {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  row-gap: 4px;
+}
 .qshot-canvas-img {
   border-radius: 2px;
 }
