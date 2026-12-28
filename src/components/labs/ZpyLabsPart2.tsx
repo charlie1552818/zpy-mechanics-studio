@@ -3797,6 +3797,621 @@ function ImpactFactorLab({ onJumpToExam }: LabWidgetProps) {
 }
 
 /* ============================================================================
+ * 8. zpy-combined-loading: 弯扭组合变形危险点应力状态与第三/第四强度理论校核
+ * ============================================================================ */
+
+function CombinedLoadingLab({ onJumpToExam }: LabWidgetProps) {
+  const [M, setM] = useState(1.8); // kN·m
+  const [T, setT] = useState(1.6); // kN·m
+  const [D, setD] = useState(60); // mm
+  const [alpha, setAlpha] = useState(0); // d / D
+  const [sigmaAllow, setSigmaAllow] = useState(160); // MPa
+
+  const handleReset = () => {
+    setM(1.8);
+    setT(1.6);
+    setD(60);
+    setAlpha(0);
+    setSigmaAllow(160);
+  };
+
+  const alpha2 = alpha * alpha;
+  const alpha4 = alpha2 * alpha2;
+  const dInner = alpha * D;
+  const Iz = (Math.PI * Math.pow(D, 4) * (1 - alpha4)) / 64; // mm^4
+  const Ip = 2 * Iz; // mm^4
+  const Wz = Iz / (D / 2); // mm^3
+  const Wp = Ip / (D / 2); // mm^3
+
+  // Critical outer-fiber point A (y = D/2, r = D/2)
+  const sigma = (M * 1e6) / Wz; // MPa
+  const tau = (T * 1e6) / Wp; // MPa
+  const Mr3 = Math.sqrt(M * M + T * T);
+  const Mr4 = Math.sqrt(M * M + 0.75 * T * T);
+  const sigmaR3 = Math.sqrt(sigma * sigma + 4 * tau * tau);
+  const sigmaR4 = Math.sqrt(sigma * sigma + 3 * tau * tau);
+
+  const safeR3 = sigmaR3 <= sigmaAllow;
+  const safeR4 = sigmaR4 <= sigmaAllow;
+  const diffPct = sigmaR4 > 1e-6 ? ((sigmaR3 - sigmaR4) / sigmaR4) * 100 : 0;
+
+  // Mass efficiency of hollow shaft relative to solid shaft of same outer diameter D
+  const massSavedPct = alpha2 * 100;
+  const modulusRetainedPct = (1 - alpha4) * 100;
+  const specificStrengthGain = 1 + alpha2; // (1 - alpha^4) / (1 - alpha^2)
+
+  const W = 640;
+  const H = 324;
+
+  // Right-top safety envelope in (sigma, tau) plane
+  const env = useMemo(() => {
+    const gx0 = 376;
+    const gx1 = 618;
+    const gyTop = 44;
+    const gyBot = 186;
+    const sMax = Math.max(sigmaAllow * 1.32, sigma * 1.15, sigmaR3 * 1.08, 120);
+    const tMax = Math.max(sigmaAllow * 0.82, tau * 1.25, 80);
+
+    const mapSX = (sv: number) => gx0 + (clamp(sv, 0, sMax) / sMax) * (gx1 - gx0);
+    const mapTY = (tv: number) => gyBot - (clamp(tv, 0, tMax) / tMax) * (gyBot - gyTop);
+
+    const vmPts: string[] = [];
+    const trPts: string[] = [];
+    const steps = 64;
+    for (let i = 0; i <= steps; i += 1) {
+      const phi = (Math.PI / 2) * (i / steps);
+      const sVal = sigmaAllow * Math.cos(phi);
+      const tVM = (sigmaAllow / Math.sqrt(3)) * Math.sin(phi);
+      const tTR = (sigmaAllow / 2) * Math.sin(phi);
+      vmPts.push(`${mapSX(sVal).toFixed(1)},${mapTY(tVM).toFixed(1)}`);
+      trPts.push(`${mapSX(sVal).toFixed(1)},${mapTY(tTR).toFixed(1)}`);
+    }
+
+    // Closed band polygon between von Mises (outer) and Tresca (inner)
+    const bandPoly = [...vmPts, ...[...trPts].reverse()].join(' ');
+
+    return { gx0, gx1, gyTop, gyBot, sMax, tMax, mapSX, mapTY, vmLine: vmPts.join(' '), trLine: trPts.join(' '), bandPoly };
+  }, [sigmaAllow, sigma, tau, sigmaR3]);
+
+  // Cross-section geometry (left-top-right)
+  const csCx = 258;
+  const csCy = 104;
+  const rOuterPx = 22 + ((D - 40) / 60) * 18; // 22..40 px
+  const rInnerPx = alpha * rOuterPx;
+
+  // Stress comparison bar chart (right-bottom)
+  const barX0 = 408;
+  const barWMax = 204;
+  const barScaleMax = Math.max(sigmaAllow * 1.35, sigmaR3 * 1.12, 100);
+  const mapBarW = (val: number) => (clamp(val, 0, barScaleMax) / barScaleMax) * barWMax;
+  const allowLineX = barX0 + mapBarW(sigmaAllow);
+
+  const statusText =
+    safeR3 && safeR4
+      ? '第三与第四强度理论均满足许用条件'
+      : !safeR3 && safeR4
+        ? '处于第三理论超限且第四理论安全区间，体现最大切应力准则更保守'
+        : '第三与第四强度理论均超过许用应力，需要增大直径或降低荷载';
+
+  const stateSummary = `外缘危险点 A：σ=${fmt(sigma, 1)} MPa · τ=${fmt(tau, 1)} MPa | σ_r3=${fmt(sigmaR3, 1)} MPa · σ_r4=${fmt(sigmaR4, 1)} MPa（相差 ${fmt(diffPct, 1)}%）| 许用 [σ]=${sigmaAllow} MPa · ${statusText}`;
+
+  const sArrowLen = clamp((sigma / Math.max(sigmaAllow, 1)) * 26, 8, 28);
+  const tArrowLen = clamp((tau / Math.max(sigmaAllow * 0.5, 1)) * 22, 6, 22);
+
+  return (
+    <LabShell
+      labId="zpy-combined-loading"
+      title="弯扭组合变形危险点应力状态与第三/第四强度理论校核"
+      subtitle="调节圆轴弯矩 $M$、扭矩 $T$、外径 $D$ 与空心比 $\alpha = d/D$，联动查看外缘危险点 $A$ 应力微元、第三与第四强度理论许用包络线以及空心圆轴减重提效规律。"
+      moduleTag="模块 5 · 强度稳定"
+      examProblemId="zpy-w-14-mm"
+      onJumpToExam={onJumpToExam}
+      onReset={handleReset}
+      prediction={{
+        question:
+          '同一实心或空心圆轴同时承受弯矩 $M$ 与扭矩 $T$ 时，在第三强度理论 $\\sigma_{r3} = \\sqrt{\\sigma^2 + 4\\tau^2}$ 与第四强度理论 $\\sigma_{r4} = \\sqrt{\\sigma^2 + 3\\tau^2}$ 的比较中，两者的相对差异在以下哪种工况下达到最大？',
+        options: [
+          '纯弯曲工况（$T = 0, M > 0$），两者相差 $25\\%$',
+          '纯扭转工况（$M = 0, T > 0$），此时 $\\sigma_{r3}/\\sigma_{r4} = 2/\\sqrt{3} \\approx 1.155$，第三理论比第四理论高出约 $15.5\\%$',
+          '弯矩与扭矩相等（$M = T$）时相差最大，差值达到 $50\\%$',
+          '无论 $M$ 与 $T$ 比值如何，两种强度理论给出的相当应力始终完全相等',
+        ],
+        correctIndex: 1,
+        explanation:
+          '当 $T = 0$ 时 $\\sigma_{r3} = \\sigma_{r4} = \\sigma$，两者完全重合；随着切应力占比提高，比值 $\\sigma_{r3}/\\sigma_{r4} = \\sqrt{(\\sigma^2 + 4\\tau^2)/(\\sigma^2 + 3\\tau^2)}$ 单调递增，在纯扭转 $\\sigma = 0$ 时取最大值 $2/\\sqrt{3} \\approx 1.1547$，即第三强度理论最多比第四强度理论偏保守 $15.47\\%$。',
+      }}
+      experimentPrompt="第一步点击「第三超限 / 第四安全」预设，观察坐标点落入两条包络线之间的保守区间；随后把空心比 $\alpha = d/D$ 从 $0$ 调到 $0.70$，核对材料质量减少 $49\%$ 时截面模量仍保留 $76\%$ 的原因。"
+      stateSummary={stateSummary}
+      equations={[
+        `$W_z = \\frac{\\pi D^3}{32}(1 - \\alpha^4) = ${fmt(Wz / 1000, 2)}\\times 10^3\\,\\text{mm}^3,\\quad \\sigma = \\frac{M}{W_z} = ${fmt(sigma, 1)}\\,\\text{MPa},\\quad \\tau = \\frac{T}{2W_z} = ${fmt(tau, 1)}\\,\\text{MPa}$`,
+        `$\\sigma_{r3} = \\sqrt{\\sigma^2 + 4\\tau^2} = \\frac{\\sqrt{M^2 + T^2}}{W_z} = ${fmt(sigmaR3, 1)}\\,\\text{MPa},\\quad \\sigma_{r4} = \\sqrt{\\sigma^2 + 3\\tau^2} = \\frac{\\sqrt{M^2 + 0.75\\,T^2}}{W_z} = ${fmt(sigmaR4, 1)}\\,\\text{MPa}$`,
+        `$\\text{空心比 }\\alpha = \\frac{d}{D} = ${fmt(alpha, 2)}\\implies \\text{减重 }\\alpha^2 = ${fmt(massSavedPct, 1)}\\%,\\; \\text{保留模量 }(1 - \\alpha^4) = ${fmt(modulusRetainedPct, 1)}\\%,\\; \\text{单位质量比强度增益 }1 + \\alpha^2 = ${fmt(specificStrengthGain, 2)}\\times$`,
+      ]}
+      controls={
+        <>
+          <div style={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="btn btn--secondary btn--xs"
+              onClick={() => {
+                setM(1.6);
+                setT(2.6);
+                setD(60);
+                setAlpha(0);
+                setSigmaAllow(140);
+              }}
+            >
+              第三超限 / 第四安全区间
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--xs"
+              onClick={() => {
+                setM(0);
+                setT(2.8);
+                setD(60);
+                setAlpha(0);
+                setSigmaAllow(140);
+              }}
+            >
+              纯扭转最大差值 (+15.5%)
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary btn--xs"
+              onClick={() => {
+                setM(1.8);
+                setT(1.6);
+                setD(60);
+                setAlpha(0.7);
+                setSigmaAllow(160);
+              }}
+            >
+              空心圆轴减重对比 (α=0.70)
+            </button>
+          </div>
+
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>弯矩 M</span>
+              <span className="lab-slider__val">{fmt(M, 1)} kN·m</span>
+            </div>
+            <input type="range" min={0} max={4} step={0.1} value={M} onChange={(e) => setM(Number(e.target.value))} />
+          </label>
+
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>扭矩 T</span>
+              <span className="lab-slider__val">{fmt(T, 1)} kN·m</span>
+            </div>
+            <input type="range" min={0} max={4} step={0.1} value={T} onChange={(e) => setT(Number(e.target.value))} />
+          </label>
+
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>圆轴外径 D</span>
+              <span className="lab-slider__val">{D} mm</span>
+            </div>
+            <input type="range" min={40} max={100} step={2} value={D} onChange={(e) => setD(Number(e.target.value))} />
+          </label>
+
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>空心比 α = d / D</span>
+              <span className="lab-slider__val">
+                {fmt(alpha, 2)} (内径 {fmt(dInner, 1)} mm)
+              </span>
+            </div>
+            <input type="range" min={0} max={0.85} step={0.05} value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} />
+          </label>
+
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>材料许用应力 [σ]</span>
+              <span className="lab-slider__val">{sigmaAllow} MPa</span>
+            </div>
+            <input
+              type="range"
+              min={100}
+              max={240}
+              step={10}
+              value={sigmaAllow}
+              onChange={(e) => setSigmaAllow(Number(e.target.value))}
+            />
+          </label>
+        </>
+      }
+    >
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="弯扭组合圆轴危险点应力微元与第三第四强度理论校核图">
+        <defs>
+          <marker id="cmb-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill={PAL.blue} />
+          </marker>
+          <marker id="cmb-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill={PAL.terra} />
+          </marker>
+          <marker id="cmb-arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill={PAL.ink} />
+          </marker>
+        </defs>
+        <rect x={0} y={0} width={W} height={H} fill={PAL.paper} />
+
+        {/* ========= LEFT PANEL: 3D SHAFT + CROSS SECTION + ELEMENT A ========= */}
+        <text x={14} y={22} fontSize={12} fontWeight={700} fill={PAL.ink}>
+          弯扭圆轴三维示意、横截面应力与危险点 A
+        </text>
+
+        {/* 3D-style oblique circular/hollow shaft */}
+        <g>
+          {/* Fixed wall hatching at left */}
+          <rect x={16} y={56} width={10} height={88} fill="#E7E2D6" stroke={PAL.ink} strokeWidth={1.3} />
+          {[64, 76, 88, 100, 112, 124, 136].map((hy) => (
+            <line key={hy} x1={16} y1={hy} x2={26} y2={hy - 7} stroke={PAL.muted} strokeWidth={1} />
+          ))}
+
+          {/* Shaft body cylinder */}
+          <path
+            d={`M 26 ${100 - rOuterPx * 0.72} L 150 ${100 - rOuterPx * 0.72} A ${rOuterPx * 0.34} ${rOuterPx * 0.72} 0 0 1 150 ${100 + rOuterPx * 0.72} L 26 ${100 + rOuterPx * 0.72} Z`}
+            fill={PAL.tintBlue}
+            stroke={PAL.ink}
+            strokeWidth={1.7}
+          />
+          {/* Right endcap ellipse */}
+          <ellipse
+            cx={150}
+            cy={100}
+            rx={rOuterPx * 0.34}
+            ry={rOuterPx * 0.72}
+            fill="#EAE5DA"
+            stroke={PAL.ink}
+            strokeWidth={1.6}
+          />
+          {/* Hollow bore dashed lines + inner endcap ellipse when alpha > 0 */}
+          {alpha > 0.01 && (
+            <g>
+              <line
+                x1={26}
+                y1={100 - rInnerPx * 0.72}
+                x2={150}
+                y2={100 - rInnerPx * 0.72}
+                stroke={PAL.muted}
+                strokeWidth={1.1}
+                strokeDasharray="4 3"
+              />
+              <line
+                x1={26}
+                y1={100 + rInnerPx * 0.72}
+                x2={150}
+                y2={100 + rInnerPx * 0.72}
+                stroke={PAL.muted}
+                strokeWidth={1.1}
+                strokeDasharray="4 3"
+              />
+              <ellipse
+                cx={150}
+                cy={100}
+                rx={rInnerPx * 0.34}
+                ry={rInnerPx * 0.72}
+                fill={PAL.paper}
+                stroke={PAL.ink}
+                strokeWidth={1.2}
+              />
+            </g>
+          )}
+          {/* Centerline */}
+          <line x1={26} y1={100} x2={176} y2={100} stroke={PAL.muted} strokeDasharray="6 3 2 3" strokeWidth={1} />
+
+          {/* Bending moment M curved arrow at right */}
+          {M > 0.05 && (
+            <g>
+              <path
+                d={`M 164 ${100 - rOuterPx * 0.78 - 10} Q 186 100 164 ${100 + rOuterPx * 0.78 + 10}`}
+                fill="none"
+                stroke={PAL.blue}
+                strokeWidth={2.2}
+                markerEnd="url(#cmb-arr-b)"
+              />
+              <text x={182} y={76} fontSize={10.5} fontWeight={700} fill={PAL.blue}>
+                M={fmt(M, 1)}
+              </text>
+            </g>
+          )}
+
+          {/* Torque T wrap arrow around shaft */}
+          {T > 0.05 && (
+            <g>
+              <path
+                d={`M 114 ${100 - rOuterPx * 0.72 - 9} A ${rOuterPx * 0.45} ${rOuterPx * 0.85} 0 1 1 114 ${100 + rOuterPx * 0.72 + 9}`}
+                fill="none"
+                stroke={PAL.terra}
+                strokeWidth={2.1}
+                markerEnd="url(#cmb-arr-t)"
+              />
+              <text x={102} y={100 + rOuterPx * 0.72 + 23} fontSize={10.5} fontWeight={700} fill={PAL.terra}>
+                T={fmt(T, 1)}
+              </text>
+            </g>
+          )}
+
+          {/* Critical point A marker on top outer fiber */}
+          <circle cx={68} cy={100 - rOuterPx * 0.72} r={4.5} fill={PAL.terra} stroke={PAL.paper} strokeWidth={1.4} />
+          <text x={68} y={100 - rOuterPx * 0.72 - 9} fontSize={10.5} fontWeight={700} textAnchor="middle" fill={PAL.terra}>
+            危险点 A
+          </text>
+        </g>
+
+        {/* Cross-section stress overlay (right half of left panel) */}
+        <g>
+          {/* Outer circle */}
+          <circle cx={csCx} cy={csCy} r={rOuterPx} fill={PAL.tintBlue} stroke={PAL.ink} strokeWidth={1.8} />
+          {/* Inner hollow circle */}
+          {alpha > 0.01 && (
+            <circle cx={csCx} cy={csCy} r={rInnerPx} fill={PAL.paper} stroke={PAL.ink} strokeWidth={1.4} />
+          )}
+          {/* Neutral axis z */}
+          <line x1={csCx - rOuterPx - 12} y1={csCy} x2={csCx + rOuterPx + 12} y2={csCy} stroke={PAL.muted} strokeDasharray="3 2" />
+          <text x={csCx + rOuterPx + 14} y={csCy + 3} fontSize={9.5} fill={PAL.muted}>
+            z
+          </text>
+          {/* Torsional shear tangential arrows at 4 outer points */}
+          {T > 0.05 && (
+            <>
+              <line
+                x1={csCx - 8}
+                y1={csCy - rOuterPx - 5}
+                x2={csCx + 10}
+                y2={csCy - rOuterPx - 5}
+                stroke={PAL.terra}
+                strokeWidth={1.8}
+                markerEnd="url(#cmb-arr-t)"
+              />
+              <line
+                x1={csCx + 8}
+                y1={csCy + rOuterPx + 5}
+                x2={csCx - 10}
+                y2={csCy + rOuterPx + 5}
+                stroke={PAL.terra}
+                strokeWidth={1.8}
+                markerEnd="url(#cmb-arr-t)"
+              />
+            </>
+          )}
+          {/* Bending normal stress linear profile at right of section */}
+          {M > 0.05 && (() => {
+            const px = csCx + rOuterPx + 22;
+            const wSig = clamp((sigma / Math.max(sigmaAllow, 1)) * 18, 6, 20);
+            return (
+              <g>
+                <line x1={px} y1={csCy - rOuterPx} x2={px} y2={csCy + rOuterPx} stroke={PAL.ink} strokeWidth={1.1} />
+                <polygon
+                  points={`${px},${csCy - rOuterPx} ${px + wSig},${csCy - rOuterPx} ${px},${csCy} ${px - wSig},${csCy + rOuterPx} ${px},${csCy + rOuterPx}`}
+                  fill={PAL.tintBlue}
+                  stroke={PAL.blue}
+                  strokeWidth={1.3}
+                />
+                <text x={px + 2} y={csCy - rOuterPx - 6} fontSize={9} fontWeight={700} fill={PAL.blue}>
+                  +σ
+                </text>
+              </g>
+            );
+          })()}
+
+          {/* Critical point A on top of cross-section */}
+          <circle cx={csCx} cy={csCy - rOuterPx} r={4.2} fill={PAL.terra} stroke={PAL.paper} strokeWidth={1.3} />
+          <text x={csCx - 14} y={csCy - rOuterPx - 6} fontSize={10} fontWeight={700} fill={PAL.terra}>
+            A
+          </text>
+          <text x={csCx} y={162} fontSize={9.5} textAnchor="middle" fill={PAL.muted}>
+            横截面 (α = {fmt(alpha, 2)})
+          </text>
+        </g>
+
+        {/* Bottom-left: Stress element at critical point A */}
+        <g transform="translate(88, 244)">
+          <text x={0} y={-50} fontSize={10.5} fontWeight={700} textAnchor="middle" fill={PAL.ink}>
+            危险点 A 平面应力微元
+          </text>
+          <rect x={-24} y={-24} width={48} height={48} fill="#F2EFE8" stroke={PAL.ink} strokeWidth={1.8} />
+          {/* Bending normal stress sigma along x */}
+          {sigma > 0.5 && (
+            <>
+              <line x1={26} y1={0} x2={26 + sArrowLen} y2={0} stroke={PAL.blue} strokeWidth={2.2} markerEnd="url(#cmb-arr-b)" />
+              <line x1={-26} y1={0} x2={-26 - sArrowLen} y2={0} stroke={PAL.blue} strokeWidth={2.2} markerEnd="url(#cmb-arr-b)" />
+              <text x={28 + sArrowLen} y={-5} fontSize={9.5} fontWeight={700} fill={PAL.blue}>
+                σ
+              </text>
+            </>
+          )}
+          {/* Torsional shear tau on 4 faces */}
+          {tau > 0.5 && (
+            <>
+              <line x1={30} y1={tArrowLen * 0.7} x2={30} y2={-tArrowLen * 0.7} stroke={PAL.terra} strokeWidth={1.7} markerEnd="url(#cmb-arr-t)" />
+              <line x1={-30} y1={-tArrowLen * 0.7} x2={-30} y2={tArrowLen * 0.7} stroke={PAL.terra} strokeWidth={1.7} markerEnd="url(#cmb-arr-t)" />
+              <line x1={-tArrowLen * 0.7} y1={-30} x2={tArrowLen * 0.7} y2={-30} stroke={PAL.terra} strokeWidth={1.7} markerEnd="url(#cmb-arr-t)" />
+              <line x1={tArrowLen * 0.7} y1={30} x2={-tArrowLen * 0.7} y2={30} stroke={PAL.terra} strokeWidth={1.7} markerEnd="url(#cmb-arr-t)" />
+              <text x={0} y={-35} fontSize={9.5} fontWeight={700} textAnchor="middle" fill={PAL.terra}>
+                τ = {fmt(tau, 1)}
+              </text>
+            </>
+          )}
+          <text x={0} y={50} fontSize={9.5} fontWeight={600} textAnchor="middle" fill={PAL.ink}>
+            σ={fmt(sigma, 1)} · τ={fmt(tau, 1)} MPa
+          </text>
+        </g>
+
+        {/* Bottom-middle: Hollow-shaft mass efficiency card */}
+        <g transform="translate(174, 188)">
+          <rect x={0} y={0} width={154} height={116} rx={4} fill="#F2EFE8" stroke={PAL.grid} />
+          <text x={10} y={18} fontSize={10.5} fontWeight={700} fill={PAL.ink}>
+            空心圆轴轻量化效率
+          </text>
+          <text x={10} y={37} fontSize={9.5} fill={PAL.muted}>
+            空心比 α = d / D：
+          </text>
+          <text x={144} y={37} fontSize={10} fontWeight={700} textAnchor="end" fill={PAL.ink}>
+            {fmt(alpha, 2)}
+          </text>
+          <text x={10} y={56} fontSize={9.5} fill={PAL.muted}>
+            截面减重 α²：
+          </text>
+          <text x={144} y={56} fontSize={10} fontWeight={700} textAnchor="end" fill={PAL.green}>
+            −{fmt(massSavedPct, 1)}%
+          </text>
+          <text x={10} y={75} fontSize={9.5} fill={PAL.muted}>
+            模量保留 1−α⁴：
+          </text>
+          <text x={144} y={75} fontSize={10} fontWeight={700} textAnchor="end" fill={PAL.blue}>
+            {fmt(modulusRetainedPct, 1)}%
+          </text>
+          <line x1={10} y1={85} x2={144} y2={85} stroke={PAL.grid} />
+          <text x={10} y={102} fontSize={9.5} fontWeight={700} fill={PAL.terra}>
+            比强度增益 1+α²：
+          </text>
+          <text x={144} y={102} fontSize={11} fontWeight={700} textAnchor="end" fill={PAL.terra}>
+            {fmt(specificStrengthGain, 2)}×
+          </text>
+        </g>
+
+        {/* Vertical divider */}
+        <line x1={342} y1={14} x2={342} y2={H - 14} stroke={PAL.grid} />
+
+        {/* ========= RIGHT TOP: (sigma, tau) SAFETY ENVELOPE ========= */}
+        <text x={356} y={22} fontSize={12} fontWeight={700} fill={PAL.ink}>
+          Tresca 与 von Mises 许用应力包络线
+        </text>
+
+        {/* Conservative wedge shading between Tresca and von Mises */}
+        <polygon points={env.bandPoly} fill={PAL.tintTerra} />
+
+        {/* Axes */}
+        <line x1={env.gx0} y1={env.gyTop} x2={env.gx0} y2={env.gyBot} stroke={PAL.ink} strokeWidth={1.3} />
+        <line x1={env.gx0} y1={env.gyBot} x2={env.gx1} y2={env.gyBot} stroke={PAL.ink} strokeWidth={1.3} markerEnd="url(#cmb-arr-k)" />
+        <text x={env.gx1} y={env.gyBot + 14} fontSize={9.5} fontWeight={700} textAnchor="end" fill={PAL.ink}>
+          正应力 σ (MPa)
+        </text>
+        <text x={env.gx0 - 4} y={env.gyTop - 6} fontSize={9.5} fontWeight={700} fill={PAL.ink}>
+          切应力 τ
+        </text>
+
+        {/* Axis reference ticks at [sigma], [sigma]/2, [sigma]/sqrt(3) */}
+        <line
+          x1={env.mapSX(sigmaAllow)}
+          y1={env.gyBot - 4}
+          x2={env.mapSX(sigmaAllow)}
+          y2={env.gyBot + 4}
+          stroke={PAL.ink}
+          strokeWidth={1.2}
+        />
+        <text x={env.mapSX(sigmaAllow)} y={env.gyBot + 14} fontSize={9} textAnchor="middle" fill={PAL.muted}>
+          [σ]={sigmaAllow}
+        </text>
+        <text x={env.gx0 - 5} y={env.mapTY(sigmaAllow / 2) + 3} fontSize={8.5} textAnchor="end" fill={PAL.terra}>
+          0.5[σ]
+        </text>
+        <text x={env.gx0 - 5} y={env.mapTY(sigmaAllow / Math.sqrt(3)) + 3} fontSize={8.5} textAnchor="end" fill={PAL.green}>
+          0.58[σ]
+        </text>
+
+        {/* Envelope curves */}
+        <polyline points={env.vmLine} fill="none" stroke={PAL.green} strokeWidth={2.3} />
+        <polyline points={env.trLine} fill="none" stroke={PAL.terra} strokeWidth={2} strokeDasharray="5 3" />
+
+        {/* Operating point ray and dot */}
+        <line
+          x1={env.gx0}
+          y1={env.gyBot}
+          x2={env.mapSX(sigma)}
+          y2={env.mapTY(tau)}
+          stroke={PAL.blue}
+          strokeWidth={1.5}
+          strokeDasharray="3 2"
+        />
+        <circle
+          cx={env.mapSX(sigma)}
+          cy={env.mapTY(tau)}
+          r={5.2}
+          fill={safeR3 ? PAL.green : safeR4 ? PAL.blue : PAL.terra}
+          stroke={PAL.paper}
+          strokeWidth={1.6}
+        />
+
+        {/* Legend inside envelope panel */}
+        <g transform="translate(506, 42)">
+          <rect x={0} y={0} width={114} height={42} rx={3} fill={PAL.paper} stroke={PAL.grid} />
+          <line x1={8} y1={14} x2={26} y2={14} stroke={PAL.green} strokeWidth={2.2} />
+          <text x={32} y={17} fontSize={9} fontWeight={700} fill={PAL.green}>
+            第四理论 σ_r4
+          </text>
+          <line x1={8} y1={30} x2={26} y2={30} stroke={PAL.terra} strokeWidth={2} strokeDasharray="4 2" />
+          <text x={32} y={33} fontSize={9} fontWeight={700} fill={PAL.terra}>
+            第三理论 σ_r3
+          </text>
+        </g>
+
+        {/* ========= RIGHT BOTTOM: EQUIVALENT STRESS BAR COMPARISON ========= */}
+        <text x={356} y={222} fontSize={11} fontWeight={700} fill={PAL.ink}>
+          相当应力实时校核对比（竖线为 [σ] = {sigmaAllow} MPa）
+        </text>
+
+        {/* Allowable threshold vertical line */}
+        <line x1={allowLineX} y1={232} x2={allowLineX} y2={306} stroke={PAL.ink} strokeWidth={1.5} strokeDasharray="4 2" />
+
+        {/* Bar 1: sigma */}
+        <text x={402} y={248} fontSize={9.5} fontWeight={700} textAnchor="end" fill={PAL.blue}>
+          弯曲 σ
+        </text>
+        <rect x={barX0} y={237} width={Math.max(2, mapBarW(sigma))} height={14} fill={PAL.blue} opacity={0.82} />
+        <text x={barX0 + Math.max(2, mapBarW(sigma)) + 5} y={248} fontSize={9.5} fontWeight={600} fill={PAL.blue}>
+          {fmt(sigma, 1)}
+        </text>
+
+        {/* Bar 2: sigma_r4 (von Mises) */}
+        <text x={402} y={272} fontSize={9.5} fontWeight={700} textAnchor="end" fill={PAL.green}>
+          第四 σ_r4
+        </text>
+        <rect
+          x={barX0}
+          y={261}
+          width={Math.max(2, mapBarW(sigmaR4))}
+          height={14}
+          fill={safeR4 ? PAL.green : PAL.terra}
+          opacity={0.88}
+        />
+        <text
+          x={barX0 + Math.max(2, mapBarW(sigmaR4)) + 5}
+          y={272}
+          fontSize={9.5}
+          fontWeight={700}
+          fill={safeR4 ? PAL.green : PAL.terra}
+        >
+          {fmt(sigmaR4, 1)} {safeR4 ? '✓' : '超限'}
+        </text>
+
+        {/* Bar 3: sigma_r3 (Tresca) */}
+        <text x={402} y={296} fontSize={9.5} fontWeight={700} textAnchor="end" fill={PAL.terra}>
+          第三 σ_r3
+        </text>
+        <rect
+          x={barX0}
+          y={285}
+          width={Math.max(2, mapBarW(sigmaR3))}
+          height={14}
+          fill={PAL.terra}
+          opacity={safeR3 ? 0.72 : 0.96}
+        />
+        <text x={barX0 + Math.max(2, mapBarW(sigmaR3)) + 5} y={296} fontSize={9.5} fontWeight={700} fill={PAL.terra}>
+          {fmt(sigmaR3, 1)} {safeR3 ? '✓' : '超限'}
+        </text>
+
+        <text x={490} y={317} fontSize={9} textAnchor="middle" fill={PAL.muted}>
+          相当弯矩：M_r3 = {fmt(Mr3, 2)} kN·m · M_r4 = {fmt(Mr4, 2)} kN·m
+        </text>
+      </svg>
+    </LabShell>
+  );
+}
+
+/* ============================================================================
  * Registry export for Modules 4–6
  * ============================================================================ */
 
@@ -3804,6 +4419,7 @@ export const ZPY_LABS_PART2: Record<string, ComponentType<LabWidgetProps>> = {
   'zpy-shear-moment': ShearMomentLab,
   'zpy-torsion-deflection': TorsionDeflectionLab,
   'zpy-mohr': MohrCircleLab,
+  'zpy-combined-loading': CombinedLoadingLab,
   'zpy-buckling': EulerBucklingLab,
   'zpy-castigliano': CastiglianoGraphLab,
   'zpy-wheatstone': WheatstoneBridgeLab,

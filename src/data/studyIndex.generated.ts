@@ -41,7 +41,7 @@ export const STUDY_INDEX: StudyIndex = {
       },
       {
         "name": "官方推荐计算器",
-        "detail": "卡西欧 FX-999CN CW（严禁编程/记忆功能）"
+        "detail": "卡西欧 FX-999CN CW（禁用编程/记忆功能）"
       },
       {
         "name": "团体赛三大赛道",

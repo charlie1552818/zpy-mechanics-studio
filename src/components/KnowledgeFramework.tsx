@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   BookMarked,
   BookOpen,
+  Box,
   ChevronDown,
   ClipboardCheck,
   Clock,
@@ -45,6 +46,7 @@ import { stripMarkdownPlain } from '../utils/markdownPlain';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
 import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
 import { LAB_CATALOG } from './labs/labCatalog';
+import { THREE_LAB_IDS } from './labs/threeSceneRegistry';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { BilingualGlossaryModal } from './BilingualGlossaryModal';
 import { YauTrackHeroBar } from './YauTrackSwitcher';
@@ -853,18 +855,24 @@ export function KnowledgeFramework({
       </section>
 
       {/* Section 1.5: Interactive Physics & Mechanics Labs Launcher */}
-      <section id="interactive-labs-section" className="fw-section no-print" aria-label="交互物理实验台">
+      <section id="interactive-labs-section" className="fw-section no-print" aria-label="交互力学实验台">
         <div className="fw-section__head">
           <div>
             <h2 className="fw-section__title">
               <FlaskConical size={18} style={{ display: 'inline', verticalAlign: '-3px', marginRight: '6px' }} aria-hidden="true" />
-              交互物理实验台（先预测 → 拖拽验证 → 一句话解释）
+              交互力学实验台 · 3D WebGL 与 2D 定量剖面
             </h2>
             <p className="fw-section__sub">
-              全部 {LAB_CATALOG.length} 个自研本地矢量/数值实验台（零外部 CDN），覆盖 6 大核心模块高频误区，支持一键跳转配套真题。
+              全部 {LAB_CATALOG.length} 个本地自研交互实验台，其中 {THREE_LAB_IDS.size} 个内置 Three.js 实时 3D WebGL 实景与二维剖面双视切换，覆盖六大模块高频误区并可一键跳转对应真题。
             </p>
           </div>
-          <span className="badge badge--accent num">{LAB_CATALOG.length} 个交互实验</span>
+          <div className="badge-row">
+            <span className="badge badge--3d num">
+              <Box size={11} aria-hidden="true" />
+              <span>{THREE_LAB_IDS.size} 个 3D WebGL</span>
+            </span>
+            <span className="badge badge--accent num">{LAB_CATALOG.length} 个交互实验</span>
+          </div>
         </div>
 
         <ScrollStrip role="tablist" ariaLabel="按模块筛选交互实验" className="fw-strip">
@@ -911,6 +919,11 @@ export function KnowledgeFramework({
               >
                 <span className="lab-launcher-btn__title">
                   <RichInline text={lab.title} />
+                  {THREE_LAB_IDS.has(lab.id) && (
+                    <span className="badge badge--3d badge--xs" style={{ marginLeft: '6px', verticalAlign: '1px' }}>
+                      3D
+                    </span>
+                  )}
                 </span>
                 <span className="lab-launcher-btn__meta">
                   {lab.moduleLabel} · 针对误区：<RichInline text={lab.misconception} />

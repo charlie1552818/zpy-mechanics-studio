@@ -8,6 +8,7 @@ import {
   Award,
   Bookmark,
   BookOpen,
+  Box,
   Calculator,
   Camera,
   Check,
@@ -101,6 +102,7 @@ import { CrossSiteSupportPanel } from './CrossSiteBridgeUi';
 import { getCrossSiteLinksForMockQuestion } from '../data/crossSiteLinks';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
+import { THREE_LAB_IDS } from './labs/threeSceneRegistry';
 import {
   CONFIDENCE_META,
   appendConfidenceLog,
@@ -688,6 +690,7 @@ export function MockExamBank({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const quizAreaRef = useRef<HTMLDivElement | null>(null);
+  const labSectionRef = useRef<HTMLDivElement | null>(null);
   const stemCardRef = useRef<HTMLDivElement | null>(null);
   const errataCardRef = useRef<HTMLDivElement | null>(null);
   const optionListRef = useRef<HTMLDivElement | null>(null);
@@ -3671,6 +3674,38 @@ export function MockExamBank({
                       )}
                     </div>
                     <div className="btn-group">
+                      {currentQ.diagramType && LAB_META_BY_ID[currentQ.diagramType] && (
+                        <button
+                          type="button"
+                          className={
+                            openLabMap[currentQ.dedupeKey]
+                              ? 'btn btn--primary btn--xs'
+                              : 'btn btn--secondary btn--xs'
+                          }
+                          title={`打开配套${THREE_LAB_IDS.has(currentQ.diagramType) ? ' 3D WebGL 交互' : '交互'}可视化实验：${LAB_META_BY_ID[currentQ.diagramType].title}`}
+                          onClick={() => {
+                            setOpenLabMap((m) => ({
+                              ...m,
+                              [currentQ.dedupeKey]: true,
+                            }));
+                            window.setTimeout(() => {
+                              labSectionRef.current?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'nearest',
+                              });
+                            }, 60);
+                          }}
+                        >
+                          {THREE_LAB_IDS.has(currentQ.diagramType) ? (
+                            <Box size={14} aria-hidden="true" />
+                          ) : (
+                            <FlaskConical size={14} aria-hidden="true" />
+                          )}
+                          <span>
+                            {THREE_LAB_IDS.has(currentQ.diagramType) ? '3D 交互图解' : '交互图解'}
+                          </span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         className={
@@ -4211,14 +4246,23 @@ export function MockExamBank({
                     );
                   })()}
 
-                  {/* Collapsible Matching Interactive Physics Lab */}
+                  {/* Collapsible Matching Interactive Lab (2D + 3D WebGL) */}
                   {currentQ.diagramType && LAB_META_BY_ID[currentQ.diagramType] && (
-                    <div>
+                    <div ref={labSectionRef}>
                       <div className="lab-inline-toggle">
-                        <span>
-                          <FlaskConical size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} aria-hidden="true" />
-                          <strong>配套交互物理实验：</strong>
+                        <span className="lab-inline-toggle__label">
+                          {THREE_LAB_IDS.has(currentQ.diagramType) ? (
+                            <Box size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} aria-hidden="true" />
+                          ) : (
+                            <FlaskConical size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }} aria-hidden="true" />
+                          )}
+                          <strong>配套交互力学实验：</strong>
                           <RichInline text={LAB_META_BY_ID[currentQ.diagramType].title} />
+                          {THREE_LAB_IDS.has(currentQ.diagramType) && (
+                            <span className="badge badge--3d badge--xs" style={{ marginLeft: '6px' }}>
+                              3D WebGL
+                            </span>
+                          )}
                         </span>
                         <button
                           type="button"
@@ -4235,7 +4279,11 @@ export function MockExamBank({
                             }))
                           }
                         >
-                          {openLabMap[currentQ.dedupeKey] ? '收起交互实验' : '展开预测与拖拽实验'}
+                          {openLabMap[currentQ.dedupeKey]
+                            ? '收起交互实验'
+                            : THREE_LAB_IDS.has(currentQ.diagramType)
+                              ? '展开 3D 实景与 2D 实验'
+                              : '展开预测与拖拽实验'}
                         </button>
                       </div>
                       {openLabMap[currentQ.dedupeKey] && (

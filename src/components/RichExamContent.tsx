@@ -234,7 +234,7 @@ export function RichInline({
       | { kind: 'math'; val: string; display: boolean }
     > = [];
     const re =
-      /==([^\n]+?)==|\$\$([^$]+)\$\$|\\\[([\s\S]+?)\\\]|\$([^$\n]+)\$|\\\(([^\n]+?)\\\)|\*\*([\s\S]+?)\*\*|`([^`\n]+)`|\*([^*\n]+)\*/g;
+      /\\\$|==([^\n]+?)==|\$\$([^$]+)\$\$|\\\[([\s\S]+?)\\\]|\$((?:\\.|[^$\\\n])+?)\$|\\\(([^\n]+?)\\\)|\*\*((?:\$(?:\\.|[^$\\\n])+\$|[^*]|(?:\*(?!\*)))+?)\*\*|`([^`\n]+)`|\*((?:\$(?:\\.|[^$\\\n])+\$|[^*\n])+?)\*/g;
     let last = 0;
     let m: RegExpExecArray | null;
 
@@ -242,7 +242,9 @@ export function RichInline({
       if (m.index > last) {
         out.push({ kind: 'text', val: prepared.slice(last, m.index) });
       }
-      if (m[1] !== undefined) {
+      if (m[0] === '\\$') {
+        out.push({ kind: 'text', val: '$' });
+      } else if (m[1] !== undefined) {
         out.push({ kind: 'mark', val: m[1] });
       } else if (m[2] !== undefined) {
         out.push({ kind: 'math', val: m[2], display: true });

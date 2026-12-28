@@ -477,7 +477,7 @@
       "score": "15分",
       "stemMarkdown": "### 第 3 题（15 分）\n\n由弹性薄片制成的弓形传感器如图 3(a) 所示，横截面是宽度为 $b$、厚度为 $h$ 的矩形；圆弧段 $\\widehat{DCH}$ 的圆心角为 $\\theta$、半径为 $R$，$h \\ll b \\ll R$；长度相等的平直段 $AD$ 和 $BH$ 分别与圆弧段相切，$L = 3R$；材料的弹性模量为 $E$。将预变形的传感器装卡（视为铰接）在构件待测两点之间，如图 3(b) 所示，$\\theta = 120^\\circ$，通过应变仪测量圆弧段截面 $P$、$Q$ 处的轴向应变，可计算得到 $AB$ 段的轴向变形 $\\Delta l$。\n\n![原卷图](figures/orig-zpy-15-q3.png)\n\n(1) 在采用工作片补偿法消除温度效应的情况下，请优化设计贴片方案并给出组桥方式（应变片宽度为 $b_1$，$\\frac{b}{2} < b_1 < b$，数量不超过 $4$ 片）；（4 分）\n\n(2) 根据 (1) 的贴片方案，利用应变仪读数 $\\varepsilon_r$ 计算 $\\Delta l$；（8 分）\n\n(3) 如图 3(c) 所示，将 $AD$ 和 $BH$ 段横截面折成圆弧状以提高传感器灵敏度，圆心角为 $\\beta$（弧度），图中横截面对 $z$ 轴的静矩和惯性矩分别为 $S_z = \\frac{b^2 h}{\\beta} - \\frac{2b^2 h}{\\beta^2}\\sin\\frac{\\beta}{2}$ 和 $I_z = \\frac{3r^3 h\\beta}{2} - 4r^3 h\\sin\\frac{\\beta}{2} + \\frac{r^3 h}{2}\\sin\\beta$，试给出最佳圆心角 $\\beta$ 满足的表达式。（3 分）",
       "options": [],
-      "answerMarkdown": "**参考解答与核心推导（国防科技大学赛题）：**\n\n**(1) 优化贴片方案与组桥方式（4 分）：**\n\n因 $\\frac{b}{2} < b_1 < b$，同一截面的外表面或内表面沿宽度 $b$ 仅能粘贴 $1$ 片应变片。$P$、$Q$ 两截面关于水平中线对称，在 $AB$ 轴向力 $F$ 作用下具有相同的弯矩与轴力：外表面应变 $\\varepsilon_1 = \\varepsilon_3 = +\\varepsilon_M + \\varepsilon_N + \\varepsilon_T$，内表面应变 $\\varepsilon_2 = \\varepsilon_4 = -\\varepsilon_M + \\varepsilon_N + \\varepsilon_T$。\n- **最优贴片方案（4 片）**：在截面 $P$ 的外表面、内表面各沿圆弧切向贴 $1$ 片工作片（$R_1, R_2$），在截面 $Q$ 的外表面、内表面各沿圆弧切向贴 $1$ 片工作片（$R_3, R_4$）。\n- **组桥方式（全桥接法）**：将外表面两片 $R_1, R_3$ 接在电桥相对两臂，内表面两片 $R_2, R_4$ 接在另两相对臂，则应变仪读数：\n\n$$\\varepsilon_r = (\\varepsilon_1 - \\varepsilon_2) + (\\varepsilon_3 - \\varepsilon_4) = 4\\varepsilon_M$$\n\n该全桥方案同时彻底消除温度应变 $\\varepsilon_T$ 与轴力应变 $\\varepsilon_N$，且灵敏度达到单片弯曲应变的 $4$ 倍。\n\n**(2) 由应变仪读数 $\\varepsilon_r$ 计算 $AB$ 轴向变形 $\\Delta l$（8 分）：**\n\n设 $AB$ 间轴向力为 $F$。由 $\\theta = 120^\\circ$ 知平直段 $AD$、$BH$ 与竖直线 $AB$ 夹角为 $60^\\circ$，故沿平直段 $s \\in [0, 3R]$ 弯矩 $M(s) = F s\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}Fs$；沿圆弧段 $\\alpha \\in [-60^\\circ, 60^\\circ]$（以 $OC$ 为 $\\alpha = 0$），点至直线 $AB$ 的水平距离为 $R\\left(\\cos\\alpha + \\frac{3\\sqrt{3} - 1}{2}\\right)$，故弯矩：\n\n$$M(\\alpha) = FR\\left(\\cos\\alpha + c_0\\right), \\qquad c_0 = \\frac{3\\sqrt{3} - 1}{2} \\approx 2.0981$$\n\n因 $h \\ll b \\ll R$，仅计弯曲变形能，由卡氏定理（莫尔积分）得 $AB$ 轴向变形：\n\n$$\n\\begin{aligned}\n\\Delta l &= \\frac{1}{EI}\\left[2\\int_0^{3R}\\frac{M(s)^2}{F}\\,\\mathrm{d}s + \\int_{-\\pi/3}^{\\pi/3}\\frac{M(\\alpha)^2}{F}R\\,\\mathrm{d}\\alpha\\right] \\\\\n&= \\frac{FR^3}{EI}\\left[\\frac{45}{2} - \\frac{\\sqrt{3}}{2} + (5 - \\sqrt{3})\\pi\\right] \\approx 31.9005\\,\\frac{FR^3}{EI}\n\\end{aligned}\n$$\n\n在测点 $P, Q$（$\\alpha = \\pm 30^\\circ$）处 $M_P = FR\\left(2\\sqrt{3} - \\frac{1}{2}\\right) \\approx 2.9641\\,FR$，且 $\\varepsilon_r = 4\\varepsilon_M = 4\\cdot\\frac{M_P (h/2)}{EI} = \\frac{2M_P h}{EI}$，消去 $\\frac{F}{EI}$ 得：\n\n$$\\Delta l = \\frac{\\frac{45}{2} - \\frac{\\sqrt{3}}{2} + (5 - \\sqrt{3})\\pi}{4\\sqrt{3} - 1}\\cdot\\frac{R^2}{h}\\,\\varepsilon_r \\approx 5.38\\,\\frac{R^2}{h}\\,\\varepsilon_r$$\n\n**(3) 折弯圆心角 $\\beta$ 的最佳条件（3 分）：**\n\n传感器灵敏度 $\\frac{\\varepsilon_r}{\\Delta l}$ 与 $AB$ 柔度成反比；折弯 $AD$、$BH$ 使其形心轴惯性矩 $I_{z_C}$ 达到最大即可最大限度减小平直段柔度、提高灵敏度。由弧长不变 $r = \\frac{b}{\\beta}$ 及面积 $A = bh$，利用移轴公式 $I_{z_C} = I_z - \\frac{S_z^2}{A}$ 化简得：\n\n$$I_{z_C}(\\beta) = b^3 h\\cdot\\frac{\\beta^2 + \\beta\\sin\\beta - 4(1 - \\cos\\beta)}{2\\beta^4}$$\n\n令 $\\frac{\\mathrm{d}I_{z_C}}{\\mathrm{d}\\beta} = 0$，整理得最佳圆心角 $\\beta$ 满足的超越方程（数值解 $\\beta \\approx 5.15\\ \\mathrm{rad}$）：\n\n$$2\\beta^2 + 7\\beta\\sin\\beta - (\\beta^2 - 16)\\cos\\beta - 16 = 0$$",
+      "answerMarkdown": "**参考解答与核心推导（国防科技大学赛题）：**\n\n**(1) 优化贴片方案与组桥方式（4 分）：**\n\n因 $\\frac{b}{2} < b_1 < b$，同一截面的外表面或内表面沿宽度 $b$ 仅能粘贴 $1$ 片应变片。$P$、$Q$ 两截面关于水平中线对称，在 $AB$ 轴向力 $F$ 作用下具有相同的弯矩与轴力：外表面应变 $\\varepsilon_1 = \\varepsilon_3 = +\\varepsilon_M + \\varepsilon_N + \\varepsilon_T$，内表面应变 $\\varepsilon_2 = \\varepsilon_4 = -\\varepsilon_M + \\varepsilon_N + \\varepsilon_T$。\n- **最优贴片方案（4 片）**：在截面 $P$ 的外表面、内表面各沿圆弧切向贴 $1$ 片工作片（$R_1, R_2$），在截面 $Q$ 的外表面、内表面各沿圆弧切向贴 $1$ 片工作片（$R_3, R_4$）。\n- **组桥方式（全桥接法）**：将外表面两片 $R_1, R_3$ 接在电桥相对两臂，内表面两片 $R_2, R_4$ 接在另两相对臂，则应变仪读数：\n\n$$\\varepsilon_r = (\\varepsilon_1 - \\varepsilon_2) + (\\varepsilon_3 - \\varepsilon_4) = 4\\varepsilon_M$$\n\n该全桥方案同时彻底消除温度应变 $\\varepsilon_T$ 与轴力应变 $\\varepsilon_N$，且灵敏度达到单片弯曲应变的 $4$ 倍。\n\n**(2) 由应变仪读数 $\\varepsilon_r$ 计算 $AB$ 轴向变形 $\\Delta l$（8 分）：**\n\n设 $AB$ 间轴向力为 $F$。由 $\\theta = 120^\\circ$ 知平直段 $AD$、$BH$ 与竖直线 $AB$ 夹角为 $60^\\circ$，故沿平直段 $s \\in [0, 3R]$ 弯矩 $M(s) = F s\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}Fs$；沿圆弧段 $\\alpha \\in [-60^\\circ, 60^\\circ]$（以 $OC$ 为 $\\alpha = 0$），点至直线 $AB$ 的水平距离为 $R\\left(\\cos\\alpha + \\frac{3\\sqrt{3} - 1}{2}\\right)$，故弯矩：\n\n$$M(\\alpha) = FR\\left(\\cos\\alpha + c_0\\right), \\qquad c_0 = \\frac{3\\sqrt{3} - 1}{2} \\approx 2.0981$$\n\n因 $h \\ll b \\ll R$，仅计弯曲变形能，由卡氏定理（莫尔积分）得 $AB$ 轴向变形：\n\n$$\n\\begin{aligned}\n\\Delta l &= \\frac{1}{EI}\\left[2\\int_0^{3R}\\frac{M(s)^2}{F}\\,\\mathrm{d}s + \\int_{-\\pi/3}^{\\pi/3}\\frac{M(\\alpha)^2}{F}R\\,\\mathrm{d}\\alpha\\right] \\\\\n&= \\frac{FR^3}{EI}\\left[\\frac{45}{2} - \\frac{3\\sqrt{3}}{4} + (5 - \\sqrt{3})\\pi\\right] \\approx 31.4675\\,\\frac{FR^3}{EI}\n\\end{aligned}\n$$\n\n在测点 $P, Q$（$\\alpha = \\pm 30^\\circ$）处 $M_P = FR\\left(2\\sqrt{3} - \\frac{1}{2}\\right) \\approx 2.9641\\,FR$，且 $\\varepsilon_r = 4\\varepsilon_M = 4\\cdot\\frac{M_P (h/2)}{EI} = \\frac{2M_P h}{EI}$，消去 $\\frac{F}{EI}$ 得：\n\n$$\\Delta l = \\frac{\\frac{45}{2} - \\frac{3\\sqrt{3}}{4} + (5 - \\sqrt{3})\\pi}{4\\sqrt{3} - 1}\\cdot\\frac{R^2}{h}\\,\\varepsilon_r \\approx 5.31\\,\\frac{R^2}{h}\\,\\varepsilon_r$$\n\n**(3) 折弯圆心角 $\\beta$ 的最佳条件（3 分）：**\n\n传感器灵敏度 $\\frac{\\varepsilon_r}{\\Delta l}$ 与 $AB$ 柔度成反比；折弯 $AD$、$BH$ 使其形心轴惯性矩 $I_{z_C}$ 达到最大即可最大限度减小平直段柔度、提高灵敏度。由弧长不变 $r = \\frac{b}{\\beta}$ 及面积 $A = bh$，利用移轴公式 $I_{z_C} = I_z - \\frac{S_z^2}{A}$ 化简得：\n\n$$I_{z_C}(\\beta) = b^3 h\\cdot\\frac{\\beta^2 + \\beta\\sin\\beta - 4(1 - \\cos\\beta)}{2\\beta^4}$$\n\n令 $\\frac{\\mathrm{d}I_{z_C}}{\\mathrm{d}\\beta} = 0$，整理得最佳圆心角 $\\beta$ 满足的超越方程（数值解 $\\beta \\approx 5.15\\ \\mathrm{rad}$）：\n\n$$2\\beta^2 + 7\\beta\\sin\\beta - (\\beta^2 - 16)\\cos\\beta - 16 = 0$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -607,7 +607,7 @@
           "endPageNum": 622
         }
       ],
-      "diagramType": "zpy-castigliano",
+      "diagramType": "zpy-impact-factor",
       "verbatimFolios": [
         {
           "id": "vf-zpy-15-q4-0",
@@ -954,7 +954,7 @@
       "score": "12分",
       "stemMarkdown": "### 第 3 题（12 分）\n\n如图 3 所示，长度为 $l$ 的矩形截面简支梁受到集度为 $q$ 的均布荷载作用。梁横截面尺寸为 $b \\times h$，$C$ 为横截面的形心，材料为低碳钢。\n\n![原卷图](figures/orig-zpy-14-q3.png)\n\n(1) 若梁某横截面上的剪力为 $F_{\\mathrm{S}}$、弯矩为 $M$，求该横截面上图示阴影区域合力的大小（用 $F_{\\mathrm{S}}$ 和 $M$ 表示）；（2 分）\n\n(2) 以支座 $A$ 为坐标原点建立图示坐标系，求梁内任意一点的第三强度理论相当应力（表示成该点位置坐标 $x, y, z$ 的函数）；（2 分）\n\n(3) 若材料的许用应力为 $[\\sigma]$，试确定该梁内危险点的位置，并根据第三强度理论列出危险点的强度条件。（8 分）",
       "options": [],
-      "answerMarkdown": "**官方参考答案与评分要点（西南交通大学）：**\n\n**(1) 阴影区域合力的大小 $F^*$（2 分）：**\n\n阴影区为 $y \\in [\\frac{h}{4}, \\frac{h}{2}]$，宽度为 $b$。正应力合力（轴向）$F_N^* = \\int_{h/4}^{h/2} \\frac{My}{I_z}b\\,\\mathrm{d}y = \\frac{9M}{8h}$；切应力合力（竖向）$F_S^* = \\int_{h/4}^{h/2} \\frac{6F_{\\mathrm{S}}}{bh^3}\\left(\\frac{h^2}{4} - y^2\\right)b\\,\\mathrm{d}y = \\frac{5}{32}F_{\\mathrm{S}}$。两分量相互垂直，故合力大小为：\n\n$$F^* = \\sqrt{(F_N^*)^2 + (F_S^*)^2} = \\sqrt{\\frac{81M^2}{64h^2} + \\frac{25}{1024}F_{\\mathrm{S}}^2}$$\n\n**(2) 梁内任一点的第三强度理论相当应力 $\\sigma_{\\mathrm{r3}}$（2 分）：**\n\n横截面弯矩 $M(x) = \\frac{q}{2}(lx - x^2)$、剪力 $F_{\\mathrm{S}}(x) = \\frac{q}{2}(l - 2x)$，对应正应力 $\\sigma = \\frac{M(x)y}{I_z}$、切应力 $\\tau = \\frac{F_{\\mathrm{S}}(x)}{2I_z}\\left(\\frac{h^2}{4} - y^2\\right)$（与 $z$ 无关）。代入第三强度理论 $\\sigma_{\\mathrm{r3}} = \\sqrt{\\sigma^2 + 4\\tau^2}$ 得：\n\n$$\\sigma_{\\mathrm{r3}} = \\frac{q}{2I_z}\\sqrt{(lx - x^2)^2 y^2 + (l - 2x)^2\\left(\\frac{h^2}{4} - y^2\\right)^2}$$\n\n**(3) 危险点位置论证与强度条件（8 分）：**\n\n对固定截面 $x$，将 $\\sigma_{\\mathrm{r3}}^2$ 视为 $y^2$ 的二次函数求导分析极值：\n- 当 $\\frac{|M(x)|}{|F_{\\mathrm{S}}(x)|} \\ge \\frac{h}{2}$ 时，$\\sigma_{\\mathrm{r3}}$ 在中性轴 $y = 0$ 处取最小值，在上下边缘 $y = \\pm\\frac{h}{2}$ 处取最大值 $\\frac{6|M|}{bh^2}$；\n- 当 $\\frac{|M(x)|}{|F_{\\mathrm{S}}(x)|} < \\frac{h}{2}$ 时，$\\sigma_{\\mathrm{r3}}$ 在内部点 $y^2 = \\frac{h^2}{4} - \\frac{M^2}{2F_{\\mathrm{S}}^2}$ 处取极小值，极大值必在边界 $y = 0$（$\\sigma_{\\mathrm{r3}} = \\frac{3|F_{\\mathrm{S}}|}{bh}$）或上下边缘 $y = \\pm\\frac{h}{2}$（$\\sigma_{\\mathrm{r3}} = \\frac{6|M|}{bh^2}$）处取得。\n\n令两边界值相等 $\\frac{3|F_{\\mathrm{S}}(x)|}{bh} = \\frac{6|M(x)|}{bh^2}$，解得分界截面坐标：\n\n$$x_0 = \\frac{l + h - \\sqrt{l^2 + h^2}}{2}$$\n\n- 在 $x_0 \\le x \\le l - x_0$ 区段，跨中截面（$x = \\frac{l}{2}$）上下边缘（$y = \\pm\\frac{h}{2}$）最危险，相当应力 $\\sigma_{\\mathrm{r3}} = \\frac{3ql^2}{4bh^2}$；\n- 在 $0 \\le x < x_0$（及对称端）区段，靠近支座截面（$x = 0,\\ l$）中性轴（$y = 0$）最危险，相当应力 $\\sigma_{\\mathrm{r3}} = \\frac{3ql}{2bh}$。\n\n比较两者得全局危险点判据（细长梁一般满足 $l > 2h$，跨中上下边缘控制强度；短粗梁 $l < 2h$ 则由支座中性轴控制）：\n\n$$\\begin{cases} l > 2h \\text{（一般细长梁，危险点在跨中上下边缘）：} & \\sigma_{\\mathrm{r3}} = \\dfrac{3ql^2}{4bh^2} \\le [\\sigma] \\\\ l < 2h \\text{（危险点在支座中性轴）：} & \\sigma_{\\mathrm{r3}} = \\dfrac{3ql}{2bh} \\le [\\sigma] \\end{cases}$$",
+      "answerMarkdown": "**官方参考答案与评分要点（西南交通大学）：**\n\n**(1) 阴影区域合力的大小 $F^*$（2 分）：**\n\n阴影区为 $y \\in [\\frac{h}{4}, \\frac{h}{2}]$，宽度为 $b$。正应力合力（轴向）$F_N^* = \\int_{h/4}^{h/2} \\frac{My}{I_z}b\\,\\mathrm{d}y = \\frac{9M}{8h}$；切应力合力（竖向）$F_S^* = \\int_{h/4}^{h/2} \\frac{6F_{\\mathrm{S}}}{bh^3}\\left(\\frac{h^2}{4} - y^2\\right)b\\,\\mathrm{d}y = \\frac{5}{32}F_{\\mathrm{S}}$。两分量相互垂直，故合力大小为：\n\n$$F^* = \\sqrt{(F_N^*)^2 + (F_S^*)^2} = \\sqrt{\\frac{81M^2}{64h^2} + \\frac{25}{1024}F_{\\mathrm{S}}^2}$$\n\n**(2) 梁内任一点的第三强度理论相当应力 $\\sigma_{\\mathrm{r3}}$（2 分）：**\n\n横截面弯矩 $M(x) = \\frac{q}{2}(lx - x^2)$、剪力 $F_{\\mathrm{S}}(x) = \\frac{q}{2}(l - 2x)$，对应正应力 $\\sigma = \\frac{M(x)y}{I_z}$、切应力 $\\tau = \\frac{F_{\\mathrm{S}}(x)}{2I_z}\\left(\\frac{h^2}{4} - y^2\\right)$（与 $z$ 无关）。代入第三强度理论 $\\sigma_{\\mathrm{r3}} = \\sqrt{\\sigma^2 + 4\\tau^2}$ 得：\n\n$$\\sigma_{\\mathrm{r3}} = \\frac{q}{2I_z}\\sqrt{(lx - x^2)^2 y^2 + (l - 2x)^2\\left(\\frac{h^2}{4} - y^2\\right)^2}$$\n\n**(3) 危险点位置论证与强度条件（8 分）：**\n\n对固定截面 $x$，将 $\\sigma_{\\mathrm{r3}}^2$ 视为 $y^2$ 的二次函数求导分析极值：\n- 当 $\\frac{|M(x)|}{|F_{\\mathrm{S}}(x)|} \\ge \\frac{\\sqrt{2}}{2}h$ 时（即 $2M^2 \\ge F_{\\mathrm{S}}^2 h^2$），$\\sigma_{\\mathrm{r3}}$ 随 $|y|$ 单调递增，在中性轴 $y = 0$ 处取最小值，在上下边缘 $y = \\pm\\frac{h}{2}$ 处取最大值 $\\frac{6|M|}{bh^2}$；\n- 当 $\\frac{|M(x)|}{|F_{\\mathrm{S}}(x)|} < \\frac{\\sqrt{2}}{2}h$ 时，$\\sigma_{\\mathrm{r3}}$ 在截面内部点 $y^2 = \\frac{h^2}{4} - \\frac{M^2}{2F_{\\mathrm{S}}^2} > 0$ 处取极小值，因此极大值必在中性轴 $y = 0$（$\\sigma_{\\mathrm{r3}} = \\frac{3|F_{\\mathrm{S}}|}{bh}$）或上下边缘 $y = \\pm\\frac{h}{2}$（$\\sigma_{\\mathrm{r3}} = \\frac{6|M|}{bh^2}$）两处端值之一取得。\n\n令两边界值相等 $\\frac{3|F_{\\mathrm{S}}(x)|}{bh} = \\frac{6|M(x)|}{bh^2}$，解得分界截面坐标：\n\n$$x_0 = \\frac{l + h - \\sqrt{l^2 + h^2}}{2}$$\n\n- 在 $x_0 \\le x \\le l - x_0$ 区段，跨中截面（$x = \\frac{l}{2}$）上下边缘（$y = \\pm\\frac{h}{2}$）最危险，相当应力 $\\sigma_{\\mathrm{r3}} = \\frac{3ql^2}{4bh^2}$；\n- 在 $0 \\le x < x_0$（及对称端）区段，靠近支座截面（$x = 0,\\ l$）中性轴（$y = 0$）最危险，相当应力 $\\sigma_{\\mathrm{r3}} = \\frac{3ql}{2bh}$。\n\n比较两者得全局危险点判据（细长梁一般满足 $l > 2h$，跨中上下边缘控制强度；短粗梁 $l < 2h$ 则由支座中性轴控制）：\n\n$$\\begin{cases} l > 2h \\text{（一般细长梁，危险点在跨中上下边缘）：} & \\sigma_{\\mathrm{r3}} = \\dfrac{3ql^2}{4bh^2} \\le [\\sigma] \\\\ l < 2h \\text{（危险点在支座中性轴）：} & \\sigma_{\\mathrm{r3}} = \\dfrac{3ql}{2bh} \\le [\\sigma] \\end{cases}$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -1004,7 +1004,7 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q3-0",
@@ -1242,7 +1242,7 @@
           "endPageNum": 147
         }
       ],
-      "diagramType": "zpy-modes",
+      "diagramType": "zpy-euler",
       "verbatimFolios": [
         {
           "id": "vf-zpy-14-q6-0",
@@ -1272,7 +1272,7 @@
       "score": "18分",
       "stemMarkdown": "### 第 1 题（18 分 · 基础题）\n\n铅垂面内的机构如图所示，由直角杆 $ABC$、$A_1BC_1$、$CDE$、$C_1DE_1$ 铰接而成，销钉 $A_1$ 可沿固定水平滑槽运动，$AB = BC = A_1B = BC_1 = CD = C_1D = a$，$DE = DE_1 = 2a$。\n\n![原卷图](figures/orig-zpy-13-q1.png)\n\n(1) 已知图示瞬时 $AB$ 与水平线 $AA_1$ 的夹角为 $\\varphi$，$ABC$ 的角速度为 $\\omega$，求 $CDE$ 和 $C_1DE_1$ 的角速度 $\\omega_{CDE}$、$\\omega_{C_1DE_1}$；（5 分）\n\n(2) 已知 $ABC$ 上作用力偶 $M$，$E$ 和 $E_1$ 点通过刚度为 $k$、原长为 $2a$ 的弹簧连接，均质杆 $DE$ 和 $DE_1$ 的质量均为 $m$，忽略其它杆的质量和各处摩擦。为使系统在 $\\varphi = 45^\\circ$ 的位置平衡，求销钉 $A_1$ 上的水平力 $F$；（5 分）\n\n(3) 若在上述平衡位置突然撤去力 $F$，求该瞬时 $ABC$ 的角加速度 $\\alpha_{ABC}$。（8 分）",
       "options": [],
-      "answerMarkdown": "**官方参考解答与评分要点（南京航空航天大学）：**\n\n**(1) 杆 $CDE$ 与 $C_1DE_1$ 的角速度（5 分）：**\n\n由几何对称性知 $BC = BC_1 = CD = C_1D = a$ 构成菱形 $BC_1DC$，$AB$ 与水平线夹角为 $\\varphi$，则 $BC$ 与铅垂线夹角亦为 $\\varphi$，$CD$ 与铅垂线夹角对称满足方向相反，故两直角杆转动角速度与 $\\omega$ 大小相等、方向对称：\n\n$$\\omega_{CDE} = -\\omega, \\qquad \\omega_{C_1DE_1} = \\omega$$\n\n**(2) 平衡位置 $\\varphi = 45^\\circ$ 时销钉 $A_1$ 上的水平力 $F$（5 分）：**\n\n取广义坐标 $\\varphi$（逆时针为正），有 $x_{A_1} = -2a\\cos\\varphi$，弹簧伸长量 $\\Delta l = 4a\\cos\\varphi - 2a$，两均质杆 $DE$、$DE_1$ 质心竖直高度之和的变分 $\\delta V_g = 0$（两杆质心纵坐标 $y_G = -(a\\sin\\varphi + 2a\\cos\\varphi + a\\sin\\varphi) = -2a(\\sin\\varphi + \\cos\\varphi)$，在 $\\varphi = 45^\\circ$ 时 $\\frac{\\mathrm{d}y_G}{\\mathrm{d}\\varphi} = -2a(\\cos 45^\\circ - \\sin 45^\\circ) = 0$）。由虚位移原理 $M\\delta\\varphi - F\\delta(2a\\cos\\varphi) - k(4a\\cos\\varphi - 2a)\\delta(4a\\cos\\varphi) = 0$，代入 $\\varphi = 45^\\circ$ 解得：\n\n$$F = \\frac{\\sqrt{2}M}{2a} + 4ka(\\sqrt{2} - 1)$$\n\n**(3) 突然撤去力 $F$ 瞬时杆 $ABC$ 的角加速度（8 分）：**\n\n由第二类拉格朗日方程（或动能定理求导），以 $\\varphi$ 为广义坐标，系统仅计及杆 $DE$ 与 $DE_1$ 质量 $m$，经运动学关系求得瞬时等效转动惯量（$\\varphi = 45^\\circ,\\; \\dot{\\varphi} = 0$）：\n\n$$T = \\frac{1}{2}J_{\\text{eq}}(\\varphi)\\dot{\\varphi}^2, \\qquad J_{\\text{eq}}(45^\\circ) = \\frac{8}{3}ma^2$$\n\n撤去 $F$ 后广义力 $Q_\\varphi = M + 4ka^2(2 - \\sqrt{2})$，由 $J_{\\text{eq}}\\alpha_{ABC} = Q_\\varphi$ 得：\n\n$$\\alpha_{ABC} = \\frac{3}{8ma^2}\\bigl[M + 4ka^2(2 - \\sqrt{2})\\bigr]$$",
+      "answerMarkdown": "**官方参考解答与评分要点（南京航空航天大学）：**\n\n**(1) 杆 $CDE$ 与 $C_1DE_1$ 的角速度（5 分）：**\n\n由几何对称性知 $BC = BC_1 = CD = C_1D = a$ 构成菱形 $BC_1DC$，$AB$ 与水平线夹角为 $\\varphi$，则 $BC$ 与铅垂线夹角亦为 $\\varphi$，$CD$ 与铅垂线夹角对称满足方向相反，故两直角杆转动角速度与 $\\omega$ 大小相等、方向对称：\n\n$$\\omega_{CDE} = -\\omega, \\qquad \\omega_{C_1DE_1} = \\omega$$\n\n**(2) 平衡位置 $\\varphi = 45^\\circ$ 时销钉 $A_1$ 上的水平力 $F$（5 分）：**\n\n取广义坐标 $\\varphi$（逆时针为正），有 $x_{A_1} = -2a\\cos\\varphi$，弹簧伸长量 $\\Delta l = 4a\\cos\\varphi - 2a$，两均质杆 $DE$、$DE_1$ 质心竖直高度之和的变分 $\\delta V_g = 0$（两杆质心纵坐标 $y_G = -(a\\sin\\varphi + 2a\\cos\\varphi + a\\sin\\varphi) = -2a(\\sin\\varphi + \\cos\\varphi)$，在 $\\varphi = 45^\\circ$ 时 $\\frac{\\mathrm{d}y_G}{\\mathrm{d}\\varphi} = -2a(\\cos 45^\\circ - \\sin 45^\\circ) = 0$）。由虚位移原理 $M\\delta\\varphi + F\\delta(2a\\cos\\varphi) - k(4a\\cos\\varphi - 2a)\\delta(4a\\cos\\varphi) = 0$，代入 $\\varphi = 45^\\circ$ 解得：\n\n$$F = \\frac{\\sqrt{2}M}{2a} + 4ka(\\sqrt{2} - 1)$$\n\n**(3) 突然撤去力 $F$ 瞬时杆 $ABC$ 的角加速度（8 分）：**\n\n由第二类拉格朗日方程（或动能定理求导），以 $\\varphi$ 为广义坐标，系统仅计及杆 $DE$ 与 $DE_1$ 质量 $m$，经运动学关系求得瞬时等效转动惯量（$\\varphi = 45^\\circ,\\; \\dot{\\varphi} = 0$）：\n\n$$T = \\frac{1}{2}J_{\\text{eq}}(\\varphi)\\dot{\\varphi}^2, \\qquad J_{\\text{eq}}(45^\\circ) = \\frac{8}{3}ma^2$$\n\n撤去 $F$ 后广义力 $Q_\\varphi = M + 4ka^2(2 - \\sqrt{2})$，由 $J_{\\text{eq}}\\alpha_{ABC} = Q_\\varphi$ 得：\n\n$$\\alpha_{ABC} = \\frac{3}{8ma^2}\\bigl[M + 4ka^2(2 - \\sqrt{2})\\bigr]$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -1351,7 +1351,7 @@
       "score": "12分",
       "stemMarkdown": "### 第 2 题（12 分 · 基础题）\n\n图 (a) 为可在火星上滚动的无轮缘车轮，由 $n$ 根直杆在中点固结而成。假设 $n = 3$，各杆质量均为 $2m$、长度均为 $2R$，相邻杆间的夹角均为 $60^\\circ$，如图 (b) 所示。车轮在铅垂面内向右滚动，杆件各端点依次与路面发生完全塑性碰撞，且不发生相对滑动。端点 $A$ 与路面碰撞前、后瞬时车轮的角速度分别记为 $\\omega_{A0}$、$\\omega_{A1}$，端点 $B$ 与路面碰撞前、后瞬时车轮的角速度分别记为 $\\omega_{B0}$、$\\omega_{B1}$。已知重力加速度为 $g$。\n\n![原卷图](figures/orig-zpy-13-q2.png)\n\n(1) 求 $\\omega_{B1}$ 与 $\\omega_{B0}$ 的比值；（3 分）\n\n(2) 如图 (b) 所示，假设路面上与端点 $A$、$B$、$C$ 碰撞的三个点位于同一高度，求车轮能够由图中实线位置滚动到虚线位置的 $\\omega_{A1}$ 的最小值；（4 分）\n\n(3) 车轮沿倾角为 $\\theta$（$\\theta < 30^\\circ$）的斜面向下滚动，如图 (c) 所示，为使 $\\omega_{B1} = \\omega_{A1}$，求 $\\theta$ 应满足的关系式。（5 分）",
       "options": [],
-      "answerMarkdown": "**官方参考解答与评分要点（南京航空航天大学）：**\n\n**(1) 碰撞前后角速度比值（3 分）：**\n\n车轮总质量 $M = 6m$，对质心 $O$ 转动惯量 $J_O = 3 \\times \\frac{1}{12}(2m)(2R)^2 = 2mR^2$，对端点 $B$ 转动惯量 $J_B = J_O + 6mR^2 = 8mR^2$。端点 $B$ 与路面碰撞瞬间对 $B$ 点动量矩守恒（碰前绕 $A$ 转动，$\\angle AOB = 60^\\circ$）：\n\n$$J_O\\omega_{B0} + 6m(R\\omega_{B0})(R\\cos 60^\\circ) = J_B\\omega_{B1} \\implies 5mR^2\\omega_{B0} = 8mR^2\\omega_{B1}$$\n\n故\n\n$$\\frac{\\omega_{B1}}{\\omega_{B0}} = \\frac{5}{8}$$\n\n**(2) 等高路面滚动到虚线位置的最小 $\\omega_{A1}$ （4 分）：**\n\n需越过以 $A$ 与 $B$ 为支点的两次质心最高点（高度均为 $R$，初始高度 $\\frac{\\sqrt{3}}{2}R$）。由对称性知第一次绕 $A$ 越过最高点后到 $B$ 碰前有 $\\omega_{B0} = \\omega_{A1}$，碰后 $\\omega_{B1} = \\frac{5}{8}\\omega_{A1}$；为保证绕 $B$ 也能越过最高点，临界条件为 $\\frac{1}{2}J_B\\omega_{B1}^2 = 6mg\\left(R - \\frac{\\sqrt{3}}{2}R\\right)$，解得：\n\n$$\\omega_{A1\\min} = \\frac{4}{5}\\sqrt{\\frac{3(2 - \\sqrt{3})g}{R}}$$\n\n**(3) 斜坡稳态等速滚动 $\\omega_{B1} = \\omega_{A1}$ 的倾角条件（5 分）：**\n\n绕 $A$ 滚动一个步距（质心沿斜面下降 $R\\sin\\theta$）由动能定理得 $\\frac{1}{2}J_A(\\omega_{B0}^2 - \\omega_{A1}^2) = 6mgR\\sin\\theta$；结合 $\\omega_{B1} = \\frac{5}{8}\\omega_{B0} = \\omega_{A1}$ 得 $\\omega_{A1}^2 = \\frac{25}{13}\\cdot\\frac{3g\\sin\\theta}{2R}$。同时须保证车轮能越过 $OA$ 铅垂最高点：$\\frac{1}{2}J_A\\omega_{A1}^2 \\ge 6mgR\\bigl[1 - \\cos(30^\\circ - \\theta)\\bigr]$，消去 $\\omega_{A1}$ 得：\n\n$$25\\sin\\theta - 39\\bigl[1 - \\cos(30^\\circ - \\theta)\\bigr] \\ge 0$$",
+      "answerMarkdown": "**官方参考解答与评分要点（南京航空航天大学）：**\n\n**(1) 碰撞前后角速度比值（3 分）：**\n\n车轮总质量 $M = 6m$，对质心 $O$ 转动惯量 $J_O = 3 \\times \\frac{1}{12}(2m)(2R)^2 = 2mR^2$，对端点 $B$ 转动惯量 $J_B = J_O + 6mR^2 = 8mR^2$。端点 $B$ 与路面碰撞瞬间对 $B$ 点动量矩守恒（碰前绕 $A$ 转动，$\\angle AOB = 60^\\circ$）：\n\n$$J_O\\omega_{B0} + 6m(R\\omega_{B0})(R\\cos 60^\\circ) = J_B\\omega_{B1} \\implies 5mR^2\\omega_{B0} = 8mR^2\\omega_{B1}$$\n\n故\n\n$$\\frac{\\omega_{B1}}{\\omega_{B0}} = \\frac{5}{8}$$\n\n**(2) 等高路面滚动到虚线位置的最小 $\\omega_{A1}$ （4 分）：**\n\n需越过以 $A$ 与 $B$ 为支点的两次质心最高点（高度均为 $R$，初始高度 $\\frac{\\sqrt{3}}{2}R$）。由对称性知第一次绕 $A$ 越过最高点后到 $B$ 碰前有 $\\omega_{B0} = \\omega_{A1}$，碰后 $\\omega_{B1} = \\frac{5}{8}\\omega_{A1}$；为保证绕 $B$ 也能越过最高点，临界条件为 $\\frac{1}{2}J_B\\omega_{B1}^2 = 6mg\\left(R - \\frac{\\sqrt{3}}{2}R\\right)$，解得：\n\n$$\\omega_{A1\\min} = \\frac{4}{5}\\sqrt{\\frac{3(2 - \\sqrt{3})g}{R}}$$\n\n**(3) 斜坡稳态等速滚动 $\\omega_{B1} = \\omega_{A1}$ 的倾角条件（5 分）：**\n\n绕 $A$ 滚动一个步距（质心沿斜面下降 $R\\sin\\theta$）由动能定理得 $\\frac{1}{2}J_A(\\omega_{B0}^2 - \\omega_{A1}^2) = 6mgR\\sin\\theta$；结合 $\\omega_{B1} = \\frac{5}{8}\\omega_{B0} = \\omega_{A1}$ 得 $\\omega_{A1}^2 = \\frac{25}{26}\\frac{g\\sin\\theta}{R}$。同时须保证车轮能越过 $OA$ 铅垂最高点：$\\frac{1}{2}J_A\\omega_{A1}^2 \\ge 6mgR\\bigl[1 - \\cos(30^\\circ - \\theta)\\bigr]$，消去 $\\omega_{A1}$ 得：\n\n$$25\\sin\\theta - 39\\bigl[1 - \\cos(30^\\circ - \\theta)\\bigr] \\ge 0$$",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -1560,7 +1560,7 @@
           "endPageNum": 179
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q4-0",
@@ -1639,7 +1639,7 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-buckling",
+      "diagramType": "zpy-shear-moment",
       "verbatimFolios": [
         {
           "id": "vf-zpy-13-q5-0",
@@ -2035,7 +2035,7 @@
           "endPageNum": 330
         }
       ],
-      "diagramType": "zpy-phase",
+      "diagramType": "zpy-euler",
       "verbatimFolios": [
         {
           "id": "vf-zpy-12-q3-0",
@@ -2570,7 +2570,7 @@
           "endPageNum": 268
         }
       ],
-      "diagramType": "zpy-ic",
+      "diagramType": "zpy-compound",
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q5-0",
@@ -3282,7 +3282,7 @@
           "endPageNum": 247
         }
       ],
-      "diagramType": "zpy-buckling",
+      "diagramType": "zpy-mohr",
       "verbatimFolios": [
         {
           "id": "vf-zpy-11-q14-0",
@@ -3871,7 +3871,7 @@
           "endPageNum": 34
         }
       ],
-      "diagramType": "zpy-fbd",
+      "diagramType": "zpy-phase",
       "verbatimFolios": [
         {
           "id": "vf-zpy-09-q3-0",
@@ -4188,7 +4188,7 @@
           "endPageNum": 537
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q2-0",
@@ -4296,7 +4296,7 @@
       "score": "20分",
       "stemMarkdown": "### 第 4 题：令人惊讶的魔术师（20 分）\n\n一根均质细长木条 $AB$ 放在水平桌面上，已知沿着 $AB$ 方向推力为 $F_1$ 时刚好能推动木条。但木条的长度、重量和木条与桌面间的摩擦因数均未知。\n\n魔术师蒙着眼睛，让观众把 $N$ 个轻质光滑小球等间距地靠在木条前并顺序编号（设 $N$ 充分大），然后如图在任意位置慢慢用力推木条，要求推力平行于桌面且垂直于 $AB$。当小球开始滚动时，观众只要说出运动小球的最小号码 $n_{\\min}$ 和最大号码 $n_{\\max}$，魔术师就能准确地说出推力的作用线落在某两个相邻的小球之间。\n\n魔术师让观众撤去小球后继续表演，观众类似前面方式在任意位置推动木条，只要说出刚好能推动木条时的推力 $F_2$，魔术师就能准确地指出推力位置。\n\n![原卷图](figures/orig-zpy-08-q4.png)\n\n(1) 简单说明该魔术可能涉及的力学原理（4 分）。\n\n(2) 如何根据滚动小球的号码知道推力作用在哪两个相邻小球之间（12 分）？\n\n(3) 如果观众故意把 $F_2$ 错报为 $\\frac{1}{2}F_2$，魔术师是否有可能发现（4 分）？",
       "options": [],
-      "answerMarkdown": "**官方详细解答与评分要点（清华大学）：**\n\n**(1) 涉及的力学原理（4 分）：**\n\n沿不同方向推动桌面上的均质木条时，所需临界推力与木条初始运动方式均不同：沿 $AB$ 方向推时木条平动，临界推力最大（$F_1 = \\mu Mg$）；垂直 $AB$ 方向在不同位置推时，木条绕某瞬时转动中心 $C$ 转动，临界推力 $F_2$ 的大小与转动中心 $C$ 的位置均由推力作用位置唯一确定。\n\n**(2) 由运动小球编号确定推力位置（12 分）：**\n\n设推力 $F_2$ 位于左半段距 $A$ 端 $a$ 处，瞬心 $C$ 距 $A$ 端 $\\xi$，分布摩擦力 $q = \\frac{\\mu Mg}{L}$。由横向力平衡与对推力作用点 $D$ 的力矩平衡：\n\n$$F_2 - q\\xi + q(L - \\xi) = 0, \\qquad \\int_0^{\\xi} q(x - a)\\,\\mathrm{d}x + \\int_{\\xi}^L q(x - a)\\,\\mathrm{d}x = 0$$\n\n解得推力位置与瞬心的关系：\n\n$$\\xi = a + \\frac{\\sqrt{2(L - a)^2 + 2a^2}}{2} \\qquad \\text{即} \\qquad a = \\frac{2\\xi^2 - L^2}{2(2\\xi - L)}$$\n\n当 $n_{\\min} = 1,\\ n_{\\max} < N$ 时推力在左侧（$AC$ 段小球被推滚，共 $n = n_{\\max}$ 个），代入 $\\xi = \\frac{n_{\\max}}{Q}L$ 得推力落在 $[\\mathrm{num},\\ \\mathrm{num}+1]$ 号小球之间，其中下式取整（按摆放方式 $Q$ 取 $N$、$N-1$ 或 $N+1$ 均正确）：\n\n$$\\mathrm{num} = \\frac{2n_{\\max}^2 - Q^2}{4n_{\\max} - 2Q}$$\n\n（若 $n_{\\min} > 1,\\ n_{\\max} = N$ 则对称地在右侧；若 $n_{\\min} = 1,\\ n_{\\max} = N$ 则推力位于木条中点。）\n\n**(3) 观众错报 $\\frac{1}{2}F_2$ 能否被发现（4 分）：**\n\n记无量纲推力比 $\\eta = \\frac{F_2}{F_1} = \\frac{\\sqrt{(L - 2a)^2 + L^2} - (L - 2a)}{L}$，当 $a \\in [0, L/2]$ 时：\n\n$$\\eta \\in [\\sqrt{2} - 1,\\ 1] \\approx [0.414,\\ 1]$$\n\n故 $\\eta \\in [0,\\ 0.414)$ 在物理上不可能出现：\n- 当 $\\eta \\in [\\sqrt{2}-1,\\ 2\\sqrt{2}-2) \\approx [0.414,\\ 0.828)$ 时，错报一半后 $\\frac{1}{2}\\eta < 0.414$，**一定会被魔术师发现**；\n- 当 $\\eta \\in [0.828,\\ 1]$ 时，错报一半仍落在合法区间内，**不会被发现**。",
+      "answerMarkdown": "**官方详细解答与评分要点（清华大学）：**\n\n**(1) 涉及的力学原理（4 分）：**\n\n沿不同方向推动桌面上的均质木条时，所需临界推力与木条初始运动方式均不同：沿 $AB$ 方向推时木条平动，临界推力最大（$F_1 = \\mu Mg$）；垂直 $AB$ 方向在不同位置推时，木条绕某瞬时转动中心 $C$ 转动，临界推力 $F_2$ 的大小与转动中心 $C$ 的位置均由推力作用位置唯一确定。\n\n**(2) 由运动小球编号确定推力位置（12 分）：**\n\n设推力 $F_2$ 位于左半段距 $A$ 端 $a$ 处，瞬心 $C$ 距 $A$ 端 $\\xi$，分布摩擦力 $q = \\frac{\\mu Mg}{L}$。由横向力平衡与对推力作用点 $D$ 的力矩平衡：\n\n$$F_2 - q\\xi + q(L - \\xi) = 0, \\qquad -\\int_0^{\\xi} q(x - a)\\,\\mathrm{d}x + \\int_{\\xi}^L q(x - a)\\,\\mathrm{d}x = 0$$\n\n解得推力位置与瞬心的关系：\n\n$$\\xi = a + \\frac{\\sqrt{2(L - a)^2 + 2a^2}}{2} \\qquad \\text{即} \\qquad a = \\frac{2\\xi^2 - L^2}{2(2\\xi - L)}$$\n\n当 $n_{\\min} = 1,\\ n_{\\max} < N$ 时推力在左侧（$AC$ 段小球被推滚，共 $n = n_{\\max}$ 个），代入 $\\xi = \\frac{n_{\\max}}{Q}L$ 得推力落在 $[\\mathrm{num},\\ \\mathrm{num}+1]$ 号小球之间，其中下式取整（按摆放方式 $Q$ 取 $N$、$N-1$ 或 $N+1$ 均正确）：\n\n$$\\mathrm{num} = \\frac{2n_{\\max}^2 - Q^2}{4n_{\\max} - 2Q}$$\n\n（若 $n_{\\min} > 1,\\ n_{\\max} = N$ 则对称地在右侧；若 $n_{\\min} = 1,\\ n_{\\max} = N$ 则推力位于木条中点。）\n\n**(3) 观众错报 $\\frac{1}{2}F_2$ 能否被发现（4 分）：**\n\n记无量纲推力比 $\\eta = \\frac{F_2}{F_1} = \\frac{\\sqrt{(L - 2a)^2 + L^2} - (L - 2a)}{L}$，当 $a \\in [0, L/2]$ 时：\n\n$$\\eta \\in [\\sqrt{2} - 1,\\ 1] \\approx [0.414,\\ 1]$$\n\n故 $\\eta \\in [0,\\ 0.414)$ 在物理上不可能出现：\n- 当 $\\eta \\in [\\sqrt{2}-1,\\ 2\\sqrt{2}-2) \\approx [0.414,\\ 0.828)$ 时，错报一半后 $\\frac{1}{2}\\eta < 0.414$，**一定会被魔术师发现**；\n- 当 $\\eta \\in [0.828,\\ 1]$ 时，错报一半仍落在合法区间内，**不会被发现**。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4416,7 +4416,7 @@
           "endPageNum": 148
         }
       ],
-      "diagramType": "zpy-phase",
+      "diagramType": "zpy-euler",
       "verbatimFolios": [
         {
           "id": "vf-zpy-08-q5-0",
@@ -4445,7 +4445,7 @@
       "score": "20分",
       "stemMarkdown": "### 第 1 题：小球在高脚玻璃杯中的运动（20 分）\n\n一半球形高脚玻璃杯，半径 $r = 5\\ \\mathrm{cm}$，其质量 $m_1 = 0.3\\ \\mathrm{kg}$，杯底座半径 $R = 5\\ \\mathrm{cm}$，厚度不计，杯脚高度 $h = 10\\ \\mathrm{cm}$。如果有一个质量 $m_2 = 0.1\\ \\mathrm{kg}$ 的光滑小球自杯子的边缘由静止释放后沿杯的内侧滑下，小球的半径忽略不计。已知杯子底座与水平面之间的静摩擦因数 $f_{\\mathrm{s}} = 0.5$。试分析小球在运动过程中：\n\n![原卷图](figures/orig-zpy-07-q1.png)\n\n(1) 高脚玻璃杯会不会滑动；\n\n(2) 高脚玻璃杯会不会侧倾（即一侧翘起）。",
       "options": [],
-      "answerMarkdown": "**官方参考答案（西北工业大学）：**\n\n设小球沿光滑半球内壁滑至与铅垂方向夹角为 $\\varphi$ 处（释放点 $\\varphi = 90^\\circ$），机械能守恒与法向动力学给出小球对杯壁压力 $N = 3m_2 g\\cos\\varphi$，其水平分力 $N\\sin\\varphi$、竖直分力 $N\\cos\\varphi$。校核底座水平防滑条件 $N\\sin\\varphi \\le f_{\\mathrm{s}}(m_1 g + N\\cos\\varphi)$ 与底座抗倾覆条件（压力 $N$ 作用线过球心，对底座边缘力矩平衡）：\n\n- 在小球下滑过程中，所需静摩擦因数始终未超过 $f_{\\mathrm{s}} = 0.5$，故玻璃杯在侧倾之前**不会先发生滑动**；\n- 当小球自杯子边缘由静止释放后沿杯子内侧滑下到与铅垂方向夹角\n\n$$\\varphi \\approx 63.4^\\circ$$\n\n时，高脚玻璃杯发生**侧倾（一侧翘起）**。",
+      "answerMarkdown": "**官方参考答案与完整推导（西北工业大学）：**\n\n以半球形杯壁球心 $O$ 为参考点，设小球从杯口边缘 $\\varphi = 90^\\circ$ 静止释放后滑至与铅垂向下方向夹角为 $\\varphi$ 处。在杯体静止前提下，由机械能守恒 $\\frac{1}{2}m_2 v^2 = m_2 g r\\cos\\varphi$ 得 $v^2 = 2gr\\cos\\varphi$；沿法向列动力学方程 $N - m_2 g\\cos\\varphi = m_2\\frac{v^2}{r}$，解得小球对光滑半球杯壁的动压力为：\n\n$$N = 3m_2 g\\cos\\varphi$$\n\n因内壁光滑，该压力 $\\mathbf{N}$ 沿半径方向指向外侧，其作用线始终通过半球球心 $O$，在 $O$ 点分解为水平分力 $F_x = N\\sin\\varphi = 3m_2 g\\sin\\varphi\\cos\\varphi$ 与竖直向下分力 $F_y = N\\cos\\varphi = 3m_2 g\\cos^2\\varphi$。\n\n**(1) 底座防滑校核（玻璃杯会不会滑动）：**\n\n地面对杯底座的竖直支反力为 $F_N = m_1 g + N\\cos\\varphi = m_1 g + 3m_2 g\\cos^2\\varphi$，水平方向保持静平衡所需的静摩擦因数为：\n\n$$\\mu_{\\mathrm{req}}(\\varphi) = \\frac{F_x}{F_N} = \\frac{3m_2\\sin\\varphi\\cos\\varphi}{m_1 + 3m_2\\cos^2\\varphi}$$\n\n代入已知质量 $m_1 = 0.3\\ \\mathrm{kg}$、$m_2 = 0.1\\ \\mathrm{kg}$，恰有 $m_1 = 3m_2$，化简得：\n\n$$\\mu_{\\mathrm{req}}(\\varphi) = \\frac{\\sin\\varphi\\cos\\varphi}{1 + \\cos^2\\varphi} = \\frac{\\tan\\varphi}{2 + \\tan^2\\varphi}$$\n\n由均值不等式 $2 + \\tan^2\\varphi \\ge 2\\sqrt{2}\\tan\\varphi$ 可知，当 $\\tan\\varphi = \\sqrt{2}$（即 $\\varphi \\approx 54.7^\\circ$）时 $\\mu_{\\mathrm{req}}(\\varphi)$ 取得全局最大值：\n\n$$\\mu_{\\mathrm{req,max}} = \\frac{1}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{4} \\approx 0.354 < f_{\\mathrm{s}} = 0.5$$\n\n而在下文侧倾临界角 $\\varphi = \\arctan 2 \\approx 63.4^\\circ$ 处，所需静摩擦因数仅 $\\mu_{\\mathrm{req}} = \\frac{2}{2 + 4} = \\frac{1}{3} \\approx 0.333 < 0.5$。因此小球下滑过程中玻璃杯在侧倾发生之前**不会滑动**。\n\n**(2) 底座防侧倾校核（玻璃杯会不会侧倾）：**\n\n杯脚高度 $h = 10\\ \\mathrm{cm}$，半球半径 $r = 5\\ \\mathrm{cm}$，故球心 $O$ 距杯底座底面的高度为 $H_O = h + r = 15\\ \\mathrm{cm}$；底座半径 $R = 5\\ \\mathrm{cm}$。取小球同侧的底座最外边缘点为矩心，由于 $\\mathbf{N}$ 的作用线过球心 $O$，倾覆力矩为 $(N\\sin\\varphi)(h + r)$，抗倾覆力矩为 $(m_1 g + N\\cos\\varphi)R$。底座另一侧即将翘起的临界方程为：\n\n$$(N\\sin\\varphi)(h + r) = (m_1 g + N\\cos\\varphi)R$$\n\n代入 $N = 3m_2 g\\cos\\varphi$、$m_1 = 3m_2$ 及 $\\frac{h + r}{R} = \\frac{15}{5} = 3$，化为关于 $\\tan\\varphi$ 的二次方程：\n\n$$3\\sin\\varphi\\cos\\varphi = 1 + \\cos^2\\varphi \\iff \\tan^2\\varphi - 3\\tan\\varphi + 2 = 0 \\iff (\\tan\\varphi - 2)(\\tan\\varphi - 1) = 0$$\n\n两根为 $\\tan\\varphi = 2$ 与 $\\tan\\varphi = 1$。小球自杯口 $\\varphi = 90^\\circ$ 静止下滑时 $\\varphi$ 持续减小，最先达到较大倾角根 $\\tan\\varphi = 2$，即：\n\n$$\\varphi = \\arctan 2 \\approx 63.4^\\circ$$\n\n结论：小球滑至与铅垂方向夹角 $\\varphi \\approx 63.4^\\circ$ 时，高脚玻璃杯发生**侧倾**（一侧翘起）；此前全过程静摩擦足够，玻璃杯保持静止不滑动。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4495,7 +4495,7 @@
           "endPageNum": 296
         }
       ],
-      "diagramType": "zpy-phase",
+      "diagramType": "zpy-friction",
       "verbatimFolios": [
         {
           "id": "vf-zpy-07-q1-0",
@@ -4683,7 +4683,7 @@
       "score": "30分",
       "stemMarkdown": "### 第 4 题：跳板跳水（30 分）\n\n举世瞩目的第 29 届北京奥林匹克运动会上，具有“梦之队”之称的中国跳水队获得了跳水比赛 $8$ 枚金牌中的 $7$ 枚，囊括了 $3\\ \\mathrm{m}$ 跳板跳水的 $4$ 枚金牌。Duraflex 的 Maxiflex Model B 跳水板是奥林匹克跳水比赛和国际级跳水比赛唯一指定使用的产品，它的具体尺寸如图所示，其中横截面尺寸为 $b = 0.5\\ \\mathrm{m}$，$h = 0.05\\ \\mathrm{m}$，跳板的弹性模量 $E = 70\\ \\mathrm{GPa}$，比重 $\\gamma = 25\\ \\mathrm{kN/m^3}$，$a = 3.2\\ \\mathrm{m}$，$l = 1.6\\ \\mathrm{m}$。运动员从跳板上上跃至距地面最高点后落至跳板端点 $C$，再从跳板上弹起至空中完成动作后落水。若运动员体重 $G = 700\\ \\mathrm{N}$，最大弹跳高度 $H = 0.6\\ \\mathrm{m}$，取 $g = 9.8\\ \\mathrm{m/s^2}$。\n\n![原卷图](figures/orig-zpy-07-q4.png)\n\n1. 根据所学知识，建立相应的力学分析模型。\n\n2. 为保证运动员落水安全，运动员从空中落入水中时，在跳板所在平面处，运动员质心距跳板 $C$ 端最小距离 $s$ 应大于 $0.5\\ \\mathrm{m}$。试求运动员从跳板上跃时所需最小水平速度（假设水平方向为匀速运动）？\n\n3. 不计跳板质量，将运动员视为刚体时，运动员冲击跳板时，跳板中的最大动应力为多少？\n\n4. 如运动员为弹性体，定性说明在冲击时跳板中的最大动应力增大还是减小？\n\n5. 如考虑跳板质量，试计算跳板中的最大动应力。",
       "options": [],
-      "answerMarkdown": "**官方参考答案（西北工业大学）：**\n\n1. **力学分析模型**：根据跳板的支承与受力情况，可将其简化为左端 $A$ 为固定铰支座、中间 $B$ 为活动铰支座（跨度 $l = 1.6\\ \\mathrm{m}$）、右端 $BC$ 为外伸悬臂段（长 $a = 3.2\\ \\mathrm{m}$）的静定**外伸梁**模型。\n\n2. **最小水平速度**：由上抛至最大高度 $H = 0.6\\ \\mathrm{m}$ 的单程时间 $t = \\sqrt{\\frac{2H}{g}} \\approx 0.350\\ \\mathrm{s}$，往返时间 $2t \\approx 0.700\\ \\mathrm{s}$，得所需最小水平速度：\n\n$$v = \\frac{s}{2t} = 0.714\\ \\mathrm{m/s}$$\n\n3. **不计跳板质量（运动员视为刚体）的最大动应力**：\n\n$$\\sigma_{d\\max} = K_d\\frac{M_B}{W} = 78.02\\ \\mathrm{MPa}$$\n\n4. **运动员为弹性体时的定性结论**：冲击过程中弹性运动员自身发生变形吸收一部分冲击动能，使系统总柔度增大、动荷因数减小，故跳板中的最大动应力将**减小**。\n\n5. **考虑跳板质量时的最大动应力**（按动荷能量法计入跳板等效折算质量）：\n\n$$\\sigma_{d\\max} = K_d\\frac{M_{\\max}}{W} = \\frac{6K_d}{bh^2}\\left(Ga + \\frac{1}{2}\\frac{\\gamma bha}{g}a\\right) = 71.06\\ \\mathrm{MPa}$$",
+      "answerMarkdown": "**官方参考答案（西北工业大学）：**\n\n1. **力学分析模型**：根据跳板的支承与受力情况，可将其简化为左端 $A$ 为固定铰支座、中间 $B$ 为活动铰支座（跨度 $l = 1.6\\ \\mathrm{m}$）、右端 $BC$ 为外伸悬臂段（长 $a = 3.2\\ \\mathrm{m}$）的静定**外伸梁**模型。\n\n2. **最小水平速度**：由上抛至最大高度 $H = 0.6\\ \\mathrm{m}$ 的单程时间 $t = \\sqrt{\\frac{2H}{g}} \\approx 0.350\\ \\mathrm{s}$，往返时间 $2t \\approx 0.700\\ \\mathrm{s}$，得所需最小水平速度：\n\n$$v = \\frac{s}{2t} = 0.714\\ \\mathrm{m/s}$$\n\n3. **不计跳板质量（运动员视为刚体）的最大动应力**：\n\n$$\\sigma_{d\\max} = K_d\\frac{M_B}{W} = 78.02\\ \\mathrm{MPa}$$\n\n4. **运动员为弹性体时的定性结论**：冲击过程中弹性运动员自身发生变形吸收一部分冲击动能，使系统总柔度增大、动荷因数减小，故跳板中的最大动应力将**减小**。\n\n5. **考虑跳板质量时的最大动应力**（按动荷能量法计入跳板等效折算质量）：\n\n$$\\sigma_{d\\max} = K_d\\frac{M_{\\max}}{W} = \\frac{6K_d}{bh^2}\\left(Ga + \\frac{1}{2}\\frac{\\gamma bha}{g}a\\right) = 71.06\\ \\mathrm{MPa}$$\n\n> 注：上式与结果 $71.06\\ \\mathrm{MPa}$ 严格对应第七届官方参考答案原稿（由瑞利折算质量算得计入板重后的动荷因数 $K_d \\approx 5.77$）。需留意原稿括号内对重度 $\\gamma = 25\\ \\mathrm{kN/m^3}$ 多除了一次 $g$ 并将静自重一并乘以 $K_d$；若按量纲严格叠加静自重弯矩 $\\frac{1}{2}\\gamma bha^2$ 与冲击弯矩 $K_d Ga$，则最大动应力为 $\\sigma_{d\\max} = (K_d Ga + \\frac{1}{2}\\gamma bha^2)/W \\approx 77.38\\ \\mathrm{MPa}$，同样低于不计板重时的 $78.02\\ \\mathrm{MPa}$。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4841,7 +4841,7 @@
       "score": "35分",
       "stemMarkdown": "### 第 2 题：骄傲自满的大力士（35 分）\n\n有位大力士总是自命不凡，他夫人决定找机会教训他一下。正好附近足球场的球门坏了一半，剩下的半边球门如图：立柱 $OA$ 垂直固定于水平地面上，沿 $x$ 轴方向，高为 $H = 2.4\\ \\mathrm{m}$，横梁 $AB$ 平行于地面，沿 $z$ 轴负方向，长为 $L = H$。立柱和横梁均为实心圆柱，直径均为 $D = 0.06\\ \\mathrm{m}$。夫人经过计算后想出了主意：和丈夫比赛，看谁能把球门拉倒。比赛规则是：通过系在横梁 $B$ 端中点的绳索，只能用静力拉球门；绳索上有且只有 $B$ 点系在与地面固定的物体上。绳索的重量不计，长度不限。球门不计自重，采用第三强度理论，材料的屈服应力 $\\sigma_{\\mathrm{s}} = 57\\ \\mathrm{MPa}$。\n\n大力士认为自己肯定不会输，因为他知道两人鞋底与地面摩擦因数都是 $\\mu = 0.5$，自己重量为 $G_1 = 700\\ \\mathrm{N}$，夫人重量为 $G_2 = 510\\ \\mathrm{N}$。为了显示自己的大度，他允许夫人享受一点点优惠条件。于是夫人以 $B$ 在地面的投影 $C$ 为圆心，在地面上画了一个半径 $R = 0.8\\ \\mathrm{m}$ 的圆圈，要求丈夫身体在地面的投影不能进该圆圈，但她自己不受限制。大力士认为这么个小圆圈没什么了不起，就同意了。\n\n大力士抽签先上场，他决定让绳索与 $xy$ 平面平行，但绳索与地面的夹角 $\\theta$ 不知多大为好，于是他在不同的角度试了多次，尽管每次都用了最大力气，但是球门居然纹丝不动，也看不出有明显的变形。而夫人上场后一用力就把球门拉倒了……\n\n![原卷图](figures/orig-zpy-06-q2.png)\n\n(1) 当大力士让绳索与地面成 $\\theta$ 角度，绳索中的拉力最大为多大？该最大拉力与大力士拉绳的姿势有无关系？\n\n(2) 当大力士让绳索与地面成 $\\theta$ 角度，球门中最危险点的坐标值是多少？\n\n(3) 在限制条件下，$\\theta$ 角为多少时大力士最接近把球门拉倒？夫人可能采用什么方式把球门拉倒？",
       "options": [],
-      "answerMarkdown": "**官方参考答案（清华大学航天航空学院 高云峰）：**\n\n(1) 对大力士整体列静力平衡方程（水平静摩擦力 $f \\le \\mu N$，竖直支持力 $N = G_1 - T\\sin\\theta$），解得绳索中最大静拉力为：\n\n$$T = \\frac{\\mu G_1}{\\cos\\theta + \\mu\\sin\\theta}$$\n\n该最大拉力仅取决于体重 $G_1$、摩擦因数 $\\mu$ 和拉绳仰角 $\\theta$，**与大力士拉绳的姿势无关**。\n\n(2) 球门根部固支端 $O$ 截面（$x = 0$）承受压弯扭组合变形，最大拉/压正应力与扭转切应力叠加后的最危险点坐标为：\n\n$$\\left(0,\\ \\frac{1}{2}D\\cos\\theta,\\ -\\frac{1}{2}D\\sin\\theta\\right)$$\n\n(3) 在不得进入以 $C$ 为圆心、半径 $R = 0.8\\ \\mathrm{m}$ 圆圈的限制下：\n- 大力士在 **$\\theta = 0$**（水平拉绳）时最接近拉坏球门，此时按第三强度理论算得最大相当应力为 $\\sigma_1 - \\sigma_3 = 56.0\\ \\mathrm{MPa} < \\sigma_{\\mathrm{s}} = 57\\ \\mathrm{MPa}$，故未能拉倒；\n- **夫人进入圆圈内，在 $B$ 点正下方取 $\\theta = 90^\\circ$**（直接抓绳竖直向下悬吊，利用自身全部体重 $G_2 = 510\\ \\mathrm{N}$ 施力而非受限于地面静摩擦力），此时 $O$ 截面弯曲相当应力达到：\n\n$$\\sigma_1 - \\sigma_3 = 57.9\\ \\mathrm{MPa} > \\sigma_{\\mathrm{s}} = 57\\ \\mathrm{MPa}$$\n\n从而顺利把球门拉倒。",
+      "answerMarkdown": "**官方参考答案（清华大学航天航空学院 高云峰）：**\n\n(1) 对大力士整体列静力平衡方程（水平静摩擦力 $f \\le \\mu N$，竖直支持力 $N = G_1 - T\\sin\\theta$），解得绳索中最大静拉力为：\n\n$$T = \\frac{\\mu G_1}{\\cos\\theta + \\mu\\sin\\theta}$$\n\n该最大拉力仅取决于体重 $G_1$、摩擦因数 $\\mu$ 和拉绳仰角 $\\theta$，**与大力士拉绳的姿势无关**。\n\n(2) 球门根部固支端 $O$ 截面（$x = 0$）承受压弯扭组合变形，最大拉/压正应力与扭转切应力叠加后的最危险点坐标为：\n\n$$\\left(0,\\ \\frac{1}{2}D\\cos\\theta,\\ -\\frac{1}{2}D\\sin\\theta\\right)$$\n\n(3) 在不得进入以 $C$ 为圆心、半径 $R = 0.8\\ \\mathrm{m}$ 圆圈的限制下：\n- 大力士在 **$\\theta = 0$**（水平拉绳）时最接近拉坏球门，此时按第三强度理论算得最大相当应力为 $\\sigma_1 - \\sigma_3 = 56.0\\ \\mathrm{MPa} < \\sigma_{\\mathrm{s}} = 57\\ \\mathrm{MPa}$，故未能拉倒；\n- **夫人进入圆圈内，在 $B$ 点正下方取 $\\theta = 90^\\circ$**（直接抓绳竖直向下悬吊，利用自身全部体重 $G_2 = 510\\ \\mathrm{N}$ 施力，摆脱地面静摩擦上限的制约），此时 $O$ 截面弯曲相当应力达到：\n\n$$\\sigma_1 - \\sigma_3 = 57.9\\ \\mathrm{MPa} > \\sigma_{\\mathrm{s}} = 57\\ \\mathrm{MPa}$$\n\n从而顺利把球门拉倒。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -4891,7 +4891,7 @@
           "endPageNum": 68
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-06-q2-0",
@@ -4920,7 +4920,7 @@
       "score": "30分",
       "stemMarkdown": "### 第 3 题：顾此失彼的挑战者（30 分）\n\n魔术正式开始前，魔术师邀请观众上台了解道具，并体验如何让水晶球在板上平衡，有位观众自告奋勇要挑战魔术师的问题。\n\n魔术师首先介绍道具（如图所示）：两个透明的水晶圆球 $O_1$ 和 $O_2$；一个滚轴 $D$；一个透明的水晶平板 $AB$，$A$ 端水平固定在墙中，不考虑自重时 $AB$ 板与水平面平行。在表演时，滚轴 $D$ 可以根据需要安装在 $AB$ 板的任意位置，且 $A$ 与 $D$ 总在同一高度。假设水晶板是均质等截面板，长度为 $l$，单位长度重量为 $q$，弯曲刚度为 $EI$。两均质水晶圆球的半径均为 $r$，重量均为 $P = ql$。\n\n假设表演中板的挠度和转角都是小量，球与板之间有滑动摩擦，但不考虑球与板的接触变形和滚动摩擦。观众发现，水晶板由于自重而微微弯曲，如果不安装滚轴 $D$，水晶球在板上可以摆放的任意位置都不能平衡。\n\n![原卷图](figures/orig-zpy-06-q3.png)\n\n魔术师的问题如下：\n\n(1) 如果把滚轴 $D$ 安装在 $AB$ 板的 $B$ 处，此时 $AB$ 板由于自重所导致的最大挠度在何处？\n\n(2) 如果把滚轴 $D$ 安装在 $AB$ 板之间的某处，有可能使水晶球 $O_1$ 在板上静止，且球与板的接触点恰好是 $B$ 点。如果不需要具体计算，如何说明滚轴 $D$ 是更靠近 $A$ 点还是更靠近 $B$ 点？定性画出此时 $AB$ 板挠度的示意图。\n\n(3) 如果把滚轴 $D$ 安装在 $AB$ 板的中点，能否让水晶球 $O_1$ 在 $AD$ 之间某位置平衡，接触点为 $C_1$；同时让水晶球 $O_2$ 在 $DB$ 之间某位置平衡，接触点为 $C_2$。观众试着摆弄了很久，总是顾此失彼，最终也没有成功。如果你认为本问题有解，$AC_1$ 和 $AC_2$ 的水平距离是多少？如果没有解，如何证明？",
       "options": [],
-      "answerMarkdown": "**官方参考答案（清华大学航天航空学院 高云峰）：**\n\n(1) 当滚轴 $D$ 安装在 $B$ 端（一端固支、一端简支均布载荷超静定梁）时，挠曲线方程为 $w(x) = \\frac{qx^2}{48EI}(3l^2 - 5lx + 2x^2)$（向下为正），令 $w'(x) = 0$ 得 $8x^2 - 15lx + 6l^2 = 0$，解得最大挠度距 $A$ 端位置：\n\n$$x = \\frac{15 - \\sqrt{33}}{16}l \\approx 0.58l$$\n\n(2) **滚轴 $D$ 更靠近 $B$ 点**。定性说明：要使光滑滚动无阻力的水晶球静止于 $B$ 点，板在 $B$ 点处的切线必须水平（转角 $\\theta_B = 0$）。在板自重与 $B$ 端球重共同作用下，$AD$ 段向下凹曲，而在支点 $D$ 处梁产生负弯矩使悬臂段 $DB$ 向上抬起，直至在 $B$ 端恰好恢复水平（向下凹 → 过 $D$ 点零挠度向上凸起 → $B$ 端切线水平）；只有 $D$ 足够靠近 $B$ 端，左跨 $AD$ 的负弯矩跷跷板效应才能抵消 $B$ 端球重向下的悬臂转角。\n\n(3) **解不存在**。证明思路：滚轴 $D$ 位于中点（$l/2$）时，若 $O_1$ 与 $O_2$ 分别在 $C_1 \\in (0, l/2)$ 与 $C_2 \\in (l/2, l)$ 同时静止平衡，则必须同时满足板在 $C_1$ 和 $C_2$ 两处切线水平（$w'(C_1) = 0$ 且 $w'(C_2) = 0$）。然而在 $P = ql$ 条件下，右侧外伸段 $DB$ 承受板自重及重达 $ql$ 的球重 $O_2$，使 $D$ 处转角及 $DB$ 全段斜率均向下倾斜（无法在 $DB$ 内出现零斜率极值点），联立挠度转角方程可严格证明在 $(l/2, l)$ 区间内无实解，故两球无法同时平衡。",
+      "answerMarkdown": "**官方参考答案（清华大学航天航空学院 高云峰）：**\n\n(1) 当滚轴 $D$ 安装在 $B$ 端（一端固支、一端简支均布载荷超静定梁）时，挠曲线方程为 $w(x) = \\frac{qx^2}{48EI}(3l^2 - 5lx + 2x^2)$（向下为正），令 $w'(x) = 0$ 得 $8x^2 - 15lx + 6l^2 = 0$，解得最大挠度距 $A$ 端位置：\n\n$$x = \\frac{15 - \\sqrt{33}}{16}l \\approx 0.58l$$\n\n(2) **滚轴 $D$ 更靠近 $B$ 点**。定性说明：要使光滑滚动无阻力的水晶球静止于 $B$ 点，板在 $B$ 点处的切线必须水平（转角 $\\theta_B = 0$）。在板自重与 $B$ 端球重共同作用下，$AD$ 段向下凹曲，而在支点 $D$ 处梁产生负弯矩使悬臂段 $DB$ 向上抬起，直至在 $B$ 端恰好恢复水平，即左跨向下凹曲、经过 $D$ 点零挠度处向上凸起，最终在 $B$ 端恢复水平切线；只有 $D$ 足够靠近 $B$ 端，左跨 $AD$ 的负弯矩跷跷板效应才能抵消 $B$ 端球重向下的悬臂转角。\n\n(3) **解不存在**。证明思路：滚轴 $D$ 位于中点（$l/2$）时，若 $O_1$ 与 $O_2$ 分别在 $C_1 \\in (0, l/2)$ 与 $C_2 \\in (l/2, l)$ 同时静止平衡，则必须同时满足板在 $C_1$ 和 $C_2$ 两处切线水平（$w'(C_1) = 0$ 且 $w'(C_2) = 0$）。然而在 $P = ql$ 条件下，右侧外伸段 $DB$ 承受板自重及重达 $ql$ 的球重 $O_2$，使 $D$ 处转角及 $DB$ 全段斜率均向下倾斜（无法在 $DB$ 内出现零斜率极值点），联立挠度转角方程可严格证明在 $(l/2, l)$ 区间内无实解，故两球无法同时平衡。",
       "hasMermaid": false,
       "hasDiagram": true,
       "hasTable": false,
@@ -5106,7 +5106,7 @@
           "text": "力螺旋"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n平面力系主矢非零必可简化为一个合力，主矩 $M_O$ 仅表示合力作用线偏离简化中心 $O$ 的距离 $d=|M_O|/|\\mathbf{F}_R'|$。",
+      "answerMarkdown": "**正确答案：C**\n\n对平面任意力系向点 $O$ 简化时，主矢 $\\mathbf{F}_R'$ 与简化中心无关，主矩 $M_O$ 垂直于力系所在平面，必然满足 $\\mathbf{F}_R' \\perp \\mathbf{M}_O$。只要 $\\mathbf{F}_R' \\neq \\mathbf{0}$，由合力矩定理将合力平移距离 $d = |M_O| / |\\mathbf{F}_R'|$，即可把力偶矩 $M_O$ 吸收为单合力的偏心矩，最终合成为一个不过点 $O$ 的单一合力。选项 A 对应 $\\mathbf{F}_R' = \\mathbf{0}$ 且 $M_O \\neq 0$ 的纯力偶情形；选项 B 仅在 $M_O = 0$ 时成立；选项 D 力螺旋要求 $\\mathbf{F}_R' \\cdot \\mathbf{M}_O \\neq 0$，属于空间力系特有结果，平面力系中该点积恒等于零。",
       "answerKeys": [
         "C"
       ],
@@ -5191,7 +5191,7 @@
           "text": "力系平衡只需 $\\mathbf{M}_O=\\mathbf{0}$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n空间力系第二不变量 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 不随简化中心变化；仅当 $I=0$ 且 $\\mathbf{F}_R'\\neq 0$ 时才可合成为单一合力。",
+      "answerMarkdown": "**正确答案：B**\n\n设将空间任意力系分别向 $O$ 与 $O'$ 简化，主矢保持不变即 $\\mathbf{F}_R' = \\text{const}$（第一不变量），主矩按 $\\mathbf{M}_{O'} = \\mathbf{M}_O + \\overrightarrow{O'O} \\times \\mathbf{F}_R'$ 变换。两边同时与 $\\mathbf{F}_R'$ 作点积，因 $(\\overrightarrow{O'O} \\times \\mathbf{F}_R') \\cdot \\mathbf{F}_R' \\equiv 0$，立即得到第二不变量 $I = \\mathbf{F}_R' \\cdot \\mathbf{M}_O$ 与简化中心无关。仅当 $\\mathbf{F}_R' \\neq \\mathbf{0}$ 且 $I = 0$ 时才可合成为单一合力；若 $I \\neq 0$ 则简化为力螺旋，其中心轴上最小力偶矩大小为 $|I|/|\\mathbf{F}_R'|$。选项 A 与第一不变量矛盾；选项 C 忽略了主矩随简化中心平移产生的附加矩项；选项 D 遗漏了平衡还须满足 $\\mathbf{F}_R' = \\mathbf{0}$。",
       "answerKeys": [
         "B"
       ],
@@ -5276,7 +5276,7 @@
           "text": "$\\tan\\theta \\ge 1/\\mu_s$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n当外力（此处为重力）作用线落在摩擦锥内（即 $\\theta \\le \\varphi_m$）时，无论力多大物块都保持静止（自锁）。",
+      "answerMarkdown": "**正确答案：B**\n\n物块在倾角为 $\\theta$ 的斜面上仅受重力 $W$ 与斜面全反力 $\\mathbf{R}$ 作用。法向分力 $N = W\\cos\\theta$，所需沿斜面静摩擦力 $f = W\\sin\\theta$，最大静摩擦力 $f_{\\max} = \\mu_s N = \\mu_s W\\cos\\theta$。保持静止的充要条件为 $f \\le f_{\\max}$，化简得 $\\tan\\theta \\le \\mu_s = \\tan\\varphi_m$，即 $\\theta \\le \\varphi_m$。从几何上看，重力作用线落在以法线为轴、半顶角为 $\\varphi_m$ 的摩擦锥以内，无论物块重量多大都能自锁平衡。选项 A 为必然下滑条件；选项 C 与 D 均把正切关系误作余切关系 $\\cot\\varphi_m = 1/\\mu_s$。",
       "answerKeys": [
         "B"
       ],
@@ -5361,7 +5361,7 @@
           "text": "$T_2 = T_1 \\sec(\\mu\\alpha)$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n欧拉皮带摩擦公式 $T_2 = T_1 e^{\\mu\\alpha}$，包角 $\\alpha$ 必须用弧度制代入，且在周培源绳索滑轮静力题中极高频。",
+      "answerMarkdown": "**正确答案：B**\n\n在接触弧上截取圆心角为 $\\mathrm{d}\\theta$ 的柔索微段，法向平衡得 $\\mathrm{d}N = T\\,\\mathrm{d}\\theta$，切向临界滑动平衡得 $\\mathrm{d}T = \\mu\\,\\mathrm{d}N = \\mu T\\,\\mathrm{d}\\theta$。分离变量并沿包角 $0$ 到 $\\alpha$ 积分，得 $\\ln(T_2/T_1) = \\mu\\alpha$，即欧拉柔索摩擦公式 $T_2 = T_1 e^{\\mu\\alpha}$，其中包角 $\\alpha$ 必须采用弧度制。选项 A 仅是 $\\mu\\alpha \\ll 1$ 时的一阶泰勒展开近似；选项 C 把紧边与松边颠倒导致 $T_2 < T_1$；选项 D 违背指数增长规律。",
       "answerKeys": [
         "B"
       ],
@@ -5446,7 +5446,7 @@
           "text": "取决于杆长比例"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n垂直于共线两杆方向列投影平衡方程，立刻得第三杆内力 $F_3 \\sin\\theta = 0 \\Rightarrow F_3 = 0$，考场判零杆必会。",
+      "answerMarkdown": "**正确答案：C**\n\n设汇交于无荷载节点的三根直杆中杆 1 与杆 2 共线，杆 3 与共线方向成非零夹角 $\\theta$（$\\sin\\theta \\neq 0$）。沿垂直于杆 1、杆 2 共线方向建立投影平衡方程，共线两杆轴力投影均为零，立得 $F_3\\sin\\theta = 0$，故 $F_3 = 0$，杆 3 必为零杆，且杆 1 与杆 2 内力大小相等、同拉同压。这就是桁架零杆判别中的 T 型节点法则，考场上能够大幅缩减节点法与截面法计算量。选项 A、B、D 均忽略了垂直方向无外力平衡的直接制约。",
       "answerKeys": [
         "C"
       ],
@@ -5531,7 +5531,7 @@
           "text": "$\\delta = \\mu_s R$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n临界滚动推力 $F_{\\text{roll}} = W\\delta/R$，临界滑动推力 $F_{\\text{slide}} = \\mu_s W$，先滚后滑要求 $F_{\\text{roll}} < F_{\\text{slide}} \\Rightarrow \\delta/R < \\mu_s$。",
+      "answerMarkdown": "**正确答案：A**\n\n对水平地面上的均质圆柱，水平推力 $F$ 作用在圆心高度 $R$ 处。发生滚动的临界条件是推力对接触点的力矩达到最大滚动摩阻力偶 $M_{\\mathrm{r,max}} = \\delta W$，即 $FR = \\delta W$，解得临界滚动推力 $F_{\\mathrm{roll}} = W\\delta/R$；发生滑动的临界条件是推力达到最大静摩擦力 $F_{\\mathrm{slide}} = \\mu_s W$。要使圆柱在滑动发生之前启动纯滚动，须满足 $F_{\\mathrm{roll}} < F_{\\mathrm{slide}}$，消去 $W$ 即得 $\\delta/R < \\mu_s$。选项 B 对应先滑后滚；选项 C 与 D 的量纲错误，因为 $\\delta$ 具有长度量纲，只有无量纲比值 $\\delta/R$ 才能与 $\\mu_s$ 比较。",
       "answerKeys": [
         "A"
       ],
@@ -5616,7 +5616,7 @@
           "text": "中间铰可传递弯矩"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n多跨静定梁传力路径为「附属部分 $\\to$ 基本部分」，先解附属部分求出铰约束力，再反向作用于基本部分（第 14 届第 1 题核心考点）。",
+      "answerMarkdown": "**正确答案：B**\n\n多跨静定组合梁由能够独立承受荷载的基本部分和依靠中间铰支承于基本部分之上的附属部分组成。从传力路径看，附属部分上的荷载通过中间铰向基本部分传递，而基本部分上的荷载不会反向传给附属部分。求解时拆开中间铰，第一步解出附属部分的全部支反力与铰反力，第二步按作用与反作用定律将铰反力反向加到基本部分上再求基本部分支反力（第 14 届第 1 题直接考查该流程）。选项 A 颠倒顺序会导致基本部分未知数多于方程数；选项 C 搞反传力方向；选项 D 违背理想中间铰弯矩为零的基本性质。",
       "answerKeys": [
         "B"
       ],
@@ -5701,7 +5701,7 @@
           "text": "平行于刚体质心"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n不平行三共面力平衡必汇交于一点（对前两力交点取矩，第三力矩必为零，故必过该交点）。",
+      "answerMarkdown": "**正确答案：C**\n\n平面内三个不平行的共面力作用于刚体并保持平衡时，任意两个不平行力的作用线必相交于某点 $O$。以交点 $O$ 为矩心列力矩平衡方程 $\\sum M_O = 0$，前两个力对 $O$ 点力臂为零，因此第三个力对 $O$ 点之矩也必须为零；由于该力非零，其作用线必定通过交点 $O$，即三力汇交于一点。该定理是静力学画受力图与判断无摩擦约束反力方向的核心几何工具。选项 A、B、D 均强加了力系平衡并不要求的额外几何限制。",
       "answerKeys": [
         "C"
       ],
@@ -5786,7 +5786,7 @@
           "text": "质心加速度为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n翻倾临界时支承面一侧即将脱离地面，全部法向反力集中到倾覆边缘点（第 7 届第 1 题高脚杯侧倾经典判据）。",
+      "answerMarkdown": "**正确答案：B**\n\n刚体底座放置在水平支承面上时，单侧接触面只能提供向上的非负分布法向压力，其合力 $F_N$ 的作用线必然位于底座接触区域以内。当外力倾覆力矩增大到临界状态时，底座一侧即将脱离地面、分布压力全部收缩至倾覆侧最外边缘点，此时法向支反力合力作用线恰好移到该边缘点，对边缘点取矩有抗倾覆力矩等于倾覆力矩（第 7 届第 1 题高脚杯侧倾正是以此列式）。选项 A 是开始滑动的条件，滑移与侧倾需分别校核；选项 C 与 D 均与翻倾临界判据无关。",
       "answerKeys": [
         "B"
       ],
@@ -5871,7 +5871,7 @@
           "text": "必须包含质心"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n若三点共线，沿该直线方向的合力无法被三个矩方程约束，故三点必须不共线。",
+      "answerMarkdown": "**正确答案：B**\n\n平面任意力系共有 3 个独立平衡条件，可写成三力矩形式 $\\sum M_A = 0, \\sum M_B = 0, \\sum M_C = 0$。若三点 $A, B, C$ 共线于直线 $l$，则沿直线 $l$ 方向的任意合力对 $A, B, C$ 三点之矩全为零，三个方程出现线性相关，无法约束沿 $l$ 方向的平动平衡。因此三个矩心必须不共线，才能保证力系主矢与主矩同时为零。选项 A 恰是方程失效的退化情形；选项 C 与 D 均把充分几何条件缩小为不必要的特殊构型。",
       "answerKeys": [
         "B"
       ],
@@ -5956,7 +5956,7 @@
           "text": "$\\boldsymbol{\\alpha}_e \\times \\mathbf{v}_r$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n科氏加速度 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$，绝不能漏系数 2，且叉乘顺序必须是 $\\boldsymbol{\\omega}_e$ 在前！",
+      "answerMarkdown": "**正确答案：B**\n\n在点的复合运动中，对相对速度 $\\mathbf{v}_r = v_{rx}\\mathbf{i}' + v_{ry}\\mathbf{j}' + v_{rz}\\mathbf{k}'$ 求绝对时间导数，结合动系基矢量随牵连角速度转动的变化率 $\\frac{\\mathrm{d}\\mathbf{i}'}{\\mathrm{d}t} = \\boldsymbol{\\omega}_e \\times \\mathbf{i}'$，同时牵连速度沿相对路径变化又贡献一份 $\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$，两项叠加得到科氏加速度 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$。选项 A 漏掉了两项叠加形成的系数 2；选项 C 将叉乘顺序颠倒，所得矢量方向正好相反；选项 D 错把角速度 $\\boldsymbol{\\omega}_e$ 换成角加速度 $\\boldsymbol{\\alpha}_e$。",
       "answerKeys": [
         "B"
       ],
@@ -6041,7 +6041,7 @@
           "text": "等于牵连加速度"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n牵连平动时动系基矢量方向不变（$\\boldsymbol{\\omega}_e \\equiv \\mathbf{0}$），无论相对轨迹曲率如何，科氏加速度恒为零。",
+      "answerMarkdown": "**正确答案：C**\n\n科氏加速度由 $\\mathbf{a}_c = 2\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$ 决定，其物理根源是动参考系方位随时间旋转导致相对速度方向改变以及牵连速度场随位置变化。当牵连运动为平动时，动系各坐标轴方向恒定，牵连角速度 $\\boldsymbol{\\omega}_e \\equiv \\mathbf{0}$，无论相对运动轨迹有多弯曲、相对速率有多大，科氏加速度恒为零；相对轨道弯曲仅产生相对法向加速度 $a_r^n = v_r^2/\\rho$。选项 A、B 混淆了相对法向加速度与科氏加速度；选项 D 将牵连加速度误作科氏加速度。",
       "answerKeys": [
         "C"
       ],
@@ -6126,7 +6126,7 @@
           "text": "速度瞬心在 $AB$ 中点"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n瞬时平动仅表示该瞬时 $\\omega = 0$，但 $\\alpha = \\dot{\\omega}$ 完全可以非零（如曲柄连杆机构死点位置）。",
+      "answerMarkdown": "**正确答案：B**\n\n由平面运动基点速度公式 $\\mathbf{v}_B = \\mathbf{v}_A + \\boldsymbol{\\omega} \\times \\overrightarrow{AB}$，已知 $A \\neq B$ 且 $\\mathbf{v}_A = \\mathbf{v}_B$，立得 $\\boldsymbol{\\omega} \\times \\overrightarrow{AB} = \\mathbf{0}$；在平面运动中 $\\boldsymbol{\\omega} \\perp \\overrightarrow{AB}$，因此该瞬时必有角速度 $\\omega = 0$，即刚体处于瞬时平动状态，速度瞬心位于无穷远处。但 $\\omega = 0$ 仅是该瞬时的速度值，角加速度 $\\alpha = \\dot{\\omega}$ 取决于下一瞬时角速度的变化率，完全可以非零（例如曲柄连杆机构的死点位置或第 13 届第 5 题 $\\theta = 90^\\circ$ 时连杆 $\\omega_{AB} = 0$ 而 $\\alpha_{AB} \\neq 0$）。选项 A、D 与 $\\omega = 0$ 矛盾；选项 C 把瞬时速度为零误推为导数为零。",
       "answerKeys": [
         "B"
       ],
@@ -6211,7 +6211,7 @@
           "text": "$v_P = 0,\\; a_P = a_C$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n纯滚动接触点是速度瞬心（$v_P=0$），但不是加速度瞬心！其加速度 $a_P = a_C + a_{PC}^t + a_{PC}^n = \\omega^2 R = v_C^2/R$ 竖直指向轮心。",
+      "answerMarkdown": "**正确答案：B**\n\n无滑动纯滚动意味着轮缘接触点 $P$ 与固定地面瞬时相对静止，故 $v_P = 0$，$P$ 为速度瞬心且 $v_C = \\omega R$、$a_C = \\alpha R$。以轮心 $C$ 为基点求接触点 $P$ 的加速度：$\\mathbf{a}_P = \\mathbf{a}_C + \\mathbf{a}_{PC}^t + \\mathbf{a}_{PC}^n$。在水平直轨上，$\\mathbf{a}_C$ 沿前进方向大小为 $\\alpha R$，切向相对加速度 $\\mathbf{a}_{PC}^t$ 沿后退方向大小亦为 $\\alpha R$，两者恰好抵消；剩余法向加速度 $\\mathbf{a}_{PC}^n$ 竖直向上指向轮心 $C$，大小为 $\\omega^2 R = v_C^2/R$。选项 A 是最常见误区，误把速度瞬心当成加速度瞬心；选项 C、D 均未正确叠加转动牵连项。",
       "answerKeys": [
         "B"
       ],
@@ -6296,7 +6296,7 @@
           "text": "$\\omega = -\\frac{R}{r}\\Omega$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n接触点速度为零：$v_C = (R-r)\\Omega$，而由瞬心 $P$ 有 $v_C = -\\omega r$，故 $\\omega = -\\frac{R-r}{r}\\Omega$（与公转反向）。",
+      "answerMarkdown": "**正确答案：A**\n\n设固定大圆半径为 $R$，动圆半径为 $r$，动圆心 $C$ 沿半径为 $R - r$ 的圆周以角速度 $\\Omega$ 绕大圆心 $O$ 公转，则动圆心速度 $\\mathbf{v}_C = (R - r)\\Omega\\mathbf{e}_\\theta$。接触点 $P$ 位于圆心 $C$ 沿径向外侧距离 $r$ 处（$\\overrightarrow{CP} = r\\mathbf{e}_r$），由纯滚动条件 $\\mathbf{v}_P = \\mathbf{v}_C + \\boldsymbol{\\omega} \\times \\overrightarrow{CP} = [(R - r)\\Omega + \\omega r]\\mathbf{e}_\\theta = \\mathbf{0}$，立得 $\\omega = -\\frac{R - r}{r}\\Omega$，负号表明内切纯滚动时自转与公转方向相反。选项 B 对应外切滚动（且符号相反）；选项 C、D 误用大圆半径 $R$ 替代圆心轨迹半径 $R - r$。",
       "answerKeys": [
         "A"
       ],
@@ -6381,7 +6381,7 @@
           "text": "外力主矢为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n对 $|\\mathbf{r}_B - \\mathbf{r}_A|^2 = \\text{const}$ 求时间导数即得 $(\\mathbf{r}_B - \\mathbf{r}_A)\\cdot(\\mathbf{v}_B - \\mathbf{v}_A) = 0$。",
+      "answerMarkdown": "**正确答案：B**\n\n刚体的基本运动学定义是任意两点 $A, B$ 之间的距离恒为常数，即 $(\\mathbf{r}_B - \\mathbf{r}_A)\\cdot(\\mathbf{r}_B - \\mathbf{r}_A) = L_{AB}^2 = \\text{const}$。对等式两边求时间导数，得 $2(\\mathbf{r}_B - \\mathbf{r}_A)\\cdot(\\mathbf{v}_B - \\mathbf{v}_A) = 0$，两边同除以 $2L_{AB}$ 即得速度投影定理 $(\\mathbf{v}_B - \\mathbf{v}_A)\\cdot\\mathbf{e}_{AB} = 0$，表示两点速度在连线方向上的投影始终相等。选项 A、C、D 涉及动力学守恒或角加速度条件，速度投影定理对任意加速受力的刚体均严格成立。",
       "answerKeys": [
         "B"
       ],
@@ -6466,7 +6466,7 @@
           "text": "不存在"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n以加速度瞬心 $Q$ 为基点，$a_M = \\sqrt{\\omega^4 + \\alpha^2}\\cdot QM$，方向偏离 $MQ$ 夹角 $\\arctan(|\\alpha|/\\omega^2)$。",
+      "answerMarkdown": "**正确答案：B**\n\n当 $\\omega$ 与 $\\alpha$ 不全为零时，平面运动刚体存在唯一的加速度瞬心 $Q$ 满足 $\\mathbf{a}_Q = \\mathbf{0}$。以 $Q$ 为基点写出任意点 $M$ 的加速度：$\\mathbf{a}_M = \\mathbf{a}_{MQ}^n + \\mathbf{a}_{MQ}^t$，其中 $a_{MQ}^n = \\omega^2 \\cdot QM$ 指向 $Q$，$a_{MQ}^t = |\\alpha| \\cdot QM$ 垂直于 $QM$。合成后大小 $a_M = \\sqrt{\\omega^4 + \\alpha^2}\\cdot QM$，且加速度矢量 $\\mathbf{a}_M$ 偏离 $MQ$ 连线的锐角 $\\beta$ 对所有点均相同，满足 $\\tan\\beta = a_{MQ}^t / a_{MQ}^n = |\\alpha| / \\omega^2$。选项 A、C 混淆了速度瞬心与加速度瞬心（两者一般不重合）；选项 D 仅在 $\\omega = \\alpha = 0$ 时才会出现。",
       "answerKeys": [
         "B"
       ],
@@ -6551,7 +6551,7 @@
           "text": "$2\\omega L$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n圆弧段接触点 $P$ 恰在圆心 $C$ 正下方距 $L$ 处，由速度瞬心法 $v_C = \\omega \\cdot CP = \\omega L$ 沿水平方向（第 15 届第 1 题几何核心！）。",
+      "answerMarkdown": "**正确答案：B**\n\n弧边等边三角形柱（Reuleaux 三角形）与水平面接触的圆弧段是以对顶点 $C$ 为圆心、边长 $L$ 为半径的圆弧。圆弧与水平地面相切于点 $P$ 时，由圆的切线垂直于半径可知接触点 $P$ 必然位于圆心 $C$ 的正下方，距离 $CP = L$。因柱体作纯滚动，接触点 $P$ 即为速度瞬心（$v_P = 0$），故圆心 $C$ 的速度垂直于竖直半径 $PC$（即沿水平方向），大小为 $v_C = \\omega \\cdot CP = \\omega L$，这正是第 15 届第 1 题的运动学核心。选项 A 误以为圆心静止；选项 C 错用了等边三角形的高 $\\frac{\\sqrt{3}}{2}L$；选项 D 错把半径当作直径 $2L$。",
       "answerKeys": [
         "B"
       ],
@@ -6636,7 +6636,7 @@
           "text": "$\\boldsymbol{\\omega}_2 \\times \\boldsymbol{\\omega}_1$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n绝对导数等于相对导数加牵连叉乘：若 $\\boldsymbol{\\omega}_1, \\boldsymbol{\\omega}_2$ 大小恒定，仍有 $\\boldsymbol{\\alpha} = \\boldsymbol{\\omega}_1 \\times \\boldsymbol{\\omega}_2 \\neq \\mathbf{0}$！",
+      "answerMarkdown": "**正确答案：B**\n\n定点转动刚体的合角速度为 $\\boldsymbol{\\omega} = \\boldsymbol{\\omega}_1 + \\boldsymbol{\\omega}_2$，其中进动轴固定而自转轴随进动角速度 $\\boldsymbol{\\omega}_1$ 在空间转动。由矢量绝对导数公式 $\\frac{\\mathrm{d}\\mathbf{A}}{\\mathrm{d}t} = \\frac{\\tilde{\\mathrm{d}}\\mathbf{A}}{\\mathrm{d}t} + \\boldsymbol{\\omega}_1 \\times \\mathbf{A}$，对 $\\boldsymbol{\\omega}$ 求导得 $\\boldsymbol{\\alpha} = \\dot{\\boldsymbol{\\omega}}_1 + \\dot{\\boldsymbol{\\omega}}_2' + \\boldsymbol{\\omega}_1 \\times \\boldsymbol{\\omega}_2$。即便进动与自转速率均恒定（$\\dot{\\boldsymbol{\\omega}}_1 = \\dot{\\boldsymbol{\\omega}}_2' = \\mathbf{0}$），只要两转轴不平行，合角加速度仍存在非零的交叉项 $\\boldsymbol{\\omega}_1 \\times \\boldsymbol{\\omega}_2$。选项 A 遗漏了动轴转动引起的叉乘项；选项 C 忽略了空间转轴偏转；选项 D 叉乘顺序相反。",
       "answerKeys": [
         "B"
       ],
@@ -6675,7 +6675,7 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-compound",
+      "diagramType": "zpy-euler",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch2-q9-0",
@@ -6721,7 +6721,7 @@
           "text": "必然全为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n虽 $\\alpha_e=0$ 且 $a_r^t=0$，但牵连向心 $a_e^n$、相对向心 $a_r^n=v_r^2/R$ 与科氏 $a_c=2\\omega_e v_r$ 三项均非零，缺一不可。",
+      "answerMarkdown": "**正确答案：B**\n\n在平面复合运动中，绝对加速度完整展开式为 $\\mathbf{a}_a = \\mathbf{a}_e^t + \\mathbf{a}_e^n + \\mathbf{a}_r^t + \\mathbf{a}_r^n + \\mathbf{a}_c$。题设圆弧槽以恒定角速度 $\\omega_e$ 绕垂直于槽面的定轴转动，故牵连切向加速度 $a_e^t = \\alpha_e r_e = 0$，但牵连法向（向心）加速度 $a_e^n = \\omega_e^2 r_e \\neq 0$；动点沿半径 $R$ 的圆弧槽以恒定相对速率 $v_r$ 运动，故相对切向加速度 $a_r^t = \\dot{v}_r = 0$，但相对法向加速度 $a_r^n = v_r^2/R \\neq 0$；此外 $\\boldsymbol{\\omega}_e$ 与 $\\mathbf{v}_r$ 垂直，科氏加速度 $a_c = 2\\omega_e v_r \\neq 0$。因此共有 $a_e^n$、$a_r^n$、$a_c$ 三项非零分量须逐项合成（参见第 11 届第 5 题小壁虎爬环管）。选项 A、C、D 均遗漏了非零分量。",
       "answerKeys": [
         "B"
       ],
@@ -6795,7 +6795,7 @@
         },
         {
           "key": "B",
-          "text": "质心加速度 $\\mathbf{a}_C$ 指向 $P$ 点，或瞬心 $P$ 的加速度 $\\mathbf{a}_P$ 与 $PC$ 共线（如圆轮纯滚动）"
+          "text": "瞬心 $P$ 的加速度 $\\mathbf{a}_P = \\mathbf{0}$，或 $\\mathbf{a}_P$ 与 $PC$ 连线共线（如均质圆轮沿直线纯滚动），或 $P$ 与质心 $C$ 重合"
         },
         {
           "key": "C",
@@ -6806,7 +6806,7 @@
           "text": "外力合力为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n精确公式为 $\\dot{L}_P + m(\\mathbf{r}_C - \\mathbf{r}_P)\\times \\mathbf{a}_P = \\sum M_P$，仅当 $(\\mathbf{r}_C-\\mathbf{r}_P)\\times \\mathbf{a}_P = \\mathbf{0}$ 时附加项才消失，周培源极爱在此设陷阱！",
+      "answerMarkdown": "**正确答案：B**\n\n由对质心的动量矩定理 $\\sum M_C = J_C\\alpha$ 与质心运动定理 $\\sum \\mathbf{F}^e = m\\mathbf{a}_C$，对刚体上任意固连点 $P$（包括瞬时速度中心）转换矩心并代入 $\\mathbf{a}_C = \\mathbf{a}_P + \\boldsymbol{\\alpha}\\times\\overrightarrow{PC} - \\omega^2\\overrightarrow{PC}$，可得精确方程：$\\sum M_P(\\mathbf{F}^e) = J_P\\alpha + m(\\mathbf{r}_C - \\mathbf{r}_P)\\times\\mathbf{a}_P$。可见简化式 $J_P\\alpha = \\sum M_P$ 成立的充要条件是附加项 $m(\\mathbf{r}_C - \\mathbf{r}_P)\\times\\mathbf{a}_P = \\mathbf{0}$，即 $\\mathbf{a}_P = \\mathbf{0}$，或 $\\mathbf{a}_P$ 与 $PC$ 共线（如均质圆轮沿直线纯滚动），或 $P$ 与质心 $C$ 重合。需特别警惕与 $\\sum M_P = J_C\\alpha + m(\\mathbf{r}_C - \\mathbf{r}_P)\\times\\mathbf{a}_C$ 混淆：若误把条件写成 $\\mathbf{a}_C$ 指向 $P$，得到的是 $J_C\\alpha = \\sum M_P$，漏掉了平移项 $m\\cdot PC^2\\alpha$。选项 A 忽略附加项，选项 C、D 属于过于狭隘的特例。",
       "answerKeys": [
         "B"
       ],
@@ -6872,7 +6872,7 @@
       "num": 2,
       "type": "单选题",
       "score": "10分",
-      "stemMarkdown": "长 $L$、质量 $m$ 的均质细杆一端 $O$ 铰接，水平放置无初速释放。欲使锤击杆上 $K$ 点时铰链 $O$ 处水平碰撞反冲量为零，则打击中心 $K$ 距 $O$ 点距离 $l_K$ 为：",
+      "stemMarkdown": "长 $L$、质量 $m$ 的均质细杆一端 $O$ 铰接，自然铅垂悬挂静止。欲使水平锤击杆上 $K$ 点时铰链 $O$ 处水平碰撞反冲量为零，则打击中心 $K$ 距 $O$ 点距离 $l_K$ 为：",
       "options": [
         {
           "key": "A",
@@ -6891,7 +6891,7 @@
           "text": "$L$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n打击中心公式 $l_K = J_O / (m x_C) = (\\frac{1}{3}mL^2)/(m\\cdot \\frac{L}{2}) = \\frac{2}{3}L$。",
+      "answerMarkdown": "**正确答案：B**\n\n均质细杆自然铅垂悬挂于光滑铰链 $O$，受距 $O$ 点为 $l_K$ 处的水平碰撞冲量 $I$ 作用。设铰链 $O$ 处水平碰撞反冲量为 $I_{Ox}$，由动量定理有 $m v_C = I + I_{Ox}$，由对铰链 $O$ 的动量矩定理有 $J_O \\omega = I l_K$，结合运动学关系 $v_C = x_C \\omega$（其中 $x_C = L/2$）。消去 $\\omega$ 得 $I_{Ox} = I\\left(\\frac{m x_C l_K}{J_O} - 1\\right)$。令 $I_{Ox} = 0$ 即得打击中心位置公式 $l_K = \\frac{J_O}{m x_C} = \\frac{\\frac{1}{3}mL^2}{m \\cdot \\frac{L}{2}} = \\frac{2}{3}L$（第 6 届第 1 题第 3 问直接考查此结论）。选项 A 错把质心当作打击中心；选项 C、D 代入后会引起非零水平反冲量。",
       "answerKeys": [
         "B"
       ],
@@ -6976,7 +6976,7 @@
           "text": "恒为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n经典卡诺定理推广：$\\Delta T = \\frac{1}{2}\\mu(1-e^2)(v_{10}-v_{20})^2$，其中折合质量 $\\mu = m_1 m_2/(m_1+m_2)$。",
+      "answerMarkdown": "**正确答案：B**\n\n对心正碰中系统总动量守恒：$m_1 v_1 + m_2 v_2 = m_1 v_{10} + m_2 v_{20}$，恢复系数定义给出碰后分离速度 $v_2 - v_1 = e(v_{10} - v_{20})$。在质心参考系中，质心平动动能 $\\frac{1}{2}(m_1+m_2)v_C^2$ 在碰撞前后保持不变，相对运动动能由碰前的 $\\frac{1}{2}\\mu(v_{10}-v_{20})^2$ 降为碰后的 $\\frac{1}{2}\\mu e^2(v_{10}-v_{20})^2$，其中折合质量 $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$。两式相减即得广义卡诺动能损失公式 $\\Delta T = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(1 - e^2)(v_{10} - v_{20})^2$。选项 A 误把折合质量写成总质量；选项 C 漏掉恢复系数的平方；选项 D 仅在完全弹性碰撞 $e = 1$ 时成立。",
       "answerKeys": [
         "B"
       ],
@@ -7061,7 +7061,7 @@
           "text": "动能最大"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n平衡稳定性判据：势能取严格极小值（$V''(q_0)>0$）则平衡稳定；第 14 届第 2 题专门考查由拉格朗日方程线性化判稳定性！",
+      "answerMarkdown": "**正确答案：B**\n\n对于单自由度保守完整系统，在平衡位置 $q_0$ 附近将势能泰勒展开：$V(q) = V(q_0) + V'(q_0)(q - q_0) + \\frac{1}{2}V''(q_0)(q - q_0)^2 + \\cdots$。平衡条件保证 $V'(q_0) = 0$。当 $V''(q_0) > 0$ 时势能取得严格局部极小值，偏离平衡位置产生的恢复广义力 $Q = -V'(q) \\approx -V''(q_0)(q - q_0)$ 总是指向 $q_0$，由拉格朗日-狄利克雷定理该平衡位置稳定（如第 14 届第 2 题与第 9 届第 3 题）。选项 A 对应势能极大值，微扰后发散失稳；选项 C 势能零点可任意选取，与稳定性无关；选项 D 是静平衡时的错误描述。",
       "answerKeys": [
         "B"
       ],
@@ -7155,7 +7155,7 @@
           "text": "势能 $V = \\text{const}$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n由拉格朗日方程 $\\frac{\\mathrm{d}}{\\mathrm{d}t}(\\partial L/\\partial \\dot{q}_k) = \\partial L/\\partial q_k = 0$，直接推出共轭广义动量守恒。",
+      "answerMarkdown": "**正确答案：B**\n\n对于具有理想定常完整约束的系统，第二类拉格朗日方程为 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{\\partial L}{\\partial \\dot{q}_k}\\right) - \\frac{\\partial L}{\\partial q_k} = 0$。若拉格朗日量 $L = T - V$ 不显含广义坐标 $q_k$（即 $\\partial L/\\partial q_k = 0$，称 $q_k$ 为循环坐标或可遗坐标），立即积分得到共轭广义动量守恒：$p_k = \\frac{\\partial L}{\\partial \\dot{q}_k} = \\text{const}$。选项 A 错误，因为广义动量 $p_k = \\sum_j a_{kj}(q)\\dot{q}_j$ 的惯性系数可随其他坐标变化，广义速度 $\\dot{q}_k$ 未必恒定；选项 C、D 均与循环坐标守恒律不对应。",
       "answerKeys": [
         "B"
       ],
@@ -7249,7 +7249,7 @@
           "text": "只能用于静止质点"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n「解除约束代以主动力」法是周培源快速秒算复杂多杆机构反力的王牌技巧。",
+      "answerMarkdown": "**正确答案：B**\n\n虚位移原理指出，在满足理想约束的全部虚位移上，主动力虚功之和为零，理想约束反力本身不做虚功。因此要求解静定机构中某一个未知理想约束反力 $R$ 时，标准做法是解除该单个约束并用未知主动力 $R$ 替代，使系统恰好获得 1 个自由度；赋予系统沿该约束方向的虚位移后，其余未解除的理想约束反力仍不做功，单条方程 $\\sum \\delta W = 0$ 即可直接解出 $R$，完全避开繁杂的内铰反力消元（第 13 届第 1 题与第 15 届第 1 题高频适用）。选项 A 无法让 $R$ 出现于虚功方程中；选项 C 混淆了虚功与时间积分；选项 D 错把原理限于单质点。",
       "answerKeys": [
         "B"
       ],
@@ -7343,7 +7343,7 @@
           "text": "$\\frac{5}{7}g\\sin\\theta$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n动能 $T = \\frac{1}{2}mv_C^2 + \\frac{1}{2}(\\frac{1}{2}mR^2)(v_C/R)^2 = \\frac{3}{4}mv_C^2$，求导得 $\\frac{3}{2}m a_C = mg\\sin\\theta \\Rightarrow a_C = \\frac{2}{3}g\\sin\\theta$。",
+      "answerMarkdown": "**正确答案：B**\n\n均质圆盘绕质心的转动惯量 $J_C = \\frac{1}{2}mR^2$，纯滚动约束给出 $v_C = \\omega R$、$a_C = \\alpha R$。系统动能 $T = \\frac{1}{2}mv_C^2 + \\frac{1}{2}J_C\\omega^2 = \\frac{3}{4}mv_C^2$，由动能定理 $\\mathrm{d}T/\\mathrm{d}t = mg v_C\\sin\\theta$ 得 $\\frac{3}{2}m v_C a_C = mg v_C\\sin\\theta$，解得 $a_C = \\frac{2}{3}g\\sin\\theta$（亦可直接对速度瞬心列 $J_P\\alpha = mgR\\sin\\theta$ 得出）。选项 A 为无摩擦纯滑动加速度；选项 C 的 $\\frac{1}{2}g\\sin\\theta$ 对应薄壁圆环（$J_C = mR^2$）；选项 D 的 $\\frac{5}{7}g\\sin\\theta$ 对应实心均质球体（$J_C = \\frac{2}{5}mR^2$）。",
       "answerKeys": [
         "B"
       ],
@@ -7428,7 +7428,7 @@
           "text": "两者均为零"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n惯性力方向与对应加速度相反：$\\mathbf{F}_e^I = -m\\mathbf{a}_e$，$\\mathbf{F}_c^I = -2m\\boldsymbol{\\omega}_e\\times\\mathbf{v}_r$。",
+      "answerMarkdown": "**正确答案：B**\n\n在非惯性动参考系中，绝对加速度分解为 $\\mathbf{a}_a = \\mathbf{a}_r + \\mathbf{a}_e + \\mathbf{a}_c$，代入牛顿第二定律 $m\\mathbf{a}_a = \\mathbf{F}$ 并把牵连项与科氏项移到等号右侧，得到相对运动动力学方程 $m\\mathbf{a}_r = \\mathbf{F} + \\mathbf{F}_e^I + \\mathbf{F}_c^I$。其中牵连惯性力 $\\mathbf{F}_e^I = -m\\mathbf{a}_e$，科氏惯性力 $\\mathbf{F}_c^I = -m\\mathbf{a}_c = -2m\\boldsymbol{\\omega}_e \\times \\mathbf{v}_r$，方向均与对应加速度严格相反。选项 A 漏掉了关键负号；选项 C 错把相对加速度写入惯性力；选项 D 仅在惯性系静止或匀速直线平动时成立。",
       "answerKeys": [
         "B"
       ],
@@ -7467,7 +7467,7 @@
           "endPageNum": 230
         }
       ],
-      "diagramType": "zpy-phase",
+      "diagramType": "zpy-compound",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q8-0",
@@ -7513,7 +7513,7 @@
           "text": "$\\omega_n = 2\\pi\\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n瑞利商/能量法一眼直出 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$，无需繁琐解全部约束反力。",
+      "answerMarkdown": "**正确答案：B**\n\n将线性化动能 $T = \\frac{1}{2}M_{\\text{eq}}\\dot{q}^2$ 与势能 $V = \\frac{1}{2}K_{\\text{eq}}q^2$ 代入拉格朗日方程 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{\\partial T}{\\partial \\dot{q}}\\right) + \\frac{\\partial V}{\\partial q} = 0$，立得简谐振动微分方程 $M_{\\text{eq}}\\ddot{q} + K_{\\text{eq}}q = 0$。由此直接读出固有圆频率 $\\omega_n = \\sqrt{K_{\\text{eq}}/M_{\\text{eq}}}$（单位 $\\mathrm{rad/s}$），这也是能量法与瑞利商速算固有频率的核心公式。选项 A 忘记开方，量纲实为 $\\omega_n^2$；选项 C 分子分母颠倒；选项 D 错乘了 $2\\pi$，而频率 $f_n = \\omega_n/(2\\pi)$ 应除以 $2\\pi$。",
       "answerKeys": [
         "B"
       ],
@@ -7561,7 +7561,7 @@
           "endPageNum": 25
         }
       ],
-      "diagramType": "zpy-phase",
+      "diagramType": "zpy-modes",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch3-q9-0",
@@ -7588,7 +7588,7 @@
       "num": 10,
       "type": "单选题",
       "score": "10分",
-      "stemMarkdown": "若刚体动能表达式 $T(q, \\dot{q}, t)$ 中含有显含时间的非定常约束（如以恒定角速度强迫旋转的圆环上的滑块），则系统总机械能 $T + V$：",
+      "stemMarkdown": "若完整系统存在显含时间的非定常约束（如以恒定角速度强迫旋转的圆环上的滑块），使动能包含非齐次项 $T = T_2 + T_1 + T_0$，则系统总机械能 $T + V$：",
       "options": [
         {
           "key": "A",
@@ -7607,7 +7607,7 @@
           "text": "等于拉格朗日量"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n驱动约束力会对系统做功故 $T+V$ 不守恒，但若 $L$ 不显含时间 $t$，雅可比积分 $h = T_2 - T_0 + V$ 严格守恒！",
+      "answerMarkdown": "**正确答案：B**\n\n非定常约束（如强迫匀速旋转圆环）的约束反力会随动边界运动对系统做功，因此普通机械能 $E = T + V$ 一般随时间变化。此时动能可按广义速度齐次度分解为 $T = T_2 + T_1 + T_0$。若拉格朗日量 $L = T - V$ 不显含时间 $t$（$\\partial L/\\partial t = 0$），则由 $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = -\\frac{\\partial L}{\\partial t} = 0$ 可知广义能量积分（雅可比积分）$h = \\sum \\dot{q}_i \\frac{\\partial L}{\\partial \\dot{q}_i} - L = T_2 - T_0 + V$ 严格守恒。选项 A 忽略了驱动约束力做功；选项 C 无物理依据；选项 D 混淆了勒让德变换与拉格朗日量本身。",
       "answerKeys": [
         "B"
       ],
@@ -7692,7 +7692,7 @@
           "text": "$\\sigma = -E\\alpha\\Delta T / A$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n自由热伸长 $\\alpha\\Delta T L$ 被刚性墙完全阻止，等效压缩应变 $\\varepsilon = -\\alpha\\Delta T$，故压应力 $\\sigma = -E\\alpha\\Delta T$（与截面面积 $A$ 和长度 $L$ 无关！）。",
+      "answerMarkdown": "**正确答案：B**\n\n等截面直杆温度升高 $\\Delta T$ 时，若不受约束自由热伸长为 $\\Delta l_T = \\alpha\\Delta T L$。两端刚性墙完全阻止了轴向伸长，变形协调条件 $\\Delta l_T + \\Delta l_F = 0$ 给出弹性压缩变形 $\\Delta l_F = -\\alpha\\Delta T L$，对应弹性轴向应变 $\\varepsilon = -\\alpha\\Delta T$。由胡克定律得轴向温度压应力 $\\sigma = E\\varepsilon = -E\\alpha\\Delta T$，可见应力仅取决于材料参数与温升，与杆长 $L$ 和截面面积 $A$ 无关。选项 A 符号错误，升温受阻产生压应力；选项 C 忽略了刚性约束反力；选项 D 错误除以截面面积 $A$ 导致量纲不符。",
       "answerKeys": [
         "B"
       ],
@@ -7777,7 +7777,7 @@
           "text": "$\\tau_{\\max}=T/A,\\; \\theta = T/G$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n圆轴扭转核心公式：$\\tau(\\rho)=T\\rho/I_p$，$\\theta = \\mathrm{d}\\varphi/\\mathrm{d}x = T/(GI_p)$。",
+      "answerMarkdown": "**正确答案：A**\n\n等直圆轴受纯扭矩 $T$ 作用时，由平面截面假设得切应变沿半径线性分布 $\\gamma(\\rho) = \\rho\\theta$，结合剪切胡克定律 $\\tau(\\rho) = G\\rho\\theta$ 并对截面扭矩积分 $T = \\int_A \\rho\\tau\\,\\mathrm{d}A = G\\theta I_p$，立得单位长度扭转角 $\\theta = \\mathrm{d}\\varphi/\\mathrm{d}x = T/(GI_p)$，外表面（$\\rho = R$）最大切应力 $\\tau_{\\max} = TR/I_p = T/W_p$。选项 B 误将剪切模量 $G$ 写成弹性模量 $E$ 并漏掉半径 $R$；选项 C 多乘了长度 $L$（$TL/(GI_p)$ 为总扭转角 $\\varphi$）并错除 2；选项 D 错用轴向拉压面积形式。",
       "answerKeys": [
         "A"
       ],
@@ -7862,7 +7862,7 @@
           "text": "$\\tau = T/(4 A_0 t)$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n布雷特剪力流 $q = \\tau t = T/(2A_0)$，闭口薄壁抗扭刚度远大于同尺寸开口薄壁截面。",
+      "answerMarkdown": "**正确答案：B**\n\n对于单连通薄壁闭口截面受纯扭转 $T$，由纵向微元平衡知沿壁厚中线的剪力流 $q = \\tau t$ 为常数。沿闭口中线对截面形心取矩并利用微三角形面积 $\\mathrm{d}A_0 = \\frac{1}{2}r_n\\,\\mathrm{d}s$，得 $T = \\oint q r_n\\,\\mathrm{d}s = 2q A_0$，即布雷特公式 $q = \\tau t = \\frac{T}{2A_0}$，故平均切应力 $\\tau = \\frac{T}{2A_0 t}$。闭口截面依靠周向闭合剪力流形成超大抗扭刚度，若切开一道细缝变为开口截面，切应力将按 $R/t$ 量级骤增。选项 A、C、D 的分母系数均偏离精确值 2。",
       "answerKeys": [
         "B"
       ],
@@ -7932,7 +7932,7 @@
       "options": [
         {
           "key": "A",
-          "text": "$\\mathrm{d}Q/\\mathrm{d}x = q,\\; \\mathrm{d}M/\\mathrm{d}x = Q$（向下为正时依教材符号规定差一负号，且 $|\\mathrm{d}M/\\mathrm{d}x|=|Q|$）"
+          "text": "$\\mathrm{d}Q/\\mathrm{d}x = -q(x),\\; \\mathrm{d}M/\\mathrm{d}x = Q(x)$（取向下分布载荷为正、剪力使微段顺时针转为正、弯矩使下缘受拉为正）"
         },
         {
           "key": "B",
@@ -7947,7 +7947,7 @@
           "text": "$Q$ 与 $M$ 无微分关系"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n牢记几何意义：弯矩图斜率等于剪力值，剪力为零截面（或集中偶处）必出现弯矩极值，无载荷段弯矩图为直线！",
+      "answerMarkdown": "**正确答案：A**\n\n在梁上截取长度为 $\\mathrm{d}x$ 的微段，取向下分布载荷 $q(x)$ 为正、剪力 $Q(x)$ 使微段顺时针转动为正、弯矩 $M(x)$ 使梁下侧受拉为正。由竖向力平衡 $Q - (Q + \\mathrm{d}Q) - q\\,\\mathrm{d}x = 0$ 得 $\\mathrm{d}Q/\\mathrm{d}x = -q(x)$；由对右截面形心取矩 $(M + \\mathrm{d}M) - M - Q\\,\\mathrm{d}x + q\\,\\mathrm{d}x \\cdot \\frac{\\mathrm{d}x}{2} = 0$，略去二阶小量得 $\\mathrm{d}M/\\mathrm{d}x = Q(x)$（若按部分教材规定向上分布载荷为正则 $\\mathrm{d}Q/\\mathrm{d}x = +q(x)$）。由此可知弯矩图斜率等于剪力值，剪力为零处出现弯矩极值。选项 B、C、D 均把剪力、弯矩与分布载荷的求导阶次搞混。",
       "answerKeys": [
         "A"
       ],
@@ -8041,7 +8041,7 @@
           "text": "$2$"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n矩形截面切应力呈抛物线分布，$\\tau_{\\max} = \\frac{3Q}{2bh} = 1.5\\bar{\\tau}$；实心圆截面则是 $\\frac{4}{3}\\bar{\\tau}$！",
+      "answerMarkdown": "**正确答案：C**\n\n由梁横截面切应力茹拉夫斯基公式 $\\tau(y) = \\frac{Q S_z^*(y)}{I_z b}$，对于宽 $b$、高 $h$ 的实心矩形截面，$I_z = \\frac{bh^3}{12}$，中性轴以上距中性轴为 $y$ 处截离面积的静矩 $S_z^*(y) = \\frac{b}{2}\\left(\\frac{h^2}{4} - y^2\\right)$，故切应力沿高度呈抛物线分布：$\\tau(y) = \\frac{6Q}{bh^3}\\left(\\frac{h^2}{4} - y^2\\right)$。在中性轴 $y = 0$ 处切应力取最大值 $\\tau_{\\max} = \\frac{3Q}{2bh} = \\frac{3}{2}\\bar{\\tau}$。选项 A 错当成均匀分布；选项 B 的 $4/3$ 是实心圆截面的比值；选项 D 的 $2$ 是薄壁圆管的比值。",
       "answerKeys": [
         "C"
       ],
@@ -8126,7 +8126,7 @@
           "text": "$8$ 倍"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n整体梁抗弯截面系数 $W_1 = b(2h)^2/6 = 4bh^2/6$；两根独立叠合每根担 $M/2$，总等效抗弯模量 $2\\times (bh^2/6) = 2bh^2/6 = W_1/2$，故最大正应力增大至 2 倍（挠度增大至 4 倍！）。",
+      "answerMarkdown": "**正确答案：B**\n\n胶合为整体时截面高度为 $2h$，抗弯惯性矩 $I_{\\text{整}} = \\frac{b(2h)^3}{12} = \\frac{8bh^3}{12}$，抗弯截面系数 $W_{\\text{整}} = \\frac{b(2h)^2}{6} = \\frac{4bh^2}{6}$，最大弯曲正应力 $\\sigma_{\\text{整}} = \\frac{M}{W_{\\text{整}}}$。两根相同矩形梁光滑叠合且无摩擦时，弯曲后曲率相等，每根梁各承担弯矩 $M/2$ 且各自绕自身形心轴弯曲，单根抗弯截面系数 $W_0 = \\frac{bh^2}{6}$，最大弯曲正应力 $\\sigma_{\\text{叠}} = \\frac{M/2}{W_0} = \\frac{M}{2W_0} = 2\\sigma_{\\text{整}}$。同时总抗弯刚度降为整体的 $2/8 = 1/4$，挠度增大至 4 倍。选项 C 混淆了挠度倍率与应力倍率；选项 A、D 均未正确运用 $W \\propto h^2$。",
       "answerKeys": [
         "B"
       ],
@@ -8211,7 +8211,7 @@
           "text": "最大主惯性轴"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n平行移轴定理中必须以形心轴为基准，两非形心平行轴之间不能直接套用 $I_{z2}=I_{z1}+d^2 A$，必须先退回形心轴！",
+      "answerMarkdown": "**正确答案：B**\n\n推导平行移轴定理时，设新轴 $z$ 与基准轴 $z_c$ 平行相距 $a$，则 $I_z = \\int_A (y_c + a)^2\\,\\mathrm{d}A = I_{zc} + 2a\\int_A y_c\\,\\mathrm{d}A + a^2 A$。交叉项 $2a S_{zc}$ 归零的充要条件是基准轴 $z_c$ 的静矩 $S_{zc} = \\int_A y_c\\,\\mathrm{d}A = 0$，即 $z_c$ 必须通过截面形心 $C$ 且与 $z$ 轴平行。因此两根非形心平行轴之间必须经由形心轴作为桥梁进行换算，禁止直接套用 $I_{z2} = I_{z1} + d^2 A$。选项 A、C 遗漏了交叉静矩项；选项 D 混淆了主惯性轴与形心轴条件。",
       "answerKeys": [
         "B"
       ],
@@ -8305,7 +8305,7 @@
           "text": "$w_B = FL^2/(2EI),\\; \\theta_B = FL/(EI)$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n悬臂端集中力 $FL^3/(3EI)$、$FL^2/(2EI)$；均布载荷 $qL^4/(8EI)$、$qL^3/(6EI)$；集中偶 $ML^2/(2EI)$、$ML/(EI)$，叠加法必背！",
+      "answerMarkdown": "**正确答案：A**\n\n对长 $L$ 悬臂梁自由端受集中力 $F$，距固定端 $x$ 处弯矩 $M(x) = -F(L - x)$。由近似挠曲线微分方程 $EI w''(x) = M(x)$ 积分两次并代入固定端约束 $w(0) = 0, w'(0) = 0$，得自由端转角 $\\theta_B = \\frac{FL^2}{2EI}$ 与挠度 $w_B = \\frac{FL^3}{3EI}$（也可用莫尔图乘法将三角形弯矩图自乘直接算出）。备考叠加法须同时熟记均布载荷悬臂端 $w = qL^4/(8EI), \\theta = qL^3/(6EI)$（对应选项 B 系数）与跨中集中力简支梁 $w = FL^3/(48EI), \\theta = FL^2/(16EI)$（对应选项 C 系数）；选项 D 实为自由端受集中力偶时的系数形式。",
       "answerKeys": [
         "A"
       ],
@@ -8390,7 +8390,7 @@
           "text": "$\\Delta l_{\\text{斜}} = \\Delta l_{\\text{中}} \\sin\\alpha$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n小变形几何相容遵循「以切代弧」：将节点竖直下移 $\\delta = \\Delta l_{\\text{中}}$ 沿斜杆方向投影得 $\\Delta l_{\\text{斜}} = \\delta \\cos\\alpha$。",
+      "answerMarkdown": "**正确答案：B**\n\n对称三杆汇交节点在竖直拉力 $F$ 作用下仅发生竖直向下的小位移 $\\delta$，竖直中杆伸长量即 $\\Delta l_{\\text{中}} = \\delta$。在小变形几何协调假设下，以垂线切段代替圆弧（以切代弧），将节点竖直位移 $\\delta$ 向与竖直方向夹角为 $\\alpha$ 的斜杆轴线方向投影，得斜杆轴向伸长量 $\\Delta l_{\\text{斜}} = \\delta\\cos\\alpha = \\Delta l_{\\text{中}}\\cos\\alpha$。选项 A 忽略了斜杆倾角投影；选项 C 把投影三角函数放反到分母（这是常见几何错误，斜杆越平缓伸长量应越小）；选项 D 错用了正弦投影。",
       "answerKeys": [
         "B"
       ],
@@ -8484,7 +8484,7 @@
           "text": "剪心"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n由轴向静力平衡 $\\int_A \\sigma\\,\\mathrm{d}A = \\frac{E}{\\rho}\\int_A y\\,\\mathrm{d}A = 0$，得静矩 $S_z = 0$，故中性轴必过形心。",
+      "answerMarkdown": "**正确答案：C**\n\n在均匀线弹性小变形纯弯曲中，由平截面假设与胡克定律知横截面正应力分布为 $\\sigma(y) = \\frac{Ey}{\\rho}$，其中 $y$ 为距中性轴的垂直距离。由于纯弯曲横截面轴力为零，平衡条件要求 $F_N = \\int_A \\sigma\\,\\mathrm{d}A = \\frac{E}{\\rho}\\int_A y\\,\\mathrm{d}A = 0$，故截面对中性轴的静矩 $S_z = \\int_A y\\,\\mathrm{d}A = 0$，证明中性轴必然通过截面形心。选项 A 无物理依据；选项 B 与 D 均为弯曲中心（剪心），决定横向力通过该点时不产生扭转，与中性轴过形心的轴向平衡条件不同（如槽钢剪心在腹板外侧，而中性轴仍过形心）。",
       "answerKeys": [
         "C"
       ],
@@ -8578,7 +8578,7 @@
           "text": "圆心 $(\\frac{\\sigma_x-\\sigma_y}{2}, 0)$，半径 $\\tau_{xy}$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n莫尔圆公式是平面应力主应力、主方向和最大切应力的几何核心，注意圆上圆心角为真实夹角的 2 倍（$2\\alpha$）！",
+      "answerMarkdown": "**正确答案：A**\n\n由平面应力斜截面公式 $\\sigma_\\alpha = \\frac{\\sigma_x + \\sigma_y}{2} + \\frac{\\sigma_x - \\sigma_y}{2}\\cos 2\\alpha - \\tau_{xy}\\sin 2\\alpha$ 与 $\\tau_\\alpha = \\frac{\\sigma_x - \\sigma_y}{2}\\sin 2\\alpha + \\tau_{xy}\\cos 2\\alpha$，移项平方相加消去角度 $2\\alpha$，得到应力莫尔圆方程：$\\left(\\sigma_\\alpha - \\frac{\\sigma_x + \\sigma_y}{2}\\right)^2 + \\tau_\\alpha^2 = \\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2$。因此圆心在横轴上 $\\left(\\frac{\\sigma_x + \\sigma_y}{2}, 0\\right)$，半径为 $R = \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$，圆上圆心角为物理截面转角的 2 倍。选项 B、C、D 均未满足应力变换不变量 $\\sigma_\\alpha + \\sigma_{\\alpha+90^\\circ} = \\sigma_x + \\sigma_y$。",
       "answerKeys": [
         "A"
       ],
@@ -8672,7 +8672,7 @@
           "text": "$\\sigma_\\theta = pR/t,\\; \\sigma_z = 0$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n圆筒环向应力是轴向应力的 2 倍（$\\sigma_\\theta = pR/t, \\sigma_z = pR/(2t)$）；薄壁球壳则是各向等值 $pR/(2t)$。",
+      "answerMarkdown": "**正确答案：A**\n\n对薄壁封闭圆筒形压力容器，沿横截面切开取端盖与筒段平衡：内压轴向合力 $p\\pi R^2$ 由筒壁轴向拉力 $\\sigma_z (2\\pi R t)$ 平衡，解得轴向应力 $\\sigma_z = \\frac{pR}{2t}$。再沿纵向剖开取长为 $L$ 的半圆筒平衡：内压横向合力 $p(2RL)$ 由两侧筒壁环向拉力 $2\\sigma_\\theta t L$ 平衡，解得环向应力 $\\sigma_\\theta = \\frac{pR}{t}$，恰为轴向应力的 2 倍（故受压圆筒爆裂时常沿纵向母线裂开）。选项 B 将环向与轴向应力颠倒；选项 C 实为薄壁球壳应力；选项 D 漏掉了封闭端盖传递的轴向拉力。",
       "answerKeys": [
         "A"
       ],
@@ -8766,7 +8766,7 @@
           "text": "$\\sigma_1 = \\tau/2, \\sigma_3 = -\\tau/2$，夹角 $60^\\circ$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n纯剪切等效于 $45^\\circ$ 方向等值异号双向拉压，故脆性铸铁圆轴扭转沿 $45^\\circ$ 螺旋面拉断！",
+      "answerMarkdown": "**正确答案：A**\n\n纯剪切单元体满足 $\\sigma_x = \\sigma_y = 0$、$\\tau_{xy} = \\tau$。代入主应力公式 $\\sigma_{1,3} = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$，得三个主应力为 $\\sigma_1 = +\\tau$、$\\sigma_2 = 0$、$\\sigma_3 = -\\tau$；由 $\\tan 2\\alpha_0 = \\frac{-2\\tau_{xy}}{\\sigma_x - \\sigma_y} \\to \\infty$ 得 $2\\alpha_0 = \\pm 90^\\circ$，即主平面与原剪切面夹角为 $45^\\circ$。这正是脆性铸铁圆轴扭转时沿 $45^\\circ$ 螺旋面拉断的力学本质。选项 B、C、D 的主应力之和不为零或夹角错误。",
       "answerKeys": [
         "A"
       ],
@@ -8860,7 +8860,7 @@
           "text": "$\\sqrt{M^2 + 0.5 T^2}$"
         }
       ],
-      "answerMarkdown": "**正确答案：C**\n\n第三强度理论（Tresca）为 $M_{r3} = \\sqrt{M^2 + T^2}$；第四强度理论（von Mises）为 $M_{r4} = \\sqrt{M^2 + 0.75 T^2}$。",
+      "answerMarkdown": "**正确答案：C**\n\n实心或空心圆轴同时受弯矩 $M$ 与扭矩 $T$ 时，最外缘危险点处弯曲正应力 $\\sigma = M/W_z$、扭转切应力 $\\tau = T/W_p = T/(2W_z)$（因 $W_p = 2W_z$）。代入第四强度理论（von Mises 畸变能密度理论）相当应力公式 $\\sigma_{r4} = \\sqrt{\\sigma^2 + 3\\tau^2} = \\frac{1}{W_z}\\sqrt{M^2 + 3\\left(\\frac{T}{2}\\right)^2} = \\frac{\\sqrt{M^2 + 0.75T^2}}{W_z}$，故相当弯矩 $M_{r4} = \\sqrt{M^2 + 0.75T^2}$。选项 B 的 $\\sqrt{M^2 + T^2}$ 对应第三强度理论（Tresca，由 $\\sqrt{\\sigma^2 + 4\\tau^2}$ 导出）；选项 A 为错误代数相加；选项 D 系数 $0.5$ 无理论依据。",
       "answerKeys": [
         "C"
       ],
@@ -8908,7 +8908,7 @@
           "endPageNum": 485
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q4-0",
@@ -8954,7 +8954,7 @@
           "text": "恒为零"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n由广义胡克定律相加即得 $\\theta = \\frac{1-2\\nu}{E}(\\sigma_1+\\sigma_2+\\sigma_3)$，当材料不可压缩（$\\nu = 0.5$）时体积应变为零。",
+      "answerMarkdown": "**正确答案：A**\n\n各向同性线弹性体的三向广义胡克定律给出：$\\varepsilon_1 = \\frac{1}{E}[\\sigma_1 - \\nu(\\sigma_2 + \\sigma_3)]$，对 $\\varepsilon_2, \\varepsilon_3$ 作轮换后三式相加，得到体积应变 $\\theta = \\varepsilon_1 + \\varepsilon_2 + \\varepsilon_3 = \\frac{1 - 2\\nu}{E}(\\sigma_1 + \\sigma_2 + \\sigma_3)$。由该式立知：静水受拉时体积膨胀要求 $1 - 2\\nu \\ge 0$，即泊松比上限 $\\nu \\le 0.5$；当材料不可压缩（$\\nu = 0.5$）或纯剪切（$\\sigma_1+\\sigma_2+\\sigma_3 = 0$）时体积应变为零（参见第 8 届第 2 题）。选项 B 与 C 的泊松比系数错误；选项 D 忽略了球应力张量引起的体积变化。",
       "answerKeys": [
         "A"
       ],
@@ -9039,7 +9039,7 @@
           "text": "$2,\\; 0.7,\\; 0.5$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n两端铰支 $\\mu=1$；两端固定 $\\mu=0.5$（临界力扩大 4 倍）；一端固定一端铰支 $\\mu\\approx 0.7$；悬臂压杆 $\\mu=2$（临界力缩为 1/4）。",
+      "answerMarkdown": "**正确答案：B**\n\n欧拉压杆的长度因数 $\\mu$ 表示屈曲模态中相邻反弯点（零弯矩点）间距与杆长 $l$ 之比：两端固定压杆两反弯点分别位于四分点处，等效计算长度 $0.5l$，故 $\\mu = 0.5$（临界力为两端铰支的 4 倍）；一端固定一端铰支压杆由超越方程 $\\tan kl = kl$ 解得首根 $kl \\approx 4.4934$，对应 $\\mu = \\pi/4.4934 \\approx 0.699 \\approx 0.7$；一端固定一端自由（悬臂）压杆呈半波的二分之一，等效长度 $2l$，故 $\\mu = 2$（临界力仅为两端铰支的 $1/4$）。选项 A 把两端固定误作两端铰支 $\\mu=1$；选项 C 错把一端固定一端铰支当成 $1$；选项 D 顺序完全颠倒。",
       "answerKeys": [
         "B"
       ],
@@ -9133,7 +9133,7 @@
           "text": "适用于任意短粗压杆"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n欧拉公式基于线弹性胡克定律推导，故要求临界应力不超过材料比例极限 $\\sigma_p$，即柔度 $\\lambda \\ge \\lambda_p$。",
+      "answerMarkdown": "**正确答案：B**\n\n欧拉临界应力公式 $\\sigma_{\\text{cr}} = \\frac{\\pi^2 E}{\\lambda^2}$ 在建立挠曲线微分方程 $EIw'' + Fw = 0$ 时以线弹性胡克定律为前提，因此仅当压杆失稳时的临界应力不超过材料比例极限 $\\sigma_p$ 时公式成立。令 $\\frac{\\pi^2 E}{\\lambda^2} \\le \\sigma_p$，解得杆件柔度必须满足大柔度条件 $\\lambda \\ge \\lambda_p = \\pi\\sqrt{\\frac{E}{\\sigma_p}}$（第 9 届第 2 题与第 10 届第 4 题均须先判柔度）。选项 A 对应中柔度或短粗压杆，失稳前材料已进入非弹性阶段，欧拉公式会高估临界荷载；选项 C、D 违背线弹性假设。",
       "answerKeys": [
         "B"
       ],
@@ -9227,7 +9227,7 @@
           "text": "正方形"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n由 $\\frac{1}{A} - \\frac{e_y (h/2)}{I_z} - \\frac{e_z (b/2)}{I_y} \\ge 0$ 得 $\\frac{6|e_y|}{h} + \\frac{6|e_z|}{b} \\le 1$，恰好为顶点在 $\\pm h/6, \\pm b/6$ 的菱形。",
+      "answerMarkdown": "**正确答案：B**\n\n对宽 $b$、高 $h$ 的矩形截面短柱，偏心压力 $F$ 作用在 $(e_z, e_y)$ 处时，横截面正应力分布为 $\\sigma(z, y) = -\\frac{F}{A} - \\frac{F e_y y}{I_z} - \\frac{F e_z z}{I_y}$。要求全截面无拉应力即要求最不利角点 $(\\pm b/2, \\pm h/2)$ 处 $\\sigma \\le 0$，代入 $A = bh$、$I_z = bh^3/12$、$I_y = hb^3/12$，整理得截面核心不等式：$\\frac{6|e_y|}{h} + \\frac{6|e_z|}{b} \\le 1$。该不等式围成的区域是以主轴上 $(\\pm b/6, 0)$ 与 $(0, \\pm h/6)$ 为顶点的菱形（俗称中三分之一规则）。选项 A 对应圆形截面核心（直径 $d/4$ 的同心圆）；选项 C、D 未考虑双向偏心弯曲拉应力的线性叠加。",
       "answerKeys": [
         "B"
       ],
@@ -9275,7 +9275,7 @@
           "endPageNum": 346
         }
       ],
-      "diagramType": "zpy-mohr",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch5-q8-0",
@@ -9321,7 +9321,7 @@
           "text": "只取较小长度因数"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n不同平面约束不同时，失稳发生在**柔度较大**（对应临界力较小）的平面，绝不能盲目只看 $I_{\\min}$！",
+      "answerMarkdown": "**正确答案：B**\n\n当压杆在两个正交主惯性平面内的支承约束条件不同时，两平面的等效长度因数 $\\mu_y, \\mu_z$ 与截面回转半径 $i_y, i_z$ 可能互不相同。临界应力 $\\sigma_{\\text{cr}} = \\pi^2 E / \\lambda^2$ 与柔度 $\\lambda = \\mu l / i$ 的平方成反比，压杆必然优先在**柔度较大**（对应欧拉临界力较小）的主惯性平面内发生屈曲。因此必须分别计算 $\\lambda_y = \\mu_y l / i_y$ 和 $\\lambda_z = \\mu_z l / i_z$ 并取 $\\lambda_{\\max} = \\max(\\lambda_y, \\lambda_z)$ 校核。选项 A 忽略了约束差异，可能漏掉 $\\mu$ 更大平面的真实失稳方向；选项 C、D 违背结构按最弱模态先失稳的规律。",
       "answerKeys": [
         "B"
       ],
@@ -9415,7 +9415,7 @@
           "text": "胡克定律在所有大转角小应变细杆中失效"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n大挠度细杆（Elastica）虽为小应变线弹性本构，但因转角大必须在变形后位形列平衡方程并采用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$。",
+      "answerMarkdown": "**正确答案：B**\n\n几何非线性源于构件产生较大位移或大转角（如第 14 届第 5 题悬臂细杆大挠度 Elastica 与第 11 届第 13 题圆环翻转），此时必须使用精确曲率 $1/\\rho = \\mathrm{d}\\theta/\\mathrm{d}s$ 并在**变形后的实际平衡位形**上建立平衡方程，而材料本身在细长杆小应变下仍可服从线弹性胡克定律。选项 A 忽略了小变形近似曲率 $w''$ 在大转角下的严重失真；选项 C 与 D 混淆了几何非线性与物理（本构）非线性两个独立概念。",
       "answerKeys": [
         "B"
       ],
@@ -9501,7 +9501,7 @@
           "text": "支座反力"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n卡氏第二定理 $\\delta_i = \\partial U / \\partial F_i$（非线性弹性时为余能 $U^*$ 对 $F_i$ 的偏导），无外力处可先虚加单位力再令其为零。",
+      "answerMarkdown": "**正确答案：B**\n\n设线弹性体在广义力 $F_1, \\dots, F_n$ 作用下应变能为 $U(F_1, \\dots, F_n)$。令 $F_i$ 增加微增量 $\\mathrm{d}F_i$，按两种加载次序计算总应变能增量并由克拉佩龙定理比对，立得卡氏第二定理：$\\frac{\\partial U}{\\partial F_i} = \\delta_i$，其中 $\\delta_i$ 是该广义力 $F_i$ 作用点沿 $F_i$ 方向的对应广义位移（集中力对应线位移，集中力偶对应转角）。若欲求无外力处的位移，可先在该处沿目标方向虚加广义力 $F_i$，求偏导后再令 $F_i = 0$（对非线性弹性体则应对余能 $U^*$ 求偏导）。选项 A 遗漏了方向对应关系；选项 C、D 与应变能对力求导的物理量纲不符。",
       "answerKeys": [
         "B"
       ],
@@ -9595,7 +9595,7 @@
           "text": "只能用于简支梁"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n图乘法核心条件：① 等直杆 $EI=$ 常数；② 两图中至少一个为直线；③ $y_C$ 必须取自直线图！",
+      "answerMarkdown": "**正确答案：B**\n\n莫尔积分 $\\Delta = \\int_l \\frac{M(x)\\bar{M}(x)}{EI}\\,\\mathrm{d}x$ 能够简化为图乘法 $\\Delta = \\frac{1}{EI} A \\cdot y_C$，须同时满足三个前提：① 积分段为等直杆且抗弯刚度 $EI$ 为常数；② 两个弯矩图在该积分段内至少有一个是直线；③ 纵坐标 $y_C$ 必须取自直线弯矩图上与另一图形形心 $C$ 对应的位置（因线性函数满足 $\\int x f(x)\\,\\mathrm{d}x = x_C A$）。选项 A 两图均为抛物线时一般不可直接用单次图乘；选项 C 变刚度须保留积分或分段处理；选项 D 错把图乘法局限于简支梁。",
       "answerKeys": [
         "B"
       ],
@@ -9689,7 +9689,7 @@
           "text": "$K_d = 2$"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n由机械能守恒 $mg(h + \\Delta_d) = \\frac{1}{2}k\\Delta_d^2$ 与 $mg=k\\Delta_{st}$ 直接解一元二次方程得 $K_d = 1 + \\sqrt{1 + 2h/\\Delta_{st}}$；突然加载（$h=0$）时 $K_d = 2$！",
+      "answerMarkdown": "**正确答案：A**\n\n设线弹性结构在冲击点处的等效刚度为 $k$，重物 $m$ 静置时静位移 $\\Delta_{st} = mg/k$。忽略结构质量及撞击能量损失，重物从高度 $h$ 自由下落直至结构达到最大动位移 $\\Delta_d$ 瞬时动能为零，由机械能守恒 $mg(h + \\Delta_d) = \\frac{1}{2}k\\Delta_d^2$，两边除以 $\\frac{1}{2}k\\Delta_{st}^2$ 并记 $K_d = \\Delta_d / \\Delta_{st}$，得一元二次方程 $K_d^2 - 2K_d - \\frac{2h}{\\Delta_{st}} = 0$，取正根即得 $K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$。特别注意当 $h = 0$（突加载荷）时 $K_d = 2$，最大动应力为静应力的 2 倍。选项 B 漏掉常数项 1；选项 C 遗漏开方；选项 D 仅适用于 $h = 0$ 的特例。",
       "answerKeys": [
         "A"
       ],
@@ -9774,7 +9774,7 @@
           "text": "减小杆长"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n由 $K_d = 1 + \\sqrt{1 + 2h/\\Delta_{st}}$ 可见，增大缓冲系统的总静位移 $\\Delta_{st}$ 可显著降低冲击动荷系数与动载荷。",
+      "answerMarkdown": "**正确答案：B**\n\n由自由落体冲击能量守恒导出动荷系数 $K_d = 1 + \\sqrt{1 + \\frac{2h}{\\Delta_{st}}}$，冲击动载荷 $F_d = K_d mg$。在给定重物质量 $m$ 与下落高度 $h$ 时，串联柔性弹簧增大整个缓冲系统的静位移 $\\Delta_{st}$，可直接减小 $2h/\\Delta_{st}$ 从而大幅压低动荷系数 $K_d$ 与冲击动应力（参见第 15 届第 4 题返回舱缓冲与第 7 届第 4 题弹性跳板）。选项 A 增大刚度会使 $\\Delta_{st}$ 变小、$K_d$ 剧增，导致冲击应力反而飙升；选项 C、D 同样会恶化冲击载荷。",
       "answerKeys": [
         "B"
       ],
@@ -9859,7 +9859,7 @@
           "text": "$\\frac{K}{2}(\\varepsilon_1 + \\varepsilon_3)$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n电桥和差特性「相邻相减、相对相加」：$\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4$（第 15 届基础力学实验团体赛大纲核心！）。",
+      "answerMarkdown": "**正确答案：B**\n\n在初始平衡的等臂惠斯通电桥中，设四桥臂电阻分别为 $R_1, R_2, R_3, R_4$，粘贴灵敏系数为 $K$ 的电阻应变片后电阻相对变化满足 $\\Delta R_i / R_i = K\\varepsilon_i$。小应变线性化条件下，电桥相对输出电压为 $\\frac{\\Delta U}{U} = \\frac{1}{4}\\left(\\frac{\\Delta R_1}{R_1} - \\frac{\\Delta R_2}{R_2} + \\frac{\\Delta R_3}{R_3} - \\frac{\\Delta R_4}{R_4}\\right) = \\frac{K}{4}(\\varepsilon_1 - \\varepsilon_2 + \\varepsilon_3 - \\varepsilon_4)$，呈现「相邻桥臂相减、相对桥臂相加」的和差特性。选项 A 符号全加会导致无法实现温度补偿与弯曲加倍；选项 C、D 遗漏了系数 $1/4$ 或其余桥臂项。",
       "answerKeys": [
         "B"
       ],
@@ -9944,7 +9944,7 @@
           "text": "可直接测出剪应力"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n上下表面弯曲应变等值反号（$+\\varepsilon_b, -\\varepsilon_b$），而温漂与轴向应变同号（$+\\varepsilon_T+\\varepsilon_N$），相邻臂相减得 $2\\varepsilon_b$，同时实现温补、消轴力与灵敏度翻倍！",
+      "answerMarkdown": "**正确答案：B**\n\n在纯弯曲梁上下对称表面各贴一片工作片接入惠斯通电桥相邻两臂（半桥接法），上表面总应变 $\\varepsilon_1 = +\\varepsilon_b + \\varepsilon_N + \\varepsilon_T$，下表面总应变 $\\varepsilon_2 = -\\varepsilon_b + \\varepsilon_N + \\varepsilon_T$。根据电桥相邻臂相减特性，应变仪读数 $\\varepsilon_{\\text{读}} = \\varepsilon_1 - \\varepsilon_2 = 2\\varepsilon_b$，温度漂移 $\\varepsilon_T$ 与附加轴向拉压应变 $\\varepsilon_N$ 同时抵消，且弯曲测量灵敏度提高至单片的 2 倍。选项 A 错把相减当成抵消弯曲信号；选项 C 惠斯通电桥必须依靠桥压激励工作；选项 D 轴向布片对切应力不敏感，测剪应力需沿 $\\pm 45^\\circ$ 布片。",
       "answerKeys": [
         "B"
       ],
@@ -10038,7 +10038,7 @@
           "text": "颈缩阶段"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n弹性模量 $E = \\Delta\\sigma / \\Delta\\varepsilon$ 仅在线弹性比例极限内为常数，且逐级加载可消除初始间隙并检验线性度。",
+      "answerMarkdown": "**正确答案：A**\n\n低碳钢单向拉伸测定弹性模量 $E = \\Delta\\sigma / \\Delta\\varepsilon$ 依据胡克定律，仅在比例极限 $\\sigma_p$ 以内的线弹性阶段应力与应变才保持严格线性比例关系。采用等增量逐级加载配合逐差法或最小二乘法回归，既可消除夹具初始间隙，又能同步检验各载荷级应变增量的一致性。选项 B 屈服平台阶段应力几乎不变而应变剧增；选项 C 强化阶段切线模量远低于弹性模量；选项 D 颈缩阶段已进入局部失稳破坏。",
       "answerKeys": [
         "A"
       ],
@@ -10123,7 +10123,7 @@
           "text": "仅扭矩 $T$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n黄金对称律：对称荷载下反对称内力（剪力 $Q$）为零；反对称荷载下对称内力（轴力 $N$、弯矩 $M$）为零！",
+      "answerMarkdown": "**正确答案：B**\n\n对于结构几何与刚度均关于对称轴对称的平面结构，当承受反对称荷载时，变形形态必为反对称，对称轴截面的轴向位移与截面转角均为零，而侧向位移非零。对应到内力分量，对称内力分量——轴力 $N$ 与弯矩 $M$ 在对称轴截面上必定恒为零，仅有反对称内力剪力 $Q$ 可以非零（第 7 届第 3 题单杠反对称工况即由此判断水平拉杆轴力为零）。选项 A 恰好是承受对称荷载时的规律；选项 C、D 均不符合对称与反对称分解定理。",
       "answerKeys": [
         "B"
       ],
@@ -10217,7 +10217,7 @@
           "text": "可使用具备编程功能的计算器"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n提高题（第 5–6 题共 60 分）进入全国前 5% 是参评全国特、一、二等奖的硬门槛；官方推荐使用无编程功能的卡西欧 FX-999CN CW。",
+      "answerMarkdown": "**正确答案：B**\n\n根据全国周培源大学生力学竞赛官方发文《力学函〔2024〕10 号》及近年个人赛卷首说明：个人赛满分 120 分（基础题 60 分、提高题 60 分），全国特等奖、一等奖、二等奖须在**提高题得分进入全国前 5%** 的参赛者中，再按总得分全国排名确定；全国三等奖与优秀奖按各赛区总得分排名确定；考场允许携带无编程与记忆功能的科学计算器（官方推荐卡西欧 FX-999CN CW）。选项 A 漏掉提高题硬门槛；选项 C 混淆了全国一、二等奖与三等奖评定范围；选项 D 违反考场计算器管理规定。",
       "answerKeys": [
         "B"
       ],
@@ -10265,7 +10265,7 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-castigliano",
+      "diagramType": "zpy-wheatstone",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q9-0",
@@ -10311,7 +10311,7 @@
           "text": "$r = -1$ 与 $r = 1$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n对称循环 $\\sigma_{\\min} = -\\sigma_{\\max} \\Rightarrow r = -1$（疲劳极限 $\\sigma_{-1}$）；脉动循环 $\\sigma_{\\min} = 0 \\Rightarrow r = 0$。",
+      "answerMarkdown": "**正确答案：B**\n\n交变应力的循环特征（应力比）定义为最小应力与最大应力之比 $r = \\sigma_{\\min} / \\sigma_{\\max}$。在对称循环中，拉压应力幅值相等、平均应力为零，即 $\\sigma_{\\min} = -\\sigma_{\\max}$，代入得 $r = -1$（对应材料对称循环疲劳极限 $\\sigma_{-1}$）；在脉动循环中，应力在零与最大值之间周期变化，即 $\\sigma_{\\min} = 0$，代入得 $r = 0$（对应脉动疲劳极限 $\\sigma_0$）。选项 A 中的 $r = 1$ 对应静应力（$\\sigma_{\\min} = \\sigma_{\\max}$）；选项 C 将两者颠倒；选项 D 误把脉动循环写成静应力。",
       "answerKeys": [
         "B"
       ],
@@ -10359,7 +10359,7 @@
           "endPageNum": 178
         }
       ],
-      "diagramType": "zpy-castigliano",
+      "diagramType": "zpy-combined-loading",
       "verbatimFolios": [
         {
           "id": "vf-zpy-drill-ch6-q10-0",

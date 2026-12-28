@@ -13,7 +13,7 @@
       },
       {
         "name": "官方推荐计算器",
-        "detail": "卡西欧 FX-999CN CW（严禁编程/记忆功能）"
+        "detail": "卡西欧 FX-999CN CW（禁用编程/记忆功能）"
       },
       {
         "name": "团体赛三大赛道",
@@ -556,7 +556,7 @@
         }
       ],
       "linkedProblems": [],
-      "diagramType": "zpy-mohr"
+      "diagramType": "zpy-combined-loading"
     },
     {
       "id": "kc-ch5-3",
@@ -881,7 +881,7 @@
           "note": "多跨静定结构严格遵循「附属 $\\to$ 基本」拆分，二力杆与中间铰弯矩为零是最快突破口。"
         }
       ],
-      "examReadyAnswer": "步骤清晰呈现：附属段平衡 $\\to$ 铰力 $F_H$ $\\to$ 基本段平衡 $\\to$ 斜撑轴力 $F_S$ 与支座反力 $\\to$ 控制截面 $Q, M$ 数值核验。",
+      "examReadyAnswer": "步骤清晰呈现：附属段平衡 $\\to$ 铰力 $F_H$ $\\to$ 基本段平衡 $\\to$ 斜撑轴力 $F_S$ 与支座反力 $\\to$ 控制截面 $Q, M$ 数值核对。",
       "closingRecap": {
         "oneSentenceCore": "多跨静定结构严格遵循「附属 $\\to$ 基本」拆分，二力杆与中间铰弯矩为零是最快突破口。",
         "keyConditions": "注意正负号约定与整体平衡复验",
@@ -1053,7 +1053,7 @@
         },
         {
           "stemClause": "蠕滑力与小角近似动力学",
-          "knowledgePoint": "线速度差除以名义前行速度 $v$",
+          "knowledgePoint": "线速度差除以设定前行速度 $v$",
           "why": "纵向蠕滑率 $\\xi_x$ 与横向蠕滑率 $\\xi_y$ 线性化后导入牛顿-欧拉方程。",
           "locator": {
             "corpusId": "tb-core-04",
@@ -1208,12 +1208,12 @@
           "locationLabel": "CH3 核心破题点",
           "corpusId": "tb-core-07",
           "searchPrefix": "根据哈工大《理论力学（I·第8版）》第 11 章（P352）：质点系对任意动点 A 的相",
-          "note": "非光滑接触问题一律遵循「假设状态 $\\to$ 求解约束力 $\\to$ 校验摩擦不等式」闭环。"
+          "note": "非光滑接触问题一律遵循「假设状态 $\\to$ 求解约束力 $\\to$ 校验摩擦不等式」完整步骤。"
         }
       ],
       "examReadyAnswer": "写清「碰前 $\\to$ 碰撞瞬时（检切向冲量）$\\to$ 滑滚过渡 $\\to$ 稳定纯滚」四阶段，并标出每阶段切换判据。",
       "closingRecap": {
-        "oneSentenceCore": "非光滑接触问题一律遵循「假设状态 $\\to$ 求解约束力 $\\to$ 校验摩擦不等式」闭环。",
+        "oneSentenceCore": "非光滑接触问题一律遵循「假设状态 $\\to$ 求解约束力 $\\to$ 校验摩擦不等式」完整步骤。",
         "keyConditions": "高云峰老师点评强调：漏检验接触脱离 $N\\ge 0$ 或摩擦超限是最大失分点",
         "whyTriggered": "分阶段假设—检验逻辑"
       },
@@ -1353,7 +1353,7 @@
           "totalPages": 414
         }
       ],
-      "diagramType": "zpy-shear-moment"
+      "diagramType": "zpy-combined-loading"
     },
     {
       "id": "zpy-w-15-nonlin",
@@ -1583,7 +1583,7 @@
       "typeLabel": "动力学+静力倾覆",
       "pptRef": "lxsj-13th-commentary.pdf",
       "title": "第7届第1题：小球在半球形高脚玻璃杯内下滑引起的杯体临界侧倾角",
-      "stem": "一半球形高脚玻璃杯（半径 $r=5\\,\\text{cm}$，质量 $m_1=0.3\\,\\text{kg}$，杯底座半径 $R=5\\,\\text{cm}$），小球从杯口边缘静止释放沿光滑内壁下滑（第 7 届第 1 题，20 分）。求高脚杯即将发生侧倾时小球与铅垂方向的夹角 $\\varphi$。\n\n![原卷图](figures/orig-zpy-07-q1.png)",
+      "stem": "一半球形高脚玻璃杯（半径 $r=5\\,\\text{cm}$，质量 $m_1=0.3\\,\\text{kg}$，杯底座半径 $R=5\\,\\text{cm}$，厚度不计，杯脚高度 $h=10\\,\\text{cm}$，底座与水平面静摩擦因数 $f_{\\mathrm{s}}=0.5$），质量 $m_2=0.1\\,\\text{kg}$ 的光滑小球从杯口边缘静止释放沿内壁下滑（第 7 届第 1 题，20 分）。分析小球下滑过程中玻璃杯会不会滑动，以及会不会发生侧倾。\n\n![原卷图](figures/orig-zpy-07-q1.png)",
       "triggers": [
         {
           "stemClause": "小球沿光滑半球内壁下滑",
@@ -1638,7 +1638,7 @@
           "title": "Step 3 · 列倾覆临界方程并求极值角",
           "citations": [],
           "teacherWalkthrough": "倾覆条件 $N\\sin\\varphi\\cdot H \\ge m_1 g R + N\\cos\\varphi\\cdot R$，整理得关于 $\\varphi$ 的三角不等式，代入数据解得 $\\varphi \\approx 63.4^\\circ$。",
-          "marginNote": "最后务必核验水平静摩擦力是否足以防止先滑后倾。"
+          "marginNote": "最后务必核对水平静摩擦力是否足以防止侧倾前滑移。"
         }
       ],
       "annotationBundle": [
@@ -1651,7 +1651,7 @@
           "note": "动静结合经典题：动力学求 $N(\\varphi)$ + 静力学对底座边缘点取矩定翻倾临界。"
         }
       ],
-      "examReadyAnswer": "先求动压力 $N=3m_2 g\\cos\\varphi$，再在球心 $O$ 处分解并对底座边缘列力矩临界方程，代值解得 $\\varphi \\approx 63.4^\\circ$。",
+      "examReadyAnswer": "第一步由能量守恒与法向动力学求动压力 $N=3m_2 g\\cos\\varphi$；第二步校核防滑条件 $\\mu_{\\mathrm{req}}(\\varphi)=\\frac{3m_2\\sin\\varphi\\cos\\varphi}{m_1+3m_2\\cos^2\\varphi}=\\frac{\\tan\\varphi}{2+\\tan^2\\varphi}\\le\\frac{\\sqrt{2}}{4}\\approx 0.354<0.5$，确认侧倾前不会滑动；第三步利用压力作用线过球心 $O$（高 $H_O=h+r=15\\,\\text{cm}$），对底座边缘列矩平衡得 $\\tan^2\\varphi-3\\tan\\varphi+2=0$，最先在 $\\varphi=\\arctan 2\\approx 63.4^\\circ$ 时发生侧倾。",
       "closingRecap": {
         "oneSentenceCore": "动静结合经典题：动力学求 $N(\\varphi)$ + 静力学对底座边缘点取矩定翻倾临界。",
         "keyConditions": "与本地第 7 届官方答案 PDF 完全一致",
@@ -1758,12 +1758,12 @@
           "locationLabel": "CH5 核心破题点",
           "corpusId": "tb-core-13",
           "searchPrefix": "根据孙训方《材料力学（I·第5版）》第 7 章（P256）：平面应力状态莫尔圆圆心位于 ",
-          "note": "非标准约束压杆一律用四阶屈曲方程 + 边界行列式为零，并用极限情况自检。"
+          "note": "非标准约束压杆一律用四阶屈曲方程 + 边界行列式为零，并用极限情况校验。"
         }
       ],
       "examReadyAnswer": "标准四步：四阶屈曲微分方程 $\\to$ 4 个精确边界条件（含 $F w'$ 剪力项） $\\to$ 特征方程 $\\tan(\\alpha L) = \\alpha L - \\frac{EI}{k}\\alpha^3$ $\\to$ $k\\to 0, \\infty$ 极限验证。",
       "closingRecap": {
-        "oneSentenceCore": "非标准约束压杆一律用四阶屈曲方程 + 边界行列式为零，并用极限情况自检。",
+        "oneSentenceCore": "非标准约束压杆一律用四阶屈曲方程 + 边界行列式为零，并用极限情况校验。",
         "keyConditions": "高频压轴材料力学模型",
         "whyTriggered": "不可硬套常见 4 种 $\\mu$ 值"
       },
@@ -1857,7 +1857,7 @@
           "kind": "derivation",
           "title": "Step 3 · 叠回真实弯矩图并检查平衡与节点弯矩协调",
           "citations": [],
-          "teacherWalkthrough": "刚节点处汇交杆端弯矩代数和必为零，以此逐节点快速核验。",
+          "teacherWalkthrough": "刚节点处汇交杆端弯矩代数和必为零，以此逐节点快速核对。",
           "marginNote": "刚节点弯矩平衡验算只需 15 秒！"
         }
       ],
