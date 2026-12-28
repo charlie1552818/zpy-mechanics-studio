@@ -9782,7 +9782,7 @@ html[data-theme='suncoast-dark'] .badge--3d {
 }
 
 .lab-view-switch__btn--active {
-  background: var(--color-accent);
+  background: #265C8F;
   color: #ffffff !important;
 }
 
@@ -9992,8 +9992,8 @@ html[data-theme='suncoast-dark'] .badge--3d {
 }
 
 .three-pill--active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: #265C8F;
+  border-color: #265C8F;
   color: #ffffff !important;
 }
 

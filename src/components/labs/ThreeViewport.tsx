@@ -72,28 +72,36 @@ export function makeSpriteLabel(
   bgColor?: string,
 ): ThreeNS.Sprite {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 96;
   const ctx = canvas.getContext('2d');
+  const fontSpec = '700 34px "Inter", "PingFang SC", "Microsoft YaHei", sans-serif';
+  let w = 256;
+  const h = 96;
   if (ctx) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = fontSpec;
+    const measured = Math.ceil(ctx.measureText(text).width);
+    w = Math.max(256, Math.min(640, measured + 68));
+  }
+  canvas.width = w;
+  canvas.height = h;
+  if (ctx) {
+    ctx.clearRect(0, 0, w, h);
     if (bgColor) {
       ctx.fillStyle = bgColor;
       ctx.beginPath();
-      ctx.roundRect(16, 16, 224, 64, 14);
+      ctx.roundRect(12, 16, w - 24, h - 32, 14);
       ctx.fill();
     }
-    ctx.font = '700 36px "Inter", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.font = fontSpec;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = color;
-    ctx.fillText(text, 128, 50);
+    ctx.fillText(text, w / 2, h / 2 + 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.needsUpdate = true;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(scale * 2.4, scale * 0.9, 1);
+  sprite.scale.set(scale * (w / 106), scale * 0.9, 1);
   return sprite;
 }
 
