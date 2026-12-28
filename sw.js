@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'zpy-mechanics-studio-shell-v34';
-const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v34';
+const SHELL_CACHE = 'zpy-mechanics-studio-shell-v35';
+const RUNTIME_CACHE = 'zpy-mechanics-studio-runtime-v35';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;
