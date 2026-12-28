@@ -435,12 +435,13 @@ export function ThreeViewport({
         </div>
       </div>
 
-      <div ref={mountRef} className="three-vp__canvas" style={{ minHeight: `${height}px` }}>
+      <div className="three-vp__canvas" style={{ height: `${height}px` }}>
+        <div ref={mountRef} className="three-vp__mount" style={{ width: '100%', height: `${height}px` }} />
         {status === 'loading' && (
-          <div className="three-vp__loading">正在按需载入本地 Three.js 3D WebGL 场景…</div>
+          <div className="three-vp__overlay three-vp__loading">正在按需载入本地 Three.js 3D WebGL 场景…</div>
         )}
         {status === 'error' && (
-          <div className="three-vp__error">当前设备不支持 WebGL 3D 渲染：{errMsg}</div>
+          <div className="three-vp__overlay three-vp__error">当前设备不支持 WebGL 3D 渲染：{errMsg}</div>
         )}
       </div>
 

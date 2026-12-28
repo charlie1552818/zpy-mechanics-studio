@@ -911,7 +911,7 @@ function ZpyTrussLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-truss"
       title="桁架零杆判别与截面法剖切仪"
-      subtitle="点击节点 $A\\text{–}E$ 揭晓零杆法则，拖动剖切线 $x_{\\mathrm{cut}}$ 用矩心避开多余未知力直算 $F_{CD}$"
+      subtitle={"点击节点 $A\\text{–}E$ 揭晓零杆法则，拖动剖切线 $x_{\\mathrm{cut}}$ 用矩心避开多余未知力直算 $F_{CD}$"}
       moduleTag="模块 1 · 静力学"
       prediction={{
         question:
@@ -1220,7 +1220,7 @@ function ZpyFrictionLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-friction"
       title="摩擦锥与自锁条件探索器"
-      subtitle="统一剖析物块推压、斜楔与螺旋千斤顶的几何自锁判据 $\\alpha \\le \\varphi = \\arctan\\mu_s$"
+      subtitle={"统一剖析物块推压、斜楔与螺旋千斤顶的几何自锁判据 $\\alpha \\le \\varphi = \\arctan\\mu_s$"}
       moduleTag="模块 1 · 静力学"
       prediction={{
         question:
@@ -1623,7 +1623,7 @@ function ZpyCompoundLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-compound"
       title="点的合成运动与科氏加速度演示仪"
-      subtitle="转动槽杆上径向滑块联动，实时对比定系/动系轨迹并分解 $\\mathbf{v}_a$ 与 $\\mathbf{a}_C = 2\\boldsymbol{\\omega}\\times\\mathbf{v}_r$"
+      subtitle={"转动槽杆上径向滑块联动，实时对比定系/动系轨迹并分解 $\\mathbf{v}_a$ 与 $\\mathbf{a}_C = 2\\boldsymbol{\\omega}\\times\\mathbf{v}_r$"}
       moduleTag="模块 2 · 运动学"
       prediction={{
         question:
@@ -2006,7 +2006,7 @@ function ZpyIcLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-ic"
       title="速度瞬心（IC）与纯滚动瞬心迹构造器"
-      subtitle="垂线作图定位一般平面运动瞬心 $P$，并切换纯滚动模式直击「$v_P = 0$ 而 $a_P = \\omega^2 R \\ne 0$」"
+      subtitle={"垂线作图定位一般平面运动瞬心 $P$，并切换纯滚动模式直击「$v_P = 0$ 而 $a_P = \\omega^2 R \\ne 0$」"}
       moduleTag="模块 2 · 运动学"
       prediction={{
         question:
@@ -2894,7 +2894,7 @@ function ZpyPhaseLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-phase"
       title="旋转圆环小珠相图与超临界叉式分岔"
-      subtitle="调节无量纲转速 $\\Omega/\\omega_0$ 跨过分岔点 $1$，实时 RK4 积分相轨线 $(\\theta, \\dot{\\theta})$ 并呈现同宿分界线"
+      subtitle={"调节无量纲转速 $\\Omega/\\omega_0$ 跨过分岔点 $1$，实时 RK4 积分相轨线 $(\\theta, \\dot{\\theta})$ 并呈现同宿分界线"}
       moduleTag="模块 3 · 动力学"
       prediction={{
         question:
@@ -3212,7 +3212,7 @@ function ZpyModesLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-modes"
       title="两自由度耦合振子与简正模态探索器"
-      subtitle="实时求解 $(K - \\omega^2 M)\\mathbf{u} = \\mathbf{0}$ 的精确特征频率与振型，动态呈现同相、反相与拍振"
+      subtitle={"实时求解 $(K - \\omega^2 M)\\mathbf{u} = \\mathbf{0}$ 的精确特征频率与振型，动态呈现同相、反相与拍振"}
       moduleTag="模块 3 · 动力学"
       prediction={{
         question:
@@ -3430,7 +3430,7 @@ function ZpyImpactLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-impact"
       title="刚体碰撞与打击中心（Center of Percussion）沙盒"
-      subtitle="调节打击高度 $d/L$ 与恢复系数 $e$，定位令支座瞬时水平反冲量 $I_O = 0$ 的「甜点」$l_p = \\frac{2}{3}L$"
+      subtitle={"调节打击高度 $d/L$ 与恢复系数 $e$，定位令支座瞬时水平反冲量 $I_O = 0$ 的「甜点」$l_p = \\frac{2}{3}L$"}
       moduleTag="模块 3 · 动力学"
       prediction={{
         question:
@@ -3723,7 +3723,7 @@ function ZpyVirtualLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="zpy-virtual"
       title="虚位移与虚功原理可视化器"
-      subtitle="对铰接双杆滑块机构施加相容虚位移 $\\delta\\varphi$，直观核验理想约束 $\\delta W_{\\text{约束}}=0$ 与 $\\delta W = M\\delta\\varphi - mg\\delta y_C$"
+      subtitle={"对铰接双杆滑块机构施加相容虚位移 $\\delta\\varphi$，直观核验理想约束 $\\delta W_{\\text{约束}}=0$ 与 $\\delta W = M\\delta\\varphi - mg\\delta y_C$"}
       moduleTag="模块 3 · 分析力学"
       prediction={{
         question:

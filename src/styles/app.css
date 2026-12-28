@@ -9890,6 +9890,23 @@ html[data-theme='suncoast-dark'] .badge--3d {
   width: 100%;
 }
 
+.three-vp__mount {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.three-vp__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(16, 20, 32, 0.88);
+}
+
+.three-vp--paper .three-vp__overlay {
+  background: rgba(246, 242, 232, 0.9);
+}
+
 .three-vp__loading,
 .three-vp__error {
   display: flex;
