@@ -12,15 +12,15 @@ export interface ThreeSceneHandle {
 }
 
 export interface ThreeViewportProps {
-  /** Builder called once Three.js is loaded (and whenever depsKey changes). */
+  /** Builder called once Three.js is loaded (and whenever rebuildKey changes). */
   buildScene: (
     THREE: ThreeModule,
     scene: ThreeNS.Scene,
     camera: ThreeNS.PerspectiveCamera,
   ) => ThreeSceneHandle | void;
-  /** String key triggering clean scene rebuild when discrete topology/mode changes. */
+  /** String key triggering in-place scene rebuild without tearing down WebGLRenderer or resetting camera. */
   rebuildKey?: string;
-  /** Height in pixels (default 340). */
+  /** Height in pixels (default 350). */
   height?: number;
   /** Initial camera position [x, y, z]. */
   cameraPos?: [number, number, number];
@@ -61,6 +61,15 @@ function disposeSingleMaterial(mat: ThreeNS.Material): void {
     }
   }
   mat.dispose();
+}
+
+/** Remove and dispose only user-built scene children while preserving persistent studio lighting. */
+function clearUserSceneChildren(scene: ThreeNS.Scene): void {
+  const toRemove = scene.children.filter((child) => !child.userData?.__studioLight);
+  for (const child of toRemove) {
+    scene.remove(child);
+    disposeObjectTree(child);
+  }
 }
 
 /** Creates a crisp high-DPI canvas billboard text sprite for 3D axes & markers. */
@@ -219,6 +228,13 @@ export function addCoordinateAxes3D(
   });
 }
 
+interface ViewportRuntime {
+  THREE: ThreeModule;
+  scene: ThreeNS.Scene;
+  camera: ThreeNS.PerspectiveCamera;
+  renderer: ThreeNS.WebGLRenderer;
+}
+
 export function ThreeViewport({
   buildScene,
   rebuildKey = '',
@@ -233,6 +249,13 @@ export function ThreeViewport({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const buildRef = useRef(buildScene);
   buildRef.current = buildScene;
+  const rebuildKeyRef = useRef(rebuildKey);
+  rebuildKeyRef.current = rebuildKey;
+
+  const runtimeRef = useRef<ViewportRuntime | null>(null);
+  const handleRef = useRef<ThreeSceneHandle | void>(undefined);
+  const lastBuiltKeyRef = useRef<string | null>(null);
+  const simElapsedRef = useRef<number>(0);
 
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errMsg, setErrMsg] = useState('');
@@ -247,6 +270,7 @@ export function ThreeViewport({
   autoRotateRef.current = autoRotate;
   const resetViewRef = useRef<() => void>(() => undefined);
 
+  // Effect 1: Initialize persistent WebGLRenderer, Camera, OrbitControls & 3-point studio lighting once
   useEffect(() => {
     const host = mountRef.current;
     if (!host) return;
@@ -264,10 +288,13 @@ export function ThreeViewport({
       dampingFactor: number;
       target: ThreeNS.Vector3;
     } | null = null;
-    let handle: ThreeSceneHandle | void;
     let resizeObs: ResizeObserver | null = null;
     let interObs: IntersectionObserver | null = null;
 
+    runtimeRef.current = null;
+    handleRef.current = undefined;
+    lastBuiltKeyRef.current = null;
+    simElapsedRef.current = 0;
     setStatus('loading');
     setErrMsg('');
 
@@ -320,21 +347,28 @@ export function ThreeViewport({
           controls?.update();
         };
 
-        // Balanced 3-point studio lighting
+        // Persistent 3-point studio lighting preserved across in-place rebuilds
         const hemi = new THREE.HemisphereLight(
           isDark ? 0xc8dcff : 0xffffff,
           isDark ? 0x202638 : 0xd8cfc0,
           isDark ? 0.95 : 1.05,
         );
+        hemi.userData.__studioLight = true;
         scene.add(hemi);
+
         const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 1.35 : 1.1);
         keyLight.position.set(6, 9, 7);
+        keyLight.userData.__studioLight = true;
         scene.add(keyLight);
+
         const rimLight = new THREE.DirectionalLight(isDark ? 0x6ea8fe : 0xd9a05b, 0.6);
         rimLight.position.set(-7, -4, -6);
+        rimLight.userData.__studioLight = true;
         scene.add(rimLight);
 
-        handle = buildRef.current(THREE, scene, camera);
+        runtimeRef.current = { THREE, scene, camera, renderer };
+        handleRef.current = buildRef.current(THREE, scene, camera);
+        lastBuiltKeyRef.current = rebuildKeyRef.current;
 
         setStatus('ready');
 
@@ -359,7 +393,6 @@ export function ThreeViewport({
         }
 
         let lastTs = performance.now();
-        let simElapsed = 0;
 
         const tick = (now: number) => {
           if (cancelled) return;
@@ -368,8 +401,8 @@ export function ThreeViewport({
           const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
           lastTs = now;
           if (playingRef.current) {
-            simElapsed += dt;
-            handle?.onFrame?.(simElapsed, dt);
+            simElapsedRef.current += dt;
+            handleRef.current?.onFrame?.(simElapsedRef.current, dt);
           }
           if (controls) {
             controls.autoRotate = autoRotateRef.current && playingRef.current;
@@ -387,12 +420,15 @@ export function ThreeViewport({
 
     return () => {
       cancelled = true;
+      runtimeRef.current = null;
+      lastBuiltKeyRef.current = null;
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObs?.disconnect();
       interObs?.disconnect();
-      if (handle && typeof handle.dispose === 'function') {
-        handle.dispose();
+      if (handleRef.current && typeof handleRef.current.dispose === 'function') {
+        handleRef.current.dispose();
       }
+      handleRef.current = undefined;
       if (scene) {
         disposeObjectTree(scene);
       }
@@ -402,7 +438,22 @@ export function ThreeViewport({
         renderer.domElement.remove();
       }
     };
-  }, [rebuildKey, height, backdrop, cameraPos[0], cameraPos[1], cameraPos[2], cameraTarget[0], cameraTarget[1], cameraTarget[2]]);
+  }, [height, backdrop, cameraPos[0], cameraPos[1], cameraPos[2], cameraTarget[0], cameraTarget[1], cameraTarget[2]]);
+
+  // Effect 2: In-place geometry/material rebuild on slider or mode updates (zero flicker, camera preserved)
+  useEffect(() => {
+    const rt = runtimeRef.current;
+    if (!rt) return;
+    if (lastBuiltKeyRef.current === rebuildKey) return;
+
+    if (handleRef.current && typeof handleRef.current.dispose === 'function') {
+      handleRef.current.dispose();
+    }
+    clearUserSceneChildren(rt.scene);
+    handleRef.current = buildRef.current(rt.THREE, rt.scene, rt.camera);
+    lastBuiltKeyRef.current = rebuildKey;
+    rt.renderer.render(rt.scene, rt.camera);
+  }, [rebuildKey]);
 
   return (
     <div

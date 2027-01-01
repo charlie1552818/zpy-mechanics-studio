@@ -16,7 +16,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import type { Chapter, KnowledgeCard, Problem, UserAnnotationState } from '../types';
+import type { Chapter, ContextDrawerTarget, KnowledgeCard, Problem, UserAnnotationState } from '../types';
 import { RichInline } from './RichExamContent';
 import { TextbookFolioCard } from './TextbookFolioCard';
 import { PPT_PDF_MAP } from './ContextDrawer';
@@ -42,6 +42,7 @@ interface Props {
   onUpdateCustomNote: (key: string, note: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
+  onOpenPdf?: (target: Extract<ContextDrawerTarget, { kind: 'pdf' }>) => void;
   onJumpToProblem: (problemId: string) => void;
 }
 
@@ -58,6 +59,7 @@ export function KnowledgeStudio({
   onUpdateCustomNote,
   onOpenContext,
   onOpenPptRef,
+  onOpenPdf,
   onJumpToProblem,
 }: Props) {
   const [filterText, setFilterText] = useState('');
@@ -530,9 +532,22 @@ export function KnowledgeStudio({
                               onOpenPdf={
                                 hasPdf
                                   ? () => {
+                                      const info = PPT_PDF_MAP[anc.docFile];
                                       const m = String(anc.page || '').match(/\d+/);
                                       const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
-                                      onOpenPptRef(anc.docFile, pg);
+                                      if (onOpenPdf && info) {
+                                        onOpenPdf({
+                                          kind: 'pdf',
+                                          pdfUrl: info.pdfUrl,
+                                          title: info.displayName || anc.docFile,
+                                          subtitle: `${anc.docFile} · 第 ${pg} 页`,
+                                          pageNum: pg,
+                                          totalPages: info.totalSlides,
+                                          downloadName: anc.docFile,
+                                        });
+                                      } else {
+                                        onOpenPptRef(anc.docFile, pg);
+                                      }
                                     }
                                   : undefined
                               }
@@ -745,9 +760,22 @@ export function KnowledgeStudio({
                         onOpenPdf={
                           hasPdf
                             ? () => {
+                                const info = PPT_PDF_MAP[anc.docFile];
                                 const m = String(anc.page || '').match(/\d+/);
                                 const pg = m ? Math.max(1, parseInt(m[0], 10)) : 1;
-                                onOpenPptRef(anc.docFile, pg);
+                                if (onOpenPdf && info) {
+                                  onOpenPdf({
+                                    kind: 'pdf',
+                                    pdfUrl: info.pdfUrl,
+                                    title: info.displayName || anc.docFile,
+                                    subtitle: `${anc.docFile} · 第 ${pg} 页`,
+                                    pageNum: pg,
+                                    totalPages: info.totalSlides,
+                                    downloadName: anc.docFile,
+                                  });
+                                } else {
+                                  onOpenPptRef(anc.docFile, pg);
+                                }
                               }
                             : undefined
                         }

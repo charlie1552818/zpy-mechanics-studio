@@ -265,7 +265,7 @@ export function ContextDrawer({
     : isPdf
       ? `${baseUrl}${target.downloadUrl ?? target.pdfUrl}`
       : isTextbook && textbookSlice
-        ? `${baseUrl}materials/textbook/${textbookSlice.current.docFile}`
+        ? `${baseUrl}${PPT_PDF_MAP[textbookSlice.current.docFile]?.pdfUrl ?? `materials/textbooks/${textbookSlice.current.docFile}`}`
         : undefined;
 
   const downloadFileName = isPpt && resolvedPptBase

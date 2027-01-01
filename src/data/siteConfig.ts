@@ -862,12 +862,12 @@ const RAW = {
     "goldstein-classical-mechanics.pdf": {
       "pdfUrl": "materials/textbooks/goldstein-classical-mechanics.pdf",
       "totalSlides": 665,
-      "displayName": "H. Goldstein《Classical Mecha"
+      "displayName": "H. Goldstein《Classical Mechanics》"
     },
     "morin-classical-mechanics.pdf": {
       "pdfUrl": "materials/textbooks/morin-classical-mechanics.pdf",
       "totalSlides": 623,
-      "displayName": "David Morin《Classical Mechan"
+      "displayName": "David Morin《Classical Mechanics with Problems》"
     },
     "landau-vol7-elasticity-cn.pdf": {
       "pdfUrl": "materials/textbooks/landau-vol7-elasticity-cn.pdf",
@@ -877,7 +877,7 @@ const RAW = {
     "timoshenko-elasticity.pdf": {
       "pdfUrl": "materials/textbooks/timoshenko-elasticity.pdf",
       "totalSlides": 678,
-      "displayName": "Timoshenko《Theory of Elastic"
+      "displayName": "Timoshenko《Theory of Elasticity》"
     },
     "structural-mechanics-guide.pdf": {
       "pdfUrl": "materials/textbooks/structural-mechanics-guide.pdf",
@@ -913,8 +913,7 @@ const RAW = {
       "pdfUrl": "materials/exams/zpy-10th-2015-rubric-detailed.pdf",
       "totalSlides": 17,
       "displayName": "第十届全国周培源个人赛详细参考解答及评分标准（彩色标分版）"
-    }
-,
+    },
     "mit-2080j-structural-mechanics.pdf": {
       "pdfUrl": "materials/uni-deep/mit-2080j-structural-mechanics.pdf",
       "totalSlides": 204,
