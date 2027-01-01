@@ -356,7 +356,7 @@
           "bookTitle": "朗道《力学》中译本（全书原版习题与题解）",
           "chapterTitle": "第七章 正则方程",
           "number": "§41 习题",
-          "title": "§41 习题 · 习题 试消去循环坐标 $\u000barphi$，求在外力场$U(\theta)$中对称陀螺的罗斯函数，其 中心",
+          "title": "§41 习题 · 习题 试消去循环坐标 $\\varphi$，求在外力场$U(\theta)$中对称陀螺的罗斯函数，其 中心",
           "reason": "朗道 §41 习题：劳斯函数消去对称陀螺循环坐标（附原书题解）",
           "pdfPath": "materials/textbooks/landau-vol1-mechanics-cn.pdf",
           "page": 153,
