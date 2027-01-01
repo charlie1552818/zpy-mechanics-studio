@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Box,
   Check,
   CheckCheck,
   CheckCircle2,
@@ -23,6 +24,7 @@ import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LAB_META_BY_ID } from './labs/labCatalog';
+import { THREE_LAB_IDS } from './labs/threeSceneRegistry';
 import { buildCurrentOriginUrl } from '../utils/crossSiteBridge';
 import { CrossSiteSupportPanel } from './CrossSiteBridgeUi';
 import { getCrossSiteLinksForCard } from '../data/crossSiteLinks';
@@ -245,7 +247,7 @@ export function KnowledgeStudio({
               <div key={chapter.id} className="rail-group">
                 <div className="rail-group__head">
                   <span className="rail-group__title">
-                    {chapter.num === 8 ? '第8–9章' : `第${chapter.num}章`} · {chapter.title}
+                    {`模块 ${chapter.num}`} · {chapter.title}
                   </span>
                   <span className="rail-group__pct num">
                     {doneAnchors}/{totalAnchors}
@@ -337,7 +339,7 @@ export function KnowledgeStudio({
               aria-pressed={selectedChapter === ch.id}
               onClick={() => onSelectChapter(ch.id)}
             >
-              {ch.num === 8 ? '第8–9章' : `第${ch.num}章`} {ch.title}
+              {`模块 ${ch.num}`} {ch.title}
             </button>
           ))}
         </ScrollStrip>
@@ -484,7 +486,8 @@ export function KnowledgeStudio({
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
                           >
-                            看考纲精讲与实验 →
+                            <span>看考纲精讲与实验</span>
+                            <ArrowRight size={13} aria-hidden="true" />
                           </button>
                         </div>
                       </div>
@@ -662,9 +665,17 @@ export function KnowledgeStudio({
 
               {/* Section 1.5: Interactive Explorable Physics Lab */}
               {activeCard.diagramType && LAB_META_BY_ID[activeCard.diagramType] && (
-                <section className="content-section" aria-label="配套交互物理实验">
+                <section className="content-section" aria-label="配套交互力学实验">
                   <div className="content-section__head">
-                    <h3>交互实验探索</h3>
+                    <div className="badge-row">
+                      <h3>交互实验探索</h3>
+                      {THREE_LAB_IDS.has(activeCard.diagramType) && (
+                        <span className="badge badge--3d badge--xs">
+                          <Box size={11} aria-hidden="true" />
+                          <span>3D WebGL</span>
+                        </span>
+                      )}
+                    </div>
                     <span className="section-hint">
                       易错纠正：<RichInline text={LAB_META_BY_ID[activeCard.diagramType].misconception} />
                     </span>

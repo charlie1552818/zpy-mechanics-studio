@@ -269,7 +269,6 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
       title: ex.bookTitle,
       subtitle: `${ex.number} 题面引用 · ${ref.label}（P.${ref.page}）`,
       pageNum: ref.page,
-      totalPages: bookMap.get(ex.bookId)?.totalPages,
       downloadUrl: pdfUrl,
       downloadName: pdfUrl.split('/').pop(),
     });
@@ -447,7 +446,6 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
     );
   }
 
-  const bookMap = new Map(dataset.books.map((b) => [b.id, b]));
 
   return (
     <div className="tb-ex-bank">
@@ -458,7 +456,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
           <span>
             已穷举收录本地 <strong>{dataset.books.length}</strong> 套教材与 MIT 作业共{' '}
             <strong>{dataset.totalExercises}</strong> 道原书课后题（其中{' '}
-            <strong>{dataset.totalWithSolutions}</strong> 题直连原书/官方解答）· 原版矢量高清裁切零公式畸变
+            <strong>{dataset.totalWithSolutions}</strong> 题直连原书/官方解答）· 原版矢量高清裁切，公式保持原书排版
           </span>
         </div>
         <button
@@ -864,8 +862,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                       title: activeEx.bookTitle,
                       subtitle: `${activeEx.chapterTitle} · ${activeEx.number}`,
                       pageNum: activeEx.page,
-                      totalPages: bookMap.get(activeEx.bookId)?.totalPages,
-                      downloadUrl: activeEx.pdfPath,
+                                            downloadUrl: activeEx.pdfPath,
                       downloadName: activeEx.pdfPath.split('/').pop(),
                     })
                   }
@@ -945,8 +942,7 @@ export function TextbookExerciseBank({ chapters, onOpenPdf, onLoadedCount }: Pro
                         title: activeEx.bookTitle,
                         subtitle: `${activeEx.chapterTitle} · ${activeEx.number}`,
                         pageNum: activeEx.page,
-                        totalPages: bookMap.get(activeEx.bookId)?.totalPages,
-                        downloadUrl: activeEx.pdfPath,
+                                                downloadUrl: activeEx.pdfPath,
                         downloadName: activeEx.pdfPath.split('/').pop(),
                       })
                     }

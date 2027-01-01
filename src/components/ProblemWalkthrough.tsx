@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Box,
   Calculator,
   Camera,
   Check,
@@ -27,6 +28,8 @@ import {
 } from 'lucide-react';
 import type { Chapter, ContextDrawerTarget, Problem, UserAnnotationState } from '../types';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { LAB_META_BY_ID } from './labs/labCatalog';
+import { THREE_LAB_IDS } from './labs/threeSceneRegistry';
 import { LocatorBar, VerbatimCitationBlock } from './VerbatimLocatorBar';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
 import { parsePptRefChips } from '../utils/pptRefParser';
@@ -822,7 +825,25 @@ export function ProblemWalkthrough({
 
                 <RichExamContent markdown={activeProblem.stem} />
                 {renderDirectLocateBar(activeProblem)}
-                <DiagramRenderer type={activeProblem.diagramType} onJumpToExam={onSelectProblem} />
+                {activeProblem.diagramType && LAB_META_BY_ID[activeProblem.diagramType] && (
+                  <div className="problem-lab-box" style={{ marginTop: 'var(--space-4)' }}>
+                    <div className="content-section__head" style={{ marginBottom: 'var(--space-2)' }}>
+                      <div className="badge-row">
+                        <h3 style={{ margin: 0 }}>配套交互可视化实验</h3>
+                        {THREE_LAB_IDS.has(activeProblem.diagramType) && (
+                          <span className="badge badge--3d badge--xs">
+                            <Box size={11} aria-hidden="true" />
+                            <span>3D WebGL</span>
+                          </span>
+                        )}
+                      </div>
+                      <span className="section-hint">
+                        针对易错：<RichInline text={LAB_META_BY_ID[activeProblem.diagramType].misconception} />
+                      </span>
+                    </div>
+                    <DiagramRenderer type={activeProblem.diagramType} onJumpToExam={onSelectProblem} />
+                  </div>
+                )}
               </section>
 
               <CrossSiteSupportPanel
@@ -950,13 +971,13 @@ export function ProblemWalkthrough({
                   })() : (
                     <div className="practice-draft-wrap">
                       <label htmlFor={`draft-${activeProblem.id}`} className="visually-hidden">
-                        写下你的解题草稿或伪代码
+                        写下你的受力分析与力学推导草稿
                       </label>
                       <textarea
                         id={`draft-${activeProblem.id}`}
                         className="textarea"
                         rows={5}
-                        placeholder="先在这里写出关键公式、填空代码、栈状态表或伪代码思路，再点「提交核对标准答案」…"
+                        placeholder="在此记录受力简图、平衡方程、运动学关系、内力公式或能量法推导步骤，完成后点击「提交并核对标准解答」…"
                         value={userState.problemDrafts[activeProblem.id] ?? ''}
                         onChange={(e) => onPracticeDraftChange(activeProblem.id, e.target.value)}
                       />

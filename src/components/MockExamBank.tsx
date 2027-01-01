@@ -1869,7 +1869,7 @@ export function MockExamBank({
       const chObj = chapters.find((c) => c.id === q.chapterId);
       const chLabel = chObj
         ? chObj.num === 8
-          ? `第8–9章 ${chObj.title}`
+          ? `模块 ${chObj.num} ${chObj.title}`
           : `第${chObj.num}章 ${chObj.title}`
         : q.chapterId;
 
@@ -4781,7 +4781,7 @@ export function MockExamBank({
                     setBrowsePage(1);
                   }}
                 >
-                  {ch.num === 8 ? '第8–9章' : `第${ch.num}章`}
+                  {`模块 ${ch.num}`}
                 </button>
               ))}
             </ScrollStrip>

@@ -199,13 +199,29 @@ function applyHighlightDirective(source: string, highlight?: string): string {
   const lowerTgt = target.toLowerCase();
   const idx = lowerSrc.indexOf(lowerTgt);
   if (idx !== -1) {
-    // Avoid wrapping if already inside ==...==
     const before = source.slice(0, idx);
     const matched = source.slice(idx, idx + target.length);
     const after = source.slice(idx + target.length);
     if (!before.endsWith('==') && !after.startsWith('==')) {
       return `${before}==${matched}==${after}`;
     }
+  }
+  // Fallback: tolerate markdown **bold** delimiters around words inside source
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const flexPattern = escaped.replace(/\s+/g, '(?:\\*{1,2})?\\s+(?:\\*{1,2})?');
+  try {
+    const flexRe = new RegExp(`(?:\\*{2})?${flexPattern}(?:\\*{2})?`, 'i');
+    const fm = flexRe.exec(source);
+    if (fm && fm.index !== undefined) {
+      const before = source.slice(0, fm.index);
+      const matched = fm[0];
+      const after = source.slice(fm.index + matched.length);
+      if (!before.endsWith('==') && !after.startsWith('==')) {
+        return `${before}==${matched}==${after}`;
+      }
+    }
+  } catch {
+    // ignore regex errors
   }
   return source;
 }

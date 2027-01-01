@@ -1410,7 +1410,7 @@ export default function App() {
       if (pct < minScore) {
         minScore = pct;
         weakestId = ch.id;
-        weakestLabel = ch.num === 8 ? `第8–9章 ${ch.title}` : `第${ch.num}章 ${ch.title}`;
+        weakestLabel = `模块 ${ch.num} ${ch.title}`;
       }
     }
 
